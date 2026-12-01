@@ -1,0 +1,245 @@
+[
+  {
+    "key": "eridanus_4",
+    "question": "LVDB enters m-M = 19.22 (69.8 kpc) under Cerny et al. 2021, whose Table 1 was read as m-M = 19.42, D = 76.7 kpc. Which is printed where, and is there a later measurement?",
+    "verdict": "The number is right and the citation is wrong: m-M = 19.22 +/- 0.11, D = 69.9 +/- 3.6 kpc is Casey et al. 2025 (deep Magellan/Megacam imaging), which LVDB's YAML uses for position, M_V and structure but files the distance under the discovery paper's bibcode. Cerny et al. 2021 does print 19.42 and 76.7 -6.1/+4.0 kpc; Casey et al. call theirs marginally closer but consistent within the joint 1 sigma. Keep the value, cite Casey et al. 2025.",
+    "papers": [
+      {
+        "source": "LVDB v1.1.2, data_input/eridanus_4.yaml",
+        "url": "https://github.com/apace7/local_volume_database/blob/v1.1.2/data_input/eridanus_4.yaml",
+        "prints": "distance_modulus: 19.22, em/ep 0.11, ref_distance: Cerny2021ApJ...920L..44C. ref_location, ref_m_v and ref_structure are all Casey2025ApJ...984..148C."
+      },
+      {
+        "source": "Cerny et al. 2021, ApJ 920, L44, abstract and Table 1 (arXiv:2107.09080)",
+        "url": "https://arxiv.org/abs/2107.09080",
+        "prints": "m-M = 19.42 +0.01/-0.08 +/- 0.1 (systematic); D = 76.7 +4.0/-6.1 kpc (DELVE isochrone fit with ugali). One PS1 RR Lyrae candidate has an estimated modulus of 19.14, about 0.3 mag closer. The value 19.22 does not appear in the paper."
+      },
+      {
+        "source": "Casey et al. 2025, ApJ 984, 148, abstract, Section 3 and Table 2 (arXiv:2501.04772)",
+        "url": "https://arxiv.org/abs/2501.04772",
+        "prints": "Eri IV: m-M = 19.22 +/- 0.11 mag, D = 69.9 +/- 3.6 kpc. Mean of MS/RGB isochrone star counting (19.23 for [Fe/H] = -2.2, 19.21 for -2.0) and an M92 horizontal-branch fiducial fit (19.18). Section 5: 'D = 69.9 +/- 3.6 kpc (this work), compared to D = 76.7 +4.0/-6.1 kpc from Cerny et al. (2021)'."
+      },
+      {
+        "source": "Heiger et al. 2024, ApJ 961, 234, Table 1 (arXiv:2308.08602)",
+        "url": "https://arxiv.org/abs/2308.08602",
+        "prints": "No new distance: repeats Cerny et al. 2021's m-M = 19.42 and D = 76.7 kpc. No erratum to either paper was found, and no RR Lyrae distance paper for Eri IV."
+      }
+    ],
+    "adopt": {
+      "distance_kpc": {
+        "value": 69.9,
+        "source": "Casey et al. 2025, ApJ 984, 148, Table 2 (m-M = 19.22 +/- 0.11; D = 69.9 +/- 3.6 kpc as printed; mean of isochrone and horizontal-branch fits)",
+        "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...984..148C",
+        "wikipedia": false
+      },
+      "distance_err_minus_kpc": {
+        "value": 3.6,
+        "source": "Casey et al. 2025, ApJ 984, 148, Table 2 (D = 69.9 +/- 3.6 kpc)",
+        "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...984..148C",
+        "wikipedia": false
+      },
+      "distance_err_plus_kpc": {
+        "value": 3.6,
+        "source": "Casey et al. 2025, ApJ 984, 148, Table 2 (D = 69.9 +/- 3.6 kpc)",
+        "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...984..148C",
+        "wikipedia": false
+      }
+    }
+  },
+  {
+    "key": "leo_2",
+    "question": "LVDB has 208.9 +5.9/-5.7 kpc under Monelli et al. 2025 against the older 233 +/- 14 kpc (Bellazzini et al. 2005, TRGB). What does Monelli et al. 2025 print, and by what method?",
+    "verdict": "Stands. Monelli et al. 2025 print (m-M)0 = 21.60 +/- 0.03 mag, 209 +/- 4 kpc, from RR Lyrae metallicity-luminosity relations plus period-luminosity and period-Wesenheit relations for RR Lyrae and anomalous Cepheids; this supersedes the 2005 TRGB value. Only the abstract could be read (the journal page returns 403 and there is no arXiv copy): LVDB's wider +/- 0.06 mag, which gives the table's +5.9/-5.7 kpc, was not found in it and is unverified.",
+    "papers": [
+      {
+        "source": "LVDB v1.1.2, data_input/leo_2.yaml",
+        "url": "https://github.com/apace7/local_volume_database/blob/v1.1.2/data_input/leo_2.yaml",
+        "prints": "distance_modulus: 21.6, em/ep 0.06, distance_measurement_method: rrl, ref_distance: Monelli2025A&A...700A.201M"
+      },
+      {
+        "source": "Monelli et al. 2025, A&A 700, A201, 'Variable stars in Local Group galaxies: VII. New insights into the Leo II dSph', abstract (read through the OpenAlex record of the DOI and the IAC publication page; full text not reachable)",
+        "url": "https://doi.org/10.1051/0004-6361/202453567",
+        "prints": "'By employing multiple independent methods, including metallicity-luminosity relations for RR Lyrae stars and period-luminosity and period-Wesenheit relations for both RR Lyrae and anomalous Cepheids, we derived a true distance modulus of (m - M)0 = 21.60 +/- 0.03 mag, corresponding to 209 +/- 4 kpc.' 175 variables in 35 years of BVRI photometry."
+      },
+      {
+        "source": "IAC publication record of the same paper",
+        "url": "https://iac.es/es/ciencia-y-tecnologia/publicaciones/variable-stars-local-group-galaxies-vii-new-insights-leo-ii-dsph",
+        "prints": "Same abstract: (m - M)0 = 21.60 +/- 0.03 mag, 209 +/- 4 kpc."
+      }
+    ],
+    "adopt": null
+  },
+  {
+    "key": "ngc_6822",
+    "question": "LVDB has m-M = 23.78, 570 kpc (Higgs et al. 2021, TRGB) where most papers give 459 to 500 kpc. Is there a 2022 to 2026 measurement, what is the current best value, and is Higgs et al.'s value an acknowledged outlier?",
+    "verdict": "Transcribed correctly but the highest modulus in the literature: every other measurement found lies between 23.24 and 23.64 (445 to 535 kpc), and Zhang, Mackey & Da Costa 2021 call Higgs et al.'s 570 +/- 12 kpc 'a much higher estimate'. No JWST distance exists (no paper deriving one was found in arXiv listings to November 2026); the newest measurements are Parada et al. 2023 (carbon stars 23.52 +/- 0.03, TRGB 23.39 +/- 0.02) and Lee et al. 2024 (JAGB 23.57 +/- 0.11, near-IR TRGB 23.64 +/- 0.10), which disagree with each other and with Zgirski et al. 2021 (23.24) because of the heavy, uncertain reddening. A live disagreement, so no replacement is recommended, but a reader should know 570 kpc is the top of the range and roughly 480 to 520 kpc is where recent work clusters.",
+    "papers": [
+      {
+        "source": "LVDB v1.1.2, data_input/ngc_6822.yaml",
+        "url": "https://github.com/apace7/local_volume_database/blob/v1.1.2/data_input/ngc_6822.yaml",
+        "prints": "distance_modulus: 23.78, em/ep 0.05, ref_distance: Higgs2021MNRAS.503..176H"
+      },
+      {
+        "source": "Higgs et al. 2021, MNRAS 503, 176 (Solo dwarfs II), Table 2 and Section 4 (arXiv:2101.03189)",
+        "url": "https://arxiv.org/abs/2101.03189",
+        "prints": "NGC 6822: (m-M)0 = 23.78 +/- 0.05, 570 +/- 12 kpc. TRGB in CFHT/MegaCam i with M_TRGB = -3.49 from Dartmouth isochrones, foreground extinction from the Schlegel et al. 1998 maps. Its Figure 18 compares with McConnachie 2012 (Gieren et al. 2006 for NGC 6822); the text does not discuss the distance offset."
+      },
+      {
+        "source": "Zhang, Mackey & Da Costa 2021, MNRAS (doi:10.1093/mnras/stab2642), Sections 1 and 5 (arXiv:2108.04431)",
+        "url": "https://arxiv.org/abs/2108.04431",
+        "prints": "Adopts 472 kpc (weighted average of Cepheid, RR Lyrae and TRGB distances compiled by Gorski et al. 2011). 'recently Higgs et al. (2021) obtained a much higher estimate of 570 +/- 12 kpc using the RGB tip.'"
+      },
+      {
+        "source": "Parada et al. 2023, MNRAS (doi:10.1093/mnras/stad965; Carbon stars as standard candles III), Section 4 and Table 10 (arXiv:2303.16934)",
+        "url": "https://arxiv.org/abs/2303.16934",
+        "prints": "This work: carbon stars (JAGB) mu0 = 23.52 +/- 0.03 (stat), TRGB mu0 = 23.39 +/- 0.02 (stat). Table 10 literature: Cepheids 23.29 to 23.49 (Gieren 2006, Madore 2009, Feast 2012, Rich 2014, Bhardwaj 2016); TRGB 23.26 to 23.54; RR Lyrae 23.36 +/- 0.17 and 23.49 +/- 0.06; Miras 23.56 +/- 0.03; Zgirski et al. 2021 carbon stars 23.24 +/- 0.04. 'All three results are in disagreement with each other. NGC 6822 is a challenging target due to the considerable amount of reddening in the line-of-sight.'"
+      },
+      {
+        "source": "Lee et al. 2024, ApJ 967, 22 (Magellan near-IR photometry of 13 nearby galaxies: JAGB method distances), Table 6 and Section 5.1.3 (arXiv:2402.18794)",
+        "url": "https://arxiv.org/abs/2402.18794",
+        "prints": "NGC 6822, this study: JAGB mu0 = 23.57 +/- 0.11, NIR TRGB mu0 = 23.64 +/- 0.10. Listed beside I-band TRGB 23.62 +/- 0.08, Leavitt law 23.38 +/- 0.04 (Rich et al. 2014), JAGB 23.44 +/- 0.02 (Freedman & Madore 2020), 23.24 +/- 0.04 (Zgirski 2021), 23.52 +/- 0.03 (Parada 2023). Filed under 'Galaxies with mixed literature agreement'."
+      },
+      {
+        "source": "Freedman & Madore 2020, ApJ (doi:10.3847/1538-4357/aba9d8; Astrophysical Distance Scale II, JAGB), appendix table (arXiv:2005.10793)",
+        "url": "https://arxiv.org/abs/2005.10793",
+        "prints": "'NGC 6822 has a very large foreground extinction, making its distance determination more challenging.' JAGB 23.44; mean of five TRGB moduli 23.52."
+      },
+      {
+        "source": "Khatamsaz et al. 2025, Star Formation History of the Local Group Dwarf Irregular Galaxy NGC 6822 (arXiv:2412.05646), abstract and Section 1",
+        "url": "https://arxiv.org/abs/2412.05646",
+        "prints": "Adopts 'a distance of ~490 kpc (Lee et al., 1993; Mateo, 1998)' and derives none. A scan of arXiv abstracts mentioning NGC 6822, to November 2026, found no JWST-based distance measurement; the JWST papers (NIRCam/MIRI stellar populations, 2023 to 2026) are population studies and were not opened."
+      }
+    ],
+    "adopt": {
+      "distance_kpc": {
+        "value": 505.8,
+        "source": "Parada et al. 2023, MNRAS, doi:10.1093/mnras/stad965 (Carbon stars as standard candles III), Section 4 and Table 10: carbon stars (JAGB) mu0 = 23.52 +/- 0.03 (stat); converted from the modulus, 10^(mu/5 + 1) pc",
+        "url": "https://arxiv.org/abs/2303.16934",
+        "wikipedia": false
+      },
+      "distance_modulus": {
+        "value": 23.52,
+        "source": "Parada et al. 2023, MNRAS, doi:10.1093/mnras/stad965 (Carbon stars as standard candles III), Section 4 and Table 10: carbon stars (JAGB) mu0 = 23.52 +/- 0.03 (stat); as printed",
+        "url": "https://arxiv.org/abs/2303.16934",
+        "wikipedia": false
+      },
+      "distance_method": {
+        "value": "carbon stars (JAGB)",
+        "source": "Parada et al. 2023, MNRAS, doi:10.1093/mnras/stad965 (Carbon stars as standard candles III), Section 4 and Table 10: carbon stars (JAGB) mu0 = 23.52 +/- 0.03 (stat); the paper's method",
+        "url": "https://arxiv.org/abs/2303.16934",
+        "wikipedia": false
+      },
+      "distance_err_minus_kpc": {
+        "value": 6.9,
+        "source": "Parada et al. 2023, MNRAS, doi:10.1093/mnras/stad965 (Carbon stars as standard candles III), Section 4 and Table 10: carbon stars (JAGB) mu0 = 23.52 +/- 0.03 (stat); the -0.03 mag statistical error converted",
+        "url": "https://arxiv.org/abs/2303.16934",
+        "wikipedia": false
+      },
+      "distance_err_plus_kpc": {
+        "value": 7.0,
+        "source": "Parada et al. 2023, MNRAS, doi:10.1093/mnras/stad965 (Carbon stars as standard candles III), Section 4 and Table 10: carbon stars (JAGB) mu0 = 23.52 +/- 0.03 (stat); the +0.03 mag statistical error converted",
+        "url": "https://arxiv.org/abs/2303.16934",
+        "wikipedia": false
+      }
+    },
+    "owner_decision": "Owner's decision, 30 Nov 2026: the database's 570 kpc (Higgs et al. 2021, the top of the published range) is replaced by Parada et al. 2023's carbon-star distance, m-M = 23.52 +/- 0.03 = 506 kpc, the middle of the 480 to 520 kpc where recent work clusters and equal to Freedman & Madore 2020's mean of five TRGB moduli. The checking agent recommended no replacement; the error is statistical only and the reddening keeps the true uncertainty nearer 5%."
+  },
+  {
+    "key": "pegasus_5",
+    "question": "LVDB has 755 kpc from a 2026 HST paper against Collins et al. 2022's 692 +33/-31 kpc. Confirm the newer paper, its method and its error.",
+    "verdict": "Stands. Jones et al. 2026 (HST ACS/WFC F606W and F814W, GO-17316) print (m-M) = 24.39 +/- 0.15 and 755 +/- 52 kpc, from a maximum-likelihood fit of the horizontal branch to the M92 fiducial; they note it is 2 sigma (70 kpc) beyond Collins et al. 2022 and that their error is probably still slightly underestimated. The paper's symmetric +/- 52 kpc is what is printed; the table's -50.4/+54.0 is LVDB's conversion of +/- 0.15 mag.",
+    "papers": [
+      {
+        "source": "LVDB v1.1.2, data_input/pegasus_5.yaml",
+        "url": "https://github.com/apace7/local_volume_database/blob/v1.1.2/data_input/pegasus_5.yaml",
+        "prints": "distance_modulus: 24.39, em/ep 0.15, ref_distance: Jones2026ApJ...998..142J"
+      },
+      {
+        "source": "Jones et al. 2026, ApJ 998, 142, 'Star formation histories and gas content limits of three ultra-faint dwarfs on the periphery of M31', Table 1 and Section 3 (arXiv:2508.00984)",
+        "url": "https://arxiv.org/abs/2508.00984",
+        "prints": "Pegasus V: (m-M) = 24.39 +/- 0.15 mag, Dist. = 755 +/- 52 kpc (D_M31 = 247 kpc). HB stars fitted to the M92 HB fiducial with (m-M)_M92 = 14.62 +/- 0.06; errors combine bootstrap, the 1 r_h versus 2 r_h difference and the M92 modulus. 'Our distance for Pegasus V is 2 sigma (70 kpc) larger than that given in M. L. M. Collins et al. (2022)'."
+      }
+    ],
+    "adopt": null
+  },
+  {
+    "key": "andromeda_25",
+    "question": "LVDB has sigma = 3.7 km/s under Charles et al. 2023; the arXiv version prints 4.5 +/- 1.0 km/s. What does the published MNRAS paper print?",
+    "verdict": "Stands. The published MNRAS paper prints sigma_v = 3.7 +1.2/-1.1 km/s (abstract, Section 4.1, Figure 2 caption and conclusions). The 4.5 +/- 1.0 km/s is the only arXiv version, v1 of 29 September 2022, marked 'Submitted to MNRAS' and never updated after the February 2023 revision, so the arXiv copy is the superseded one.",
+    "papers": [
+      {
+        "source": "LVDB v1.1.2, data_input/andromeda_25.yaml",
+        "url": "https://github.com/apace7/local_volume_database/blob/v1.1.2/data_input/andromeda_25.yaml",
+        "prints": "vlos_sigma: 3.7, em 1.1, ep 1.2, vlos_systemic: -107.7 +/- 1.0, ref_vlos: Charles2023MNRAS.521.3527C"
+      },
+      {
+        "source": "Charles et al. 2023, MNRAS 521, 3527, published version (abstract, Section 4.1, conclusions)",
+        "url": "https://academic.oup.com/mnras/article/521/3/3527/7076886",
+        "prints": "'a systemic velocity of v_r = -107.7 +/- 1.0 km/s and a velocity dispersion of sigma_v = 3.7 +1.2/-1.1 km/s'. Received 4 October 2022, revision received 28 February 2023, accepted 7 March 2023. (Its Table 2 gives the same 3.7 with a different error, +0.4/-0.5, apparently a misprint against the text.)"
+      },
+      {
+        "source": "Charles et al. 2022, arXiv:2209.15022v1 (the only arXiv version, 29 September 2022, 'Submitted to MNRAS')",
+        "url": "https://arxiv.org/abs/2209.15022",
+        "prints": "sigma_v = 4.5 +/- 1.0 km/s, v_r = -107.7 +/- 1.0 km/s: the pre-referee numbers."
+      }
+    ],
+    "adopt": null
+  },
+  {
+    "key": "tucana_2",
+    "question": "LVDB has a systemic velocity of -124.7 +/- 1.0 km/s under Chiti et al. 2023; Walker et al. 2016 gives -129.1 +/- 3.5. Confirm Chiti et al. 2023.",
+    "verdict": "Stands. Chiti et al. 2023 print a systemic velocity of -124.7 +/- 1.0 km/s (with sigma = 3.8 +1.1/-0.7 km/s) from a larger member sample reaching well beyond the half-light radius; it supersedes Walker et al. 2016's eight-star -129.1 +/- 3.5.",
+    "papers": [
+      {
+        "source": "LVDB v1.1.2, data_input/tucana_2.yaml",
+        "url": "https://github.com/apace7/local_volume_database/blob/v1.1.2/data_input/tucana_2.yaml",
+        "prints": "vlos_systemic: -124.7, em/ep 1.0, vlos_sigma: 3.8 (em 0.7, ep 1.1), ref_vlos: Chiti2023AJ....165...55C"
+      },
+      {
+        "source": "Chiti et al. 2023, AJ 165, 55, Section 4 (arXiv:2205.01740)",
+        "url": "https://arxiv.org/abs/2205.01740",
+        "prints": "'We derive a systemic velocity of the system of mu_rv = -124.7 +/- 1.0 km/s, a velocity dispersion of sigma_rv = 3.8 +1.1/-0.7 km/s, and a velocity gradient of ...' (MCMC over members from MIKE, MagE and IMACS, including re-measured Walker et al. 2016 and Chiti et al. 2018 stars)."
+      }
+    ],
+    "adopt": null
+  },
+  {
+    "key": "milky_way",
+    "question": "Only 'M_V - 5 log h = -20.74' was found. Is there a published M_V for the Milky Way as a whole in ordinary units, with its error, and what exactly is it?",
+    "verdict": "Yes, in the same paper: Licquia, Newman & Brinchmann 2015 state, adopting h = 0.7, M_V = -21.51 +0.37/-0.39, which is their Table 3 value -20.74 with 5 log 0.7 applied by the authors. It is a rest-frame z = 0 Johnson V magnitude on the Vega system, inferred statistically from SDSS galaxies matching the Milky Way's stellar mass and star formation rate rather than measured directly; the h-scaled -20.74 should not be shown as M_V.",
+    "papers": [
+      {
+        "source": "Licquia, Newman & Brinchmann 2015, ApJ 809, 96, Table 3 (arXiv:1508.04446)",
+        "url": "https://arxiv.org/abs/1508.04446",
+        "prints": "Rest-frame z = 0 Johnson-Cousins passbands: 0M_V - 5 log h = -20.74 +0.37/-0.39 (also U -20.02, B -20.07, R -21.26, I -21.84). Section 1: UBVRI on the Vega system; 'All absolute magnitudes are derived using a Hubble constant of H0 = 100h km/s/Mpc, therefore making them measurements of M - 5 log h.'"
+      },
+      {
+        "source": "Licquia, Newman & Brinchmann 2015, ApJ 809, 96, Section 6.3",
+        "url": "https://doi.org/10.1088/0004-637X/809/2/96",
+        "prints": "'For the following discussion we adopt h = 0.7. The vdK86 study yielded estimates of M_B = -20.3 +/- 0.2 and ... M_V = -21.1 +/- 0.3; these compare well with our slightly brighter estimates of 0M_B = -20.84 +0.40/-0.44 and 0M_V = -21.51 +0.37/-0.39'. Older direct estimates quoted there: M_V = -20.5 (Bahcall & Soneira two-component model), M_V = -20.7 +/- 0.16 (de Vaucouleurs & Pence)."
+      }
+    ],
+    "adopt": {
+      "absolute_magnitude_v": {
+        "value": -21.51,
+        "source": "Licquia, Newman & Brinchmann 2015, ApJ 809, 96, Section 6.3 (0M_V = -21.51 +0.37/-0.39 for h = 0.7, the authors' own conversion of Table 3's M_V - 5 log h = -20.74; rest-frame Johnson V, Vega; inferred from Milky Way analogue galaxies in SDSS)",
+        "url": "https://arxiv.org/abs/1508.04446",
+        "wikipedia": false
+      }
+    }
+  },
+  {
+    "key": "balbinot_1",
+    "question": "Balbinot 1 is in the database's table of ambiguous compact systems, not its table of dwarf galaxies. Does it go on the tab?",
+    "owner_decision": "Owner's decision, 30 Nov 2026: listed and flagged disputed, as Draco II, Tucana III and Cetus II are. The Local Volume Database files it with the faint compact systems that may be star clusters; research/completeness.json (left_out_review) judged the published case for a galaxy to be of the same kind as Draco II's.",
+    "papers": [],
+    "adopt": null
+  },
+  {
+    "key": "eridanus_3",
+    "question": "Eridanus III is in the database's table of ambiguous compact systems, not its table of dwarf galaxies. Does it go on the tab?",
+    "owner_decision": "Owner's decision, 30 Nov 2026: listed and flagged disputed, as Draco II, Tucana III and Cetus II are. The Local Volume Database files it with the faint compact systems that may be star clusters; research/completeness.json (left_out_review) judged the published case for a galaxy to be of the same kind as Draco II's.",
+    "papers": [],
+    "adopt": null
+  }
+]

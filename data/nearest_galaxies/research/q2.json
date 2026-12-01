@@ -1,0 +1,3026 @@
+[
+ {
+  "key": "smc",
+  "name": "SMC",
+  "distance_check": {
+   "value": 62.81,
+   "error_kpc": 2.3,
+   "source": "Cioni et al. 2000, A&A 359, 601 (DENIS tip of the red giant branch; m-M = 18.99 +/- 0.03 formal +/- 0.08 systematic, converted; error_kpc is the systematic term converted)",
+   "url": "https://arxiv.org/abs/astro-ph/0003223",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 145.6,
+   "error_kms": 0.6,
+   "source": "McConnachie 2012, AJ 144, 4, Table 2, quoting Harris & Zaritsky 2006, AJ 131, 2514 (red giant branch stars)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Small Magellanic Cloud",
+    "Nubecula Minor"
+   ],
+   "source": "McConnachie 2012, AJ 144, 4, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dIrr",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (listed dIrr; Forbes et al. 2018 list it Irr)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Large Magellanic Cloud",
+   "source": "Zivick et al. 2018, ApJ 864, 55 (the Clouds are an interacting pair: direct collision 147 +/- 33 Myr ago, impact parameter 7.5 +/- 2.5 kpc); the pair is itself a satellite system of the Milky Way",
+   "url": "https://doi.org/10.3847/1538-4357/aad4b0",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "Magellanic group",
+   "source": "Erkal & Belokurov 2020, MNRAS 495, 2554 (group infall with the LMC); Pawlowski & Kroupa 2020, MNRAS 491, 3042 also place its orbital pole in the Vast Polar Structure (VPOS)",
+   "url": "https://doi.org/10.1093/mnras/staa1238",
+   "wikipedia": false
+  },
+  "discovery_year": null,
+  "discovery": {
+   "value": "known since antiquity",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (no original publication listed)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 8.4,
+   "source": "Harris & Zaritsky 2004, AJ 127, 1531 (median: about 50% of the stars ever formed formed before 8.4 Gyr ago)",
+   "url": "https://doi.org/10.1086/381953",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "half its stars before 8.4 Gyr ago, a lull from 8.4 to 3 Gyr ago, then bursts at 2.5, 0.4 and 0.06 Gyr; still forming stars",
+   "source": "Harris & Zaritsky 2004, AJ 127, 1531",
+   "url": "https://doi.org/10.1086/381953",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 0,
+   "source": "Harris & Zaritsky 2004, AJ 127, 1531 (star formation continues to the present)",
+   "url": "https://doi.org/10.1086/381953",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 460000000.0,
+   "source": "McConnachie 2012, AJ 144, 4, Table 4 (460e6 Msun; from the luminosity with an assumed stellar mass-to-light ratio of 1)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 2400000000.0,
+   "source": "Di Teodoro et al. 2019, MNRAS 483, 392 (total dynamical mass from the ASKAP HI rotation curve, out to R ~ 4 kpc; same figure as Stanimirovic et al. 2004)",
+   "url": "https://arxiv.org/abs/1811.09627",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 4000,
+   "source": "Di Teodoro et al. 2019, MNRAS 483, 392 (rotation curve traced to R ~ 4 kpc; 4 kpc converted to pc)",
+   "url": "https://arxiv.org/abs/1811.09627",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 460000000.0,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (4.6 +/- 0.5 e8 Msun, detection, adopted from McConnachie 2012)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": {
+   "value": 1,
+   "source": "Forbes et al. 2018, MNRAS 481, 5592, Table 2",
+   "url": "https://arxiv.org/abs/1809.07831",
+   "wikipedia": false
+  },
+  "black_hole_mass_msun": null,
+  "inclination_deg": {
+   "value": 51,
+   "error": 9,
+   "source": "Di Teodoro et al. 2019, MNRAS 483, 392 (HI disc, i = 51 +/- 9 deg from the MCMC fit; 55 deg mean from the tilted-ring model; Stanimirovic et al. 2004 used 40 deg)",
+   "url": "https://arxiv.org/abs/1811.09627",
+   "wikipedia": false
+  },
+  "rotation_kms": {
+   "value": 55,
+   "source": "Di Teodoro et al. 2019, MNRAS 483, 392 (HI circular velocity after the asymmetric-drift correction, maximum ~55 km/s at R ~ 2.8 kpc; Stanimirovic et al. 2004 found ~60 km/s)",
+   "url": "https://arxiv.org/abs/1811.09627",
+   "wikipedia": false
+  },
+  "diameter_kly": null,
+  "tidal_features": {
+   "value": "being tidally disrupted by the LMC: stars moving outward along the direction to the LMC, joined to it by the Magellanic Bridge",
+   "source": "De Leo et al. 2020, MNRAS 495, 98; Zivick et al. 2018, ApJ 864, 55",
+   "url": "https://doi.org/10.1093/mnras/staa1122",
+   "wikipedia": false
+  },
+  "better": {
+   "distance_kpc": {
+    "value": 62.44,
+    "source": "Graczyk et al. 2020, ApJ 904, 13 (15 late-type eclipsing binaries; m-M = 18.977 +/- 0.016 +/- 0.028)",
+    "url": "https://doi.org/10.3847/1538-4357/abbb2b",
+    "wikipedia": false
+   },
+   "distance_err_kpc": {
+    "value": 0.81,
+    "source": "Graczyk et al. 2020, ApJ 904, 13 (+/- 0.47 statistical, +/- 0.81 systematic; the systematic term is given)",
+    "url": "https://doi.org/10.3847/1538-4357/abbb2b",
+    "wikipedia": false
+   },
+   "feh": {
+    "value": -1.0,
+    "source": "McConnachie 2012, AJ 144, 4, Table 5 (-1.00 +/- 0.02, Ca triplet of red giants)",
+    "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+    "wikipedia": false
+   }
+  },
+  "notes": "The SMC is elongated along the line of sight (Graczyk et al. 2020 find a depth of ~7 kpc), so a single distance is a centre-of-mass convention. No orbit round the LMC is given: the pair is not on a settled orbit (a direct collision ~150 Myr ago, Zivick et al. 2018)."
+ },
+ {
+  "key": "bootes_1",
+  "name": "Bootes I",
+  "distance_check": {
+   "value": 66.37,
+   "error_kpc": 2.4,
+   "source": "Dall'Ora et al. 2006, ApJ 653, L109 (RR Lyrae; true distance modulus 19.11 +/- 0.08, converted)",
+   "url": "https://doi.org/10.1086/510665",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 101.9,
+   "error_kms": 0.5,
+   "source": "Geha et al. 2026, arXiv:2602.10202, Table A1 (Keck/DEIMOS, 90 members)",
+   "url": "https://arxiv.org/abs/2602.10202",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Boo I",
+    "Bootes",
+    "Bootes dSph"
+   ],
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 ('Bootes (I)'); Pace et al. 2022 ('Boo I')",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Brown et al. 2014, ApJ 796, 91 (one of six ultra-faint dwarfs studied; M_V = -6.0, fainter than -7.7)",
+   "url": "https://doi.org/10.1088/0004-637X/796/2/91",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (dark-matter dominated, Upsilon_1/2 ~ 1700)",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included); bound orbit, p_LMC = 0.00",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2006,
+   "source": "Belokurov et al. 2006, ApJ 647, L111",
+   "url": "https://doi.org/10.1086/507324",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "SDSS",
+   "source": "Belokurov et al. 2006, ApJ 647, L111 (SDSS DR5)",
+   "url": "https://doi.org/10.1086/507324",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.3,
+   "source": "Brown et al. 2014, ApJ 796, 91, Table 2 (mean age of the two-component fit, 13.3 +/- 0.3 Gyr, statistical only)",
+   "url": "https://doi.org/10.1088/0004-637X/796/2/91",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only, formed before reionization",
+   "source": "Brown et al. 2014, ApJ 796, 91 (97% of stars at 13.3 Gyr)",
+   "url": "https://doi.org/10.1088/0004-637X/796/2/91",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 12.6,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t90 -11.6/+13.7 Gyr, the lookback time by which 90% of the stellar mass had formed, from the star formation history of Brown et al. 2014)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 29000.0,
+   "source": "McConnachie 2012, AJ 144, 4, Table 4 (0.029e6 Msun; from the luminosity with an assumed stellar mass-to-light ratio of 1)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 23600000.0,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (M_1/2 within the 3D half-light radius); 2.36 -1.02/+2.01 e7, from sigma = 9.0 km/s, far above the 3.2-4.0 km/s measured since, so this is an overestimate",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 322,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (3D half-light radius r_1/2, 322 -27/+29 pc)",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 1700,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (Upsilon_1/2, V band, within the 3D half-light radius); 1700 -700/+1400, from sigma = 9.0 km/s: overestimate, see dynamical mass",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 37.9,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_peri 37.9 -6.8/+7.5 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 71.7,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_apo 71.7 -5.5/+8.3 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.31,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, ecc 0.31 -0.04/+0.05 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": {
+   "value": 1.18,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4: isolated 'Heavy MW' potential (1.6e12 Msun, no LMC); the 'Light MW' potential (8.8e11 Msun) gives 2.25 Gyr. Not the potential of the pericentre/apocentre quoted here",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "infall_gyr_ago": {
+   "value": 10.7,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t_infall -1.9/+0.6 Gyr; statistical, from matching Gaia DR2 phase-space position to subhaloes in the pELVIS simulations, not an orbit integration)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "hi_mass_msun": {
+   "value": 564,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": {
+   "value": "S-shaped outer structure and density excess beyond ~20 arcmin, read as tidal tails along the orbit",
+   "source": "Sato et al. 2026, arXiv:2609.16476; Longeard et al. 2022, MNRAS 516, 2348 (velocity gradient and elongation)",
+   "url": "https://arxiv.org/abs/2609.16476",
+   "wikipedia": false
+  },
+  "better": {},
+  "notes": "Wolf et al. 2010's dynamical mass and mass-to-light ratio rest on an old dispersion of 9.0 km/s; Geha et al. 2026 measure 3.19 km/s and the input 4.0 km/s, which lowers both by a factor of several. Geha et al. 2026 give v = 101.9 +/- 0.5 km/s against the input's 103.0."
+ },
+ {
+  "key": "eridanus_4",
+  "name": "Eridanus IV",
+  "distance_check": {
+   "value": 76.7,
+   "error_kpc": 6.1,
+   "source": "Cerny et al. 2021, ApJ 920, L44, Table 1 (isochrone fit: m-M = 19.42 -0.08/+0.01 +/- 0.1 systematic; D = 76.7 -6.1/+4.0 kpc as printed)",
+   "url": "https://doi.org/10.3847/2041-8213/ac2d9a",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -31.5,
+   "error_kms": 1.3,
+   "source": "Heiger et al. 2024, ApJ 961, 234 (Magellan/IMACS, 28 members; -31.5 -1.2/+1.3)",
+   "url": "https://arxiv.org/abs/2308.08602",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Eri IV",
+    "DELVE J0505-0931"
+   ],
+   "source": "Cerny et al. 2021, ApJ 920, L44",
+   "url": "https://doi.org/10.3847/2041-8213/ac2d9a",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Heiger et al. 2024, ApJ 961, 234",
+   "url": "https://arxiv.org/abs/2308.08602",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Heiger et al. 2024, ApJ 961, 234 (dark-matter dominated: resolved velocity and metallicity dispersions)",
+   "url": "https://arxiv.org/abs/2308.08602",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Heiger et al. 2024, ApJ 961, 234 (bound orbit, apocentre 135 kpc)",
+   "url": "https://arxiv.org/abs/2308.08602",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2021,
+   "source": "Cerny et al. 2021, ApJ 920, L44",
+   "url": "https://doi.org/10.3847/2041-8213/ac2d9a",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DELVE",
+   "source": "Cerny et al. 2021, ApJ 920, L44 (DECam Local Volume Exploration survey)",
+   "url": "https://doi.org/10.3847/2041-8213/ac2d9a",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.0,
+   "source": "Cerny et al. 2021, ApJ 920, L44, Table 1 (isochrone age 13.0 -1.0/+0.1 Gyr)",
+   "url": "https://doi.org/10.3847/2041-8213/ac2d9a",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only (single old, metal-poor isochrone)",
+   "source": "Cerny et al. 2021, ApJ 920, L44",
+   "url": "https://doi.org/10.3847/2041-8213/ac2d9a",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 6519,
+   "source": "Cerny et al. 2021, ApJ 920, L44, Table 1 (6519 -1111/+1038 Msun, integrated along the best-fit isochrone)",
+   "url": "https://doi.org/10.3847/2041-8213/ac2d9a",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 1900000.0,
+   "source": "Heiger et al. 2024, ApJ 961, 234, Table 1 (M_1/2 = 1.90 -0.70/+1.05 e6 Msun, Wolf estimator)",
+   "url": "https://arxiv.org/abs/2308.08602",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 75,
+   "source": "Cerny et al. 2021, ApJ 920, L44, Table 1 (r_1/2 = 75 -13/+16 pc, the half-light radius Heiger et al. 2024 use)",
+   "url": "https://doi.org/10.3847/2041-8213/ac2d9a",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 598,
+   "source": "Heiger et al. 2024, ApJ 961, 234, Table 1 (M_1/2/L_1/2 = 598 -228/+361)",
+   "url": "https://arxiv.org/abs/2308.08602",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 43,
+   "source": "Heiger et al. 2024, ApJ 961, 234, Table 1 (43 +/- 11 kpc; galpy MWPotential2014 plus a 1e11 Msun Hernquist LMC and the Milky Way's reflex motion)",
+   "url": "https://arxiv.org/abs/2308.08602",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 135,
+   "source": "Heiger et al. 2024, ApJ 961, 234, Table 1 (135 -13/+24 kpc; same potential)",
+   "url": "https://arxiv.org/abs/2308.08602",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.52,
+   "source": "Heiger et al. 2024, ApJ 961, 234, Table 1 (0.52 -0.03/+0.07; same potential)",
+   "url": "https://arxiv.org/abs/2308.08602",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": {
+   "value": "discovery paper saw a hint of a tidal feature in the member-star distribution; spectroscopy found no strong evidence of stripping",
+   "source": "Cerny et al. 2021, ApJ 920, L44; Heiger et al. 2024, ApJ 961, 234",
+   "url": "https://arxiv.org/abs/2308.08602",
+   "wikipedia": false
+  },
+  "better": {},
+  "notes": "DISTANCE DISAGREES WITH THE INPUT. The input gives m-M = 19.22 (69.82 kpc) and cites Cerny et al. 2021, but that paper's Table 1 prints m-M = 19.42 and D = 76.7 -6.1/+4.0 kpc, and Heiger et al. 2024 repeat 19.42 / 76.7 kpc. The orbit and masses above assume 76.7 kpc."
+ },
+ {
+  "key": "ursa_minor_1",
+  "name": "Ursa Minor",
+  "distance_check": {
+   "value": 70,
+   "error_kpc": 3,
+   "source": "Garofalo et al. 2025, A&A 695, A88 (Gaia DR3 RR Lyrae, M_G-[Fe/H] relation; m-M = 19.23 +/- 0.09, 'd = 70 +/- 3 kpc' as printed in the arXiv text 2410.12433; the journal abstract gives 19.23 +/- 0.11)",
+   "url": "https://arxiv.org/abs/2410.12433",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -246.1,
+   "error_kms": 0.3,
+   "source": "Geha et al. 2026, arXiv:2602.10202, Table A1 (Keck/DEIMOS, 827 members)",
+   "url": "https://arxiv.org/abs/2602.10202",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "UMi",
+    "UMi dSph",
+    "UGC 9749"
+   ],
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (UGC 9749); Pace et al. 2022 ('UMi')",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (classical dwarf spheroidal)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "Vast Polar Structure (VPOS)",
+   "source": "Pawlowski & Kroupa 2020, MNRAS 491, 3042 (orbital pole clusters with the LMC, SMC, Draco, Fornax and Leo II)",
+   "url": "https://doi.org/10.1093/mnras/stz3163",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 1955,
+   "source": "Wilson 1955, PASP 67, 27, as cited by McConnachie 2012, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "photographic plates",
+   "source": "Wilson 1955, PASP 67, 27 (Palomar Sky Survey plates), as cited by McConnachie 2012, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "age_gyr": null,
+  "star_formation_history": {
+   "value": "old only: virtually all stars older than 10 Gyr, 90% older than 13 Gyr",
+   "source": "Carrera et al. 2002, AJ 123, 3199",
+   "url": "https://doi.org/10.1086/340702",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 10.2,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t90 -7.7/+11.7 Gyr, the lookback time by which 90% of the stellar mass had formed, from the star formation history of Weisz et al. 2014)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 290000.0,
+   "source": "McConnachie 2012, AJ 144, 4, Table 4 (0.29e6 Msun; from the luminosity with an assumed stellar mass-to-light ratio of 1)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 55600000.0,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (M_1/2 within the 3D half-light radius); 5.56 -0.72/+0.79 e7",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 588,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (3D half-light radius r_1/2, 588 +/- 58 pc)",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "halo_mass_msun": {
+   "value": 2800000000.0,
+   "source": "Read, Walker & Steger 2019, MNRAS 484, 1401, Table 1 (pre-infall M200 from abundance matching with the mean star formation rate); 2.8 +/- 1.1 e9",
+   "url": "https://arxiv.org/abs/1808.06634",
+   "wikipedia": false
+  },
+  "mass_to_light": {
+   "value": 290,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (Upsilon_1/2, V band, within the 3D half-light radius); 290 -90/+140",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 55.7,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_peri 55.7 -7.0/+8.4; without the LMC 41.8 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 99.8,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_apo 99.8 -8.4/+13.0; without the LMC 91.4 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.29,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, ecc 0.29 +/- 0.03 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": {
+   "value": 1.34,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4: isolated 'Heavy MW' potential (1.6e12 Msun, no LMC); the 'Light MW' potential (8.8e11 Msun) gives 2.47 Gyr. Not the potential of the pericentre/apocentre quoted here",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "infall_gyr_ago": {
+   "value": 10.7,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t_infall -2.0/+1.7 Gyr; statistical, from matching Gaia DR2 phase-space position to subhaloes in the pELVIS simulations, not an orbit integration)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "hi_mass_msun": {
+   "value": 601,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": {
+   "value": "RR Lyrae members found out to ~12 half-light radii",
+   "source": "Garofalo et al. 2025, A&A 695, A88",
+   "url": "https://arxiv.org/abs/2410.12433",
+   "wikipedia": false
+  },
+  "better": {},
+  "notes": "Older distances are larger: McConnachie 2012 adopts m-M = 19.40 (76 kpc, Carrera et al. 2002), 6 kpc beyond the Garofalo et al. 2025 value used by the input. Including the LMC moves the pericentre from 42 to 56 kpc (Pace et al. 2022)."
+ },
+ {
+  "key": "delve_2",
+  "name": "DELVE 2",
+  "distance_check": {
+   "value": 71,
+   "error_kpc": 4,
+   "source": "Cerny et al. 2021, ApJ 910, 18, Table 1 (isochrone fit: m-M = 19.26 +/- 0.03 +/- 0.1 systematic; D = 71 +/- 4 kpc as printed)",
+   "url": "https://doi.org/10.3847/1538-4357/abe1af",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 129.9,
+   "error_kms": 1.2,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (Magellan/IMACS, 7 members; 129.9 -1.2/+1.1)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "DELVE J0155-6815"
+   ],
+   "source": "Cerny et al. 2021, ApJ 910, 18",
+   "url": "https://doi.org/10.3847/1538-4357/abe1af",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Cerny et al. 2026, arXiv:2610.07182 (M_V = -2.1)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Cerny et al. 2026, arXiv:2610.07182 ('most likely a dwarf galaxy': a tentatively resolved velocity dispersion and a modestly significant metallicity spread across three stars; the discovery paper could not tell it from a star cluster)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Large Magellanic Cloud",
+   "source": "Cerny et al. 2026, arXiv:2610.07182 (orbit in a time-dependent Milky Way + LMC potential: energetically bound to the LMC now in ~99% of realizations and 2.5 Gyr ago in ~93%)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "Magellanic group",
+   "source": "Cerny et al. 2026, arXiv:2610.07182",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 2021,
+   "source": "Cerny et al. 2021, ApJ 910, 18",
+   "url": "https://doi.org/10.3847/1538-4357/abe1af",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DELVE",
+   "source": "Cerny et al. 2021, ApJ 910, 18",
+   "url": "https://doi.org/10.3847/1538-4357/abe1af",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.3,
+   "lower_limit": true,
+   "source": "Cerny et al. 2021, ApJ 910, 18, Table 1 (isochrone age > 13.3 Gyr: a lower limit at 84% confidence, the posterior peaking at the 13.5 Gyr grid edge)",
+   "url": "https://doi.org/10.3847/1538-4357/abe1af",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only (single old, metal-poor isochrone)",
+   "source": "Cerny et al. 2021, ApJ 910, 18",
+   "url": "https://doi.org/10.3847/1538-4357/abe1af",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 1240,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (1240 -400/+680 Msun, assuming M*/L_V = 2; the discovery paper's isochrone integration gave 880 -150/+120)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 90000.0,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (M_1/2 = 0.9 -0.6/+1.8 e5 Msun, Wolf estimator; dispersion only tentatively resolved)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 21,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (r_1/2 = 21 -3/+4 pc)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 280,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (M_1/2/L_V,1/2 = 280 -190/+640)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "No orbit round the LMC is tabulated: Cerny et al. 2026 describe a fairly circular orbit about the LMC over the last 2.5 Gyr but print no pericentre or apocentre for it. About the Milky Way it is on first infall with the LMC, near pericentre (68 -5/+4 kpc)."
+ },
+ {
+  "key": "virgo_2",
+  "name": "Virgo II",
+  "distance_check": {
+   "value": 72,
+   "error_kpc": 8,
+   "source": "Cerny et al. 2023, ApJ 953, 1, Table 2 (Gemini/GMOS-N isochrone fit: (m-M)0 = 19.30 +/- 0.22; D = 72 -7/+8 kpc as printed)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "vlos_check": null,
+  "other_names": {
+   "value": [
+    "DELVE J1500+0554",
+    "Vir II"
+   ],
+   "source": "Cerny et al. 2023, ApJ 953, 1",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Cerny et al. 2023, ApJ 953, 1 (M_V = -1.6, r_1/2 = 16 pc: consistent with an ultra-faint dwarf)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "candidate: found in DELVE imaging with Gemini follow-up; no spectroscopy and no proper motion, classed as a dwarf galaxy on size alone",
+   "source": "Cerny et al. 2023, ApJ 953, 1",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Cerny et al. 2023, ApJ 953, 1 (no velocity or proper motion, so membership rests on position alone)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2023,
+   "source": "Cerny et al. 2023, ApJ 953, 1 (arXiv 2022)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DELVE",
+   "source": "Cerny et al. 2023, ApJ 953, 1 (DELVE DR2)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "age_gyr": null,
+  "star_formation_history": null,
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": null,
+  "dynamical_mass_msun": null,
+  "dynamical_mass_radius_pc": null,
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Age (11.0 Gyr) and metallicity in the discovery table were fixed, not fitted, so no age is given. It lies at low Sagittarius-stream latitude; Cerny et al. 2023 examine an association with Sagittarius but have no proper motion to test it."
+ },
+ {
+  "key": "horologium_2",
+  "name": "Horologium II",
+  "distance_check": {
+   "value": 78,
+   "error_kpc": 8,
+   "source": "Kim & Jerjen 2015, ApJ 808, L39 (isochrone fit: (m-M) = 19.46 +/- 0.20, 78 +/- 8 kpc as printed)",
+   "url": "https://doi.org/10.1088/2041-8205/808/2/L39",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 168.7,
+   "error_kms": 12.9,
+   "source": "Fritz et al. 2019, A&A 623, A129 (VLT/FLAMES, 3 members; 168.7 -12.6/+12.9; the input has none)",
+   "url": "https://doi.org/10.1051/0004-6361/201833458",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Hor II",
+    "Horo II"
+   ],
+   "source": "Fritz et al. 2019, A&A 623, A129; Pace et al. 2022",
+   "url": "https://doi.org/10.1051/0004-6361/201833458",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Kim & Jerjen 2015, ApJ 808, L39 (M_V = -2.6, r_h = 47 pc: in the realm of ultra-faint dwarfs)",
+   "url": "https://doi.org/10.1088/2041-8205/808/2/L39",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "candidate: three spectroscopic members but the velocity dispersion (< 54.6 km/s) and metallicity spread are unresolved, so it is not established as a galaxy",
+   "source": "Fritz et al. 2019, A&A 623, A129",
+   "url": "https://doi.org/10.1051/0004-6361/201833458",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table 2 (56% of orbit realizations are linked to the LMC, so a Magellanic origin is open; the input's host is the Milky Way)",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "Magellanic group",
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table 2 (possible: LMC-linked fraction 0.56); Kim & Jerjen 2015 note an alignment with Sculptor, Eridanus III and Horologium I",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 2015,
+   "source": "Kim & Jerjen 2015, ApJ 808, L39",
+   "url": "https://doi.org/10.1088/2041-8205/808/2/L39",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DES",
+   "source": "Kim & Jerjen 2015, ApJ 808, L39 (Dark Energy Survey Y1A1 public data)",
+   "url": "https://doi.org/10.1088/2041-8205/808/2/L39",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.5,
+   "source": "Kim & Jerjen 2015, ApJ 808, L39 (best-fit isochrone, ~13.5 Gyr)",
+   "url": "https://doi.org/10.1088/2041-8205/808/2/L39",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only (single old, metal-poor isochrone)",
+   "source": "Kim & Jerjen 2015, ApJ 808, L39",
+   "url": "https://doi.org/10.1088/2041-8205/808/2/L39",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": null,
+  "dynamical_mass_msun": null,
+  "dynamical_mass_radius_pc": null,
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": {
+   "value": 78.81,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4 (isolated 'Heavy MW' potential, 1.6e12 Msun, no LMC: 78.81 -10.46/+6.98; rests on a 3-star velocity)",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 253.48,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4 (same potential; 253.48 -140.76, no upper bound; the 'Light MW' potential gives only >= 303.6)",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.65,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4 (same potential; 0.65 -0.25, no upper bound)",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": {
+   "value": 4.66,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4 (same potential; 4.66 -2.35, no upper bound)",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 775,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "vlos": {
+    "value": 168.7,
+    "source": "Fritz et al. 2019, A&A 623, A129 (3 members)",
+    "url": "https://doi.org/10.1051/0004-6361/201833458",
+    "wikipedia": false
+   },
+   "vlos_err": {
+    "value": 12.9,
+    "source": "Fritz et al. 2019, A&A 623, A129 (-12.6/+12.9)",
+    "url": "https://doi.org/10.1051/0004-6361/201833458",
+    "wikipedia": false
+   },
+   "feh": {
+    "value": -1.87,
+    "source": "Fritz et al. 2019, A&A 623, A129 (-1.87 -0.50/+0.36, Ca triplet, 3 members)",
+    "url": "https://doi.org/10.1051/0004-6361/201833458",
+    "wikipedia": false
+   }
+  },
+  "notes": "Everything kinematic rests on three stars (Fritz et al. 2019), which is why the Local Volume Database carries no velocity. The orbit is barely constrained: only 70% of realizations in the heavy Milky Way reach an apocentre at all."
+ },
+ {
+  "key": "horologium_1",
+  "name": "Horologium I",
+  "distance_check": {
+   "value": 79,
+   "error_kpc": null,
+   "source": "Koposov et al. 2015, ApJ 805, 130, Table 1 (isochrone/BHB: m-M = 19.5, 79 kpc as printed; the table's footnote puts the modulus uncertainty at 0.1-0.2 mag, no kpc error printed)",
+   "url": "https://doi.org/10.1088/0004-637X/805/2/130",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 112.8,
+   "error_kms": 2.6,
+   "source": "Koposov et al. 2015, ApJ 811, 62 (VLT/GIRAFFE, 5 members; 112.8 -2.6/+2.5)",
+   "url": "https://doi.org/10.1088/0004-637X/811/1/62",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Hor I",
+    "Horologium 1"
+   ],
+   "source": "Koposov et al. 2015, ApJ 805, 130; Pace et al. 2022",
+   "url": "https://doi.org/10.1088/0004-637X/805/2/130",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Koposov et al. 2015, ApJ 811, 62 (M_V = -3.4)",
+   "url": "https://doi.org/10.1088/0004-637X/811/1/62",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Koposov et al. 2015, ApJ 811, 62 (velocity dispersion 4.9 km/s, M/L ~ 600, and a metallicity spread)",
+   "url": "https://doi.org/10.1088/0004-637X/811/1/62",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Large Magellanic Cloud",
+   "source": "Erkal & Belokurov 2020, MNRAS 495, 2554 (likely accreted with the LMC); Patel et al. 2020, ApJ 893, 121 (long-term Magellanic satellite); Pace et al. 2022 give p_LMC = 0.60, so membership is by orbit modelling",
+   "url": "https://doi.org/10.1093/mnras/staa1238",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "Magellanic group",
+   "source": "Erkal & Belokurov 2020, MNRAS 495, 2554",
+   "url": "https://doi.org/10.1093/mnras/staa1238",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 2015,
+   "source": "Koposov et al. 2015, ApJ 805, 130",
+   "url": "https://doi.org/10.1088/0004-637X/805/2/130",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DES",
+   "source": "Koposov et al. 2015, ApJ 805, 130 (public Dark Energy Survey data)",
+   "url": "https://doi.org/10.1088/0004-637X/805/2/130",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.44,
+   "source": "Sacchi et al. 2021, ApJ 920, L19, Table 2 (tau_50, the lookback time by which half the stellar mass had formed: 13.44 +/- 0.17 Gyr; HST)",
+   "url": "https://arxiv.org/abs/2108.04271",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only; 90% of stars formed by 11.5 Gyr ago, slightly later than non-Magellanic ultra-faints",
+   "source": "Sacchi et al. 2021, ApJ 920, L19, Table 2",
+   "url": "https://arxiv.org/abs/2108.04271",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 11.53,
+   "source": "Sacchi et al. 2021, ApJ 920, L19, Table 2 (tau_90 = 11.53 +/- 1.13 Gyr)",
+   "url": "https://arxiv.org/abs/2108.04271",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 1960.0,
+   "source": "Sacchi et al. 2021, ApJ 920, L19, Table 1 (1.96e3 Msun, compiled from Sales et al. 2017 and references therein)",
+   "url": "https://arxiv.org/abs/2108.04271",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 550000.0,
+   "source": "Koposov et al. 2015, ApJ 811, 62 (mass within r_1/2: 5.5 -1.0/+11.3 e5 Msun, from 5 stars)",
+   "url": "https://doi.org/10.1088/0004-637X/811/1/62",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 30,
+   "source": "Koposov et al. 2015, ApJ 805, 130, Table 1 (r_1/2 = 30 -3.3/+4.4 pc)",
+   "url": "https://doi.org/10.1088/0004-637X/805/2/130",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 570,
+   "source": "Koposov et al. 2015, ApJ 811, 62 (M/L_V = 570 -112/+1154)",
+   "url": "https://doi.org/10.1088/0004-637X/811/1/62",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 67.6,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, about the Milky Way, r_peri 67.6 -14.6/+13.5 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 81.3,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, about the Milky Way, r_apo 81.3 -4.4/+5.5 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.09,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, about the Milky Way, ecc 0.09 -0.07/+0.11 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": {
+   "value": 1.62,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4: isolated 'Heavy MW' potential (1.6e12 Msun, no LMC); the 'Light MW' potential (8.8e11 Msun) gives 3.56 Gyr. Not the potential of the pericentre/apocentre quoted here",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 917,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "The orbit figures are Galactocentric (about the Milky Way), not about the LMC it is thought to belong to; no paper opened tabulates its orbit round the LMC. Battaglia et al. 2022 put its closest LMC approach at 36 kpc, 0.12 Gyr ago, with 84% of orbits LMC-linked."
+ },
+ {
+  "key": "draco_1",
+  "name": "Draco",
+  "distance_check": {
+   "value": 81.55,
+   "error_kpc": 1.17,
+   "source": "Bhardwaj et al. 2024, AJ 167, 247 (near-infrared RR Lyrae period-luminosity-metallicity relations; m-M = 19.557 +/- 0.026 +/- 0.031; 81.55 +/- 0.98 stat +/- 1.17 syst kpc as printed)",
+   "url": "https://doi.org/10.3847/1538-3881/ad38b6",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -292.2,
+   "error_kms": 0.3,
+   "source": "Geha et al. 2026, arXiv:2602.10202, Table A1 (Keck/DEIMOS, 995 members)",
+   "url": "https://arxiv.org/abs/2602.10202",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Dra",
+    "Draco dSph",
+    "UGC 10822"
+   ],
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (UGC 10822); Pace et al. 2022 ('Dra')",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (classical dwarf spheroidal)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "Vast Polar Structure (VPOS)",
+   "source": "Pawlowski & Kroupa 2020, MNRAS 491, 3042 (orbital pole clusters with the LMC, SMC, Ursa Minor, Fornax and Leo II)",
+   "url": "https://doi.org/10.1093/mnras/stz3163",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 1955,
+   "source": "Wilson 1955, PASP 67, 27, as cited by McConnachie 2012, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "photographic plates",
+   "source": "Wilson 1955, PASP 67, 27 (Palomar Sky Survey plates), as cited by McConnachie 2012, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "age_gyr": null,
+  "star_formation_history": {
+   "value": "mainly old: up to 90% of stars formed before ~10 Gyr ago, a small intermediate-age population, nothing in the last ~2 Gyr",
+   "source": "Aparicio, Carrera & Martinez-Delgado 2001, AJ 122, 2524",
+   "url": "https://doi.org/10.1086/323535",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 9.1,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t90 -5.8/+10.7 Gyr, the lookback time by which 90% of the stellar mass had formed, from the star formation history of Weisz et al. 2014)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 290000.0,
+   "source": "McConnachie 2012, AJ 144, 4, Table 4 (0.29e6 Msun; from the luminosity with an assumed stellar mass-to-light ratio of 1)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 21100000.0,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (M_1/2 within the 3D half-light radius); 2.11 +/- 0.31 e7",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 291,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (3D half-light radius r_1/2, 291 +/- 14 pc)",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "halo_mass_msun": {
+   "value": 1800000000.0,
+   "source": "Read, Walker & Steger 2019, MNRAS 484, 1401, Table 1 (pre-infall M200 from abundance matching with the mean star formation rate); 1.8 +/- 0.7 e9",
+   "url": "https://arxiv.org/abs/1808.06634",
+   "wikipedia": false
+  },
+  "mass_to_light": {
+   "value": 200,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (Upsilon_1/2, V band, within the 3D half-light radius); 200 -60/+80",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 58.0,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_peri 58.0 -9.5/+11.4; without the LMC 40.4 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 106.3,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_apo 106.3 -13.1/+20.4; without the LMC 95.6 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.3,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, ecc 0.30 +/- 0.04 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": {
+   "value": 1.53,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4: isolated 'Heavy MW' potential (1.6e12 Msun, no LMC); the 'Light MW' potential (8.8e11 Msun) gives 3.06 Gyr. Not the potential of the pericentre/apocentre quoted here",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "infall_gyr_ago": {
+   "value": 10.4,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t_infall -3.1/+2.4 Gyr; statistical, from matching Gaia DR2 phase-space position to subhaloes in the pELVIS simulations, not an orbit integration)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "hi_mass_msun": {
+   "value": 592,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "No tidal features: Sato et al. 2026 (arXiv:2609.16476) find its stars compact within the Jacobi radius, as Aparicio et al. 2001 did. Wolf et al. 2010's mass assumed 76 kpc; the distance now adopted is 81.55 kpc. Including the LMC moves the pericentre from 40 to 58 kpc."
+ },
+ {
+  "key": "leo_minor_1",
+  "name": "Leo Minor I",
+  "distance_check": {
+   "value": 82,
+   "error_kpc": 7,
+   "source": "Cerny et al. 2023, ApJ 953, 1, Table 2 (Gemini/GMOS-N isochrone fit: (m-M)0 = 19.56 -0.19/+0.11; D = 82 -7/+4 kpc as printed)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 4.1,
+   "error_kms": 1.7,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (Keck/DEIMOS, 7 members)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "DELVE J1057+2852",
+    "LMi I"
+   ],
+   "source": "Cerny et al. 2023, ApJ 953, 1; Cerny et al. 2026",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Cerny et al. 2026, arXiv:2610.07182 (M_V = -2.4)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Cerny et al. 2026, arXiv:2610.07182 (dwarf galaxy on the strength of an unambiguous metallicity spread, 0.57 dex; the velocity dispersion is only an upper limit)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Cerny et al. 2026, arXiv:2610.07182 (not clearly a long-term bound satellite: orbit models prefer first infall and only 59% of realizations are bound)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2023,
+   "source": "Cerny et al. 2023, ApJ 953, 1 (arXiv 2022)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DELVE",
+   "source": "Cerny et al. 2023, ApJ 953, 1 (DELVE DR2)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 11.4,
+   "lower_limit": true,
+   "source": "Cerny et al. 2023, ApJ 953, 1, Table 2 (isochrone age > 11.4 Gyr: a lower limit at 84% confidence)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only (single old, metal-poor isochrone)",
+   "source": "Cerny et al. 2023, ApJ 953, 1",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 1480,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (1480 -520/+710 Msun, assuming M*/L_V = 2)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 1480000.0,
+   "upper_limit": true,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (M_1/2 < 14.8e5 Msun, Wolf estimator; the paper says to use with caution, 4 kinematic members)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 26,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (r_1/2 = 26 +/- 9 pc)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 4530,
+   "upper_limit": true,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (M_1/2/L_V,1/2 < 4530; poorly constrained)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 79,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (79 -28/+7 kpc; time-dependent Milky Way + LMC potential, AGAMA; it is at or near pericentre now)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Likely on first infall, so Cerny et al. 2026 print no apocentre or eccentricity; the proper motion (3 stars) is too uncertain to separate true first infall from measurement error. VPOS membership is disfavoured but not ruled out (Cerny et al. 2023)."
+ },
+ {
+  "key": "phoenix_2",
+  "name": "Phoenix II",
+  "distance_check": {
+   "value": 84.1,
+   "error_kpc": 8.0,
+   "source": "Mutlu-Pakdil et al. 2018, ApJ 863, 25, Table (Magellan/Megacam: m-M = 19.6 +/- 0.2, 84.1 +/- 8.0 kpc as printed)",
+   "url": "https://doi.org/10.3847/1538-4357/aacd0e",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 32.4,
+   "error_kms": 3.8,
+   "source": "Fritz et al. 2019, A&A 623, A129 (VLT/FLAMES; 32.4 -3.8/+3.7)",
+   "url": "https://doi.org/10.1051/0004-6361/201833458",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Phe II",
+    "Phx II",
+    "Phoenix 2"
+   ],
+   "source": "Koposov et al. 2015, ApJ 805, 130 ('Phoenix 2'); Mutlu-Pakdil et al. 2018 ('Phe II'); Fritz et al. 2019 ('Phx II')",
+   "url": "https://doi.org/10.1088/0004-637X/805/2/130",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Mutlu-Pakdil et al. 2018, ApJ 863, 25 (M_V = -2.7)",
+   "url": "https://doi.org/10.3847/1538-4357/aacd0e",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Fritz et al. 2019, A&A 623, A129 (the one system of four they place firmly among dwarf galaxies: resolved dispersion and a 0.33 dex metallicity spread)",
+   "url": "https://doi.org/10.1051/0004-6361/201833458",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Large Magellanic Cloud",
+   "source": "Erkal & Belokurov 2020, MNRAS 495, 2554 (likely accreted with the LMC); Patel et al. 2020, ApJ 893, 121 (recently captured, < 1 Gyr ago); Pace et al. 2022 give p_LMC = 0.93: membership is by orbit modelling",
+   "url": "https://doi.org/10.1093/mnras/staa1238",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "Magellanic group",
+   "source": "Erkal & Belokurov 2020, MNRAS 495, 2554; Fritz et al. 2019 (orbital pole close to the LMC's)",
+   "url": "https://doi.org/10.1093/mnras/staa1238",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 2015,
+   "source": "Koposov et al. 2015, ApJ 805, 130",
+   "url": "https://doi.org/10.1088/0004-637X/805/2/130",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DES",
+   "source": "Koposov et al. 2015, ApJ 805, 130 (public Dark Energy Survey data)",
+   "url": "https://doi.org/10.1088/0004-637X/805/2/130",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.5,
+   "source": "Sacchi et al. 2021, ApJ 920, L19, Table 2 (tau_50, the lookback time by which half the stellar mass had formed: 13.50 +/- 0.14 Gyr; HST)",
+   "url": "https://arxiv.org/abs/2108.04271",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only, formed before reionization",
+   "source": "Sacchi et al. 2021, ApJ 920, L19, Table 2",
+   "url": "https://arxiv.org/abs/2108.04271",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 12.47,
+   "source": "Sacchi et al. 2021, ApJ 920, L19, Table 2 (tau_90 = 12.47 +/- 1.10 Gyr)",
+   "url": "https://arxiv.org/abs/2108.04271",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 1130.0,
+   "source": "Sacchi et al. 2021, ApJ 920, L19, Table 1 (1.13e3 Msun, compiled from Sales et al. 2017 and references therein)",
+   "url": "https://arxiv.org/abs/2108.04271",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": null,
+  "dynamical_mass_radius_pc": null,
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": {
+   "value": 84.6,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, about the Milky Way, r_peri 84.6 -35.6/+91.3 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 174.2,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, about the Milky Way, r_apo 174.2 -95.1/+166.5 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.06,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, about the Milky Way, ecc 0.06 -0.05/+0.55; without the LMC 0.42 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 855,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "The Galactocentric orbit is close to meaningless for an object carried by the LMC: Pace et al. 2022's medians (pericentre 84.6, apocentre 174.2, eccentricity 0.06) are not mutually consistent and the errors span the whole range. Fritz et al. 2019 measure a dispersion of 11.0 -5.3/+9.4 km/s that the input does not carry; no dynamical mass is published from it."
+ },
+ {
+  "key": "sculptor_1",
+  "name": "Sculptor",
+  "distance_check": {
+   "value": 83.95,
+   "error_kpc": 1.5,
+   "source": "Martinez-Vazquez et al. 2015, MNRAS 454, 1509 (536 RR Lyrae, period-Wesenheit relations; mu = 19.62 with sigma = 0.04, converted)",
+   "url": "https://doi.org/10.1093/mnras/stv2014",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 111.4,
+   "error_kms": 0.1,
+   "source": "McConnachie 2012, AJ 144, 4, Table 2, quoting Walker, Mateo & Olszewski 2009, AJ 137, 3100",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Scl",
+    "Sculptor dSph"
+   ],
+   "source": "Pace et al. 2022, ApJ 940, 136 ('Scl'); McConnachie 2012",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (classical dwarf spheroidal)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included); p_LMC = 0.00. Patel et al. 2020 class it as a Milky Way satellite that has interacted with the Clouds",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "Vast Polar Structure (VPOS)",
+   "source": "Pawlowski & Kroupa 2020, MNRAS 491, 3042 (orbit aligned with the plane but counter-orbiting: pole 180 deg from the common direction)",
+   "url": "https://doi.org/10.1093/mnras/stz3163",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 1938,
+   "source": "Shapley 1938, Harvard College Observatory Bulletin 908, 1, as cited by McConnachie 2012, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "photographic plates",
+   "source": "Shapley 1938, Harvard College Observatory Bulletin 908, 1, as cited by McConnachie 2012, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "age_gyr": null,
+  "star_formation_history": {
+   "value": "dominated by old (> 10 Gyr) stars; star formation from 14 to 7 Gyr ago, peaking 13-14 Gyr ago",
+   "source": "de Boer et al. 2012, A&A 539, A103",
+   "url": "https://doi.org/10.1051/0004-6361/201118378",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 10.6,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t90 -7.1/+11.9 Gyr, the lookback time by which 90% of the stellar mass had formed, from the star formation history of Weisz et al. 2014)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 7800000.0,
+   "source": "de Boer et al. 2012, A&A 539, A103 (total mass in stars formed within an elliptical radius of 1 degree, from the star formation history; McConnachie 2012 gives 2.3e6 from the luminosity with M/L = 1)",
+   "url": "https://doi.org/10.1051/0004-6361/201118378",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 22500000.0,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (M_1/2 within the 3D half-light radius); 2.25 -0.15/+0.16 e7",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 375,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (3D half-light radius r_1/2, 375 +/- 54 pc)",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "halo_mass_msun": {
+   "value": 5700000000.0,
+   "source": "Read, Walker & Steger 2019, MNRAS 484, 1401, Table 1 (pre-infall M200 from abundance matching with the mean star formation rate); 5.7 +/- 2.3 e9",
+   "url": "https://arxiv.org/abs/1808.06634",
+   "wikipedia": false
+  },
+  "mass_to_light": {
+   "value": 18,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (Upsilon_1/2, V band, within the 3D half-light radius); 18 -5/+6",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 44.9,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_peri 44.9 -3.9/+4.3; without the LMC 55.0 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 145.7,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_apo 145.7 -14.2/+25.2; without the LMC 105.3 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.54,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, ecc 0.54 -0.03/+0.04; without the LMC 0.32 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": {
+   "value": 1.66,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4: isolated 'Heavy MW' potential (1.6e12 Msun, no LMC); the 'Light MW' potential (8.8e11 Msun) gives 3.46 Gyr. Not the potential of the pericentre/apocentre quoted here",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "infall_gyr_ago": {
+   "value": 9.9,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t_infall -2.9/+1.7 Gyr; statistical, from matching Gaia DR2 phase-space position to subhaloes in the pELVIS simulations, not an orbit integration)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "hi_mass_msun": {
+   "value": 3200.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "HI: older work (McConnachie 2012: 2.2e5 Msun) counted two clouds offset from the galaxy; Putman et al. 2021 reject the association and set a limit of 3.2e3 Msun at the stellar position. The stellar mass is 'mass formed' (7.8e6), three times the luminosity-based 2.3e6. The LMC changes the orbit a good deal (apocentre 105 to 146 kpc)."
+ },
+ {
+  "key": "aquarius_3",
+  "name": "Aquarius III",
+  "distance_check": {
+   "value": 85,
+   "error_kpc": 4,
+   "source": "Cerny et al. 2025, ApJ 979, 164, Table 1 (isochrone fit: (m-M)0 = 19.66 +/- 0.11 including 0.1 systematic; D = 85 +/- 4 kpc as printed)",
+   "url": "https://arxiv.org/abs/2410.00981",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -13.1,
+   "error_kms": 1.0,
+   "source": "Cerny et al. 2025, ApJ 979, 164, Table 1 (Keck/DEIMOS, 11 members; -13.1 -0.9/+1.0; Geha et al. 2026 give -13.2 +/- 1.0)",
+   "url": "https://arxiv.org/abs/2410.00981",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Aqr III",
+    "Aqu III"
+   ],
+   "source": "Geha et al. 2026, arXiv:2602.10202, Table A1 ('Aqr3')",
+   "url": "https://arxiv.org/abs/2602.10202",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Cerny et al. 2025, ApJ 979, 164 (M_V = -2.5)",
+   "url": "https://arxiv.org/abs/2410.00981",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Cerny et al. 2025, ApJ 979, 164 (a statistically significant metallicity spread, 0.46 dex, taken as strong evidence it is a galaxy; the velocity dispersion is only an upper limit)",
+   "url": "https://arxiv.org/abs/2410.00981",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Cerny et al. 2025, ApJ 979, 164 (plausibly on first infall; the fiducial orbit is bound)",
+   "url": "https://arxiv.org/abs/2410.00981",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2025,
+   "source": "Cerny et al. 2025, ApJ 979, 164 (arXiv October 2024)",
+   "url": "https://arxiv.org/abs/2410.00981",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DELVE",
+   "source": "Cerny et al. 2025, ApJ 979, 164 (DELVE DR2)",
+   "url": "https://arxiv.org/abs/2410.00981",
+   "wikipedia": false
+  },
+  "age_gyr": null,
+  "star_formation_history": null,
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 1700,
+   "source": "Cerny et al. 2025, ApJ 979, 164, Table 1 (1700 -520/+760 Msun, assuming M*/L_V = 2)",
+   "url": "https://arxiv.org/abs/2410.00981",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 510000.0,
+   "upper_limit": true,
+   "source": "Cerny et al. 2025, ApJ 979, 164, Table 1 (M_1/2 < 5.1e5 Msun, 95% credible upper limit)",
+   "url": "https://arxiv.org/abs/2410.00981",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 41,
+   "source": "Cerny et al. 2025, ApJ 979, 164, Table 1 (r_1/2 = 41 -8/+9 pc)",
+   "url": "https://arxiv.org/abs/2410.00981",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 1300,
+   "upper_limit": true,
+   "source": "Cerny et al. 2025, ApJ 979, 164, Table 1 (M_1/2/L_V,1/2 < 1300, 95% upper limit)",
+   "url": "https://arxiv.org/abs/2410.00981",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 78,
+   "source": "Cerny et al. 2025, ApJ 979, 164, Table 1 (78 +/- 7 kpc; static McMillan 2017 potential, LMC not included; it is near pericentre now)",
+   "url": "https://arxiv.org/abs/2410.00981",
+   "wikipedia": false
+  },
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "sigma": {
+    "value": 3.5,
+    "upper_limit": true,
+    "source": "Cerny et al. 2025, ApJ 979, 164, Table 1 (sigma_v < 3.5 km/s at 95%, < 1.6 at 68%; the input has none; Geha et al. 2026 list an upper limit of 3.65)",
+    "url": "https://arxiv.org/abs/2410.00981",
+    "wikipedia": false
+   }
+  },
+  "notes": "Apocentre and eccentricity are printed as 'Unconstrained' by Cerny et al. 2025. Their spectroscopic [Fe/H] is -2.61 +/- 0.21; the input's -2.51 is the Geha et al. 2026 re-analysis."
+ },
+ {
+  "key": "sextans_1",
+  "name": "Sextans",
+  "distance_check": {
+   "value": 85.9,
+   "error_kpc": null,
+   "source": "Lee et al. 2009, ApJ 703, 692, Table 3 (best-fit synthetic CMD: (m-M)0 = 19.67, converted; no uncertainty is printed)",
+   "url": "https://arxiv.org/abs/0907.5102",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 224.2,
+   "error_kms": 0.1,
+   "source": "McConnachie 2012, AJ 144, 4, Table 2, quoting Walker, Mateo & Olszewski 2009, AJ 137, 3100 (224.2 +/- 0.1; the input has 224.3)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Sextans I",
+    "Sxt",
+    "Sextans dSph"
+   ],
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 ('Sextans (I)'); Pace et al. 2022 ('Sxt')",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (classical dwarf spheroidal)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included); p_LMC = 0.00",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 1990,
+   "source": "Irwin et al. 1990, MNRAS 244, 16P, as cited by McConnachie 2012, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "photographic plates",
+   "source": "Irwin et al. 1990, MNRAS 244, 16P (automated scans of UK Schmidt plates), as cited by McConnachie 2012, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "age_gyr": null,
+  "star_formation_history": {
+   "value": "old only, formed before reionization: main burst ~0.6 Gyr long, over within ~1.3 Gyr of the Big Bang",
+   "source": "Bettinelli et al. 2018, MNRAS 476, 71",
+   "url": "https://doi.org/10.1093/mnras/sty226",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 440000.0,
+   "source": "McConnachie 2012, AJ 144, 4, Table 4 (0.44e6 Msun; from the luminosity with an assumed stellar mass-to-light ratio of 1)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 34900000.0,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (M_1/2 within the 3D half-light radius); 3.49 -0.48/+0.56 e7",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 1019,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (3D half-light radius r_1/2, 1019 +/- 62 pc)",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "halo_mass_msun": {
+   "value": 2000000000.0,
+   "source": "Read, Walker & Steger 2019, MNRAS 484, 1401, Table 1 (pre-infall M200 from abundance matching with the mean star formation rate); 2.0 +/- 0.8 e9",
+   "url": "https://arxiv.org/abs/1808.06634",
+   "wikipedia": false
+  },
+  "mass_to_light": {
+   "value": 120,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (Upsilon_1/2, V band, within the 3D half-light radius); 120 -35/+40",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 82.2,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_peri 82.2 -4.3/+3.8 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 143.7,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_apo 143.7 -25.7/+48.2; without the LMC 196.4 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.27,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, ecc 0.27 -0.07/+0.11; without the LMC 0.41 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": {
+   "value": 2.21,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4: isolated 'Heavy MW' potential (1.6e12 Msun, no LMC); the 'Light MW' potential (8.8e11 Msun) gives 6.62 Gyr. Not the potential of the pericentre/apocentre quoted here",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "infall_gyr_ago": {
+   "value": 8.4,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t_infall -0.9/+2.7 Gyr; statistical, from matching Gaia DR2 phase-space position to subhaloes in the pELVIS simulations, not an orbit integration)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "hi_mass_msun": {
+   "value": 479,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": {
+   "value": "central remnant of a disrupted star cluster",
+   "source": "Okamoto et al. 2017, MNRAS 467, 208",
+   "url": "https://doi.org/10.1093/mnras/stx086",
+   "wikipedia": false
+  },
+  "better": {},
+  "notes": "Sources disagree on several figures. Velocity: 224.2 (Walker et al. 2009), 226.0 +/- 0.6 (Battaglia et al. 2022 table), 221.9 +/- 0.6 (Geha et al. 2026). Distance: Lee et al. 2009 give 19.67 with no error; Wolf et al. 2010's mass assumed 96 kpc and a 1 kpc half-light radius, twice the input's. Pawlowski & Kroupa 2020 find its orbital pole clearly outside the VPOS. Quenching: Bettinelli et al. 2018 give only 'within ~1.3 Gyr of the Big Bang'."
+ },
+ {
+  "key": "pegasus_4",
+  "name": "Pegasus IV",
+  "distance_check": {
+   "value": 90,
+   "error_kpc": 6,
+   "source": "Cerny et al. 2023, ApJ 942, 111, Table 1 (isochrone fit: (m-M)0 = 19.77 +/- 0.03 +/- 0.1 systematic; D = 90 -6/+4 kpc as printed)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -271.4,
+   "error_kms": 1.1,
+   "source": "Geha et al. 2026, arXiv:2602.10202, Table A1 (Keck/DEIMOS, 21 members; the discovery paper, Cerny et al. 2023, had -273.6 -1.5/+1.6 from 7 stars)",
+   "url": "https://arxiv.org/abs/2602.10202",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Peg IV",
+    "Pegasus 4"
+   ],
+   "source": "Geha et al. 2026, arXiv:2602.10202, Table A1",
+   "url": "https://arxiv.org/abs/2602.10202",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Cerny et al. 2023, ApJ 942, 111 (M_V = -4.25)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Cerny et al. 2023, ApJ 942, 111 (resolved velocity dispersion, M/L = 167, very low metallicity)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Cerny et al. 2023, ApJ 942, 111 (bound, retrograde elliptical orbit; not an LMC satellite)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2023,
+   "source": "Cerny et al. 2023, ApJ 942, 111 (arXiv March 2022)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DELVE",
+   "source": "Cerny et al. 2023, ApJ 942, 111 (archival DECam data processed by DELVE)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 12.5,
+   "lower_limit": true,
+   "source": "Cerny et al. 2023, ApJ 942, 111, Table 1 (isochrone age > 12.5 Gyr: a lower limit at 95% confidence)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only (single old, metal-poor isochrone)",
+   "source": "Cerny et al. 2023, ApJ 942, 111",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 4400,
+   "source": "Cerny et al. 2023, ApJ 942, 111, Table 1 (4400 -600/+800 Msun, integrated along the best-fit isochrone, Chabrier IMF)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 400000.0,
+   "source": "Cerny et al. 2023, ApJ 942, 111, Table 1 (M_1/2 = 4.0 -2.3/+5.1 e5 Msun)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 41,
+   "source": "Cerny et al. 2023, ApJ 942, 111, Table 1 (r_1/2 = 41 -6/+8 pc)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 167,
+   "source": "Cerny et al. 2023, ApJ 942, 111, Table 1 (M_1/2/L_V,1/2 = 167 -99/+224)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 32,
+   "source": "Cerny et al. 2023, ApJ 942, 111, Table 1 (32 -14/+18 kpc; integrated with gala in its default static Milky Way model (nucleus, bulge, Miyamoto-Nagai disc, NFW halo), LMC not included)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 94,
+   "source": "Cerny et al. 2023, ApJ 942, 111, Table 1 (94 -7/+8 kpc; same potential)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.49,
+   "source": "Cerny et al. 2023, ApJ 942, 111, Table 1 (0.49 -0.16/+0.17; same potential)",
+   "url": "https://doi.org/10.3847/1538-4357/aca1c3",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Near apocentre now (passed it within ~200 Myr; last pericentre ~1 Gyr ago). Unlikely to be a VPOS member (Cerny et al. 2023). The discovery paper's velocity and [Fe/H] (-273.6, -2.67) differ slightly from the Geha et al. 2026 re-analysis the input uses (-271.4, -2.52)."
+ },
+ {
+  "key": "virgo_1",
+  "name": "Virgo I",
+  "distance_check": {
+   "value": 91,
+   "error_kpc": 9,
+   "source": "Homma et al. 2024, PASJ 76, 733, Table (HSC-SSP isochrone filter: (m-M)0 = 19.8 +/- 0.2; D = 91 -8/+9 kpc as printed)",
+   "url": "https://arxiv.org/abs/2311.05439",
+   "wikipedia": false
+  },
+  "vlos_check": null,
+  "other_names": {
+   "value": [
+    "Vir I"
+   ],
+   "source": "Pace et al. 2022, ApJ 940, 136, Table 1",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Homma et al. 2016, ApJ 832, 21 (M_V ~ -0.8, half-light radius 38 pc)",
+   "url": "https://doi.org/10.3847/0004-637X/832/1/21",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "candidate: a stellar overdensity in Subaru/HSC imaging; no spectroscopy, classed as a galaxy because it is too extended for a globular cluster of its luminosity",
+   "source": "Homma et al. 2016, ApJ 832, 21; Homma et al. 2024, PASJ 76, 733",
+   "url": "https://doi.org/10.3847/0004-637X/832/1/21",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Homma et al. 2016, ApJ 832, 21 (no velocity or proper motion: membership rests on position alone)",
+   "url": "https://doi.org/10.3847/0004-637X/832/1/21",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2016,
+   "source": "Homma et al. 2016, ApJ 832, 21",
+   "url": "https://doi.org/10.3847/0004-637X/832/1/21",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "HSC-SSP",
+   "source": "Homma et al. 2016, ApJ 832, 21 (Hyper Suprime-Cam Subaru Strategic Program)",
+   "url": "https://doi.org/10.3847/0004-637X/832/1/21",
+   "wikipedia": false
+  },
+  "age_gyr": null,
+  "star_formation_history": null,
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": null,
+  "dynamical_mass_msun": null,
+  "dynamical_mass_radius_pc": null,
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 810,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "One of the faintest satellites known (M_V = -0.90 -0.65/+0.72, Homma et al. 2024). The discovery paper estimated 87 kpc; the 2024 re-analysis gives 91 kpc. Its age is an assumed 13 Gyr isochrone filter, not a measurement."
+ },
+ {
+  "key": "reticulum_3",
+  "name": "Reticulum III",
+  "distance_check": {
+   "value": 92,
+   "error_kpc": 13,
+   "source": "Drlica-Wagner et al. 2015, ApJ 813, 109, Tables 1-2 (isochrone fit: m-M = 19.81 +/- 0.31; 92 +/- 13 kpc as printed)",
+   "url": "https://doi.org/10.1088/0004-637X/813/2/109",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 274.2,
+   "error_kms": 7.5,
+   "source": "Fritz et al. 2019, A&A 623, A129 (VLT/FLAMES, 3 members; 274.2 -7.4/+7.5)",
+   "url": "https://doi.org/10.1051/0004-6361/201833458",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Ret III",
+    "DES J0345-6026"
+   ],
+   "source": "Drlica-Wagner et al. 2015, ApJ 813, 109",
+   "url": "https://doi.org/10.1088/0004-637X/813/2/109",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Drlica-Wagner et al. 2015, ApJ 813, 109 (M_V = -3.3, r_1/2 = 64 pc)",
+   "url": "https://doi.org/10.1088/0004-637X/813/2/109",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "candidate: three spectroscopic members, very metal-poor, but the velocity dispersion is only an upper limit (< 31.2 km/s), so it is not firmly a galaxy",
+   "source": "Fritz et al. 2019, A&A 623, A129",
+   "url": "https://doi.org/10.1051/0004-6361/201833458",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included); p_LMC = 0.00. Battaglia et al. 2022 find 2% of orbits linked to the LMC; Fritz et al. 2019 could not exclude an association",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2015,
+   "source": "Drlica-Wagner et al. 2015, ApJ 813, 109",
+   "url": "https://doi.org/10.1088/0004-637X/813/2/109",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DES",
+   "source": "Drlica-Wagner et al. 2015, ApJ 813, 109 (Dark Energy Survey year 2)",
+   "url": "https://doi.org/10.1088/0004-637X/813/2/109",
+   "wikipedia": false
+  },
+  "age_gyr": null,
+  "star_formation_history": {
+   "value": "old (fitted with a composite of 12 and 13.5 Gyr isochrones)",
+   "source": "Drlica-Wagner et al. 2015, ApJ 813, 109, Table 1 footnote",
+   "url": "https://doi.org/10.1088/0004-637X/813/2/109",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 2000.0,
+   "source": "Drlica-Wagner et al. 2015, ApJ 813, 109, Table 2 (2.0 -0.7/+0.6 e3 Msun, from the isochrone fit)",
+   "url": "https://doi.org/10.1088/0004-637X/813/2/109",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": null,
+  "dynamical_mass_radius_pc": null,
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": {
+   "value": 55.1,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_peri 55.1 -32.7/+32.8 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 164.1,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_apo 164.1 -40.3/+127.4 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.59,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, ecc 0.59 -0.11/+0.16 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 1000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "The input lists it as confirmed; the only spectroscopy (Fritz et al. 2019, three stars) does not resolve a dispersion. The orbit is loose: pericentre 55 +/- 33 kpc in Pace et al. 2022, 77-82 kpc in Battaglia et al. 2022's isolated potentials."
+ },
+ {
+  "key": "ursa_major_1",
+  "name": "Ursa Major I",
+  "distance_check": {
+   "value": 97.3,
+   "error_kpc": 6.0,
+   "source": "Garofalo et al. 2013, ApJ 767, 62 (RR Lyrae: (m-M)0 = 19.94 +/- 0.13; d = 97.3 -5.7/+6.0 kpc as printed)",
+   "url": "https://doi.org/10.1088/0004-637X/767/1/62",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -58.5,
+   "error_kms": 1.4,
+   "source": "Geha et al. 2026, arXiv:2602.10202, Table A1 (Keck/DEIMOS, 36 members)",
+   "url": "https://arxiv.org/abs/2602.10202",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "UMa I",
+    "Ursa Major",
+    "Ursa Major dSph"
+   ],
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 ('Ursa Major (I)'); Pace et al. 2022 ('UMa I')",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Brown et al. 2014, ApJ 796, 91 (one of six ultra-faint dwarfs studied; M_V = -5.1)",
+   "url": "https://doi.org/10.1088/0004-637X/796/2/91",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (dark-matter dominated, Upsilon_1/2 ~ 1800)",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included); p_LMC = 0.00",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2005,
+   "source": "Willman et al. 2005, ApJ 626, L85",
+   "url": "https://doi.org/10.1086/431760",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "SDSS",
+   "source": "Willman et al. 2005, ApJ 626, L85",
+   "url": "https://doi.org/10.1086/431760",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 12.7,
+   "source": "Brown et al. 2014, ApJ 796, 91, Table 2 (mean age of the two-component fit, 12.7 +/- 0.3 Gyr, statistical only: 45% at 14.1 Gyr and 55% at 11.6 Gyr)",
+   "url": "https://doi.org/10.1088/0004-637X/796/2/91",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only, two ancient bursts (14.1 and 11.6 Gyr in the fit)",
+   "source": "Brown et al. 2014, ApJ 796, 91, Table 2",
+   "url": "https://doi.org/10.1088/0004-637X/796/2/91",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 11.2,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t90 -10.0/+12.5 Gyr, the lookback time by which 90% of the stellar mass had formed, from the star formation history of Brown et al. 2014)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 14000.0,
+   "source": "McConnachie 2012, AJ 144, 4, Table 4 (0.014e6 Msun; from the luminosity with an assumed stellar mass-to-light ratio of 1)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 12600000.0,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (M_1/2 within the 3D half-light radius); 1.26 -0.43/+0.76 e7",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 416,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (3D half-light radius r_1/2, 416 -51/+65 pc)",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 1800,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (Upsilon_1/2, V band, within the 3D half-light radius); 1800 -700/+1300",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 49.9,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_peri 49.9 -15.6/+46.2 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 103.5,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_apo 103.5 -7.4/+7.6 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.35,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, ecc 0.35 -0.20/+0.13 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": {
+   "value": 1.63,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4: isolated 'Heavy MW' potential (1.6e12 Msun, no LMC); the 'Light MW' potential (8.8e11 Msun) gives 2.52 Gyr. Not the potential of the pericentre/apocentre quoted here",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "infall_gyr_ago": {
+   "value": 1.5,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t_infall -1.6/+5.1 Gyr; statistical, from matching Gaia DR2 phase-space position to subhaloes in the pELVIS simulations, not an orbit integration)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "hi_mass_msun": {
+   "value": 6900.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": {
+   "value": "S-shaped isodensity contours, read as tidal interaction with the Milky Way",
+   "source": "Garofalo et al. 2013, ApJ 767, 62",
+   "url": "https://doi.org/10.1088/0004-637X/767/1/62",
+   "wikipedia": false
+  },
+  "better": {},
+  "notes": "Infall time is badly constrained (1.5 -1.6/+5.1 Gyr) and sits oddly beside star formation that ended ~11 Gyr ago. It is near apocentre now (Pace et al. 2022, f_peri = 0.98)."
+ },
+ {
+  "key": "bootes_5",
+  "name": "Bootes V",
+  "distance_check": {
+   "value": 102,
+   "error_kpc": 7,
+   "source": "Cerny et al. 2023, ApJ 953, 1, Table 2 (Gemini/GMOS-N isochrone fit: (m-M)0 = 20.04 +/- 0.15; D = 102 +/- 7 kpc as printed)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -9.7,
+   "error_kms": 0.7,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (Keck/DEIMOS, 13 members)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "DELVE J1415+3254",
+    "Boo V"
+   ],
+   "source": "Cerny et al. 2023, ApJ 953, 1",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Cerny et al. 2026, arXiv:2610.07182 (M_V = -3.2)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Cerny et al. 2026, arXiv:2610.07182 (dwarf galaxy on the strength of an unambiguous metallicity spread, 0.46 dex; the velocity dispersion is an upper limit, < 2.7 km/s)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Cerny et al. 2026, arXiv:2610.07182 (bound in all orbit realizations)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "Vast Polar Structure (VPOS)",
+   "source": "Cerny et al. 2023, ApJ 953, 1 (a promising VPOS member candidate from its position and proper motion, before a velocity was known; Cerny et al. 2026 find a polar orbit)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 2023,
+   "source": "Cerny et al. 2023, ApJ 953, 1 (arXiv 2022)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DELVE",
+   "source": "Cerny et al. 2023, ApJ 953, 1 (DELVE DR2)",
+   "url": "https://doi.org/10.3847/1538-4357/acdd78",
+   "wikipedia": false
+  },
+  "age_gyr": null,
+  "star_formation_history": null,
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 3260,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (3260 -780/+1030 Msun, assuming M*/L_V = 2)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 140000.0,
+   "upper_limit": true,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (M_1/2 < 1.4e5 Msun, Wolf estimator)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 20,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (r_1/2 = 20 +/- 2 pc)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 180,
+   "upper_limit": true,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (M_1/2/L_V,1/2 < 180)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 23,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (23 -10/+12 kpc; time-dependent Milky Way + LMC potential, AGAMA)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 111,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (111 -9/+8 kpc; same potential)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.66,
+   "source": "Cerny et al. 2026, arXiv:2610.07182, Table 2 (0.66 -0.14/+0.13; same potential)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Age (12.5 Gyr) in the discovery table was fixed, not fitted, so none is given. Despite a 23 kpc pericentre, Cerny et al. 2026 find it too dense to be disrupted in its centre."
+ },
+ {
+  "key": "carina_4",
+  "name": "Carina IV",
+  "distance_check": {
+   "value": 102,
+   "error_kpc": 9,
+   "source": "Tan et al. 2026, ApJ 1000, 46, Table (isochrone fit: (m-M)0 = 20.1 -0.2/+0.1; D = 102 -9/+5 kpc as printed)",
+   "url": "https://arxiv.org/abs/2510.11684",
+   "wikipedia": false
+  },
+  "vlos_check": null,
+  "other_names": {
+   "value": [
+    "Car IV"
+   ],
+   "source": "Tan et al. 2026, ApJ 1000, 46",
+   "url": "https://arxiv.org/abs/2510.11684",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Tan et al. 2026, ApJ 1000, 46 (M_V = -2.8, r_1/2 = 40 pc: size consistent with dwarf galaxies)",
+   "url": "https://arxiv.org/abs/2510.11684",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "candidate: found in DELVE DR3 imaging, with a Gaia proper-motion detection and metal-poor CaHK photometry; no spectroscopy yet",
+   "source": "Tan et al. 2026, ApJ 1000, 46",
+   "url": "https://arxiv.org/abs/2510.11684",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Tan et al. 2026, ApJ 1000, 46 (Gaia proper motions make an LMC association unlikely)",
+   "url": "https://arxiv.org/abs/2510.11684",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2026,
+   "source": "Tan et al. 2026, ApJ 1000, 46 (arXiv October 2025)",
+   "url": "https://arxiv.org/abs/2510.11684",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DELVE",
+   "source": "Tan et al. 2026, ApJ 1000, 46 (DELVE DR3)",
+   "url": "https://arxiv.org/abs/2510.11684",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 12.5,
+   "source": "Tan et al. 2026, ApJ 1000, 46, Table (best-fit isochrone age)",
+   "url": "https://arxiv.org/abs/2510.11684",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only (single old, metal-poor isochrone)",
+   "source": "Tan et al. 2026, ApJ 1000, 46",
+   "url": "https://arxiv.org/abs/2510.11684",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 2250,
+   "source": "Tan et al. 2026, ApJ 1000, 46, Table (2250 -830/+1180 Msun, from the isochrone fit)",
+   "url": "https://arxiv.org/abs/2510.11684",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": null,
+  "dynamical_mass_radius_pc": null,
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "The input marks it confirmed, but the discovery paper calls it a candidate awaiting spectroscopy. The input's 104.71 kpc is the modulus 20.1 converted; the paper prints 102 kpc."
+ },
+ {
+  "key": "carina_1",
+  "name": "Carina",
+  "distance_check": {
+   "value": 105.58,
+   "error_kpc": 5.3,
+   "source": "Karczmarek et al. 2015, AJ 150, 90 (near-infrared RR Lyrae: true distance modulus 20.118 +/- 0.017 stat +/- 0.11 syst, converted; error_kpc is the systematic term converted)",
+   "url": "https://arxiv.org/abs/1507.07713",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 222.9,
+   "error_kms": 0.1,
+   "source": "McConnachie 2012, AJ 144, 4, Table 2, quoting Walker, Mateo & Olszewski 2009, AJ 137, 3100",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Car",
+    "Carina dSph"
+   ],
+   "source": "Pace et al. 2022, ApJ 940, 136 ('Car'); McConnachie 2012",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (classical dwarf spheroidal)",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included); p_LMC = 0.28. Patel et al. 2020 find no dynamical association with the Clouds; Battaglia et al. 2022 find 25% of orbits LMC-linked",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "Vast Polar Structure (VPOS)",
+   "source": "Pawlowski & Kroupa 2020, MNRAS 491, 3042 (orbital pole poorly constrained but consistent with the common VPOS direction within 1-2 sigma)",
+   "url": "https://doi.org/10.1093/mnras/stz3163",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 1977,
+   "source": "Cannon, Hawarden & Tritton 1977, MNRAS 180, 81P, as cited by McConnachie 2012, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "photographic plates",
+   "source": "Cannon, Hawarden & Tritton 1977, MNRAS 180, 81P (UK Schmidt plates), as cited by McConnachie 2012, Table 1",
+   "url": "https://doi.org/10.1088/0004-6256/144/1/4",
+   "wikipedia": false
+  },
+  "age_gyr": null,
+  "star_formation_history": {
+   "value": "episodic: an old episode (> 8 Gyr) and an intermediate-age one (2-8 Gyr ago) that formed 60 +/- 9% of the stars",
+   "source": "de Boer et al. 2014, A&A 572, A10",
+   "url": "https://doi.org/10.1051/0004-6361/201424119",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 2.2,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t90 -2.2/+3.7 Gyr, the lookback time by which 90% of the stellar mass had formed, from the star formation history of Weisz et al. 2014)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 1070000.0,
+   "source": "de Boer et al. 2014, A&A 572, A10 (total stellar mass formed within the tidal radius, 1.07 +/- 0.08 e6 Msun, from the star formation history; McConnachie 2012 gives 0.38e6 from the luminosity with M/L = 1)",
+   "url": "https://doi.org/10.1051/0004-6361/201424119",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 9560000.0,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (M_1/2 within the 3D half-light radius); 9.56 -0.90/+0.95 e6",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 334,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (3D half-light radius r_1/2, 334 +/- 37 pc)",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "halo_mass_msun": {
+   "value": 800000000.0,
+   "source": "Read, Walker & Steger 2019, MNRAS 484, 1401, Table 1 (pre-infall M200 from abundance matching with the mean star formation rate); 0.8 +/- 0.30 e9. Forbes et al. 2018 quote log M200 = 8.56 from the dynamical modelling of Ural et al. 2015",
+   "url": "https://arxiv.org/abs/1808.06634",
+   "wikipedia": false
+  },
+  "mass_to_light": {
+   "value": 44,
+   "source": "Wolf et al. 2010, MNRAS 406, 1220, Table 1 (Upsilon_1/2, V band, within the 3D half-light radius); 44 -10/+13",
+   "url": "https://doi.org/10.1111/j.1365-2966.2010.16753.x",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 77.9,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_peri 77.9 -17.9/+24.1; without the LMC 104.6 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 108.1,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, r_apo 108.1 -5.7/+7.9 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.18,
+   "source": "Pace, Erkal & Li 2022, ApJ 940, 136, Table 3, ecc 0.18 -0.12/+0.10 (McMillan 2017 Milky Way potential with a 1.38e11 Msun LMC included)",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": {
+   "value": 2.58,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4: isolated 'Heavy MW' potential (1.6e12 Msun, no LMC); the 'Light MW' potential (8.8e11 Msun) gives 7.1 Gyr. Not the potential of the pericentre/apocentre quoted here",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "infall_gyr_ago": {
+   "value": 9.9,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t_infall -2.7/+0.6 Gyr; statistical, from matching Gaia DR2 phase-space position to subhaloes in the pELVIS simulations, not an orbit integration)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "hi_mass_msun": {
+   "value": 1100.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": {
+   "value": 0,
+   "source": "Forbes et al. 2018, MNRAS 481, 5592, Appendix B1 ('no known GCs')",
+   "url": "https://arxiv.org/abs/1809.07831",
+   "wikipedia": false
+  },
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "distance_kpc": {
+    "value": 103.7,
+    "source": "Ngeow et al. 2026, arXiv:2603.24249 (multi-epoch JHKs of 43 RR Lyrae, Magellan/FourStar: m-M = 20.079 +/- 0.028 +/- 0.045; supersedes the single-epoch Karczmarek et al. 2015 value)",
+    "url": "https://arxiv.org/abs/2603.24249",
+    "wikipedia": false
+   },
+   "distance_err_kpc": {
+    "value": 2.2,
+    "source": "Ngeow et al. 2026, arXiv:2603.24249 (+/- 1.3 statistical, +/- 2.2 systematic; the systematic term is given)",
+    "url": "https://arxiv.org/abs/2603.24249",
+    "wikipedia": false
+   }
+  },
+  "notes": "The period depends heavily on the potential: 2.58 Gyr in Battaglia et al. 2022's heavy Milky Way, 7.10 Gyr in the light one. It is at apocentre now (Pace et al. 2022, f_peri = 1.00). Stellar mass here is 'mass formed', about three times the luminosity-based figure."
+ },
+ {
+  "key": "aquarius_2",
+  "name": "Aquarius II",
+  "distance_check": {
+   "value": 107.9,
+   "error_kpc": 3.3,
+   "source": "Torrealba et al. 2016, MNRAS 463, 712, Table (blue horizontal branch: (m-M) = 20.16 +/- 0.07; D = 107.9 +/- 3.3 kpc as printed)",
+   "url": "https://doi.org/10.1093/mnras/stw2051",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -65.3,
+   "error_kms": 1.8,
+   "source": "Bruce et al. 2023, ApJ 950, 167 (Magellan/IMACS; -65.3 +/- 1.8; the discovery paper had -71.1 +/- 2.5)",
+   "url": "https://doi.org/10.3847/1538-4357/acc943",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Aqu II",
+    "Aquarius 2",
+    "Aqu 2"
+   ],
+   "source": "Torrealba et al. 2016, MNRAS 463, 712 ('Aquarius 2', 'Aqu 2'); Bruce et al. 2023 ('Aqu II')",
+   "url": "https://doi.org/10.1093/mnras/stw2051",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Bruce et al. 2023, ApJ 950, 167 (M_V = -4.36)",
+   "url": "https://doi.org/10.3847/1538-4357/acc943",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Bruce et al. 2023, ApJ 950, 167 (M/L ~ 1300: dark-matter dominated)",
+   "url": "https://doi.org/10.3847/1538-4357/acc943",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Patel et al. 2020, ApJ 893, 121 (a Milky Way satellite, not Magellanic); Pace et al. 2022 give p_LMC = 0.00",
+   "url": "https://doi.org/10.3847/1538-4357/ab7b75",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2016,
+   "source": "Torrealba et al. 2016, MNRAS 463, 712",
+   "url": "https://doi.org/10.1093/mnras/stw2051",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "VST ATLAS and SDSS",
+   "source": "Torrealba et al. 2016, MNRAS 463, 712",
+   "url": "https://doi.org/10.1093/mnras/stw2051",
+   "wikipedia": false
+  },
+  "age_gyr": null,
+  "star_formation_history": null,
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": null,
+  "dynamical_mass_msun": {
+   "value": 3100000.0,
+   "source": "Bruce et al. 2023, ApJ 950, 167 (M_1/2 = 3.1 -1.4/+3.0 e6 Msun, Wolf estimator; Torrealba et al. 2016 had 2.7 -0.5/+6.6 e6)",
+   "url": "https://doi.org/10.3847/1538-4357/acc943",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 160,
+   "source": "Torrealba et al. 2016, MNRAS 463, 712 (half-light radius 5.1 +/- 0.8 arcmin, '~160 pc', which Bruce et al. 2023 use)",
+   "url": "https://doi.org/10.1093/mnras/stw2051",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 1300,
+   "source": "Bruce et al. 2023, ApJ 950, 167 (M_1/2/L_V,1/2 = 1300 -600/+1300)",
+   "url": "https://doi.org/10.3847/1538-4357/acc943",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 88,
+   "source": "Bruce et al. 2023, ApJ 950, 167, Table 2 (with the LMC: 88 -39/+14 kpc; galpy, McMillan 2017 potential; 96 -35/+7 without the LMC)",
+   "url": "https://doi.org/10.3847/1538-4357/acc943",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 159,
+   "source": "Bruce et al. 2023, ApJ 950, 167, Table 2 (with the LMC: 159 -31/+114 kpc; same potential; 148 without the LMC)",
+   "url": "https://doi.org/10.3847/1538-4357/acc943",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.37,
+   "source": "Bruce et al. 2023, ApJ 950, 167, Table 2 (with the LMC: 0.37 -0.08/+0.18; 0.30 without)",
+   "url": "https://doi.org/10.3847/1538-4357/acc943",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": {
+   "value": 1.88,
+   "source": "Battaglia et al. 2022, A&A 657, A54, Table B.4: isolated 'Heavy MW' potential (1.6e12 Msun, no LMC); the 'Light MW' potential (8.8e11 Msun) gives 3.06 Gyr. Not the potential of the pericentre/apocentre quoted here",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "wikipedia": false
+  },
+  "infall_gyr_ago": {
+   "value": 1.6,
+   "source": "Fillingham et al. 2019, arXiv:1906.04180, Table 1 (t_infall -3.5/+5.4 Gyr; statistical, from matching Gaia DR2 phase-space position to subhaloes in the pELVIS simulations, not an orbit integration)",
+   "url": "https://arxiv.org/abs/1906.04180",
+   "wikipedia": false
+  },
+  "hi_mass_msun": {
+   "value": 1800.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (HI4PI/GALFA non-detection, upper limit)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Orbits disagree: Bruce et al. 2023 (new velocity) give pericentre 88 and apocentre 159 kpc; Pace et al. 2022 (old velocity, -71.1) give 55 and 146 kpc. Battaglia's period was computed with the old velocity too. The 12 Gyr age in the discovery paper is an assumed isochrone."
+ },
+ {
+  "key": "leo_6",
+  "name": "Leo VI",
+  "distance_check": {
+   "value": 111,
+   "error_kpc": 9,
+   "source": "Tan et al. 2025, ApJ 979, 176, Table 1 (isochrone fit: (m-M)0 = 20.23 -0.12/+0.17 including 0.1 systematic; D = 111 -6/+9 kpc as printed)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 170.03,
+   "error_kms": 1.75,
+   "source": "Tan et al. 2025, ApJ 979, 176, Table 1 (Keck/DEIMOS, 9 members; 170.03 -1.41/+1.75)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Leo 6"
+   ],
+   "source": "Tan et al. 2025, ApJ 979, 176",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Tan et al. 2025, ApJ 979, 176 (M_V = -3.56)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Tan et al. 2025, ApJ 979, 176 (nine spectroscopic members, a tentative M/L of 700 and a non-zero metallicity dispersion)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Tan et al. 2025, ApJ 979, 176 (likely bound and not on first infall)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2025,
+   "source": "Tan et al. 2025, ApJ 979, 176 (arXiv August 2024)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DELVE",
+   "source": "Tan et al. 2025, ApJ 979, 176 (DELVE EDR3)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 12.37,
+   "lower_limit": true,
+   "source": "Tan et al. 2025, ApJ 979, 176, Table 1 (isochrone age > 12.37 Gyr: a 68% lower limit, the posterior peaking at the 13.5 Gyr grid edge)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only (single old, metal-poor isochrone)",
+   "source": "Tan et al. 2025, ApJ 979, 176",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 4600,
+   "source": "Tan et al. 2025, ApJ 979, 176, Table 1 (4600 -1400/+2300 Msun, assuming M*/L_V = 2)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 700000.0,
+   "source": "Tan et al. 2025, ApJ 979, 176, Table 1 (M_1/2 = 0.7 -0.5/+1.2 e6 Msun; single-epoch velocities, dynamical equilibrium assumed)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 90,
+   "source": "Tan et al. 2025, ApJ 979, 176, Table 1 (azimuthally averaged R_1/2 = 90 +/- 30 pc)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 700,
+   "source": "Tan et al. 2025, ApJ 979, 176, Table 1 (M_1/2/L_V,1/2 = 700 -500/+1400)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 103,
+   "source": "Tan et al. 2025, ApJ 979, 176, Table 1 (103 -53/+11 kpc; gala MilkyWayPotential, LMC not included)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 162,
+   "source": "Tan et al. 2025, ApJ 979, 176, Table 1 (162 -11/+109 kpc; same potential)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.58,
+   "source": "Tan et al. 2025, ApJ 979, 176, Table 1 (0.58 -0.03/+0.12; same potential)",
+   "url": "https://doi.org/10.3847/1538-4357/ad9b0c",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Highly elliptical (0.54) but with no conclusive sign of tidal disruption, and unlikely to belong to the proposed Crater-Leo infall group (Tan et al. 2025). The printed eccentricity (0.58) does not follow from the printed pericentre and apocentre medians (103, 162 kpc)."
+ }
+]

@@ -76,7 +76,9 @@ the same reason. Three header signatures matter:
 | Stars | `System / Host` + `Star (component)` |
 | Systems | `System / Host` + `Host mass (M-sun)` |
 
-Every other tab is ignored by the catalog. Two tabs carry every Systems header and
+Every other tab is ignored by the catalog. `100 Nearest Galaxies` (27 Nov 2026) is one of
+them: it has no `System / Host` column, matches no signature, and is read only by
+`hybrasil/data/galaxies_loader.py` (`Galaxy` + `Distance rank`). Two tabs carry every Systems header and
 are skipped by an extra column: `Known within 100ly` (`Plotted`) and
 `100 Brightest Stars` (`Apparent rank`; 26 Nov 2026, read only by
 `hybrasil/data/brightest_loader.py`). More than one tab may match the planet signature,

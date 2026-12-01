@@ -1,0 +1,259 @@
+[
+ {
+  "key": "balbinot_1",
+  "name": "Balbinot 1",
+  "distance_check": {
+   "value": 31.9,
+   "error_minus_kpc": 1.6,
+   "error_plus_kpc": 1.0,
+   "source": "Balbinot et al. 2013, ApJ 767, 101, Table 1 (isochrone fit to CFHT/MegaCam photometry; printed as a distance, no distance modulus given)",
+   "url": "https://doi.org/10.1088/0004-637X/767/2/101",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -175.9,
+   "error_minus_kms": 1.5,
+   "error_plus_kms": 1.3,
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 3 (Keck/DEIMOS, 11 members)",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "SDSS J2211+1457"
+   ],
+   "source": "Balbinot et al. 2013, ApJ 767, 101 (the paper gives both the name Balbinot 1 and the SDSS designation)",
+   "url": "https://doi.org/10.1088/0004-637X/767/2/101",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 5 lists it as a 'Galaxy Candidate': a dwarf-galaxy candidate whose alternative is a star cluster. UFD is the only type in the list that could apply; M_V = -1.2",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "disputed: discovered and described as 'most likely a very faint star cluster' (Balbinot et al. 2013, ApJ 767, 101: small size, no complex populations), with mass segregation at P = 99.8% (Baumgardt et al. 2022, MNRAS 510, 3531, as cited by Cerny et al. 2026) pointing the same way; Cerny et al. 2026 (arXiv:2602.17652) find a resolved velocity dispersion, a metallicity spread and [Fe/H] = -2.59 and call it a galaxy candidate, while stating 'it remains possible that the system is a very-metal-poor star cluster'",
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I); Balbinot et al. 2013, ApJ 767, 101",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Balbinot et al. 2013, ApJ 767, 101 (a Milky Way halo object at 31.9 kpc); no orbit is published",
+   "url": "https://doi.org/10.1088/0004-637X/767/2/101",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2013,
+   "source": "Balbinot et al. 2013, ApJ 767, 101",
+   "url": "https://doi.org/10.1088/0004-637X/767/2/101",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "SDSS",
+   "source": "Balbinot et al. 2013, ApJ 767, 101 (automated overdensity search in SDSS DR8, BOSS footprint; confirmed with CFHT/MegaCam)",
+   "url": "https://doi.org/10.1088/0004-637X/767/2/101",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 11.7,
+   "error_minus": 0.8,
+   "error_plus": 1.4,
+   "source": "Balbinot et al. 2013, ApJ 767, 101 (isochrone fit; text gives 11.7 Gyr, Table 1 log(age/yr) = 10.07 +0.05/-0.03)",
+   "url": "https://doi.org/10.1088/0004-637X/767/2/101",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only, a single ancient population",
+   "source": "Balbinot et al. 2013, ApJ 767, 101 (no complex populations); Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I) Sec. VII.6 (isochrone ages > 10 Gyr for the galaxy candidates)",
+   "url": "https://doi.org/10.1088/0004-637X/767/2/101",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 520,
+   "error_minus": 240,
+   "error_plus": 420,
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 1 (from M_V, literature photometry reinterpreted in their Appendix A; not an independent fit)",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 90000.0,
+   "error_minus": 50000.0,
+   "error_plus": 100000.0,
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 3 (M_1/2 from the velocity dispersion 3.7 +1.5/-1.1 km/s; printed as 0.9 x 10^5)",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 8,
+   "error_minus": 1,
+   "error_plus": 2,
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 1 (r_1/2)",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 730,
+   "error_minus": 450,
+   "error_plus": 1140,
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 3 (within the half-light radius)",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Nature unsettled: the dynamical mass and M/L rest on 11 stars and on one velocity outlier; without it Cerny et al. 2026 get sigma = 2.4 +1.5/-1.2 km/s (no longer significantly resolved) and M/L = 290 +680/-220, and they warn that field interlopers could drive both dispersions. Metallicity disagrees badly between papers: isochrone [Fe/H] = -1.58 (Balbinot 2013) against spectroscopic -2.59 (Cerny 2026). Balbinot 2013 prints r_h = 0.78 arcmin (Plummer) or 0.69 (King), not the input's 0.6. No orbit is published (Cerny et al. defer orbits to a Paper II not yet out). SIMBAD could not be reached, so simbad_id is null."
+ },
+ {
+  "key": "eridanus_3",
+  "name": "Eridanus III",
+  "distance_check": {
+   "value": 91,
+   "error_kpc": 4,
+   "source": "Conn et al. 2018, ApJ 852, 68, Table 5 (m-M = 19.80 +/- 0.04; distance printed as 91 +/- 4 kpc)",
+   "url": "https://doi.org/10.3847/1538-4357/aa9eda",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": 54.0,
+   "error_minus_kms": 2.1,
+   "error_plus_kms": 2.5,
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 3 (Magellan/IMACS, 8 members)",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "DES J0222.7-5217",
+    "Eri III"
+   ],
+   "source": "Bechtol et al. 2015, ApJ 807, 50, Table 2 (DES designation); 'Eri III' in Simon et al. 2024, ApJ 976, 256",
+   "url": "https://arxiv.org/abs/1503.02584",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 5 lists it as a 'Galaxy Candidate': a dwarf-galaxy candidate whose alternative is a star cluster. UFD is the only type in the list that could apply; M_V = -2.07",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "disputed: Conn et al. 2018 (ApJ 852, 68) conclude from its 8.6 pc size that it is 'probably a star cluster', most likely infalling with the Magellanic Clouds, and Bechtol et al. 2015 (ApJ 807, 50) called it the most likely of their discoveries to be a distant globular cluster; Simon et al. 2024 (ApJ 976, 256) find it extremely metal-poor and carbon-rich and leave it as 'either the smallest dwarf galaxies yet discovered, or ... a new class of star clusters'; Cerny et al. 2026 (arXiv:2602.17652) call it a galaxy candidate ([Fe/H] = -3.32, photometric metallicity spread from Fu et al. 2023, ApJ 958, 167) but say its dark matter content remains ambiguous (velocity dispersion unresolved)",
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I); Simon et al. 2024, ApJ 976, 256; Conn et al. 2018, ApJ 852, 68",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Milky Way",
+   "source": "Conn et al. 2018, ApJ 852, 68: membership uncertain. Conn et al. consider it plausibly a satellite of the SMC (41.0 kpc from it in 3-D), infalling with the Magellanic Clouds; no orbit integration is published to test this",
+   "url": "https://doi.org/10.3847/1538-4357/aa9eda",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "Magellanic group",
+   "source": "Conn et al. 2018, ApJ 852, 68 (proposed, not established: 'plausible that these stellar systems are metal-poor SMC satellites'; lies in projection on the trailing Magellanic Stream filaments)",
+   "url": "https://doi.org/10.3847/1538-4357/aa9eda",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 2015,
+   "source": "Bechtol et al. 2015, ApJ 807, 50 (as DES J0222.7-5217); the independent discovery paper Koposov et al. 2015, ApJ 805, 130 was not opened",
+   "url": "https://arxiv.org/abs/1503.02584",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DES",
+   "source": "Bechtol et al. 2015, ApJ 807, 50 (first-year Dark Energy Survey data)",
+   "url": "https://arxiv.org/abs/1503.02584",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 12.5,
+   "error_minus": 0.7,
+   "error_plus": 0.5,
+   "source": "Conn et al. 2018, ApJ 852, 68, Table 5 (isochrone fit to Gemini/GMOS photometry)",
+   "url": "https://doi.org/10.3847/1538-4357/aa9eda",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only, a single ancient population",
+   "source": "Conn et al. 2018, ApJ 852, 68 (12.5 Gyr isochrone); Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I) Sec. VII.6 (isochrone ages > 10 Gyr)",
+   "url": "https://doi.org/10.3847/1538-4357/aa9eda",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": null,
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 1180,
+   "error_minus": 430,
+   "error_plus": 680,
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 1 (from M_V, literature photometry reinterpreted in their Appendix A; not an independent fit)",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 450000.0,
+   "upper_limit": true,
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 3 (M_1/2 upper limit, from the 95% limit sigma < 8.7 km/s)",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 6.5,
+   "error_minus": 0.6,
+   "error_plus": 0.7,
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 1 (r_1/2; Conn et al. 2018 print 8.6 +0.9/-0.8 pc)",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 1820,
+   "upper_limit": true,
+   "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 3 (upper limit within the half-light radius)",
+   "url": "https://arxiv.org/abs/2602.17652",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "sigma": {
+    "value": 8.7,
+    "upper_limit": true,
+    "source": "Cerny et al. 2026, arXiv:2602.17652 (A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I), Table 3 / Sec. V.2 (95% upper limit; dispersion not resolved)",
+    "url": "https://arxiv.org/abs/2602.17652",
+    "wikipedia": false
+   }
+  },
+  "notes": "Nature unsettled: only upper limits on the velocity dispersion (Cerny 2026: < 8.7 km/s at 95%; Simon 2024: < 9.1 km/s at 90%, or < 5.4 with a log-uniform prior), so no dark matter test yet. Metallicity disagrees badly: isochrone [Fe/H] = -2.40 (Conn 2018) against spectroscopic -3.32 from two stars (Cerny 2026). Simon 2024 print v_hel = 53.7 +1.7/-1.5 km/s. Half-light radius is 8.6 pc in Conn 2018 but 6.5 pc as re-derived by Cerny 2026. Conn 2018 note the elongation (e = 0.44) could be tidal but find no evidence of stripping. No orbit is published (Cerny et al. defer orbits to a Paper II not yet out). SIMBAD could not be reached, so simbad_id is null."
+ }
+]

@@ -1,0 +1,3055 @@
+[
+ {
+  "key": "leo_k",
+  "name": "Leo K",
+  "distance_check": {
+   "value": 434,
+   "error_kpc": 127,
+   "error_plus_kpc": 17,
+   "error_minus_kpc": 127,
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (HST CMD/TRGB+HB fit; m-M = 23.19 +0.08/-0.64, printed as 434 +17/-127 kpc)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "vlos_check": null,
+  "other_names": null,
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (M_V = -4.86 +0.83/-0.29)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (resolved into stars by HST GO-16916; no spectroscopy or velocity yet)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "none (isolated Local Group member)",
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (outside the Milky Way's ~300 kpc virial radius; about 26 kpc from Leo T, with which a past interaction is suggested)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2024,
+   "source": "McQuinn et al. 2024, ApJ 967, 161",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DESI Legacy Imaging Surveys",
+   "source": "McQuinn et al. 2024, ApJ 967, 161",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 12.8,
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (tau80: lookback time by which 80% of the stellar mass had formed, +0.1/-4.2 Gyr)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only, quenched early (tau80 = 12.8 Gyr ago)",
+   "source": "McQuinn et al. 2024, ApJ 967, 161",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 12.8,
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (tau80, the paper's quenching time, +0.1/-4.2 Gyr)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 12000.0,
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (from the CMD-fitted star formation history; +/-0.2e4)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": null,
+  "dynamical_mass_radius_pc": null,
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "distance_err_kpc": {
+    "value": 127,
+    "error_plus_kpc": 17,
+    "error_minus_kpc": 127,
+    "source": "McQuinn et al. 2024, ApJ 967, 161 (asymmetric: +17/-127 kpc; the input carries 0)",
+    "url": "https://arxiv.org/abs/2307.08738",
+    "wikipedia": false
+   }
+  },
+  "notes": "No radial velocity, dispersion, metallicity or HI measurement is published (McQuinn et al. 2024 note 'the current lack of any measured galaxy velocities'). The distance has a very long lower tail (434 +17/-127 kpc); the paper's own M_V is -4.86, the input's -4.73."
+ },
+ {
+  "key": "leo_m",
+  "name": "Leo M",
+  "distance_check": {
+   "value": 459,
+   "error_kpc": 21,
+   "error_plus_kpc": 21,
+   "error_minus_kpc": 18,
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (HST CMD/TRGB+HB fit; m-M = 23.31 +0.10/-0.09, printed as 459 +21/-18 kpc)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "vlos_check": null,
+  "other_names": null,
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (M_V = -5.77 +0.15/-0.16)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (resolved into stars by HST GO-16916; no spectroscopy or velocity yet)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "none (isolated Local Group member)",
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (outside the Milky Way's ~300 kpc virial radius; nearest known neighbours Leo I, Leo II, Leo T are 100-250 kpc away)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2024,
+   "source": "McQuinn et al. 2024, ApJ 967, 161",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "DESI Legacy Imaging Surveys",
+   "source": "McQuinn et al. 2024, ApJ 967, 161",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 10.6,
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (tau80: lookback time by which 80% of the stellar mass had formed, +2.2/-1.1 Gyr)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only, quenched about 10.6 Gyr ago (tau80)",
+   "source": "McQuinn et al. 2024, ApJ 967, 161",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 10.6,
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (tau80, the paper's quenching time, +2.2/-1.1 Gyr)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 18000.0,
+   "source": "McQuinn et al. 2024, ApJ 967, 161 (from the CMD-fitted star formation history; +0.3e4/-0.2e4)",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": null,
+  "dynamical_mass_radius_pc": null,
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": null,
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "distance_err_kpc": {
+    "value": 21,
+    "error_plus_kpc": 21,
+    "error_minus_kpc": 18,
+    "source": "McQuinn et al. 2024, ApJ 967, 161 (asymmetric: +21/-18 kpc; the input carries 0)",
+    "url": "https://arxiv.org/abs/2307.08738",
+    "wikipedia": false
+   }
+  },
+  "notes": "No radial velocity, dispersion, metallicity or HI measurement is published. An earlier arXiv version of the discovery paper gave a stellar mass of 1.5e4 Msun; 1.8e4 is the later version's."
+ },
+ {
+  "key": "andromeda_16",
+  "name": "Andromeda XVI",
+  "distance_check": {
+   "value": 517.6,
+   "error_kpc": 19,
+   "error_plus_kpc": 19,
+   "error_minus_kpc": 19,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 23.57 +/-0.08, D_sun printed as 517.6 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -367.3,
+   "error_kms": 2.8,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 3",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And XVI",
+    "Pisces V"
+   ],
+   "source": "And XVI: Martin et al. 2016, ApJ 833, 167; Pisces V: SIMBAD main identifier 'NAME Pisces V' (input record)",
+   "url": "https://arxiv.org/abs/1610.01158",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -7.5 +/-0.3, fainter than the -7.7 boundary; the M31 literature, e.g. Martin et al. 2016, calls it a dSph)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) (spectroscopic members, v_sys and sigma measured)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Patel et al. 2026, arXiv:2601.20837 (membership uncertain: 280 kpc from M31 (Savino 2022) and on first passage; only 28% of orbits have a past pericentre about M31, and it passed about 101 kpc from M33 some 1.4 Gyr ago)",
+   "url": "https://arxiv.org/abs/2601.20837",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "M31 Great Plane of Satellites",
+   "source": "Conn et al. 2013, ApJ 766, 120 (one of the 15 satellites listed in the thin plane; also Ibata et al. 2013, Nature 493, 62)",
+   "url": "https://arxiv.org/abs/1301.7131",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 2007,
+   "source": "Ibata et al. 2007, ApJ 671, 1591 (discovery of And XV and And XVI; attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2007ApJ...671.1591I",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "CFHT/MegaCam M31 halo survey (pre-PAndAS)",
+   "source": "Ibata et al. 2007, ApJ 671, 1591 (discovery of And XV and And XVI; attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2007ApJ...671.1591I",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 9.9,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old with an intermediate-age population, star formation to about 8 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 9.9, tau90 = 7.8 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 7.8,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 80000.0,
+   "source": "Patel et al. 2026, arXiv:2601.20837 (the M* the paper adopts for its abundance matching; origin of the figure not stated, consistent with M_V = -7.5 at M/L = 1)",
+   "url": "https://arxiv.org/abs/2601.20837",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 1800000.0,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 4 (log M_1/2 = 6.26 +/-0.74, converted; within the 3D half-light radius)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 178,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 4 (log r_1/2/kpc = -0.75 +/-0.04, converted; deprojected half-light radius)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "halo_mass_msun": {
+   "value": 1000000000.0,
+   "source": "Patel et al. 2026, arXiv:2601.20837 (abundance matching, Moster et al. relation, from M* = 8e4 Msun; an adopted figure, not a measurement)",
+   "url": "https://arxiv.org/abs/2601.20837",
+   "wikipedia": false
+  },
+  "mass_to_light": null,
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 20000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "The input attributes its distance modulus to Martinez-Vazquez et al. 2017, but 23.57 -> 517.6 +/-19 kpc is exactly the Savino et al. 2022 RR Lyrae value, which is the paper read here. McConnachie 2012 listed M* = 4.1e5 Msun from an older, brighter M_V. An HST proper motion exists (Sohn et al. in prep., used by Patel et al. 2026) but is not yet published as numbers."
+ },
+ {
+  "key": "cassiopeia_2",
+  "name": "Cassiopeia II",
+  "distance_check": {
+   "value": 559.8,
+   "error_kpc": 16,
+   "error_plus_kpc": 16,
+   "error_minus_kpc": 15,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 23.74 +/-0.06, D_sun printed as 559.8 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -139.8,
+   "error_kms": 6.6,
+   "error_plus_kms": 6.0,
+   "error_minus_kms": 6.6,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (+6.0/-6.6)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Andromeda XXX",
+    "And XXX",
+    "Cass II",
+    "Cas II"
+   ],
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4; Martin et al. 2016, ApJ 833, 167",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -7.7 +0.3/-0.2, on the UFD boundary)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (spectroscopic members, v_r and sigma measured)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (238.6 +/-24 kpc from M31)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "M31 Great Plane of Satellites; NGC 147/185 group",
+   "source": "Conn et al. 2013, ApJ 766, 120 (in the 15-member thin plane; Martin et al. 2016 call it likely part of the same group as NGC 147 and NGC 185 from similar distance and velocity)",
+   "url": "https://arxiv.org/abs/1301.7131",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 2012,
+   "source": "Conn et al. 2012, ApJ 758, 11 (first published appearance; no dedicated discovery paper exists, Collins et al. 2013 credit 'Irwin et al. in prep.' and Martin et al. 2016 call it the latest PAndAS discovery)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2012ApJ...758...11C",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "PAndAS",
+   "source": "Conn et al. 2012, ApJ 758, 11 (first published appearance; no dedicated discovery paper exists, Collins et al. 2013 credit 'Irwin et al. in prep.' and Martin et al. 2016 call it the latest PAndAS discovery)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2012ApJ...758...11C",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.1,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old, with star formation to about 9 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 13.1, tau90 = 9.1 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 9.1,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": null,
+  "dynamical_mass_msun": {
+   "value": 22000000.0,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (M_half = 2.2 +1.4/-0.9 x 10^7 Msun within the half-light radius)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 267,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 Table 5 (r_half = 267 +23/-36 pc)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 308,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 ([M/L]_half = 308 +269/-219)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 40000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "feh": {
+    "value": -1.7,
+    "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (spectroscopic [Fe/H] from the co-added spectrum, +/-0.4; column read from a flattened table, check before use)",
+    "url": "https://arxiv.org/abs/1302.6590",
+    "wikipedia": false
+   }
+  },
+  "notes": "Kinematics rest on few member stars, so the dispersion (11.8 +7.7/-4.7 km/s) and the mass-to-light ratio are weakly constrained. McConnachie 2012 does not list it, so no stellar mass is given."
+ },
+ {
+  "key": "ngc_6822",
+  "name": "NGC 6822",
+  "distance_check": {
+   "value": 570,
+   "error_kpc": 12,
+   "source": "Higgs et al. 2021, MNRAS 503, 176 (Solo dwarfs II), Table 2 (TRGB in CFHT g,i; m-M = 23.78 +/-0.05, printed as 570 +/-12 kpc)",
+   "url": "https://doi.org/10.1093/mnras/stab002",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -54.5,
+   "error_kms": 1.7,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Barnard's Galaxy",
+    "IC 4895",
+    "DDO 209",
+    "PGC 63616",
+    "Caldwell 57"
+   ],
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (Barnard's Galaxy, IC 4895, DDO 209); PGC and Caldwell numbers from the Wikipedia infobox",
+   "url": "https://en.wikipedia.org/wiki/NGC_6822",
+   "wikipedia": true
+  },
+  "simbad_id": {
+   "value": "NGC 6822",
+   "source": "SIMBAD (queried by identifier; main_id 'NGC  6822', type G)",
+   "url": "https://simbad.harvard.edu/simbad/sim-id?Ident=NGC+6822",
+   "wikipedia": false
+  },
+  "type": {
+   "value": "dIrr",
+   "source": "McConnachie 2012, AJ 144, 4 Table 1",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 (long-studied galaxy with stellar and HI kinematics)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "none (isolated Local Group member)",
+   "source": "Bennet et al. 2024 (arXiv:2312.09276, ApJ 971, 98) (459 kpc adopted; orbit modelling gives one wide passage of the Milky Way, pericentre 243 kpc about 2.8 Gyr ago, 27.6% backsplash probability, 'not a true backsplash galaxy')",
+   "url": "https://arxiv.org/abs/2312.09276",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 1884,
+   "source": "Wikipedia, citing Seligman's Celestial Atlas for Barnard's 17 August 1884 discovery",
+   "url": "https://en.wikipedia.org/wiki/NGC_6822",
+   "wikipedia": true
+  },
+  "discovery": {
+   "value": "visual telescope observation (E. E. Barnard, six-inch refractor)",
+   "source": "Wikipedia, citing Seligman's Celestial Atlas for Barnard's 17 August 1884 discovery",
+   "url": "https://en.wikipedia.org/wiki/NGC_6822",
+   "wikipedia": true
+  },
+  "age_gyr": null,
+  "star_formation_history": {
+   "value": "still forming stars; about a quarter of the stellar mass formed before 10 Gyr ago",
+   "source": "Weisz et al. 2014, ApJ 789, 147 Table 6 (cumulative fraction 0.23 formed by 10 Gyr ago, HST/WFPC2 fields)",
+   "url": "https://arxiv.org/abs/1404.7144",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 0,
+   "source": "Efremova et al. 2011, ApJ 730, 88 (star formation ongoing)",
+   "url": "https://doi.org/10.1088/0004-637X/730/2/88",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": {
+   "value": 0.014,
+   "source": "Efremova et al. 2011, ApJ 730, 88 (GALEX UV; average over the past 100 Myr; 1.0e-2 over the last 10 Myr, H-alpha 0.008)",
+   "url": "https://doi.org/10.1088/0004-637X/730/2/88",
+   "wikipedia": false
+  },
+  "stellar_mass_msun": {
+   "value": 76300000.0,
+   "source": "Read et al. 2017, MNRAS 467, 2019 Table 2 (+/-1.9e7; SED-fitted mass adopted there)",
+   "url": "https://arxiv.org/abs/1607.03127",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 240000000.0,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 (M_1/2 = 240 +/-30 x 10^6 Msun from the stellar dispersion, for D = 459 kpc)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 478,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 (projected half-light radius 478 +/-28 pc for D = 459 kpc; 3D radius about 4/3 of it)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "halo_mass_msun": {
+   "value": 20000000000.0,
+   "source": "Read et al. 2017, MNRAS 467, 2019 (M200 = 2.0 +0.2/-0.3 x 10^10 Msun, coreNFW fit to the HI rotation curve)",
+   "url": "https://arxiv.org/abs/1607.03127",
+   "wikipedia": false
+  },
+  "mass_to_light": {
+   "value": 4.9,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 ((M/L_V)_1/2 = 4.9 +/-1.1)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 130000000.0,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": {
+   "value": 8,
+   "source": "Veljanoski et al. 2015, MNRAS 452, 320 (eight known clusters, five of them extended; count as given in the published abstract)",
+   "url": "https://doi.org/10.1093/mnras/stv1259",
+   "wikipedia": false
+  },
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": {
+   "value": 56.0,
+   "source": "Read et al. 2017, MNRAS 467, 2019 (peak HI rotation velocity v_max = 56.0 +/-2.2 km/s)",
+   "url": "https://arxiv.org/abs/1607.03127",
+   "wikipedia": false
+  },
+  "diameter_kly": null,
+  "tidal_features": {
+   "value": "none found to 16.5 kpc; the old stellar spheroid, traced to nearly 11 kpc, flattens and twists outward",
+   "source": "Zhang, Mackey & Da Costa 2021, MNRAS 508, 2098",
+   "url": "https://doi.org/10.1093/mnras/stab2642",
+   "wikipedia": false
+  },
+  "better": {
+   "distance_kpc": {
+    "value": 474,
+    "source": "Rich et al. 2014, ApJ 794, 107 (multi-band Cepheid period-luminosity fit; m-M = 23.38 +/-0.02 stat +/-0.04 sys, converted)",
+    "url": "https://doi.org/10.1088/0004-637X/794/2/107",
+    "wikipedia": false
+   },
+   "distance_err_kpc": {
+    "value": 4.4,
+    "source": "Rich et al. 2014, ApJ 794, 107 (the +/-0.02 mag statistical error converted; the +/-0.04 mag systematic is a further ~9 kpc)",
+    "url": "https://doi.org/10.1088/0004-637X/794/2/107",
+    "wikipedia": false
+   }
+  },
+  "notes": "DISTANCE DISAGREEMENT. The input's 570 kpc is Higgs et al. 2021 (TRGB, m-M = 23.78 +/-0.05, re-read here and transcribed correctly), but it is an outlier: Gieren et al. 2006 Cepheids give 23.31 (459 kpc; adopted by McConnachie 2012, Kirby 2014 and Bennet 2024), Rich et al. 2014 Cepheids 23.38 (474 kpc), Zgirski et al. 2021 carbon stars 23.24, Fusco et al. 2012 TRGB 23.45 (490 +/-40 kpc; adopted by Read 2017), Weisz et al. 2014 23.35. The pasted table's 1,631 kly (500 kpc) is Wikipedia's figure, cited there to Karachentsev et al. 2004, Karachentsev & Kashibadze 2006 and Cannon et al. 2006, and sits with that 460-500 kpc group, not with Higgs. The dynamical mass and half-light radius quoted assume 459 kpc. HI disc inclination is model-dependent (Read et al. 2017 use 65-75 deg), so no single value is given; Veljanoski et al. 2015 find (3-4)e9 Msun within 11 kpc from the globular clusters."
+ },
+ {
+  "key": "lgs_3",
+  "name": "LGS 3",
+  "distance_check": {
+   "value": 605.3,
+   "error_kpc": 14,
+   "error_plus_kpc": 14,
+   "error_minus_kpc": 14,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 23.91 +/-0.05, D_sun printed as 605.3 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -286.5,
+   "error_kms": null,
+   "source": "McConnachie 2012, AJ 144, 4 Table 2 (HI velocity; error not read from the table; Bennet et al. 2025 adopt -287 +/-1, Kirby et al. 2014 list a stellar -282.2 +/-3.5)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Pisces Dwarf",
+    "Pisces I",
+    "Psc I",
+    "PGC 3792"
+   ],
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (Pisces (I)); Savino et al. 2025 (Psc I); PGC number from the Wikipedia infobox",
+   "url": "https://en.wikipedia.org/wiki/Pisces_Dwarf",
+   "wikipedia": true
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dTrans",
+   "source": "McConnachie 2012, AJ 144, 4 Table 1 (listed dIrr/dSph, a transition-type dwarf with gas and younger stars)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "McConnachie 2012, AJ 144, 4 (stellar and HI velocities measured)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Bennet et al. 2025, ApJ 993, 228 (arXiv:2509.11299) (293 +/-6 kpc from M31 and inside its 329 kpc virial radius, but on first infall: a past pericentre in only 2% of orbits)",
+   "url": "https://arxiv.org/abs/2509.11299",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 1976,
+   "source": "Wikipedia, citing Karachentseva 1976, Soobshch. Spets. Astrofiz. Obs. 18, 42 (1976SoSAO..18...42K)",
+   "url": "https://en.wikipedia.org/wiki/Pisces_Dwarf",
+   "wikipedia": true
+  },
+  "discovery": null,
+  "age_gyr": {
+   "value": 10.8,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old, with low-level star formation continuing to recent times",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 10.8, tau90 = 4.7 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 4.7,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy); Hidalgo et al. 2011 find weak star formation continuing to the present",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 1100000.0,
+   "source": "Hidalgo et al. 2011, ApJ 730, 14 (LCID V) (mass in stars and remnants from the CMD-fitted star formation history; no error given)",
+   "url": "https://doi.org/10.1088/0004-637X/730/1/14",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 27000000.0,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 (M_1/2 = 27 +37/-20 x 10^6 Msun, for D = 769 kpc)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 469,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 (projected half-light radius 469 +/-47 pc for D = 769 kpc)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "halo_mass_msun": {
+   "value": 5000000000.0,
+   "source": "Bennet et al. 2025, ApJ 993, 228 (arXiv:2509.11299) Table 4 (abundance matching, Moster et al. relation; the halo mass adopted for the orbit model, not a measurement)",
+   "url": "https://arxiv.org/abs/2509.11299",
+   "wikipedia": false
+  },
+  "mass_to_light": {
+   "value": 49,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 ((M/L_V)_1/2 = 49 +66/-37)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": {
+   "value": 0.1,
+   "source": "Bennet et al. 2025, ApJ 993, 228 (arXiv:2509.11299) (first infall; crossed M31's virial radius within roughly the last 100 Myr; five-body MW+M31+LMC+M33 model, M31 = 2e12 Msun)",
+   "url": "https://arxiv.org/abs/2509.11299",
+   "wikipedia": false
+  },
+  "hi_mass_msun": {
+   "value": 380000.0,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "DISTANCE: the RR Lyrae distance (605 kpc) is about 150 kpc nearer than the TRGB-era value McConnachie 2012 listed (m-M = 24.43, 769 kpc); Hidalgo et al. 2011 found 652 kpc. Masses and radii from Kirby et al. 2014 assume 769 kpc. Hidalgo et al. 2011 find ~90% of stars formed in an episode ~11.7 Gyr ago with weak star formation to the present, so tau90 = 4.7 Gyr is a proxy, not a hard quenching time. Its orbit takes it ~125 kpc from M33 about 1.9 Gyr ago (Patel et al. 2026)."
+ },
+ {
+  "key": "andromeda_24",
+  "name": "Andromeda XXIV",
+  "distance_check": {
+   "value": 608.1,
+   "error_kpc": 20,
+   "error_plus_kpc": 20,
+   "error_minus_kpc": 19,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 23.92 +/-0.07, D_sun printed as 608.1 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -128.2,
+   "error_kms": 5.2,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (3 member stars; identification called tentative)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And XXIV"
+   ],
+   "source": "Martin et al. 2016, ApJ 833, 167",
+   "url": "https://arxiv.org/abs/1610.01158",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -7.6 +/-0.3, fainter than the -7.7 boundary; the M31 literature, e.g. Martin et al. 2016, calls it a dSph)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Martin et al. 2016, ApJ 833, 167 (PAndAS structural fit; the Collins et al. 2013 kinematic detection is tentative, from 3 stars)",
+   "url": "https://arxiv.org/abs/1610.01158",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (194.5 +/-25 kpc from M31)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2011,
+   "source": "Richardson et al. 2011, ApJ 732, 76 (And XXIII-XXVII; attribution as in Collins et al. 2013 and Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2011ApJ...732...76R",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "PAndAS",
+   "source": "Richardson et al. 2011, ApJ 732, 76 (And XXIII-XXVII; attribution as in Collins et al. 2013 and Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2011ApJ...732...76R",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 12.3,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old with an intermediate-age population, star formation to about 8 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 12.3, tau90 = 7.6 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 7.6,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 93000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 4000000.0,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (M_half = 0.4 +0.7/-0.4 x 10^7 Msun, consistent with zero; dispersion unresolved)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 548,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 Table 5 (r_half = 548 +31/-37 pc)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 82,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 ([M/L]_half = 82 +157/-82, consistent with zero)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 40000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "sigma": {
+    "value": 7.3,
+    "upper_limit": true,
+    "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (dispersion unresolved: 0.0 +7.3 km/s from fewer than 8 stars)",
+    "url": "https://arxiv.org/abs/1302.6590",
+    "wikipedia": false
+   },
+   "feh": {
+    "value": -1.8,
+    "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (spectroscopic [Fe/H] from the co-added spectrum, +/-0.3; column read from a flattened table, check before use)",
+    "url": "https://arxiv.org/abs/1302.6590",
+    "wikipedia": false
+   }
+  },
+  "notes": "Collins et al. 2013 exclude And XXIV from their population analysis: 3 member stars, short exposures, poor conditions. Its velocity, mass and mass-to-light ratio should be read as provisional."
+ },
+ {
+  "key": "andromeda_10",
+  "name": "Andromeda X",
+  "distance_check": {
+   "value": 631.0,
+   "error_kpc": 18,
+   "error_plus_kpc": 18,
+   "error_minus_kpc": 17,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.00 +/-0.06, D_sun printed as 631.0 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -164.1,
+   "error_kms": 1.7,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 3",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And X"
+   ],
+   "source": "Martin et al. 2016, ApJ 833, 167",
+   "url": "https://arxiv.org/abs/1610.01158",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -7.3 +/-0.3, fainter than the -7.7 boundary; the M31 literature, e.g. Martin et al. 2016, calls it a dSph)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) (spectroscopic members, v_sys and sigma measured)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (162.2 +/-25 kpc from M31)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2007,
+   "source": "Zucker et al. 2007, ApJ 659, L21 (attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2007ApJ...659L..21Z",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "SDSS",
+   "source": "Zucker et al. 2007, ApJ 659, L21 (attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2007ApJ...659L..21Z",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.0,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old with an intermediate-age tail to about 7.5 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 13.0, tau90 = 7.5 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 7.5,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 96000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 8700000.0,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 4 (log M_1/2 = 6.94 +/-0.22, converted; within the 3D half-light radius)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 309,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 4 (log r_1/2/kpc = -0.51 +/-0.04, converted; deprojected half-light radius)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 34000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Tollerud et al. 2012 flag And X as possibly affected by contamination from M31 substructure. Their Table 4 gives M_1/2 and L_1/2 but no mass-to-light ratio, so none is recorded."
+ },
+ {
+  "key": "ngc_0185",
+  "name": "NGC 185",
+  "distance_check": {
+   "value": 648.6,
+   "error_kpc": 18,
+   "error_plus_kpc": 18,
+   "error_minus_kpc": 18,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.06 +/-0.06, D_sun printed as 648.6 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -203.8,
+   "error_kms": 1.1,
+   "source": "Geha et al. 2010, ApJ 711, 361",
+   "url": "https://arxiv.org/abs/0911.3654",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "UGC 396",
+    "PGC 2329",
+    "Caldwell 18"
+   ],
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (UGC 396); PGC and Caldwell numbers from the Wikipedia infobox",
+   "url": "https://en.wikipedia.org/wiki/NGC_185",
+   "wikipedia": true
+  },
+  "simbad_id": {
+   "value": "NGC 185",
+   "source": "SIMBAD (queried by identifier; main_id 'NGC   185', type Sy2)",
+   "url": "https://simbad.harvard.edu/simbad/sim-id?Ident=NGC+185",
+   "wikipedia": false
+  },
+  "type": {
+   "value": "dE",
+   "source": "McConnachie 2012, AJ 144, 4 Table 1 (listed dE/dSph)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Geha et al. 2010, ApJ 711, 361 (stellar kinematics to large radii)",
+   "url": "https://arxiv.org/abs/0911.3654",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (154.1 +23/-21 kpc from M31)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "NGC 147/185 pair; M31 Great Plane of Satellites",
+   "source": "Sohn et al. 2020, ApJ 901, 43 (orbital pole within about 16 deg of the plane normal; the pair is probably not bound, b = 0.47 +0.51/-0.43, a past binary 'highly unlikely'); plane membership from Conn et al. 2013",
+   "url": "https://arxiv.org/abs/2008.06055",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 1787,
+   "source": "Wikipedia, citing SEDS for William Herschel's 30 November 1787 discovery",
+   "url": "https://en.wikipedia.org/wiki/NGC_185",
+   "wikipedia": true
+  },
+  "discovery": {
+   "value": "visual telescope observation (William Herschel)",
+   "source": "Wikipedia, citing SEDS for William Herschel's 30 November 1787 discovery",
+   "url": "https://en.wikipedia.org/wiki/NGC_185",
+   "wikipedia": true
+  },
+  "age_gyr": {
+   "value": 13.0,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old (about 70% formed before 12.5 Gyr ago), most of the rest 8-10 Gyr ago; trace recent star formation in the centre",
+   "source": "Geha et al. 2015, ApJ 811, 114",
+   "url": "https://arxiv.org/abs/1503.06526",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 9.3,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 68000000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 290000000.0,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 (M_1/2 = 290 +/-60 x 10^6 Msun, rotation included, for D = 619 kpc)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 459,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 (projected half-light radius 459 +91/-90 pc for D = 619 kpc)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 8.7,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 ((M/L_V)_1/2 = 8.7 +/-2.0, rotation included; Geha et al. 2010 fit M/L_V = 4.6 +/-0.6 inside 4 arcmin)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 87,
+   "source": "Sohn et al. 2020, ApJ 901, 43 (median, 16-84% range 47-152 kpc, last pericentre 1.95 Gyr ago; M31 M_vir = 1.5e12 Msun, HST+sats M31 proper motion; no LMC, M31-centred)",
+   "url": "https://arxiv.org/abs/2008.06055",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 170,
+   "source": "Sohn et al. 2020, ApJ 901, 43 (median, range 152-275 kpc, last apocentre 0.41 Gyr ago; same model)",
+   "url": "https://arxiv.org/abs/2008.06055",
+   "wikipedia": false
+  },
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 110000.0,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": {
+   "value": 8,
+   "source": "Veljanoski et al. 2013, MNRAS 435, 3654 (seven previously known, FJJ I-V, VII, VIII, plus one new, PA-N185; total counted from the paper's tables)",
+   "url": "https://arxiv.org/abs/1308.3636",
+   "wikipedia": false
+  },
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": {
+   "value": 15,
+   "source": "Geha et al. 2010, ApJ 711, 361 (maximum stellar rotation velocity 15 +/-5 km/s)",
+   "url": "https://arxiv.org/abs/0911.3654",
+   "wikipedia": false
+  },
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Pericentre and apocentre depend on the M31 mass and proper motion adopted: with M_vir = 2.0e12 Msun Sohn et al. 2020 find 73 and 168 kpc, and with the HST+Gaia M31 motion no pericentre is recovered in most orbits; no eccentricity or period is printed. Geha et al. 2015 give 636 +/-26 kpc (m-M = 24.02) against Savino's 648.6. Savino et al. 2025 tau90 = 9.3 Gyr; Geha et al. 2015 find no star formation in their fields for at least 3 Gyr, though the centre holds gas, dust and young stars."
+ },
+ {
+  "key": "andromeda_02",
+  "name": "Andromeda II",
+  "distance_check": {
+   "value": 666.8,
+   "error_kpc": 16,
+   "error_plus_kpc": 16,
+   "error_minus_kpc": 15,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.12 +/-0.05, D_sun printed as 666.8 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -192.4,
+   "error_kms": 0.5,
+   "source": "Ho et al. 2012, ApJ 758, 124",
+   "url": "https://doi.org/10.1088/0004-637X/758/2/124",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And II"
+   ],
+   "source": "Martin et al. 2016, ApJ 833, 167",
+   "url": "https://arxiv.org/abs/1610.01158",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -11.7 +/-0.2; listed dSph in McConnachie 2012 Table 1 where present)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Ho et al. 2012, ApJ 758, 124 (531 member stars with Keck/DEIMOS)",
+   "url": "https://doi.org/10.1088/0004-637X/758/2/124",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (168.9 +19/-16 kpc from M31; McConnachie 2012 notes it lies closer to M33 than to M31)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 1972,
+   "source": "van den Bergh 1972, ApJ 171, L31 (And I-IV; attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/1972ApJ...171L..31V",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "photographic plates",
+   "source": "van den Bergh 1972, ApJ 171, L31 (And I-IV; attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/1972ApJ...171L..31V",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 9.8,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old with a strong intermediate-age population, star formation to about 7.6 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 9.8, tau90 = 7.6 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 7.6,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 7600000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 67000000.0,
+   "source": "Ho et al. 2012, ApJ 758, 124 (M_half = 6.7 +/-2.1 x 10^7 Msun including rotation; dispersion-only estimate 6.5 +/-1.9 x 10^7)",
+   "url": "https://doi.org/10.1088/0004-637X/758/2/124",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 1060,
+   "source": "Ho et al. 2012, ApJ 758, 124 (projected r_eff = 5.3 arcmin = 1.06 kpc; the paper deprojects it to 1.65 kpc for the mass, and does not say plainly which the mass refers to)",
+   "url": "https://doi.org/10.1088/0004-637X/758/2/124",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 7.1,
+   "source": "Ho et al. 2012, ApJ 758, 124 (M/L_V at the half-light radius, rotation-based; about 6 from the dispersion)",
+   "url": "https://doi.org/10.1088/0004-637X/758/2/124",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 44000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": {
+   "value": 8.6,
+   "source": "Ho et al. 2012, ApJ 758, 124 (maximum rotation 8.6 +/-1.8 km/s about the minor axis, i.e. prolate rotation; 10.9 +/-2.4 along the kinematic major axis)",
+   "url": "https://doi.org/10.1088/0004-637X/758/2/124",
+   "wikipedia": false
+  },
+  "diameter_kly": null,
+  "tidal_features": {
+   "value": "kinematically cold stellar stream: the remnant of a merger between two dwarf galaxies",
+   "source": "Amorisco, Evans & van de Ven 2014, Nature 507, 335",
+   "url": "https://doi.org/10.1038/nature12995",
+   "wikipedia": false
+  },
+  "better": {},
+  "notes": "And II rotates about its minor axis (prolate rotation), read as the signature of a dwarf-dwarf merger (Amorisco et al. 2014). Ho et al. 2012 give dispersion 7.8 +/-1.1 km/s in the abstract and 7.5 +/-1.1 in the text. McConnachie 2012 lists a smaller dynamical mass (3.6e7 Msun) from older kinematics."
+ },
+ {
+  "key": "andromeda_09",
+  "name": "Andromeda IX",
+  "distance_check": {
+   "value": 701.5,
+   "error_kpc": 20,
+   "error_plus_kpc": 20,
+   "error_minus_kpc": 19,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.23 +/-0.06, D_sun printed as 701.5 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -209.4,
+   "error_kms": 2.5,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 3",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And IX"
+   ],
+   "source": "Martin et al. 2016, ApJ 833, 167",
+   "url": "https://arxiv.org/abs/1610.01158",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -8.6 +/-0.3; listed dSph in McConnachie 2012 Table 1 where present)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) (spectroscopic members, v_sys and sigma measured)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (82.0 +26/-24 kpc from M31)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "M31 Great Plane of Satellites",
+   "source": "Conn et al. 2013, ApJ 766, 120 (one of the 15 satellites listed in the thin plane; also Ibata et al. 2013, Nature 493, 62)",
+   "url": "https://arxiv.org/abs/1301.7131",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 2004,
+   "source": "Zucker et al. 2004, ApJ 612, L121 (attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2004ApJ...612L.121Z",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "SDSS",
+   "source": "Zucker et al. 2004, ApJ 612, L121 (attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2004ApJ...612L.121Z",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.0,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old, with star formation to about 9 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 13.0, tau90 = 9.0 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 9.0,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 150000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 60000000.0,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 4 (log M_1/2 = 7.78 +/-0.20, converted; within the 3D half-light radius)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 724,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 4 (log r_1/2/kpc = -0.14 +/-0.02, converted; deprojected half-light radius)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 55000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Tollerud et al. 2012 flag And IX as possibly affected by contamination from M31 substructure; McConnachie 2012 lists a much smaller dynamical mass (6.5e6 Msun) from an older dispersion of 4.5 +/-3.6 km/s."
+ },
+ {
+  "key": "perseus_1",
+  "name": "Perseus I",
+  "distance_check": {
+   "value": 704.7,
+   "error_kpc": 20,
+   "error_plus_kpc": 20,
+   "error_minus_kpc": 19,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.24 +/-0.06, D_sun printed as 704.7 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -326,
+   "error_kms": 3,
+   "source": "Martin et al. 2014, ApJ 793, L14 (12 stars)",
+   "url": "https://arxiv.org/abs/1408.5130",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Andromeda XXXIII",
+    "And XXXIII",
+    "Per I"
+   ],
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (And XXXIII); Martin et al. 2014, ApJ 793, L14",
+   "url": "https://arxiv.org/abs/1408.5130",
+   "wikipedia": false
+  },
+  "simbad_id": {
+   "value": "NAME Andromeda XXXIII",
+   "source": "SIMBAD (resolves 'NAME Perseus I Dwarf Galaxy' to main_id 'NAME Andromeda XXXIII', type G)",
+   "url": "https://simbad.harvard.edu/simbad/sim-id?Ident=NAME+Andromeda+XXXIII",
+   "wikipedia": false
+  },
+  "type": {
+   "value": "dSph",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -10.1 +/-0.7; listed dSph in McConnachie 2012 Table 1 where present)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Martin et al. 2014, ApJ 793, L14 (spectroscopic velocity from 12 stars)",
+   "url": "https://arxiv.org/abs/1408.5130",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (340.3 +10/-8.7 kpc from M31, beyond the ~329 kpc virial radius used by Bennet et al. 2025, so membership rests on velocity)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2013,
+   "source": "Martin et al. 2013, ApJ 779, L10",
+   "url": "https://ui.adsabs.harvard.edu/abs/2013ApJ...779L..10M",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "Pan-STARRS1",
+   "source": "Martin et al. 2013, ApJ 779, L10",
+   "url": "https://ui.adsabs.harvard.edu/abs/2013ApJ...779L..10M",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 9.3,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old with an intermediate-age population, star formation to about 6.5 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 9.3, tau90 = 6.5 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 6.5,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": null,
+  "dynamical_mass_msun": null,
+  "dynamical_mass_radius_pc": null,
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 79000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "The velocity dispersion (4.2 +3.6/-4.2 km/s, 12 stars) is consistent with zero, so Martin et al. 2014 derive no dynamical mass or mass-to-light ratio. Not in McConnachie 2012; no stellar mass found beyond luminosity (L_V = 10^6.0 Lsun)."
+ },
+ {
+  "key": "andromeda_29",
+  "name": "Andromeda XXIX",
+  "distance_check": {
+   "value": 711.2,
+   "error_kpc": 20,
+   "error_plus_kpc": 20,
+   "error_minus_kpc": 19,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.26 +/-0.06, D_sun printed as 711.2 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -194.4,
+   "error_kms": 1.5,
+   "source": "Tollerud et al. 2013, ApJ 768, 50 (24 member stars)",
+   "url": "https://arxiv.org/abs/1302.0848",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And XXIX"
+   ],
+   "source": "Tollerud et al. 2013, ApJ 768, 50",
+   "url": "https://arxiv.org/abs/1302.0848",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -8.2 +/-0.4; listed dSph in McConnachie 2012 Table 1 where present)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Tollerud et al. 2013, ApJ 768, 50 (self-bound, dark-matter-dominated dwarf from 24 member stars)",
+   "url": "https://arxiv.org/abs/1302.0848",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (189.1 +12/-8.8 kpc from M31; Tollerud et al. 2013 find its velocity consistent with being bound)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2011,
+   "source": "Bell et al. 2011, ApJ 742, L15 (SDSS DR8; attribution as in McConnachie 2012 and Tollerud et al. 2013)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2011ApJ...742L..15B",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "SDSS",
+   "source": "Bell et al. 2011, ApJ 742, L15 (SDSS DR8; attribution as in McConnachie 2012 and Tollerud et al. 2013)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2011ApJ...742L..15B",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.2,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old, star formation ended about 10 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 13.2, tau90 = 10.4 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 10.4,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 180000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 11000000.0,
+   "source": "Tollerud et al. 2013, ApJ 768, 50 (M_1/2 = 1.1 +/-0.5 x 10^7 Msun within the 3D half-light radius)",
+   "url": "https://arxiv.org/abs/1302.0848",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 480,
+   "source": "Tollerud et al. 2013, ApJ 768, 50 (3D half-light radius 480 +/-80 pc; projected 360 +/-60 pc, at the 730 kpc then adopted)",
+   "url": "https://arxiv.org/abs/1302.0848",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 124,
+   "source": "Tollerud et al. 2013, ApJ 768, 50 (M/L_V = 124 +/-72 in the table, 123 in the text)",
+   "url": "https://arxiv.org/abs/1302.0848",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 25000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Sizes and the mass in Tollerud et al. 2013 assume the Bell et al. 2011 distance of 730 +/-75 kpc."
+ },
+ {
+  "key": "andromeda_12",
+  "name": "Andromeda XII",
+  "distance_check": {
+   "value": 717.8,
+   "error_kpc": 27,
+   "error_plus_kpc": 27,
+   "error_minus_kpc": 23,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.28 +0.08/-0.07, D_sun printed as 717.8 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -557.1,
+   "error_kms": 1.7,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And XII"
+   ],
+   "source": "Martin et al. 2016, ApJ 833, 167",
+   "url": "https://arxiv.org/abs/1610.01158",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -6.6 +/-0.5, fainter than the -7.7 boundary; the M31 literature, e.g. Martin et al. 2016, calls it a dSph)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (spectroscopic members; dispersion unresolved)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "McConnachie 2012, AJ 144, 4 (membership uncertain: its -557 km/s velocity led McConnachie 2012 to list it as likely unbound from M31, i.e. on first infall)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "M31 Great Plane of Satellites",
+   "source": "Conn et al. 2013, ApJ 766, 120 (one of the 15 satellites listed in the thin plane; also Ibata et al. 2013, Nature 493, 62)",
+   "url": "https://arxiv.org/abs/1301.7131",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 2006,
+   "source": "Martin et al. 2006, MNRAS 371, 1983 (And XI-XIII; attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2006MNRAS.371.1983M",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "CFHT/MegaCam M31 halo survey (pre-PAndAS)",
+   "source": "Martin et al. 2006, MNRAS 371, 1983 (And XI-XIII; attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2006MNRAS.371.1983M",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.1,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old with an extended tail of star formation to about 6.5 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 13.1, tau90 = 6.5 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 6.5,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 31000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 3000000.0,
+   "upper_limit": true,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (M_half = 0.0 +0.3 x 10^7 Msun: the upper bound, since the dispersion is unresolved)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 324,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (r_half = 324 +56/-72 pc)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 194,
+   "upper_limit": true,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 ([M/L]_half = 0.0 +194: the upper bound)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 79000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "sigma": {
+    "value": 4.0,
+    "upper_limit": true,
+    "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (dispersion unresolved: 0.0 +4.0 km/s)",
+    "url": "https://arxiv.org/abs/1302.6590",
+    "wikipedia": false
+   },
+   "feh": {
+    "value": -2.2,
+    "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (spectroscopic [Fe/H] from the co-added spectrum, +/-0.2)",
+    "url": "https://arxiv.org/abs/1302.6590",
+    "wikipedia": false
+   }
+  },
+  "notes": "And XII has the most extreme velocity of any M31 satellite and may be unbound or on first infall. Its dispersion is unresolved, so the dynamical mass and M/L are upper bounds; McConnachie 2012 lists 1.2e6 Msun from an older dispersion of 2.6 +5.1/-2.6 km/s."
+ },
+ {
+  "key": "andromeda_03",
+  "name": "Andromeda III",
+  "distance_check": {
+   "value": 721.1,
+   "error_kpc": 17,
+   "error_plus_kpc": 17,
+   "error_minus_kpc": 16,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.29 +/-0.05, D_sun printed as 721.1 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -344.3,
+   "error_kms": 1.7,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 3",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And III"
+   ],
+   "source": "Martin et al. 2016, ApJ 833, 167",
+   "url": "https://arxiv.org/abs/1610.01158",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -9.5 +/-0.2; listed dSph in McConnachie 2012 Table 1 where present)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) (spectroscopic members, v_sys and sigma measured)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Casetti-Dinescu et al. 2024, ApJ 975, 138, Table 4 (84.9 +19/-14 kpc from M31; bound for M_vir >= 1.5e12 Msun)",
+   "url": "https://doi.org/10.3847/1538-4357/ad7b10",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "M31 Great Plane of Satellites",
+   "source": "Casetti-Dinescu et al. 2024, ApJ 975, 138, Table 4 (orbit consistent with co-orbiting in the plane, more loosely than NGC 147 and NGC 185: orbital pole 35-42 deg from the plane normal; listed in the plane by Conn et al. 2013)",
+   "url": "https://doi.org/10.3847/1538-4357/ad7b10",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 1972,
+   "source": "van den Bergh 1972, ApJ 171, L31 (And I-IV; attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/1972ApJ...171L..31V",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "photographic plates",
+   "source": "van den Bergh 1972, ApJ 171, L31 (And I-IV; attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/1972ApJ...171L..31V",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 11.9,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old, star formation ended about 10 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 11.9, tau90 = 10.1 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 10.1,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 830000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 32000000.0,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 4 (log M_1/2 = 7.50 +/-0.13, converted; within the 3D half-light radius)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 525,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 4 (log r_1/2/kpc = -0.28, converted; deprojected half-light radius)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": {
+   "value": 76,
+   "source": "Casetti-Dinescu et al. 2024, ApJ 975, 138, Table 4 (median, 16-84% range 49-89 kpc, 4.9 Gyr ago; M31 M_vir = 2.0e12 Msun NFW halo + Hernquist bulge + Miyamoto-Nagai disc of Patel et al. 2017, HST+sats M31 proper motion; M31-centred, no LMC)",
+   "url": "https://doi.org/10.3847/1538-4357/ad7b10",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 305,
+   "source": "Casetti-Dinescu et al. 2024, ApJ 975, 138, Table 4 (median, range 164-474 kpc, 2.4 Gyr ago; same model)",
+   "url": "https://doi.org/10.3847/1538-4357/ad7b10",
+   "wikipedia": false
+  },
+  "eccentricity": {
+   "value": 0.6,
+   "source": "Casetti-Dinescu et al. 2024, ApJ 975, 138, Table 4 (range 0.50-0.80; same model)",
+   "url": "https://doi.org/10.3847/1538-4357/ad7b10",
+   "wikipedia": false
+  },
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 62000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Orbit is model-dependent: for M_vir = 1.5e12 Msun no pericentre is recovered within 6 Gyr and the eccentricity rises to 0.70-0.83; in every case And III reaches pericentre within the next 0.5 Gyr. No period is printed. Tollerud et al. 2012 flag possible contamination from M31 substructure; McConnachie 2012 lists a smaller dynamical mass (6.1e6 Msun) from an older dispersion of 4.7 km/s."
+ },
+ {
+  "key": "ic_1613",
+  "name": "IC 1613",
+  "distance_check": {
+   "value": 731.1,
+   "error_kpc": 17,
+   "error_plus_kpc": 17,
+   "error_minus_kpc": 17,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.32 +/-0.05, D_sun printed as 731.1 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -231.6,
+   "error_kms": 1.2,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "DDO 8",
+    "UGC 668",
+    "PGC 3844",
+    "Caldwell 51"
+   ],
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (DDO 8, UGC 668); PGC and Caldwell numbers from the Wikipedia infobox",
+   "url": "https://en.wikipedia.org/wiki/IC_1613",
+   "wikipedia": true
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dIrr",
+   "source": "McConnachie 2012, AJ 144, 4 Table 1",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 (long-studied galaxy with stellar and HI kinematics)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "none (isolated Local Group member)",
+   "source": "Bennet et al. 2024 (arXiv:2312.09276, ApJ 971, 98) (511 kpc from M31 per Savino 2022; on first infall, 0% backsplash probability from either the Milky Way or M31)",
+   "url": "https://arxiv.org/abs/2312.09276",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 1906,
+   "source": "Wikipedia, which credits Max Wolf in 1906 and cites Cole et al. 1999, AJ 118, 1657",
+   "url": "https://en.wikipedia.org/wiki/IC_1613",
+   "wikipedia": true
+  },
+  "discovery": {
+   "value": "photographic plates (Max Wolf)",
+   "source": "Wikipedia, which credits Max Wolf in 1906 and cites Cole et al. 1999, AJ 118, 1657",
+   "url": "https://en.wikipedia.org/wiki/IC_1613",
+   "wikipedia": true
+  },
+  "age_gyr": {
+   "value": 8.4,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed, +/-0.5 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "still forming stars, at a roughly constant rate over its whole lifetime",
+   "source": "Skillman et al. 2014, ApJ 786, 44 (LCID X; arXiv:1403.4609)",
+   "url": "https://arxiv.org/abs/1403.4609",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 0,
+   "source": "Skillman et al. 2014, ApJ 786, 44 (LCID X; arXiv:1403.4609) (star formation ongoing)",
+   "url": "https://arxiv.org/abs/1403.4609",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": {
+   "value": 0.0055,
+   "source": "Hashemi, Javadi & van Loon 2019, MNRAS (arXiv:1812.07230) (current rate, (5.5 +/-2) x 10^-3 Msun/yr, from evolved stars in the central 200 arcmin^2)",
+   "url": "https://arxiv.org/abs/1812.07230",
+   "wikipedia": false
+  },
+  "stellar_mass_msun": {
+   "value": 15000000.0,
+   "source": "Read et al. 2017, MNRAS 467, 2019 Table 2 (+/-0.5e7; SED-fitted mass adopted there)",
+   "url": "https://arxiv.org/abs/1607.03127",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 110000000.0,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 (M_1/2 = 110 +/-20 x 10^6 Msun from the stellar dispersion, for D = 758 kpc)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 1040,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 (projected half-light radius 1040 +/-65 pc for D = 758 kpc)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "halo_mass_msun": {
+   "value": 1700000000.0,
+   "source": "Read et al. 2017, MNRAS 467, 2019 (M200 = 0.17 +1.0/-0.1 x 10^10 Msun, coreNFW fit to the HI rotation curve; flagged an inclination 'rogue', so poorly constrained)",
+   "url": "https://arxiv.org/abs/1607.03127",
+   "wikipedia": false
+  },
+  "mass_to_light": {
+   "value": 2.2,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 ((M/L_V)_1/2 = 2.2 +/-0.5)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 65000000.0,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": {
+   "value": 27.6,
+   "source": "Read et al. 2017, MNRAS 467, 2019 (fitted HI inclination 27.6 +9.0/-11.3 deg; below 40 deg, so the paper treats it as unreliable)",
+   "url": "https://arxiv.org/abs/1607.03127",
+   "wikipedia": false
+  },
+  "rotation_kms": {
+   "value": 19.9,
+   "source": "Read et al. 2017, MNRAS 467, 2019 (peak HI rotation velocity v_max = 19.9 +/-2.2 km/s, sensitive to the uncertain inclination)",
+   "url": "https://arxiv.org/abs/1607.03127",
+   "wikipedia": false
+  },
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "pmra": {
+    "value": 0.03,
+    "source": "Bennet et al. 2024 (arXiv:2312.09276, ApJ 971, 98) (HST first epoch + Gaia second epoch, GaiaHub)",
+    "url": "https://arxiv.org/abs/2312.09276",
+    "wikipedia": false
+   },
+   "pmra_err": {
+    "value": 0.012,
+    "source": "Bennet et al. 2024 (arXiv:2312.09276, ApJ 971, 98)",
+    "url": "https://arxiv.org/abs/2312.09276",
+    "wikipedia": false
+   },
+   "pmdec": {
+    "value": 0.001,
+    "source": "Bennet et al. 2024 (arXiv:2312.09276, ApJ 971, 98)",
+    "url": "https://arxiv.org/abs/2312.09276",
+    "wikipedia": false
+   },
+   "pmdec_err": {
+    "value": 0.011,
+    "source": "Bennet et al. 2024 (arXiv:2312.09276, ApJ 971, 98)",
+    "url": "https://arxiv.org/abs/2312.09276",
+    "wikipedia": false
+   }
+  },
+  "notes": "Distances: Savino et al. 2022 RR Lyrae 731 +/-17 kpc (the input's source); Higgs et al. 2021 TRGB 686 +/-19 kpc; Bernard et al. 2010 760 kpc (used by Skillman 2014 and Kirby 2014); Bennet et al. 2024 adopt 755 +/-42. Stellar mass disagrees badly between sources: Read et al. 2017 give 1.5e7 Msun, McConnachie 2012 1e8 Msun (L_V at M/L = 1). The older current SFR quoted by Skillman et al. 2014 is 0.003 Msun/yr (Mateo 1998)."
+ },
+ {
+  "key": "ngc_0147",
+  "name": "NGC 147",
+  "distance_check": {
+   "value": 734.5,
+   "error_kpc": 21,
+   "error_plus_kpc": 21,
+   "error_minus_kpc": 20,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.33 +/-0.06, D_sun printed as 734.5 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -193.1,
+   "error_kms": 0.8,
+   "source": "Geha et al. 2010, ApJ 711, 361",
+   "url": "https://arxiv.org/abs/0911.3654",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "UGC 326",
+    "DDO 3",
+    "PGC 2004",
+    "Caldwell 17"
+   ],
+   "source": "McConnachie 2012, AJ 144, 4, Table 1 (UGC 326, DDO 3); PGC and Caldwell numbers from the Wikipedia infobox",
+   "url": "https://en.wikipedia.org/wiki/NGC_147",
+   "wikipedia": true
+  },
+  "simbad_id": {
+   "value": "NGC 147",
+   "source": "SIMBAD (queried by identifier; main_id 'NGC   147', type GiG)",
+   "url": "https://simbad.harvard.edu/simbad/sim-id?Ident=NGC+147",
+   "wikipedia": false
+  },
+  "type": {
+   "value": "dE",
+   "source": "McConnachie 2012, AJ 144, 4 Table 1 (listed dE/dSph)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Geha et al. 2010, ApJ 711, 361 (stellar kinematics to large radii)",
+   "url": "https://arxiv.org/abs/0911.3654",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (107.0 +15/-8.0 kpc from M31)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "NGC 147/185 pair; M31 Great Plane of Satellites",
+   "source": "Sohn et al. 2020, ApJ 901, 43 (orbital pole agrees with the plane normal within the errors; the pair is probably not bound, b = 0.47 +0.51/-0.43); plane membership from Conn et al. 2013",
+   "url": "https://arxiv.org/abs/2008.06055",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 1829,
+   "source": "Wikipedia (states John Herschel, September 1829, with no citation given)",
+   "url": "https://en.wikipedia.org/wiki/NGC_147",
+   "wikipedia": true
+  },
+  "discovery": {
+   "value": "visual telescope observation (John Herschel)",
+   "source": "Wikipedia (states John Herschel, September 1829, with no citation given)",
+   "url": "https://en.wikipedia.org/wiki/NGC_147",
+   "wikipedia": true
+  },
+  "age_gyr": {
+   "value": 7.1,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "intermediate-age dominated (about 40% formed before 12.5 Gyr ago), star formation to about 5-6 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 7.1, tau90 = 5.7 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 5.7,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 62000000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 240000000.0,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 (M_1/2 = 240 +/-40 x 10^6 Msun, rotation included, for D = 711 kpc)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 655,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 (projected half-light radius 655 +/-104 pc for D = 711 kpc)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 7.9,
+   "source": "Kirby et al. 2014, MNRAS 439, 1015, Table 3 ((M/L_V)_1/2 = 7.9 +/-1.6, rotation included; Geha et al. 2010 fit M/L_V = 4.2 +/-0.6 inside 4 arcmin)",
+   "url": "https://arxiv.org/abs/1401.1208",
+   "wikipedia": false
+  },
+  "pericentre_kpc": {
+   "value": 68,
+   "source": "Sohn et al. 2020, ApJ 901, 43 (median, 16-84% range 42-112 kpc, last pericentre 0.46 Gyr ago; M31 M_vir = 1.5e12 Msun, HST+sats M31 proper motion; no LMC, M31-centred)",
+   "url": "https://arxiv.org/abs/2008.06055",
+   "wikipedia": false
+  },
+  "apocentre_kpc": {
+   "value": 251,
+   "source": "Sohn et al. 2020, ApJ 901, 43 (median, range 193-435 kpc, last apocentre 2.86 Gyr ago; same model)",
+   "url": "https://arxiv.org/abs/2008.06055",
+   "wikipedia": false
+  },
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 67000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": {
+   "value": 10,
+   "source": "Veljanoski et al. 2013, MNRAS 435, 3654 (seven previously known, Hodge I-IV and SD-GC5, 7, 10, plus three new, PA-N147-1 to 3; total counted from the paper's tables)",
+   "url": "https://arxiv.org/abs/1308.3636",
+   "wikipedia": false
+  },
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": {
+   "value": 17,
+   "source": "Geha et al. 2010, ApJ 711, 361 (maximum stellar rotation velocity 17 +/-2 km/s)",
+   "url": "https://arxiv.org/abs/0911.3654",
+   "wikipedia": false
+  },
+  "diameter_kly": null,
+  "tidal_features": {
+   "value": "symmetric tidal tails with pronounced isophotal twisting",
+   "source": "Crnojevic et al. 2014, MNRAS 445, 3862 (as stated in the abstract)",
+   "url": "https://arxiv.org/abs/1409.7065",
+   "wikipedia": false
+  },
+  "better": {
+   "feh": {
+    "value": -1.1,
+    "source": "McConnachie 2012, AJ 144, 4 Table 5 (+/-0.1)",
+    "url": "https://arxiv.org/abs/1204.1562",
+    "wikipedia": false
+   }
+  },
+  "notes": "With M_vir = 2.0e12 Msun Sohn et al. 2020 find pericentre 64 kpc and apocentre 215 kpc; no eccentricity or period is printed. Geha et al. 2015 give 724 +/-27 kpc (m-M = 24.30) and a dominant ~7 Gyr population, with an inferred infall about 5 Gyr ago against 8 for NGC 185 (from the star formation histories, not an orbit)."
+ },
+ {
+  "key": "andromeda_20",
+  "name": "Andromeda XX",
+  "distance_check": {
+   "value": 741.3,
+   "error_kpc": 28,
+   "error_plus_kpc": 28,
+   "error_minus_kpc": 27,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.35 +/-0.08, D_sun printed as 741.3 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -456.2,
+   "error_kms": 3.6,
+   "error_plus_kms": 3.1,
+   "error_minus_kms": 3.6,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (+3.1/-3.6; 4 member stars)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And XX"
+   ],
+   "source": "Martin et al. 2016, ApJ 833, 167",
+   "url": "https://arxiv.org/abs/1610.01158",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -6.4 +/-0.4, fainter than the -7.7 boundary; the M31 literature, e.g. Martin et al. 2016, calls it a dSph)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (spectroscopic members, though only 4)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (128.4 +12/-5.5 kpc from M31)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2008,
+   "source": "McConnachie et al. 2008, ApJ 688, 1009 (And XVIII-XX; attribution as in Collins et al. 2013 and Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2008ApJ...688.1009M",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "CFHT/MegaCam (PAndAS)",
+   "source": "McConnachie et al. 2008, ApJ 688, 1009 (And XVIII-XX; attribution as in Collins et al. 2013 and Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2008ApJ...688.1009M",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.2,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old, with a tail of star formation to about 8 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 13.2, tau90 = 8.3 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 8.3,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 29000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 3300000.0,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (M_half = 0.33 +0.20/-0.12 x 10^7 Msun)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 114,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 Table 5 (r_half = 114 +31/-12 pc)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 238.1,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 ([M/L]_half = 238.1 +147.6/-90.2)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 54000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "feh": {
+    "value": -2.2,
+    "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (spectroscopic [Fe/H] from the co-added spectrum, +/-0.4; column read from a flattened table, check before use; McConnachie 2012 Table 5 lists -1.5 +/-0.1 photometric)",
+    "url": "https://arxiv.org/abs/1302.6590",
+    "wikipedia": false
+   }
+  },
+  "notes": "The dispersion (7.1 +3.9/-2.5 km/s) comes from 4 stars and Collins et al. 2013 say it needs confirmation; mass and M/L inherit that."
+ },
+ {
+  "key": "andromeda_23",
+  "name": "Andromeda XXIII",
+  "distance_check": {
+   "value": 744.7,
+   "error_kpc": 24,
+   "error_plus_kpc": 24,
+   "error_minus_kpc": 24,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.36 +/-0.07, D_sun printed as 744.7 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -237.7,
+   "error_kms": 1.4,
+   "source": "Pickett et al. 2025, MNRAS 540, 1701",
+   "url": "https://arxiv.org/abs/2505.04475",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And XXIII"
+   ],
+   "source": "Martin et al. 2016, ApJ 833, 167",
+   "url": "https://arxiv.org/abs/1610.01158",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -9.8 +/-0.2; listed dSph in McConnachie 2012 Table 1 where present)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Pickett et al. 2025, MNRAS 540, 1701 (spectroscopic members and mass modelling)",
+   "url": "https://arxiv.org/abs/2505.04475",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (128.1 +10/-4.9 kpc from M31)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2011,
+   "source": "Richardson et al. 2011, ApJ 732, 76 (And XXIII-XXVII; attribution as in Collins et al. 2013 and Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2011ApJ...732...76R",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "PAndAS",
+   "source": "Richardson et al. 2011, ApJ 732, 76 (And XXIII-XXVII; attribution as in Collins et al. 2013 and Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2011ApJ...732...76R",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 9.2,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old with a strong intermediate-age population, star formation to about 6.6 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 9.2, tau90 = 6.6 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 6.6,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 1100000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 31000000.0,
+   "source": "Pickett et al. 2025, MNRAS 540, 1701 (M(r < r_h) = (3.1 +/-1.9) x 10^7 Msun)",
+   "url": "https://arxiv.org/abs/2505.04475",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 1170,
+   "source": "Pickett et al. 2025, MNRAS 540, 1701 (half-light radius 1170 +95/-94 pc)",
+   "url": "https://arxiv.org/abs/2505.04475",
+   "wikipedia": false
+  },
+  "halo_mass_msun": {
+   "value": 3900000000.0,
+   "source": "Pickett et al. 2025, MNRAS 540, 1701 (M200 = (3.9 +/-1.6) x 10^9 Msun, GravSphere Jeans fit to the dispersion profile)",
+   "url": "https://arxiv.org/abs/2505.04475",
+   "wikipedia": false
+  },
+  "mass_to_light": {
+   "value": 90.2,
+   "source": "Pickett et al. 2025, MNRAS 540, 1701 (M/L within r_h = 90.2 +/-53.9)",
+   "url": "https://arxiv.org/abs/2505.04475",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 82000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "feh": {
+    "value": -1.8,
+    "source": "Pickett et al. 2025, MNRAS 540, 1701 (spectroscopic, +/-0.1; Collins et al. 2013 gave -2.2 +/-0.3)",
+    "url": "https://arxiv.org/abs/2505.04475",
+    "wikipedia": false
+   }
+  },
+  "notes": "Pickett et al. 2025 find a low central dark matter density (0.5 +0.4/-0.3 x 10^8 Msun/kpc^3 at 150 pc), which tides from M31 could explain, but the orbit is unconstrained so this is unconfirmed. Collins et al. 2013 had sigma = 7.1 +/-1.0 km/s and M_half = 2.9e7 Msun."
+ },
+ {
+  "key": "andromeda_28",
+  "name": "Andromeda XXVIII",
+  "distance_check": {
+   "value": 744.7,
+   "error_kpc": 17,
+   "error_plus_kpc": 17,
+   "error_minus_kpc": 17,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.36 +/-0.05, D_sun printed as 744.7 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -331.1,
+   "error_kms": 1.8,
+   "source": "Tollerud et al. 2013, ApJ 768, 50 (18 member stars, two velocity outliers excluded)",
+   "url": "https://arxiv.org/abs/1302.0848",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And XXVIII"
+   ],
+   "source": "Tollerud et al. 2013, ApJ 768, 50",
+   "url": "https://arxiv.org/abs/1302.0848",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -8.8 +0.4/-1.0; listed dSph in McConnachie 2012 Table 1 where present)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Tollerud et al. 2013, ApJ 768, 50 (self-bound, dark-matter-dominated dwarf from 18 member stars)",
+   "url": "https://arxiv.org/abs/1302.0848",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (368.8 +7.8/-7.3 kpc from M31, outside the ~329 kpc virial radius; Tollerud et al. 2013 find its velocity consistent with being bound)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2011,
+   "source": "Slater et al. 2011, ApJ 742, L14 (SDSS DR8; attribution as in Collins et al. 2013)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2011ApJ...742L..14S",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "SDSS",
+   "source": "Slater et al. 2011, ApJ 742, L14 (SDSS DR8; attribution as in Collins et al. 2013)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2011ApJ...742L..14S",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 11.1,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old, star formation ended about 10 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 11.1, tau90 = 10.0 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 10.0,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 210000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 4700000.0,
+   "source": "Tollerud et al. 2013, ApJ 768, 50 (M_1/2 = (4.7 +/-3.2) x 10^6 Msun within the 3D half-light radius)",
+   "url": "https://arxiv.org/abs/1302.0848",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 280,
+   "source": "Tollerud et al. 2013, ApJ 768, 50 (3D half-light radius 280 +80/-67 pc; projected 210 +60/-50 pc, at the 650 kpc then adopted)",
+   "url": "https://arxiv.org/abs/1302.0848",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 44,
+   "source": "Tollerud et al. 2013, ApJ 768, 50 (M/L_V = 44 +/-41)",
+   "url": "https://arxiv.org/abs/1302.0848",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 18000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Three distances in print: Savino et al. 2022 RR Lyrae 744.7 +/-17 kpc (the input's), Higgs et al. 2021 TRGB 772 +/-16 kpc, and the 650 +150/-80 kpc of Slater et al. 2011 that the Tollerud et al. 2013 sizes and mass assume. Collins et al. 2013 measured -326.2 +/-2.7 km/s and sigma 6.6 +2.9/-2.1; keeping the two outliers Tollerud drops raises sigma to 8.1 +/-1.8 km/s."
+ },
+ {
+  "key": "lacerta_1",
+  "name": "Lacerta I",
+  "distance_check": {
+   "value": 744.7,
+   "error_kpc": 17,
+   "error_plus_kpc": 17,
+   "error_minus_kpc": 17,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.36 +/-0.05, D_sun printed as 744.7 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -198.4,
+   "error_kms": 1.1,
+   "source": "Martin et al. 2014, ApJ 793, L14",
+   "url": "https://arxiv.org/abs/1408.5130",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "Andromeda XXXI",
+    "And XXXI",
+    "Lac I"
+   ],
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (And XXXI); Martin et al. 2014, ApJ 793, L14",
+   "url": "https://arxiv.org/abs/1408.5130",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -11.6 +/-0.7; listed dSph in McConnachie 2012 Table 1 where present)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Martin et al. 2014, ApJ 793, L14 (spectroscopic members, v_sys and sigma measured)",
+   "url": "https://arxiv.org/abs/1408.5130",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (261.4 +6.9/-5.9 kpc from M31)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2013,
+   "source": "Martin et al. 2013, ApJ 772, 15 (Lacerta I and Cassiopeia III)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2013ApJ...772...15M",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "Pan-STARRS1",
+   "source": "Martin et al. 2013, ApJ 772, 15 (Lacerta I and Cassiopeia III)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2013ApJ...772...15M",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 10.5,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old with an intermediate-age population, star formation to about 8.6 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 10.5, tau90 = 8.6 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 8.6,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": null,
+  "dynamical_mass_msun": {
+   "value": 42000000.0,
+   "source": "Martin et al. 2014, ApJ 793, L14 (mass within the half-light radius, 4.2 +0.8/-0.9 x 10^7 Msun)",
+   "url": "https://arxiv.org/abs/1408.5130",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": null,
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 15,
+   "source": "Martin et al. 2014, ApJ 793, L14 (V-band M/L within the half-light radius, 15 +12/-9)",
+   "url": "https://arxiv.org/abs/1408.5130",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 96000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "Martin et al. 2014 do not print the half-light radius in parsecs beside the mass in the text read here, so the radius is left null. Not in McConnachie 2012; no stellar mass found beyond luminosity (L_V = 10^6.8 Lsun)."
+ },
+ {
+  "key": "andromeda_15",
+  "name": "Andromeda XV",
+  "distance_check": {
+   "value": 748.2,
+   "error_kpc": 17,
+   "error_plus_kpc": 17,
+   "error_minus_kpc": 17,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.37 +/-0.05, D_sun printed as 748.2 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -323.0,
+   "error_kms": 1.4,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 3",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And XV"
+   ],
+   "source": "Martin et al. 2016, ApJ 833, 167",
+   "url": "https://arxiv.org/abs/1610.01158",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "dSph",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -8.4 +/-0.3; listed dSph in McConnachie 2012 Table 1 where present)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) (spectroscopic members, v_sys and sigma measured)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (95.8 +12/-4.8 kpc from M31)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": null,
+  "discovery_year": {
+   "value": 2007,
+   "source": "Ibata et al. 2007, ApJ 671, 1591 (discovery of And XV and And XVI; attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2007ApJ...671.1591I",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "CFHT/MegaCam M31 halo survey (pre-PAndAS)",
+   "source": "Ibata et al. 2007, ApJ 671, 1591 (discovery of And XV and And XVI; attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2007ApJ...671.1591I",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.1,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old, with star formation to about 9 Gyr ago",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 13.1, tau90 = 9.4 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 9.4,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 490000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 4000000.0,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 4 (log M_1/2 = 6.60 +/-0.36, converted; within the 3D half-light radius)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 355,
+   "source": "Tollerud et al. 2012, ApJ 752, 45 (SPLASH) Table 4 (log r_1/2/kpc = -0.45 +/-0.05, converted; deprojected half-light radius)",
+   "url": "https://arxiv.org/abs/1112.1067",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": null,
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 41000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {},
+  "notes": "McConnachie 2012 lists a larger dynamical mass (1.6e7 Msun) from an older, poorly constrained dispersion of 11 +7/-5 km/s and a distance modulus of 24.00 against Savino's 24.37."
+ },
+ {
+  "key": "andromeda_11",
+  "name": "Andromeda XI",
+  "distance_check": {
+   "value": 751.6,
+   "error_kpc": 25,
+   "error_plus_kpc": 25,
+   "error_minus_kpc": 24,
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (RR Lyrae; m-M = 24.38 +/-0.07, D_sun printed as 751.6 kpc)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "vlos_check": {
+   "value": -427.5,
+   "error_kms": 3.5,
+   "error_plus_kms": 3.5,
+   "error_minus_kms": 3.4,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (+3.5/-3.4; 5 member stars)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "other_names": {
+   "value": [
+    "And XI"
+   ],
+   "source": "Martin et al. 2016, ApJ 833, 167",
+   "url": "https://arxiv.org/abs/1610.01158",
+   "wikipedia": false
+  },
+  "simbad_id": null,
+  "type": {
+   "value": "UFD",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (M_V = -6.4 +/-0.4, fainter than the -7.7 boundary; the M31 literature, e.g. Martin et al. 2016, calls it a dSph)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "classification": {
+   "value": "confirmed",
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (spectroscopic members, though only 5)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "parent": {
+   "value": "Andromeda Galaxy (M31)",
+   "source": "Savino et al. 2022, ApJ 938, 101 (HST Survey of M31 Satellite Galaxies I, RR Lyrae distances), distance table (104.2 +11/-4.2 kpc from M31)",
+   "url": "https://arxiv.org/abs/2206.02801",
+   "wikipedia": false
+  },
+  "association": {
+   "value": "M31 Great Plane of Satellites",
+   "source": "Conn et al. 2013, ApJ 766, 120 (one of the 15 satellites listed in the thin plane; also Ibata et al. 2013, Nature 493, 62)",
+   "url": "https://arxiv.org/abs/1301.7131",
+   "wikipedia": false
+  },
+  "discovery_year": {
+   "value": 2006,
+   "source": "Martin et al. 2006, MNRAS 371, 1983 (And XI-XIII; attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2006MNRAS.371.1983M",
+   "wikipedia": false
+  },
+  "discovery": {
+   "value": "CFHT/MegaCam M31 halo survey (pre-PAndAS)",
+   "source": "Martin et al. 2006, MNRAS 371, 1983 (And XI-XIII; attribution as in Martin et al. 2016)",
+   "url": "https://ui.adsabs.harvard.edu/abs/2006MNRAS.371.1983M",
+   "wikipedia": false
+  },
+  "age_gyr": {
+   "value": 13.3,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50: lookback time by which 50% of the stellar mass had formed; statistical errors only)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "star_formation_history": {
+   "value": "old only, formed before reionization ended or soon after (90% of stars by 12.6 Gyr ago)",
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau50 = 13.3, tau90 = 12.6 Gyr)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "quenching_gyr_ago": {
+   "value": 12.6,
+   "source": "Savino et al. 2025 (HST Survey of M31 Satellite Galaxies IV, arXiv:2501.13152), Table 3 (tau90: lookback time by which 90% of the stellar mass had formed, the paper's quenching proxy)",
+   "url": "https://arxiv.org/abs/2501.13152",
+   "wikipedia": false
+  },
+  "sfr_msun_yr": null,
+  "stellar_mass_msun": {
+   "value": 49000.0,
+   "source": "McConnachie 2012, AJ 144, 4 Table 4 (L_V times an assumed stellar M/L = 1, with the M_V McConnachie adopted in 2012; not a fitted mass)",
+   "url": "https://arxiv.org/abs/1204.1562",
+   "wikipedia": false
+  },
+  "dynamical_mass_msun": {
+   "value": 5300000.0,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (M_half = 0.53 +0.28/-0.21 x 10^7 Msun)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "dynamical_mass_radius_pc": {
+   "value": 158,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (r_half = 158 pc)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "halo_mass_msun": null,
+  "mass_to_light": {
+   "value": 216,
+   "source": "Collins et al. 2013, ApJ 768, 172, Table 4 ([M/L]_half = 216 +115/-87)",
+   "url": "https://arxiv.org/abs/1302.6590",
+   "wikipedia": false
+  },
+  "pericentre_kpc": null,
+  "apocentre_kpc": null,
+  "eccentricity": null,
+  "orbital_period_gyr": null,
+  "infall_gyr_ago": null,
+  "hi_mass_msun": {
+   "value": 46000.0,
+   "upper_limit": true,
+   "source": "Putman et al. 2021, ApJ 913, 53, Table 1 (5-sigma upper limit, non-detection)",
+   "url": "https://arxiv.org/abs/2101.07809",
+   "wikipedia": false
+  },
+  "globular_clusters": null,
+  "black_hole_mass_msun": null,
+  "inclination_deg": null,
+  "rotation_kms": null,
+  "diameter_kly": null,
+  "tidal_features": null,
+  "better": {
+   "feh": {
+    "value": -1.8,
+    "source": "Collins et al. 2013, ApJ 768, 172, Table 4 (spectroscopic [Fe/H] from the co-added spectrum, +/-0.1; McConnachie 2012 Table 5 lists -2.0 +/-0.2)",
+    "url": "https://arxiv.org/abs/1302.6590",
+    "wikipedia": false
+   }
+  },
+  "notes": "The dispersion (7.6 +4.0/-2.8 km/s) comes from 5 stars and Collins et al. 2013 say it needs confirmation; mass and M/L inherit that."
+ }
+]

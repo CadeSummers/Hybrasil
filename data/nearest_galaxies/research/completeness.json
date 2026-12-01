@@ -1,0 +1,2391 @@
+{
+ "about": {
+  "file": "data/nearest_galaxies/research/completeness.json",
+  "written": "2026-11-27",
+  "purpose": "Completeness check of list.json (the 100 galaxies nearest the Sun, its 15 runners-up and its 25 left-out objects) against LVDB v1.1.2 and the literature.",
+  "sections": {
+   "missing": "objects under about 800 kpc in none of the three lists",
+   "left_out_review": "is each left-out object a galaxy?",
+   "candidates_review": "is each flagged or named galaxy confirmed, a candidate, or disputed?",
+   "lvdb_columns": "definitions and units of eighteen LVDB columns",
+   "m31_and_cutoff": "published M31 distances since 2005 and how soft the 100th place is"
+  },
+  "how_sourced": [
+   "LVDB itself was read from the v1.1.2 tag: data/*.csv, all data_input/*.yaml (which include the `candidate` and `misc` tables that data/ does not ship), docs/source/usage.rst, the build code and table/lvdb.bib.",
+   "Journal, volume and page of a paper are taken from LVDB's bibliography (table/lvdb.bib) or from the arXiv record's journal reference; where neither gave them they are left out and the entry says so.",
+   "What a paper says is taken from its arXiv abstract, or from its full text where a section, table or quotation is named. Text in single quotes is copied from the paper or from LVDB.",
+   "Verdicts ('probably a galaxy', 'disputed', 'belongs on the list') are this review's reading of those papers and are marked as judgement where they go beyond the authors' own words."
+  ],
+  "caveats": [
+   "Much of the 2026 evidence is in unrefereed arXiv preprints (2602.17652, 2602.10202, 2610.07182, 2607.07803, 2606.09975, 2609.15872); each is labelled 'preprint' where cited.",
+   "Abstract-only reading for most pre-2024 papers: a statement tagged with a paper was checked against its abstract, not its tables.",
+   "The search for objects announced after LVDB v1.1.2 (4 Nov 2026) was three web searches on 27 Nov 2026 and found nothing; it cannot prove nothing exists.",
+   "Nothing here was computed except unit conversions (distance modulus to kpc) and comparisons of list.json's own numbers (rank windows, interval overlaps), each labelled."
+  ]
+ },
+ "missing": {
+  "summary": [
+   "No confirmed galaxy with a published distance under 800 kpc is missing from the three lists. Every row of LVDB v1.1.2's dwarf tables inside 836 kpc is in galaxies, runners_up or left_out (106 confirmed rows under 800 kpc, plus 4 unconfirmed, all accounted for).",
+   "What IS missing is a class: left_out is built from gc_ambiguous only, so a real system that LVDB files anywhere else is in no list. Three such objects have a published case for being galaxies or galaxy remnants and deserve a line in the validation report: Ursa Major III / UNIONS 1 (10 kpc; LVDB table gc_mw_new since 2026), Hydra I (12.7 kpc; LVDB table `candidate`), and Sagittarius II (64 kpc; gc_mw_new). None of the three is a confirmed galaxy today.",
+   "The famous non-galaxies (Canis Major, Hercules-Aquila, Virgo, Pisces overdensities) are correctly absent. Canis Major is worth naming in the report because older lists put it first.",
+   "Nothing announced in 2024 to 2026 is missing: every such system found (Leo VI, Aquarius III, Leo K, Leo M, Sextans II, Virgo III, Pegasus VII, Andromeda XXXV, Andromeda XXXVI, Carina IV, Phoenix III, DELVE 7, DELVE 8 / Gemini I, Aquarius IV, Rubin-GC1) is in LVDB v1.1.2 and placed in a list or correctly outside. Web searches on 27 Nov 2026 found no Milky Way, M31 or Local Group dwarf announced after the v1.1.2 release of 4 Nov 2026, and no Local Group dwarf from Euclid; a search is not a proof of absence."
+  ],
+  "how_checked": "LVDB v1.1.2 tables dwarf_all, gc_ambiguous, gc_mw_new, gc_harris, gc_dwarf_hosted, gc_other (data/*.csv) and all 1,734 YAML inputs (data_input/, which also hold the `candidate` and `misc` tables that data/ does not ship), compared with list.json; then each named object against the paper cited.",
+  "objects": [
+   {
+    "name": "Ursa Major III / UNIONS 1",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": 10,
+     "source": "Smith et al. 2024, ApJ 961, 92 (abstract: 'a heliocentric distance of ~10 kpc'; LVDB adopts its m-M = 15.0 +/- 0.2)",
+     "url": "https://doi.org/10.3847/1538-4357/ad0d9f",
+     "error_kpc": 1,
+     "error_note": "+/-1 kpc is the +/-0.2 mag modulus error converted"
+    },
+    "what_it_is": "The least luminous known Milky Way satellite (M_V = +2.2, about 16 M_sun of stars, half-light radius 3 pc). Probably a star cluster; a dark-matter-dominated dwarf galaxy is not excluded.",
+    "lvdb": {
+     "where": "table gc_mw_new (new Milky Way globular clusters), confirmed_star_cluster: 1, type: SC. It was in the ambiguous table; LVDB moved it and notes why: 'Classified as likely star cluster due to unresolved velocity and metallicity disperison (Cerny2026ApJ...999L...8C)'. research.py builds left_out from gc_ambiguous only, which is why it appears in no list.",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/ursa_major_3.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "Discovery: velocity dispersion 3.7 +1.4/-1.0 km/s from 11 stars, but 1.9 +1.4/-1.1 km/s without the largest outlier and unresolved without two; the authors would not read it as a mass.",
+      "source": "Smith et al. 2024, ApJ 961, 92",
+      "url": "https://doi.org/10.3847/1538-4357/ad0d9f"
+     },
+     {
+      "claim": "If it were only stars it could not survive the Milky Way's tides for much longer than one orbit (about 0.4 Gyr), 'which strongly suggests that the system is stabilized by the presence of large amounts of dark matter'.",
+      "source": "Errani et al. 2024, ApJ 965, 20",
+      "url": "https://arxiv.org/abs/2311.10134"
+     },
+     {
+      "claim": "New Keck spectra of 16 members: velocity dispersion < 2.3 km/s (95%), metallicity dispersion < 0.35 dex, [Fe/H] = -2.65; 'There is now no observational evidence for dark matter in the system ... more consistent with UMaIII/U1 being a star cluster, though the dwarf galaxy scenario is not fully ruled out.'",
+      "source": "Cerny et al. 2026, ApJ Letters 999, L8",
+      "url": "https://doi.org/10.3847/2041-8213/ae29b8"
+     },
+     {
+      "claim": "The 19-system census keeps it among the three 'most ambiguous' compact satellites: 'more likely a star cluster'.",
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint, 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I', Sec. VII.6 and Summary)",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "belongs_on_the_list": "No, on the present evidence; but it is the most important object the validation report does not mention. If it were a galaxy it would be the nearest one (rank 2, ahead of Draco II at 21.6 kpc). Add it to left_out."
+   },
+   {
+    "name": "Hydra I (the Hydra I overdensity in the Eastern Banded Structure)",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": 12.7,
+     "source": "Hargis et al. 2016, ApJ 818, 39 (m-M = 15.52 +/- 0.05 as adopted by LVDB, converted; the abstract says 'd ~ 10 kpc')",
+     "url": "https://doi.org/10.3847/0004-637X/818/1/39",
+     "error_kpc": 0.3
+    },
+    "what_it_is": "A 2-degree concentration of stars inside a stellar stream (the Eastern Banded Structure), argued to be the last remnant of a dwarf galaxy that has lost more than 99.99% of its stars. Intermediate age (5 to 6 Gyr), [Fe/H] = -0.9.",
+    "lvdb": {
+     "where": "table `candidate` (false positives and low-confidence candidates; in the release files and YAML inputs, not in data/dwarf_all.csv), with confirmed_real: 1, confirmed_dwarf: 0, false_positive: 0. Note: 'It is unclear is this is a partly intact/disrupting dwarf galaxy or MW halo debris.'",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/hydra_1.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "Named as a possible progenitor of the stream, 'possibly already unbound or in the final throes of tidal dissolution'.",
+      "source": "Grillmair 2011, ApJ 738, 98",
+      "url": "https://doi.org/10.1088/0004-637X/738/1/98"
+     },
+     {
+      "claim": "Spreads in [Fe/H] (0.13 +/- 0.02 dex) and [alpha/Fe]; its age, metallicity and abundance spread 'suggest that its progenitor was a dwarf galaxy, which subsequently lost more than 99.99% of its stellar mass'.",
+      "source": "Hargis et al. 2016, ApJ 818, 39",
+      "url": "https://doi.org/10.3847/0004-637X/818/1/39"
+     }
+    ],
+    "belongs_on_the_list": "Arguable, and the one real judgement call here. It is a confirmed real structure with a published case that it was a galaxy, but it is debris rather than a bound galaxy today, and LVDB does not count it. On the owner's rule ('an object whose nature as a galaxy is unsettled stays in and is flagged') it has a claim at least equal to Tucana III's; at 12.7 kpc it would be rank 2. Recommend listing it under left_out with this reason rather than ranking it."
+   },
+   {
+    "name": "Sagittarius II (Laevens 5)",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": 64,
+     "source": "Joo et al. 2019, ApJ 875, 120 (RR Lyrae; m-M = 19.03 +/- 0.10 as adopted by LVDB, converted)",
+     "url": "https://doi.org/10.3847/1538-4357/ab11ca",
+     "error_kpc": 3
+    },
+    "what_it_is": "An old, very metal-poor ([Fe/H] = -2.2), unusually extended (half-light radius 35 pc) globular cluster.",
+    "lvdb": {
+     "where": "table gc_mw_new, confirmed_star_cluster: 1, type: GC.",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/sagittarius_2.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "Discovery: 'either the most compact dwarf galaxy or the most extended globular cluster in its luminosity range'.",
+      "source": "Laevens et al. 2015, ApJ 813, 44",
+      "url": "https://doi.org/10.1088/0004-637X/813/1/44"
+     },
+     {
+      "claim": "Deep imaging: structural parameters 'more consistent with a globular cluster classification'.",
+      "source": "Mutlu-Pakdil et al. 2018, ApJ 863, 25",
+      "url": "https://doi.org/10.3847/1538-4357/aacd0e"
+     },
+     {
+      "claim": "Velocity dispersion 1.7 +/- 0.5 km/s, metallicity dispersion unresolved (< 0.20 dex at 95%): 'we conclude that Sgr II is an old and metal-poor globular cluster'.",
+      "source": "Longeard et al. 2021, MNRAS 503, 2754",
+      "url": "https://doi.org/10.1093/mnras/stab604"
+     },
+     {
+      "claim": "Uniform Keck re-analysis: dispersion 2.3 +/- 0.5 km/s from 34 stars and M_1/2/L_1/2 = 19 +/- 8, which 'appears to lie between the globular cluster and satellite galaxy population', but with 'a very small metallicity dispersion ... we thus maintain that this object is correctly classified as a star cluster'.",
+      "source": "Geha 2026, arXiv:2602.10202 (preprint; Keck/DEIMOS Stellar Archive II), Sec. III.2",
+      "url": "https://arxiv.org/abs/2602.10202"
+     }
+    ],
+    "belongs_on_the_list": "No. A star cluster by two independent spectroscopic studies; the elevated mass-to-light ratio is worth one line in a validation note."
+   },
+   {
+    "name": "Laevens 3",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": 61.4,
+     "source": "Longeard et al. 2019, MNRAS 490, 1498 (abstract; partly from two RR Lyrae)",
+     "url": "https://doi.org/10.1093/mnras/stz2592",
+     "error_kpc": 1.0
+    },
+    "what_it_is": "A faint outer-halo globular cluster ([Fe/H] = -1.8, half-light radius 11 pc), mass-segregated, with unresolved velocity and metallicity dispersions.",
+    "lvdb": {
+     "where": "table gc_mw_new, confirmed_star_cluster: 1. Note: 'Likely Star Cluster (Cerny2026arXiv260217652C)'.",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/laevens_3.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "'Overall, Laevens 3 shares the typical properties of the Milky Way's outer halo globular clusters.'",
+      "source": "Longeard et al. 2019, MNRAS 490, 1498",
+      "url": "https://doi.org/10.1093/mnras/stz2592"
+     },
+     {
+      "claim": "One of eight compact satellites 'more likely star clusters than galaxies'.",
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint, 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I', Sec. VII.6 and Summary)",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "belongs_on_the_list": "No."
+   },
+   {
+    "name": "Crater I / Laevens 1 (Crater)",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": 145,
+     "source": "Weisz et al. 2016, ApJ 822, 32 (abstract: 'd ~ 145 kpc'; LVDB's m-M = 20.82 from the same paper converts to 145.9)",
+     "url": "https://doi.org/10.3847/0004-637X/822/1/32"
+    },
+    "what_it_is": "The most distant Milky Way globular cluster: intermediate age (about 7.5 Gyr), [M/H] about -1.65, half-light radius 20 pc.",
+    "lvdb": {
+     "where": "table gc_mw_new under the name Laevens 1, confirmed_star_cluster: 1, type: GC.",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/crater_1.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "Spectroscopy: velocity and metallicity dispersions unresolved, off the dwarf-galaxy luminosity-metallicity relation: 'Laevens 1 is a globular cluster'.",
+      "source": "Kirby et al. 2015, ApJ 810, 56",
+      "url": "https://doi.org/10.1088/0004-637X/810/1/56"
+     },
+     {
+      "claim": "MUSE: dispersion 2.04 +2.19/-1.06 km/s, M/L_V = 8.5 +28/-6.5, 'consistent with a purely baryonic stellar population within its errors'.",
+      "source": "Voggel et al. 2016, MNRAS 460, 3384",
+      "url": "https://doi.org/10.1093/mnras/stw1132"
+     },
+     {
+      "claim": "HST: 'well-described by a simple stellar population'.",
+      "source": "Weisz et al. 2016, ApJ 822, 32",
+      "url": "https://doi.org/10.3847/0004-637X/822/1/32"
+     }
+    ],
+    "belongs_on_the_list": "No."
+   },
+   {
+    "name": "Seven more faint compact halo satellites LVDB files as new globular clusters: Segue 3, Kim 3, BLISS 1, PS1 1, Munoz 1, Koposov 1, YMCA-1",
+    "in_lists": "none",
+    "distance_kpc": {
+     "Segue 3": 16.9,
+     "Kim 3": 15.1,
+     "BLISS 1": 23.7,
+     "PS1 1": 30.2,
+     "Munoz 1": 45.1,
+     "Koposov 1": 48.3,
+     "YMCA-1": 55.5,
+     "source": "LVDB v1.1.2 gc_mw_new.csv `distance` column, which adopts Fadely et al. 2011 (AJ 142, 88), Kim et al. 2016 (ApJ 820, 119), Mau et al. 2019 (ApJ 875, 154), Torrealba et al. 2019 (MNRAS 484, 2181), Munoz et al. 2012 (ApJ 753, L15), Munoz et al. 2018 (ApJ 860, 66) and Gatto et al. 2022 (ApJ 929, L21)",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data/gc_mw_new.csv"
+    },
+    "what_it_is": "Ultra-faint star clusters. They were candidates for the same 'cluster or galaxy?' question as the gc_ambiguous objects in left_out until the 2026 spectroscopic census.",
+    "lvdb": {
+     "where": "table gc_mw_new, each confirmed_star_cluster: 1, with notes 'Definite Star Cluster' (Segue 3, BLISS 1), 'Very Likely Star Cluster' (PS1 1, Koposov 1), 'Leans Star Cluster' (Munoz 1, YMCA-1), all citing Cerny2026arXiv260217652C.",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data/gc_mw_new.csv"
+    },
+    "evidence": [
+     {
+      "claim": "'The first eight UFCSs in Table 5 are more likely to be halo star clusters than ultra-faint dwarf galaxies: BLISS 1, Segue 3, Koposov 1, PS1 1, Munoz 1, Laevens 3, YMCA-1, and Kim 3', on their higher metallicities (-2 < [Fe/H] < -0.8) and/or younger ages (3 to 10 Gyr).",
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint, 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I', Sec. VII.6 and Summary)",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "belongs_on_the_list": "No."
+   },
+   {
+    "name": "Rubin-GC1 (Rubin J1628-1735)",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": 31,
+     "source": "Pai et al. 2026, arXiv:2609.15872 (preprint) (abstract)",
+     "url": "https://arxiv.org/abs/2609.15872",
+     "error_kpc": 3
+    },
+    "what_it_is": "A faint globular cluster (M_V = -2.4, half-light radius 5 pc, 9 Gyr, [Fe/H] = -0.7) behind the bulge, found in Rubin Early Data Preview 2; possibly accreted with the Sagittarius dwarf.",
+    "lvdb": {
+     "where": "table gc_mw_new, confirmed_star_cluster: 1, type: GC (added in v1.1.2).",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/rubin-gc1.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "'most likely a star cluster in the faint tail of the luminosity function of globular clusters'.",
+      "source": "Pai et al. 2026, arXiv:2609.15872 (preprint)",
+      "url": "https://arxiv.org/abs/2609.15872"
+     }
+    ],
+    "belongs_on_the_list": "No."
+   },
+   {
+    "name": "Canis Major overdensity ('Canis Major dwarf')",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": 7.1,
+     "source": "Martin et al. 2004, MNRAS 348, 12 (text: the Sgr fiducial 'adjusted to a distance of 7.1 kpc (the distance to the structure ...)')",
+     "url": "https://doi.org/10.1111/j.1365-2966.2004.07331.x"
+    },
+    "what_it_is": "An excess of stars just below the Galactic plane at l = 240. Proposed in 2004 as the remnant of a dwarf galaxy accreted in the plane; later work attributes it to the warped, flared outer disc of the Milky Way.",
+    "lvdb": {
+     "where": "table `candidate`, false_positive: 1, confirmed_real: 0, ref_false_positive: CarballoBello2021MNRAS.501.1690C (LVDB spells the name 'Canes Major').",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/canis_major_1.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "The original claim: 'the likely dwarf galaxy progenitor of the ring-like structure ... at the edge of the Galactic disk'.",
+      "source": "Martin et al. 2004, MNRAS 348, 12",
+      "url": "https://doi.org/10.1111/j.1365-2966.2004.07331.x"
+     },
+     {
+      "claim": "The stellar warp and flare, traced with 2MASS red-clump and red-giant stars, explain the overdensity (title: 'Outer structure of the Galactic warp and flare: explaining the Canis Major over-density').",
+      "source": "Momany et al. 2006, A&A 451, 515",
+      "url": "https://arxiv.org/abs/astro-ph/0603385"
+     },
+     {
+      "claim": "DECam and Gaia DR2: 'the detection of the Canis Major overdensity results more from the warped structure of the Milky Way disk than from the accretion of a dwarf galaxy'.",
+      "source": "Carballo-Bello et al. 2021, MNRAS 501, 1690",
+      "url": "https://doi.org/10.1093/mnras/staa2655"
+     }
+    ],
+    "belongs_on_the_list": "No. At 7 kpc it would be the nearest 'galaxy' of all, and older lists of nearest galaxies carry it (that they do is general knowledge, not checked here), so a reader may look for it: say in the validation note that it is left out as a disc feature."
+   },
+   {
+    "name": "Hercules-Aquila Cloud",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": "10 to 20",
+     "source": "Belokurov et al. 2007, ApJ 657, L89 (abstract: 'Its heliocentric distance lies between 10 and 20 kpc')",
+     "url": "https://arxiv.org/abs/astro-ph/0701790"
+    },
+    "what_it_is": "A diffuse cloud of halo stars 80 degrees long, not a bound object: debris of an ancient massive merger.",
+    "lvdb": {
+     "where": "Not in LVDB in any table.",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data/dwarf_all.csv"
+    },
+    "evidence": [
+     {
+      "claim": "Hercules-Aquila and the Virgo Overdensity are stars on highly eccentric orbits with the same integrals of motion: 'two complementary not-fully-mixed portions of an ancient massive merger, also known as the \"sausage\" event'.",
+      "source": "Simion, Belokurov & Koposov 2019, MNRAS (DOI 10.1093/mnras/sty2744; arXiv:1807.01335)",
+      "url": "https://arxiv.org/abs/1807.01335",
+      "note": "volume and page not verified, so not given"
+     }
+    ],
+    "belongs_on_the_list": "No."
+   },
+   {
+    "name": "Virgo Overdensity (Virgo Stellar Stream)",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": "6 to 20",
+     "source": "Juric et al. 2008, ApJ 673, 864 (abstract: 'a remarkable density enhancement in the halo covering >1000 deg^2 of sky towards the constellation of Virgo, at distances of ~6-20 kpc')",
+     "url": "https://arxiv.org/abs/astro-ph/0510520"
+    },
+    "what_it_is": "A halo overdensity covering more than 1000 square degrees; debris of the same ancient merger as the Hercules-Aquila Cloud, not a galaxy. The discoverers allowed that it 'may be a nearby tidal stream or a low-surface brightness dwarf galaxy merging with the Milky Way'.",
+    "lvdb": {
+     "where": "Not in LVDB in any table. (Virgo I, II and III in the galaxy list are unrelated ultra-faint dwarfs at 72 to 151 kpc.)",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data/dwarf_all.csv"
+    },
+    "evidence": [
+     {
+      "claim": "Same origin as the Hercules-Aquila Cloud (see there).",
+      "source": "Simion, Belokurov & Koposov 2019, MNRAS (arXiv:1807.01335)",
+      "url": "https://arxiv.org/abs/1807.01335"
+     }
+    ],
+    "belongs_on_the_list": "No."
+   },
+   {
+    "name": "Pisces Overdensity (Pisces Plume)",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": "about 80; the structure spans 40 to 110",
+     "source": "Watkins et al. 2009, MNRAS 398, 1757 (abstract: 28 RR Lyrae 'with distances of ~ 80 kpc'); Belokurov et al. 2019, MNRAS Letters (arXiv:1904.07909; abstract: 'a broad and long plume of stars stretching from 40 to 110 kpc')",
+     "url": "https://arxiv.org/abs/0906.0498"
+    },
+    "what_it_is": "A diffuse outer-halo overdensity of RR Lyrae, about 10^4 M_sun in the discovery estimate. Not a galaxy: argued to be the wake the Magellanic Clouds raise in the Galactic halo.",
+    "lvdb": {
+     "where": "Not in LVDB in any table. (Pisces II at 183 kpc, in the galaxy list, is unrelated.)",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data/dwarf_all.csv"
+    },
+    "evidence": [
+     {
+      "claim": "'the structure has many properties in common with the predicted behaviour of the Magellanic wake, i.e. the Galactic halo overdensity induced by the in-fall of the Magellanic Clouds'.",
+      "source": "Belokurov et al. 2019, MNRAS Letters (DOI 10.1093/mnrasl/slz101; arXiv:1904.07909)",
+      "url": "https://arxiv.org/abs/1904.07909",
+      "note": "volume and page not verified, so not given"
+     }
+    ],
+    "belongs_on_the_list": "No."
+   },
+   {
+    "name": "Magellanic Bridge and periphery objects: SMCNOD, Price-Whelan 1, and the faint clusters round the Clouds",
+    "in_lists": "SMASH 1, DELVE 6, DES 4, DES 5, Gaia 3, To 1 are in left_out; SMCNOD, Price-Whelan 1 and YMCA-1 are in none",
+    "distance_kpc": {
+     "SMCNOD": {
+      "value": 62,
+      "source": "Pieres et al. 2017, MNRAS 468, 1349 (not measured: 'indistinguishable in age, metallicity and distance from the nearby SMC stars'; LVDB assumes m-M = 18.96)",
+      "url": "https://doi.org/10.1093/mnras/stx507"
+     },
+     "Price-Whelan 1": {
+      "value": 29,
+      "source": "Price-Whelan et al. 2019, ApJ (DOI 10.3847/1538-4357/ab4bdd; arXiv:1811.05991; abstract: 'a heliocentric distance D ~ 29 kpc')",
+      "url": "https://arxiv.org/abs/1811.05991"
+     },
+     "YMCA-1": {
+      "value": 55,
+      "source": "Gatto et al. 2022, ApJ Letters 929, L21 (abstract: m-M = 18.72 +0.15/-0.17, 'about 55 kpc')",
+      "url": "https://doi.org/10.3847/2041-8213/ac6421"
+     }
+    },
+    "what_it_is": "None is a galaxy. SMCNOD is a 6 x 2 degree stellar overdensity 8 degrees north of the SMC, 'probably removed from the SMC disk by tidal stripping'. Price-Whelan 1 is a young (130 Myr), 1200 M_sun disrupting open cluster or association formed in the leading arm of the Magellanic gas stream. YMCA-1 is an old, compact (3.5 pc) cluster 13 degrees from the LMC. The Bridge itself is a gas-and-star feature between the Clouds, not a separate galaxy (general knowledge; no paper opened for this sentence).",
+    "lvdb": {
+     "where": "SMCNOD: table `misc`, confirmed_real: 0, distance assumed equal to the SMC's. Price-Whelan 1: not in LVDB. YMCA-1: gc_mw_new ('Leans Star Cluster'). The LMC periphery clusters OGLE-CL LMC 845/863/874 (Gaia 3, DES 4, DES 5), To 1 and SMASH 1 are in gc_ambiguous and so already in left_out.",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/smcnod.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "SMCNOD as SMC tidal debris.",
+      "source": "Pieres et al. 2017, MNRAS 468, 1349",
+      "url": "https://doi.org/10.1093/mnras/stx507"
+     },
+     {
+      "claim": "Price-Whelan 1 as 'a recent star formation event in the leading arm of the Magellanic stream'.",
+      "source": "Price-Whelan et al. 2019, ApJ (arXiv:1811.05991)",
+      "url": "https://arxiv.org/abs/1811.05991",
+      "note": "volume and page not verified, so not given"
+     },
+     {
+      "claim": "YMCA-1: 'an old (11.7 Gyr), metal-intermediate, compact, low-mass and low-luminosity stellar system'.",
+      "source": "Gatto et al. 2022, ApJ Letters 929, L21",
+      "url": "https://doi.org/10.3847/2041-8213/ac6421"
+     }
+    ],
+    "belongs_on_the_list": "No."
+   },
+   {
+    "name": "Indus II (DES J2038-4609)",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": 214,
+     "source": "Drlica-Wagner et al. 2015, ApJ 813, 109 (m-M = 21.65 as adopted by LVDB, converted; the abstract gives the candidates' range as '25 kpc < D < 214 kpc')",
+     "url": "https://doi.org/10.1088/0004-637X/813/2/109"
+    },
+    "what_it_is": "A low-confidence DES candidate that does not exist: a chance alignment of stars.",
+    "lvdb": {
+     "where": "table `candidate`, false_positive: 1, ref_false_positive: Cantu2021ApJ...916...81C.",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/indus_2.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "Photometry 2 to 3 magnitudes deeper finds 'no coherent stellar population at its reported location ... We conclude that Indus II is likely a false-positive, flagged due to a chance alignment of stars along the line of sight.'",
+      "source": "Cantu et al. 2021, ApJ 916, 81",
+      "url": "https://doi.org/10.3847/1538-4357/ac0443"
+     }
+    ],
+    "belongs_on_the_list": "No. (Indus I is a different object: it is Kim 2, a star cluster at 105 kpc, already in left_out.)"
+   },
+   {
+    "name": "DES J0225+0304 and DES J0111-1341",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": 25,
+     "source": "Luque et al. 2017, MNRAS 468, 97 (abstract: both 'at a heliocentric distance of ~ 25 kpc'; LVDB's moduli convert to 23.8 and 26.5)",
+     "url": "https://doi.org/10.1093/mnras/stx405"
+    },
+    "what_it_is": "Two candidate stellar systems in the Sagittarius stream (one cluster-sized, one of ambiguous size) that later searches did not recover.",
+    "lvdb": {
+     "where": "table `candidate`, false_positive: 1 for both: not recovered in the DES Year 3 / Pan-STARRS satellite search (Drlica-Wagner et al. 2020, ApJ 893, 47) and no Gaia DR2 proper-motion signal (Pace & Li 2019, ApJ 875, 77).",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/des_j0225+0304.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "Discovery as candidates 'possibly associated with the Sagittarius dwarf stream'.",
+      "source": "Luque et al. 2017, MNRAS 468, 97",
+      "url": "https://doi.org/10.1093/mnras/stx405"
+     },
+     {
+      "claim": "LVDB's reasons for treating them as false positives (its notes; the two follow-up papers were not opened here).",
+      "source": "LVDB v1.1.2, data_input/des_j0225+0304.yaml and des_j0111-1341.yaml",
+      "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/des_j0225+0304.yaml"
+     }
+    ],
+    "belongs_on_the_list": "No."
+   },
+   {
+    "name": "Yasone 1, 2 and 3",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": "12, 20 (and 15)",
+     "source": "Untzaga et al. 2025, arXiv:2509.15345 (preprint) (abstract gives Yasone-1 at 12 kpc and Yasone-2 at 20 kpc; LVDB's modulus for Yasone 3 converts to 15)",
+     "url": "https://arxiv.org/abs/2509.15345"
+    },
+    "what_it_is": "Three 'hypercompact' Milky Way satellite candidates announced in a September 2025 preprint that was afterwards withdrawn.",
+    "lvdb": {
+     "where": "table `candidate`, false_positive: 1, note 'moved to confirmed false postive after paper withdrawn' (v1.1.1 release note: 'Move yasone systems to confirmed false positive as paper withdrawn').",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/yasone_01.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "The withdrawal is LVDB's statement; the arXiv listing was not checked for a withdrawal notice here.",
+      "source": "LVDB v1.1.1 release notes",
+      "url": "https://github.com/apace7/local_volume_database/releases/tag/v1.1.1"
+     }
+    ],
+    "belongs_on_the_list": "No."
+   },
+   {
+    "name": "AGC 198606 ('friend of Leo T')",
+    "in_lists": "none (AGC 268071, a similar object, is in left_out)",
+    "distance_kpc": {
+     "value": "373 to 393",
+     "source": "Janesh et al. 2015, ApJ 811, 35 (abstract: 'a distance to the stellar counterpart between 373 and 393 kpc')",
+     "url": "https://doi.org/10.1088/0004-637X/811/1/35"
+    },
+    "what_it_is": "An ultra-compact high-velocity HI cloud near Leo T with only a possible (92% confidence) stellar counterpart. Not an established galaxy.",
+    "lvdb": {
+     "where": "table `candidate`, confirmed_real: 0, confirmed_dwarf: 0.",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/agc_198606.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "'a possible detection (92% confidence) of an optical counterpart'.",
+      "source": "Janesh et al. 2015, ApJ 811, 35",
+      "url": "https://doi.org/10.1088/0004-637X/811/1/35"
+     }
+    ],
+    "belongs_on_the_list": "No. If AGC 268071 is named in left_out, this one belongs beside it for consistency."
+   },
+   {
+    "name": "Triangulum Galaxy (M33)",
+    "in_lists": "none",
+    "distance_kpc": {
+     "value": 859.0,
+     "source": "Savino et al. 2022, ApJ 938, 101 (Table 5: mu = 24.67 +/- 0.06, 859.0 +24/-23 kpc)",
+     "url": "https://doi.org/10.3847/1538-4357/ac91cb",
+     "error_minus_kpc": 23,
+     "error_plus_kpc": 24
+    },
+    "what_it_is": "The third spiral of the Local Group.",
+    "lvdb": {
+     "where": "table `misc` (bright hosts), like the Milky Way and M31; so it is not in dwarf_all.csv, and research.py's HOSTS list adds only the Milky Way and M31.",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/m_033.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "On the Savino et al. scale it lies 23 kpc beyond the last runner-up (NGC 205, 835.6 kpc), so its absence is correct for these lists as built.",
+      "source": "Savino et al. 2022, ApJ 938, 101",
+      "url": "https://doi.org/10.3847/1538-4357/ac91cb"
+     }
+    ],
+    "belongs_on_the_list": "Not in the nearest 100, and just outside the 15 runners-up on the adopted scale. It is absent by construction rather than by distance, though: any extension of the runners-up, or any other distance scale for it, should add M33 to HOSTS."
+   },
+   {
+    "name": "M33's satellites: Andromeda XXII, Pisces VII / Triangulum III, Triangulum IV",
+    "in_lists": "Andromeda XXII is in galaxies (rank 95, host M33); the other two are in none, correctly",
+    "distance_kpc": {
+     "Andromeda XXII": {
+      "value": 755.1,
+      "source": "Savino et al. 2022, ApJ 938, 101 (LVDB value, +24.7/-24.0)",
+      "url": "https://doi.org/10.3847/1538-4357/ac91cb"
+     },
+     "Pisces VII / Triangulum III": {
+      "value": 916,
+      "source": "Collins et al. 2024, MNRAS 528, 2614 (abstract: D = 916 +65/-53 kpc; LVDB adopts 929 +48/-46 from Jones et al. 2026, ApJ 998, 142)",
+      "url": "https://doi.org/10.1093/mnras/stae199"
+     },
+     "Triangulum IV": {
+      "value": 932,
+      "source": "Ogami et al. 2024, arXiv:2407.07481 (preprint) (abstract: 932 +49/-43 kpc)",
+      "url": "https://arxiv.org/abs/2407.07481"
+     }
+    },
+    "what_it_is": "Pisces VII is an ultra-faint dwarf, 'a likely satellite of M33'. Triangulum IV is a candidate ultra-diffuse satellite, still a preprint, which LVDB marks confirmed_real: 0.",
+    "lvdb": {
+     "where": "all three in dwarf_m31 with host m_033; Triangulum IV confirmed_real: 0.",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/triangulum_4.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "Pisces VII distance and membership.",
+      "source": "Collins et al. 2024, MNRAS 528, 2614",
+      "url": "https://doi.org/10.1093/mnras/stae199"
+     },
+     {
+      "claim": "Triangulum IV detection.",
+      "source": "Ogami et al. 2024, arXiv:2407.07481 (preprint)",
+      "url": "https://arxiv.org/abs/2407.07481"
+     }
+    ],
+    "belongs_on_the_list": "No: both are beyond 900 kpc. Nothing is missing here."
+   },
+   {
+    "name": "Andromeda XXXV",
+    "in_lists": "none, correctly",
+    "distance_kpc": {
+     "value": 927,
+     "source": "Arias et al. 2025, ApJ Letters 982, L3 (abstract)",
+     "url": "https://doi.org/10.3847/2041-8213/adb433",
+     "error_minus_kpc": 63,
+     "error_plus_kpc": 76
+    },
+    "what_it_is": "The faintest known M31 satellite (M_V = -5.2), confirmed with HST.",
+    "lvdb": {
+     "where": "dwarf_m31, confirmed_real: 1, confirmed_dwarf: 1, distance 924.7 kpc.",
+     "url": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/andromeda_35.yaml"
+    },
+    "evidence": [
+     {
+      "claim": "Discovery and distance.",
+      "source": "Arias et al. 2025, ApJ Letters 982, L3",
+      "url": "https://doi.org/10.3847/2041-8213/adb433"
+     }
+    ],
+    "belongs_on_the_list": "No: beyond the cut on the far side of M31, though its 1-sigma lower bound (864 kpc) is not far outside the runners-up."
+   }
+  ],
+  "named_objects_already_in_a_list": {
+   "note": "Objects the task named, or announced 2024 to 2026, that ARE in one of the three lists. Ranks and distances are list.json's.",
+   "in_galaxies": {
+    "Draco II": "rank 2, 21.6 kpc",
+    "Tucana III": "rank 4, 22.9 kpc (candidate)",
+    "Cetus II": "rank 9, 29.9 kpc (candidate)",
+    "Leo Minor I": "rank 33, 81.7 kpc",
+    "Aquarius III": "rank 36, 85.5 kpc",
+    "Carina IV": "rank 43, 104.7 kpc",
+    "Leo VI": "rank 46, 111.2 kpc",
+    "Sextans II": "rank 51, 125.9 kpc (candidate)",
+    "Virgo III": "rank 57, 151.4 kpc (candidate)",
+    "Leo K": "rank 70, 434.5 kpc",
+    "Leo M": "rank 71, 459.2 kpc",
+    "Pegasus VII": "rank 94, 751.6 kpc",
+    "Andromeda XXII (M33's satellite)": "rank 95, 755.1 kpc",
+    "Pegasus V (Andromeda XXXIV)": "rank 97, 755.1 kpc"
+   },
+   "in_runners_up": {
+    "Andromeda XXXVI": "776.25 kpc, but this is NOT a measurement: LVDB fixes it to M31's distance (distance_fixed_host: True) because the discovery paper could not measure one ('constraining a distance is challenging because the tip of the RGB is sparsely populated and no horizontal branch stars are found', Sakowska et al. 2026, A&A 710, A342, https://arxiv.org/abs/2603.28492). It could as easily be inside the nearest 100 as outside."
+   },
+   "in_left_out": {
+    "Indus I = Kim 2": "342 kly",
+    "Cetus III": "819 kly",
+    "Phoenix III": "374 kly",
+    "Aquarius IV": "351 kly",
+    "DELVE 7": "136 kly",
+    "DELVE 8 / Gemini I": "390 kly",
+    "Eridanus III": "297 kly",
+    "SMASH 1": "188 kly"
+   }
+  }
+ },
+ "left_out_review": {
+  "question": "For each object in left_out: is there a published case that it is a galaxy, i.e. dark-matter dominated (a velocity dispersion or a metallicity spread)?",
+  "tally": {
+   "unsettled": 9,
+   "not confirmed real": 11,
+   "probably a galaxy": 2,
+   "star cluster": 3
+  },
+  "reading": [
+   "None of the 25 has been shown to be a galaxy. Two have a real published case and are judged 'probably a galaxy' here: Balbinot 1 (104 kly) and Eridanus III (297 kly). Six more are open with some evidence either way (Kim 1, DELVE 1, DELVE 3, DELVE 4, Koposov 2, DELVE 8 / Gemini I) and three are open for lack of data (DELVE 5, DELVE 6, DES 1).",
+   "The key reference is one preprint, the 19-system spectroscopic census of Cerny et al. (arXiv:2602.17652, February 2026, not yet refereed when read): 'we find that >~40-50% of the UFCSs are likely low-mass star clusters, ~30-50% are viable UFD candidates, and the remainder are ambiguous.' Its six 'most promising galaxy candidates' are Balbinot 1, DELVE 1, DELVE 3, Draco II, Eridanus III and Kim 1; five are in left_out and the sixth, Draco II, is rank 2 in the galaxy list.",
+   "Leaving these out is defensible (it is LVDB's own split), but it is a split by table, not by evidence: Draco II is in at rank 2 while Eridanus III and Balbinot 1 are out on evidence of the same kind.",
+   "'Not confirmed real' entries are LVDB's confirmed_real = 0. For Aquarius IV, Phoenix III and Cetus III the doubt is whether the object exists; if they do, their sizes (19, 19 and 90 pc) point to galaxies."
+  ],
+  "verdicts_allowed": [
+   "star cluster",
+   "unsettled",
+   "probably a galaxy",
+   "not confirmed real"
+  ],
+  "objects": [
+   {
+    "name": "Kim 1",
+    "key": "kim_1",
+    "distance_kly": 64,
+    "verdict": "unsettled",
+    "published_case_for_a_galaxy": true,
+    "line": "Its one bright giant has [Fe/H] = -2.69 +/- 0.14, below every known globular cluster, and the velocity dispersion is marginally resolved at 2.6 +1.5/-1.2 km/s (M/L about 1000, Bayes factor 2 ln B = 0.7, driven by single stars); the discovery paper called it a dissolving star cluster.",
+    "spectroscopy": "yes: velocity dispersion marginal, metallicity from one star",
+    "papers": [
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Sec. VII.3.2: one of six 'most promising galaxy candidates'",
+      "url": "https://arxiv.org/abs/2602.17652"
+     },
+     {
+      "source": "Kim & Jerjen 2015, ApJ 799, 73 (discovery: 'an intermediate mass star cluster being stripped by the Galactic tidal field')",
+      "url": "https://doi.org/10.1088/0004-637X/799/1/73"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/kim_1.yaml"
+   },
+   {
+    "name": "DELVE 1",
+    "key": "delve_1",
+    "distance_kly": 71,
+    "verdict": "unsettled",
+    "published_case_for_a_galaxy": true,
+    "line": "Dispersion unresolved (< 3.2 km/s in LVDB), but its brightest star is a carbon-enhanced (CEMP-no) star at [Fe/H] = -2.8, a pattern unknown in globular clusters and typical of ultra-faint dwarfs; half-light radius 6 pc is smaller than any known dwarf.",
+    "spectroscopy": "yes: dispersion upper limit only; chemistry of one star",
+    "papers": [
+     {
+      "source": "Simon et al. 2024, ApJ 976, 256 ('either the smallest dwarf galaxies yet discovered, or ... a new class of star clusters')",
+      "url": "https://doi.org/10.3847/1538-4357/ad85dd"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Sec. VII.3.4: 'highly promising galaxy candidates'",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/delve_1.yaml"
+   },
+   {
+    "name": "Koposov 2",
+    "key": "koposov_2",
+    "distance_kly": 76,
+    "verdict": "unsettled",
+    "published_case_for_a_galaxy": true,
+    "line": "A tentative dispersion of 2.7 +1.7/-1.3 km/s (M/L about 200) and a possible [Fe/H] = -2.86 giant make it 'a viable galaxy candidate', but membership is uncertain, and HST photometry finds it as old as the oldest globulars and far more compact (2.7 pc) than any dwarf: the latest paper supports a star cluster that has lost most of its mass.",
+    "spectroscopy": "yes: dispersion tentative",
+    "papers": [
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Sec. VII.4.3: among the three 'most ambiguous'",
+      "url": "https://arxiv.org/abs/2602.17652"
+     },
+     {
+      "source": "Bellazzini et al. 2026, A&A 713, A290",
+      "url": "https://doi.org/10.1051/0004-6361/202661356"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/koposov_2.yaml",
+    "leaning": "star cluster"
+   },
+   {
+    "name": "OGLE-CL LMC 874",
+    "key": "des_5",
+    "distance_kly": 82,
+    "verdict": "not confirmed real",
+    "published_case_for_a_galaxy": false,
+    "line": "OGLE-CL LMC 874 (DES 5): a 1.3 pc, M_V = +0.3 clump in the LMC outskirts from a catalogue search; no follow-up, no spectroscopy, and nobody has argued it is a galaxy. LVDB confirmed_real = 0.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Torrealba et al. 2019, MNRAS 484, 2181 ('While most of the stellar systems look like Open Clusters, their exact classification is, as of today, unclear')",
+      "url": "https://doi.org/10.1093/mnras/stz071"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Table 6: listed among the compact satellites with no spectroscopy",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/des_5.yaml"
+   },
+   {
+    "name": "OGLE-CL LMC 863",
+    "key": "des_4",
+    "distance_kly": 103,
+    "verdict": "not confirmed real",
+    "published_case_for_a_galaxy": false,
+    "line": "OGLE-CL LMC 863 (DES 4): an 8 pc, M_V = -1.1 clump in the LMC outskirts; same status as DES 5. LVDB confirmed_real = 0.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Torrealba et al. 2019, MNRAS 484, 2181",
+      "url": "https://doi.org/10.1093/mnras/stz071"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Table 6",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/des_4.yaml"
+   },
+   {
+    "name": "Balbinot 1",
+    "key": "balbinot_1",
+    "distance_kly": 104,
+    "verdict": "probably a galaxy",
+    "published_case_for_a_galaxy": true,
+    "line": "The strongest case in left_out: a resolved velocity dispersion of 3.7 +1.5/-1.1 km/s (M/L = 730 +1140/-450) AND a metallicity dispersion of 0.41 +0.27/-0.18 dex at [Fe/H] = -2.59, 'one of just two systems ... satisfying both classical diagnostics of a dwarf galaxy'. Against it: mass segregation at 99.8% confidence, and the dispersion falls to a marginal 2.4 km/s if one star is dropped.",
+    "spectroscopy": "yes: both dispersions resolved, with caveats",
+    "papers": [
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Sec. VII.3.3",
+      "url": "https://arxiv.org/abs/2602.17652"
+     },
+     {
+      "source": "Baumgardt et al. 2022, MNRAS 510, 3531 (mass segregation, the argument against)",
+      "url": "https://doi.org/10.1093/mnras/stab3629"
+     },
+     {
+      "source": "Balbinot et al. 2013, ApJ 767, 101 (discovery)",
+      "url": "https://doi.org/10.1088/0004-637X/767/2/101"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/balbinot_1.yaml",
+    "judgement_note": "'Probably' is this reviewer's reading of a preprint that itself says 'if confirmed'. LVDB keeps it ambiguous (confirmed_star_cluster: 0, no galaxy flag)."
+   },
+   {
+    "name": "DELVE 5",
+    "key": "delve_5",
+    "distance_kly": 128,
+    "verdict": "unsettled",
+    "published_case_for_a_galaxy": false,
+    "line": "Nothing to decide on: three faint turn-off members, no metallicity, no velocity dispersion, age unconstrained. The discovery paper called it a likely ultra-faint star cluster on its size alone; its original proper motion was a false positive.",
+    "spectroscopy": "yes: mean velocity only",
+    "papers": [
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Sec. VII.5: 'we were unable to draw any meaningful inferences'",
+      "url": "https://arxiv.org/abs/2602.17652"
+     },
+     {
+      "source": "Cerny et al. 2023, ApJ 953, 1 (discovery)",
+      "url": "https://doi.org/10.3847/1538-4357/acdd78"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/delve_5.yaml",
+    "leaning": "star cluster (size only)"
+   },
+   {
+    "name": "DELVE 7",
+    "key": "delve_7",
+    "distance_kly": 136,
+    "verdict": "star cluster",
+    "published_case_for_a_galaxy": false,
+    "line": "M_V = +1.2 and a 2 pc half-light radius: 'very compact and seems more likely to be a star cluster, though its nature remains ambiguous without spectroscopic followup'. No case for a galaxy has been made.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Tan et al. 2026, ApJ 1000, 46",
+      "url": "https://doi.org/10.3847/1538-4357/ae43e2"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/delve_7.yaml"
+   },
+   {
+    "name": "To 1",
+    "key": "to_1",
+    "distance_kly": 142,
+    "verdict": "not confirmed real",
+    "published_case_for_a_galaxy": false,
+    "line": "Torrealba 1: a 3.4 pc, M_V = -1.6 system 44 kpc away near the Magellanic Clouds; no follow-up, no spectroscopy, no galaxy claim. LVDB confirmed_real = 0.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Torrealba et al. 2019, MNRAS 484, 2181",
+      "url": "https://doi.org/10.1093/mnras/stz071"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Table 6",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/to_1.yaml"
+   },
+   {
+    "name": "DELVE 4",
+    "key": "delve_4",
+    "distance_kly": 148,
+    "verdict": "unsettled",
+    "published_case_for_a_galaxy": true,
+    "line": "IF all seven velocity members are real it has a strongly significant metallicity dispersion of 0.62 +0.22/-0.19 dex (2 ln B = 17.3), which 'would strongly favor a dwarf galaxy classification'; if only the inner three are, it is an ordinary accreted cluster. The dispersion in velocity (2.5 +2.0/-1.3 km/s) vanishes with one star removed.",
+    "spectroscopy": "yes: metallicity dispersion resolved if membership holds",
+    "papers": [
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Sec. VII.4.2: among the three 'most ambiguous'; the authors think the cluster reading 'seems less likely'",
+      "url": "https://arxiv.org/abs/2602.17652"
+     },
+     {
+      "source": "Cerny et al. 2023, ApJ 953, 1 (discovery, as a likely star cluster)",
+      "url": "https://doi.org/10.3847/1538-4357/acdd78"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/delve_4.yaml"
+   },
+   {
+    "name": "HSC 1",
+    "key": "hsc_1",
+    "distance_kly": 149,
+    "verdict": "not confirmed real",
+    "published_case_for_a_galaxy": false,
+    "line": "HSC J2217+0328: reported in passing as an overdensity 'that appears to be a faint globular cluster' (M_V = -0.2, 5.9 pc, 46 kpc). No follow-up of any kind. LVDB confirmed_real = 0.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Homma et al. 2019, PASJ 71, 94",
+      "url": "https://doi.org/10.1093/pasj/psz076"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Table 6",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/hsc_1.yaml"
+   },
+   {
+    "name": "OGLE-CL LMC 845",
+    "key": "gaia_03",
+    "distance_kly": 156,
+    "verdict": "star cluster",
+    "published_case_for_a_galaxy": false,
+    "line": "OGLE-CL LMC 845 (Gaia 3): the brightest of the Torrealba set (M_V = -3.3, 7 pc), a previously catalogued cluster in the LMC periphery. No spectroscopy and no claim that it is a galaxy.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Torrealba et al. 2019, MNRAS 484, 2181",
+      "url": "https://doi.org/10.1093/mnras/stz071"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Table 6",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/gaia_03.yaml"
+   },
+   {
+    "name": "DELVE 3",
+    "key": "delve_3",
+    "distance_kly": 182,
+    "verdict": "unsettled",
+    "published_case_for_a_galaxy": true,
+    "line": "The 'most tenuous' galaxy candidate: the only evidence is one star at [Fe/H] = -2.98 +/- 0.29, measured with difficulty; the dispersion limit (< 8.7 km/s) decides nothing.",
+    "spectroscopy": "yes: dispersion upper limit; metallicity from one star",
+    "papers": [
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Sec. VII.3.1",
+      "url": "https://arxiv.org/abs/2602.17652"
+     },
+     {
+      "source": "Cerny et al. 2023, ApJ 953, 1 (discovery, as a likely star cluster)",
+      "url": "https://doi.org/10.3847/1538-4357/acdd78"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/delve_3.yaml"
+   },
+   {
+    "name": "SMASH 1",
+    "key": "smash_1",
+    "distance_kly": 188,
+    "verdict": "not confirmed real",
+    "published_case_for_a_galaxy": false,
+    "line": "A 9 pc, M_V = -1.0 system 13 kpc from the LMC: 'its compactness favors it being a stellar cluster and hence dark-matter free' (the title asks whether it is 'disrupting in the outer reaches of the LMC'). No spectroscopy; LVDB confirmed_real = 0.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Martin et al. 2016, ApJ Letters 830, L10",
+      "url": "https://doi.org/10.3847/2041-8205/830/1/L10"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/smash_1.yaml"
+   },
+   {
+    "name": "Alice",
+    "key": "alice_1",
+    "distance_kly": 242,
+    "verdict": "not confirmed real",
+    "published_case_for_a_galaxy": false,
+    "line": "A 0.9-arcminute cluster of bluish stars noticed in a Legacy Surveys search for dwarf galaxies: at about 70 kpc 'it can be a globular cluster associated with the ... Sagittarius dSph [stream] or a new ultra-faint satellite'. No photometric follow-up, no spectroscopy; LVDB confirmed_real = 0.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Popova & Karachentsev 2025, Astrophysics 68, 327 (arXiv:2505.11120)",
+      "url": "https://arxiv.org/abs/2505.11120",
+      "note": "journal, volume and page from the LVDB bibcode 2025Ap.....68..327P"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/alice_1.yaml"
+   },
+   {
+    "name": "DES 1",
+    "key": "des_1",
+    "distance_kly": 247,
+    "verdict": "unsettled",
+    "published_case_for_a_galaxy": true,
+    "line": "Deep Gemini imaging: luminosity and photometric metallicity ([Fe/H] = -2.38) 'consistent with ... being ultra-faint dwarf galaxies', but its place in the size-luminosity plane 'suggests that they are star clusters'. No spectroscopy at all.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Conn et al. 2018, ApJ 852, 68",
+      "url": "https://doi.org/10.3847/1538-4357/aa9eda"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Table 6: no spectroscopy",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/des_1.yaml",
+    "leaning": "star cluster (size)"
+   },
+   {
+    "name": "DES 3",
+    "key": "des_3",
+    "distance_kly": 249,
+    "verdict": "not confirmed real",
+    "published_case_for_a_galaxy": false,
+    "line": "Discovered and described as 'a new star cluster' (6.5 pc, M_V = -1.9, 76 kpc; old and metal-poor from deep SOAR photometry). No spectroscopy, no galaxy claim; LVDB confirmed_real = 0 in spite of the SOAR follow-up.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Luque et al. 2018, MNRAS 478, 2006",
+      "url": "https://doi.org/10.1093/mnras/sty1039"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/des_3.yaml"
+   },
+   {
+    "name": "DELVE 6",
+    "key": "delve_6",
+    "distance_kly": 260,
+    "verdict": "unsettled",
+    "published_case_for_a_galaxy": false,
+    "line": "Discovered as 'an ancient, ultra-faint star cluster' 20 kpc from the SMC; spectroscopy since found only three members and one very uncertain metallicity ([Fe/H] = -1.49 +/- 0.51), 'consistent with both'.",
+    "spectroscopy": "yes: three members, nothing constrained",
+    "papers": [
+     {
+      "source": "Cerny et al. 2023, ApJ Letters 953, L21 (discovery)",
+      "url": "https://doi.org/10.3847/2041-8213/aced84"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Sec. VII.5",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/delve_6.yaml",
+    "leaning": "star cluster (discovery paper)"
+   },
+   {
+    "name": "Eridanus III",
+    "key": "eridanus_3",
+    "distance_kly": 297,
+    "verdict": "probably a galaxy",
+    "published_case_for_a_galaxy": true,
+    "line": "Three lines of chemical evidence: two members below [Fe/H] = -3.0, the brightest a CEMP-no star (unknown in globular clusters), and an HST photometric metallicity dispersion of 0.49 +0.22/-0.18 dex from 13 giants which 'at face value ... would be sufficient to declare Eridanus III as a galaxy'. Against it: an 8 pc half-light radius, observed mass segregation, an unresolved velocity dispersion (< 8.7 km/s), and the photometric and spectroscopic metallicity scales disagree.",
+    "spectroscopy": "yes: dispersion upper limit; two metallicities",
+    "papers": [
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Sec. VII.3.4",
+      "url": "https://arxiv.org/abs/2602.17652"
+     },
+     {
+      "source": "Simon et al. 2024, ApJ 976, 256",
+      "url": "https://doi.org/10.3847/1538-4357/ad85dd"
+     },
+     {
+      "source": "Fu et al. 2023, ApJ 958, 167 (the photometric metallicity spread)",
+      "url": "https://doi.org/10.3847/1538-4357/ad0030"
+     },
+     {
+      "source": "Baumgardt et al. 2022, MNRAS 510, 3531 (mass segregation, the argument against)",
+      "url": "https://doi.org/10.1093/mnras/stab3629"
+     },
+     {
+      "source": "Conn et al. 2018, ApJ 852, 68 (size says cluster)",
+      "url": "https://doi.org/10.3847/1538-4357/aa9eda"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/eridanus_3.yaml",
+    "judgement_note": "'Probably' is this reviewer's reading; the papers say 'highly promising galaxy candidate' and LVDB types it 'SC/dSph'. LVDB already counts Draco II a galaxy on comparable evidence (very low metallicity plus an HST photometric metallicity spread, no resolved velocity dispersion), so the two are treated unequally."
+   },
+   {
+    "name": "Kim 2",
+    "key": "kim_2",
+    "distance_kly": 342,
+    "verdict": "star cluster",
+    "published_case_for_a_galaxy": false,
+    "line": "Kim 2 = Indus I: [Fe/H] about -1.0, half-light radius about 12 pc, with 'evidence of dynamical mass segregation and the presence of extra-tidal stars that suggests Kim 2 is most likely a star cluster'. No spectroscopy. (LVDB sets confirmed_star_cluster: 1 yet files it in gc_ambiguous.)",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Kim et al. 2015, ApJ 803, 63",
+      "url": "https://doi.org/10.1088/0004-637X/803/2/63"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; 'A Chemodynamical Census of the Milky Way's Ultra-Faint Compact Satellites. I'), Table 6: no spectroscopy",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/kim_2.yaml"
+   },
+   {
+    "name": "Aquarius IV",
+    "key": "aquarius_4",
+    "distance_kly": 351,
+    "verdict": "not confirmed real",
+    "published_case_for_a_galaxy": true,
+    "line": "Found in Rubin Early Data Preview 2 at about 8 sigma and seen again in archival DECam images at about 6 sigma: M_V = -1.9, 19 pc, 109 +6/-8 kpc. Its properties 'closely resemble those of the smallest and faintest confirmed ultra-faint dwarf galaxies, though a globular cluster classification is not ruled out'. Imaging only.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Cerny et al. 2026, Research Notes of the American Astronomical Society 10, 239",
+      "url": "https://doi.org/10.3847/2515-5172/ae993b"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/aquarius_4.yaml",
+    "note": "'Not confirmed real' is LVDB's flag. Two independent detections make a chance alignment unlikely; what is missing is deeper imaging and spectroscopy. If real, its size makes a galaxy the likelier reading."
+   },
+   {
+    "name": "Phoenix III",
+    "key": "phoenix_3",
+    "distance_kly": 374,
+    "verdict": "not confirmed real",
+    "published_case_for_a_galaxy": true,
+    "line": "A DELVE DR3 'satellite candidate': M_V = -1.2, half-light radius 19 pc, 'consistent with the known population of dwarf galaxies', and independently picked up as a candidate Local Group galaxy by an HST programme (McQuinn et al., Cycle 33). Imaging only; LVDB confirmed_real = 0.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Tan et al. 2026, ApJ 1000, 46",
+      "url": "https://doi.org/10.3847/1538-4357/ae43e2"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/phoenix_3.yaml",
+    "note": "By the size and surface-brightness rule of Cerny et al. (arXiv:2610.07182) it would be a likely dwarf awaiting spectroscopy; that paper lists it with five others that 'lack sufficient spectroscopic measurements'."
+   },
+   {
+    "name": "DELVE 8",
+    "key": "delve_8_gemini_1",
+    "distance_kly": 390,
+    "verdict": "unsettled",
+    "published_case_for_a_galaxy": true,
+    "line": "Four spectroscopic members (two blue horizontal-branch stars) confirm a bound satellite at 120 +7/-6 kpc; the brightest star has [Fe/H] <~ -2.5, 'supporting the classification of the system as either an ancient star cluster or ultra-faint dwarf galaxy'. At 8.6 pc and M_V = -2.1 morphology cannot decide, hence the double name.",
+    "spectroscopy": "yes: four members, metallicity limit from one star",
+    "papers": [
+     {
+      "source": "Overdeck et al. 2026, arXiv:2606.09975 (preprint)",
+      "url": "https://arxiv.org/abs/2606.09975"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/delve_8_gemini_1.yaml"
+   },
+   {
+    "name": "Cetus III",
+    "key": "cetus_3",
+    "distance_kly": 819,
+    "verdict": "not confirmed real",
+    "published_case_for_a_galaxy": true,
+    "line": "A 10.7-sigma HSC overdensity at 251 +24/-11 kpc with a 90 pc half-light radius, 'a highly compelling ultra-faint dwarf galaxy candidate' if real. Never confirmed by deeper imaging. The Keck archive lists three member stars with a mean velocity of 1.3 +/- 2.6 km/s, too few for a dispersion. LVDB confirmed_real = 0.",
+    "spectroscopy": "three stars, mean velocity only",
+    "papers": [
+     {
+      "source": "Homma et al. 2018, PASJ 70, S18",
+      "url": "https://doi.org/10.1093/pasj/psx050"
+     },
+     {
+      "source": "Geha et al. 2026, ApJ 999, 140 (Table of systems: Cetus III, 3 members, v = 1.3 +/- 2.6 km/s)",
+      "url": "https://doi.org/10.3847/1538-4357/ae290d"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/cetus_3.yaml",
+    "note": "Its size would make it a galaxy and not a cluster if it exists; the open question is existence."
+   },
+   {
+    "name": "AGC268071",
+    "key": "agc_268071",
+    "distance_kly": 1860,
+    "verdict": "not confirmed real",
+    "published_case_for_a_galaxy": true,
+    "line": "An ALFALFA ultra-compact high-velocity HI cloud with 'one promising dwarf galaxy candidate at a distance of ~570 kpc' in WIYN imaging. A candidate stellar counterpart to a gas cloud, with no spectroscopy of stars; LVDB confirmed_real = 0.",
+    "spectroscopy": "none (HI velocity only)",
+    "papers": [
+     {
+      "source": "Rhode et al. 2023, AJ 166, 113",
+      "url": "https://doi.org/10.3847/1538-3881/aceb5a"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/agc_268071.yaml"
+   }
+  ]
+ },
+ "candidates_review": {
+  "question": "For each listed galaxy flagged candidate (LVDB confirmed_galaxy = 0), and for thirteen named others: is its nature as a galaxy confirmed, a candidate (no spectroscopy), or disputed (a published argument that it is a cluster or a disrupted remnant)?",
+  "tally": {
+   "disputed": 3,
+   "candidate": 8,
+   "confirmed": 10
+  },
+  "flagged_in_list_json": [
+   "tucana_3",
+   "cetus_2",
+   "virgo_2",
+   "horologium_2",
+   "virgo_1",
+   "pictor_1",
+   "sextans_2",
+   "virgo_3",
+   "bootes_4"
+  ],
+  "reading": [
+   "Disputed: Tucana III (rank 4), Cetus II (rank 9) and Draco II (rank 2). Three of the nine nearest entries after the Milky Way are not secure galaxies. Draco II is NOT flagged in list.json because LVDB sets confirmed_galaxy = 1.",
+   "Candidates with no spectroscopy: Virgo II, Horologium II (a few stars, inconclusive), Virgo I, Pictor I, Sextans II, Virgo III, Bootes IV, and Carina IV. Carina IV is NOT flagged in list.json (LVDB confirmed_galaxy = 1) but its discovery paper calls it a candidate.",
+   "Confirmed with a caveat worth printing: Bootes III (a galaxy, but dissolving), Triangulum II and DELVE 2 (weak or 'most likely'), Segue 2 (by metallicity only), Leo Minor I and DELVE 2 (one unrefereed preprint), Pegasus V and VII (imaging only, distance errors of 50 to 60 kpc).",
+   "Two flags in list.json are therefore worth overriding by hand: Draco II (should be flagged) and Carina IV (should be flagged)."
+  ],
+  "verdicts_allowed": [
+   "confirmed",
+   "candidate",
+   "disputed"
+  ],
+  "objects": [
+   {
+    "name": "Tucana III",
+    "key": "tucana_3",
+    "rank": 4,
+    "distance_kpc": 22.9,
+    "list_json_candidate_flag": true,
+    "verdict": "disputed",
+    "reason": "The core of a tidal stream with an unresolved velocity dispersion (< 1.5 km/s) and an unresolved metallicity spread (< 0.19 dex): no positive evidence of dark matter, and recent papers lean to a disrupted star cluster.",
+    "spectroscopy": "yes: 26 members; both dispersions unresolved",
+    "papers": [
+     {
+      "source": "Simon et al. 2017, ApJ 838, 11 ('we tentatively suggest that Tuc III is the tidally-stripped remnant of a dark matter-dominated dwarf galaxy, but ... a definitive classification' needs more data)",
+      "url": "https://doi.org/10.3847/1538-4357/aa5be7"
+     },
+     {
+      "source": "Li et al. 2018, ApJ 866, 22 (tidal tails confirmed; 'The spread in metallicity suggests that the progenitor of the Tucana III stream is a dwarf galaxy rather than a star cluster')",
+      "url": "https://doi.org/10.3847/1538-4357/aadf91"
+     },
+     {
+      "source": "Mutlu-Pakdil et al. 2018, ApJ 863, 25 (structural parameters 'suggest' a dwarf galaxy)",
+      "url": "https://doi.org/10.3847/1538-4357/aacd0e"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2610.07182 (preprint; Bootes V, Leo Minor I, DELVE 2), Sec. 7: 'More recent re-interpretations of the same data, however, have suggested that the system is more likely to be a star cluster (Zaremba et al., 2025; Cerny et al., 2026a) ... the case of Tucana III remains unresolved'",
+      "url": "https://arxiv.org/abs/2610.07182"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; ultra-faint compact satellite census, Sec. VII.3.5 and II.1): 'major doubts persist as to whether Tucana III is truly a galaxy'",
+      "url": "https://arxiv.org/abs/2602.17652"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/tucana_3.yaml"
+   },
+   {
+    "name": "Cetus II",
+    "key": "cetus_2",
+    "rank": 9,
+    "distance_kpc": 29.9,
+    "list_json_candidate_flag": true,
+    "verdict": "disputed",
+    "reason": "Deep Gemini imaging found no concentrated overdensity at all and assigned its stars to the Sagittarius stream, while a later high-resolution spectrum of its brightest star supports an ultra-faint dwarf: the two published follow-ups disagree on whether it exists.",
+    "spectroscopy": "one star (high resolution); no velocity dispersion",
+    "papers": [
+     {
+      "source": "Conn et al. 2018, ApJ 857, 70 (arXiv:1803.04563): 'These results strongly support the picture that Cetus II is not an ultra-faint stellar system in the Milky Way halo, but made up of stars from the Sagittarius tidal stream'; their distance is 26.3 +/- 1.2 kpc",
+      "url": "https://doi.org/10.3847/1538-4357/aab61c"
+     },
+     {
+      "source": "Webber et al. 2023, ApJ 959, 141 (arXiv:2310.12090): abundances of the brightest star 'supporting the classification of Cetus II as a likely UFD'",
+      "url": "https://arxiv.org/abs/2310.12090"
+     },
+     {
+      "source": "Drlica-Wagner et al. 2015, ApJ 813, 109 (discovery; the source of LVDB's 29.9 kpc)",
+      "url": "https://doi.org/10.1088/0004-637X/813/2/109"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/cetus_2.yaml",
+    "note": "LVDB keeps confirmed_real = 1, confirmed_galaxy = 0. Rank 9 on the list is the least secure entry in the nearest 100: its very existence is contested. Cerny et al. (arXiv:2610.07182) nonetheless count it among satellites with 'published spectroscopic evidence suggesting dwarf galaxy classifications'."
+   },
+   {
+    "name": "Virgo II",
+    "key": "virgo_2",
+    "rank": 29,
+    "distance_kpc": 72.4,
+    "list_json_candidate_flag": true,
+    "verdict": "candidate",
+    "reason": "Imaging only: one of three DELVE discoveries with r_1/2 > 15 pc judged 'consistent with ultra-faint dwarf galaxy classifications' on size alone; no spectroscopy, and no Gaia proper-motion signal ('no signal is detected for Virgo II').",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Cerny et al. 2023, ApJ 953, 1",
+      "url": "https://doi.org/10.3847/1538-4357/acdd78"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2610.07182 (preprint; Bootes V, Leo Minor I, DELVE 2), Sec. 7: one of six that 'lack sufficient spectroscopic measurements'",
+      "url": "https://arxiv.org/abs/2610.07182"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/virgo_2.yaml",
+    "note": "LVDB types it 'dSph/SC'."
+   },
+   {
+    "name": "Horologium II",
+    "key": "horologium_2",
+    "rank": 30,
+    "distance_kpc": 78.0,
+    "list_json_candidate_flag": true,
+    "verdict": "candidate",
+    "reason": "A DES candidate (47 pc, M_V = -2.6) with VLT/FLAMES spectra of a few likely members that gave a systemic velocity but only limits on the dispersion: not enough to classify.",
+    "spectroscopy": "a few stars; no classification",
+    "papers": [
+     {
+      "source": "Kim & Jerjen 2015, ApJ Letters 808, L39 (discovery: 'a new ultra-faint Milky Way satellite candidate')",
+      "url": "https://doi.org/10.1088/2041-8205/808/2/L39"
+     },
+     {
+      "source": "Fritz et al. 2019, A&A 623, A129 ('The only system that we can place firmly in the category of dwarf galaxies is Phx II')",
+      "url": "https://doi.org/10.1051/0004-6361/201833458"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2610.07182 (preprint; Bootes V, Leo Minor I, DELVE 2), Sec. 7: lacks sufficient spectroscopy",
+      "url": "https://arxiv.org/abs/2610.07182"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/horologium_2.yaml"
+   },
+   {
+    "name": "Virgo I",
+    "key": "virgo_1",
+    "rank": 39,
+    "distance_kpc": 91.2,
+    "list_json_candidate_flag": true,
+    "verdict": "candidate",
+    "reason": "An HSC overdensity (M_V = -0.8, half-light radius 38 pc) whose extent 'clearly distinguishes it from a globular cluster'; no spectroscopy has been published.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Homma et al. 2016, ApJ 832, 21",
+      "url": "https://doi.org/10.3847/0004-637X/832/1/21"
+     },
+     {
+      "source": "Homma et al. 2024, PASJ 76, 733 (final HSC search; source of LVDB's distance)",
+      "url": "https://doi.org/10.1093/pasj/psae044"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2610.07182 (preprint; Bootes V, Leo Minor I, DELVE 2), Sec. 7: lacks sufficient spectroscopy",
+      "url": "https://arxiv.org/abs/2610.07182"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/virgo_1.yaml"
+   },
+   {
+    "name": "Pictor I",
+    "key": "pictor_1",
+    "rank": 47,
+    "distance_kpc": 114.8,
+    "list_json_candidate_flag": true,
+    "verdict": "candidate",
+    "reason": "One of the 2015 DES discoveries, found independently by two teams; still no published spectroscopy.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Koposov et al. 2015, ApJ 805, 130",
+      "url": "https://doi.org/10.1088/0004-637X/805/2/130"
+     },
+     {
+      "source": "Bechtol et al. 2015, ApJ 807, 50",
+      "url": "https://doi.org/10.1088/0004-637X/807/1/50"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2610.07182 (preprint; Bootes V, Leo Minor I, DELVE 2), Sec. 7: lacks sufficient spectroscopy",
+      "url": "https://arxiv.org/abs/2610.07182"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/pictor_1.yaml"
+   },
+   {
+    "name": "Sextans II",
+    "key": "sextans_2",
+    "rank": 51,
+    "distance_kpc": 125.9,
+    "list_json_candidate_flag": true,
+    "verdict": "candidate",
+    "reason": "Found independently in HSC and in KiDS (so real), with a size (154 to 193 pc) and luminosity (M_V = -3.9) typical of ultra-faint dwarfs; no spectroscopy.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Homma et al. 2024, PASJ 76, 733",
+      "url": "https://doi.org/10.1093/pasj/psae044"
+     },
+     {
+      "source": "Gatto et al. 2024, A&A 681, L13 ('tentatively baptise it Sextans II (KiDS-UFD-1)'; their distance is 145 +14/-13 kpc against HSC's 126)",
+      "url": "https://doi.org/10.1051/0004-6361/202348554"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/sextans_2.yaml",
+    "note": "The two discovery distances differ: 126 kpc (Homma, adopted) and 145 kpc (Gatto)."
+   },
+   {
+    "name": "Virgo III",
+    "key": "virgo_3",
+    "rank": 57,
+    "distance_kpc": 151.4,
+    "list_json_candidate_flag": true,
+    "verdict": "candidate",
+    "reason": "An HSC candidate re-observed to near full LSST depth by Rubin: 114 candidate members, M_V = -2.7, 151 kpc, three RR Lyrae, 'consistent with' an ultra-faint dwarf; photometry only.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Homma et al. 2024, PASJ 76, 733",
+      "url": "https://doi.org/10.1093/pasj/psae044"
+     },
+     {
+      "source": "Pai et al. 2026, Open Journal of Astrophysics (DOI 10.33232/001c.172595; arXiv:2607.25044)",
+      "url": "https://arxiv.org/abs/2607.25044"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/virgo_3.yaml",
+    "note": "LVDB types it 'dSph/SC'."
+   },
+   {
+    "name": "Bootes IV",
+    "key": "bootes_4",
+    "rank": 62,
+    "distance_kpc": 208.9,
+    "list_json_candidate_flag": true,
+    "verdict": "candidate",
+    "reason": "An HSC overdensity at 209 +20/-18 kpc with a half-light radius of 462 pc and ellipticity 0.64, 'which clearly suggests that this is a dwarf satellite galaxy'; no spectroscopy.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Homma et al. 2019, PASJ 71, 94",
+      "url": "https://doi.org/10.1093/pasj/psz076"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/bootes_4.yaml"
+   },
+   {
+    "name": "Bootes III",
+    "key": "bootes_3",
+    "rank": 19,
+    "distance_kpc": 48.5,
+    "list_json_candidate_flag": false,
+    "verdict": "confirmed",
+    "reason": "A dwarf galaxy by its low mean metallicity ([Fe/H] = -2.34) and metallicity spread, but one caught in the act of dissolving: its tidal radius at pericentre is a third of its half-light radius.",
+    "spectroscopy": "yes: 21 members",
+    "papers": [
+     {
+      "source": "Li et al. 2026, arXiv:2607.07803 (preprint): velocity dispersion 1.69 +1.03/-0.85 km/s, 'about six times smaller than the previously reported 10.7 +/- 3.5 km/s'; 'likely actively tidally disrupting'; it 'has either lost most of its dark matter to tides or hosts a cored inner density profile'",
+      "url": "https://arxiv.org/abs/2607.07803"
+     },
+     {
+      "source": "Carlin & Sand 2018, ApJ 865, 7 ('a disrupting dwarf galaxy giving rise to the Styx stellar stream')",
+      "url": "https://doi.org/10.3847/1538-4357/aad8c1"
+     },
+     {
+      "source": "Carlin et al. 2009, ApJ Letters 702, L9 ('likely the first known object observed in a transitional state between being a bound dwarf galaxy and a completely unbound tidal stream')",
+      "url": "https://doi.org/10.1088/0004-637X/702/1/L9"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/bootes_3.yaml",
+    "caveat": "Confirmed as a galaxy in origin, not as a bound system in equilibrium. LVDB's own note still asks 'Tidal remnant?'. Any dynamical mass for it is meaningless."
+   },
+   {
+    "name": "Draco II",
+    "key": "draco_2",
+    "rank": 2,
+    "distance_kpc": 21.6,
+    "list_json_candidate_flag": false,
+    "verdict": "disputed",
+    "reason": "Rank 2, and the nearest galaxy on the list, rests on chemistry alone: velocity dispersion unresolved (< 2.6 km/s from 28 stars), an HST photometric metallicity spread of 0.40 +/- 0.12 dex that an earlier ground-based study did not find (< 0.24 dex), and observed mass segregation that argues for a cluster.",
+    "spectroscopy": "yes: dispersion upper limit; metallicity spread from three giants (0.57 +/- 0.27 dex) and from photometry",
+    "papers": [
+     {
+      "source": "Cerny et al. 2026, arXiv:2602.17652 (preprint; ultra-faint compact satellite census, Sec. VII.3.5 and II.1): 'perhaps most likely to be a dwarf galaxy', but grouped with the ultra-faint compact satellites whose nature is open",
+      "url": "https://arxiv.org/abs/2602.17652"
+     },
+     {
+      "source": "Fu et al. 2023, ApJ 958, 167 (the HST metallicity spread)",
+      "url": "https://doi.org/10.3847/1538-4357/ad0030"
+     },
+     {
+      "source": "Longeard et al. 2018, MNRAS 480, 2609 (velocity dispersion 'only marginally resolved (< 5.9 km/s at the 95 per cent confidence level)')",
+      "url": "https://doi.org/10.1093/mnras/sty1986"
+     },
+     {
+      "source": "Baumgardt et al. 2022, MNRAS 510, 3531 (mass segregation)",
+      "url": "https://doi.org/10.1093/mnras/stab3629"
+     },
+     {
+      "source": "Laevens et al. 2015, ApJ 813, 44 (discovery: 'either a faint and extended globular cluster or a faint and compact dwarf galaxy')",
+      "url": "https://doi.org/10.1088/0004-637X/813/1/44"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/draco_2.yaml",
+    "note": "LVDB flags it confirmed_galaxy = 1 ('Considered likely dwarf galaxy'), so list.json does not mark it a candidate. It is on the same footing as Eridanus III and Balbinot 1, which are in left_out."
+   },
+   {
+    "name": "Willman 1",
+    "key": "willman_1",
+    "rank": 14,
+    "distance_kpc": 38.0,
+    "list_json_candidate_flag": false,
+    "verdict": "confirmed",
+    "reason": "A resolved velocity dispersion (4.7 +1.5/-1.3 km/s from 49 stars, M/L = 660 +/- 590), a metallicity spread (0.30 dex) and no mass segregation: 'we conclude that W1 is a galaxy'.",
+    "spectroscopy": "yes: 56 members",
+    "papers": [
+     {
+      "source": "Chiu et al. 2026, ApJ 1002, 55",
+      "url": "https://doi.org/10.3847/1538-4357/ae4a2a"
+     },
+     {
+      "source": "Willman et al. 2011, AJ 142, 128 (the earlier doubt: 'Wil 1 may not be in dynamical equilibrium')",
+      "url": "https://doi.org/10.1088/0004-6256/142/4/128"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/willman_1.yaml",
+    "caveat": "The 2026 paper warns it 'might be tidally disrupted' and that the dispersion 'may not accurately reflect the dynamical mass'."
+   },
+   {
+    "name": "Segue 1",
+    "key": "segue_1",
+    "rank": 3,
+    "distance_kpc": 22.9,
+    "list_json_candidate_flag": false,
+    "verdict": "confirmed",
+    "reason": "The classic dark-matter-dominated ultra-faint dwarf: velocity dispersion 3.7 +1.4/-1.1 km/s after binary correction (3.97 km/s in the 2026 Keck re-analysis) and a metallicity dispersion of 0.59 +/- 0.06 dex from 40 stars.",
+    "spectroscopy": "yes: 71 members",
+    "papers": [
+     {
+      "source": "Simon et al. 2011, ApJ 733, 46",
+      "url": "https://doi.org/10.1088/0004-637X/733/1/46"
+     },
+     {
+      "source": "Bissonette et al. 2026, Open Journal of Astrophysics (DOI 10.33232/001c.172763; arXiv:2605.12810)",
+      "url": "https://arxiv.org/abs/2605.12810"
+     },
+     {
+      "source": "Geha 2026, arXiv:2602.10202 (preprint; Keck/DEIMOS Stellar Archive II), Table of systems",
+      "url": "https://arxiv.org/abs/2602.10202"
+     },
+     {
+      "source": "Niederste-Ostholt et al. 2009, MNRAS 398, 1771 (the old counter-claim: 'Segue 1 is a star cluster, originally from the Sagittarius galaxy, and now dissolving')",
+      "url": "https://arxiv.org/abs/0906.3669"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/segue_1.yaml",
+    "caveat": "The 2009 star-cluster argument is answered by the 2011 survey and the metallicity spread; no later paper found here revives it."
+   },
+   {
+    "name": "Segue 2",
+    "key": "segue_2",
+    "rank": 12,
+    "distance_kpc": 36.5,
+    "list_json_candidate_flag": false,
+    "verdict": "confirmed",
+    "reason": "A galaxy by its metallicity spread, not by its mass: [Fe/H] ranges from -2.85 to -1.33 (dispersion 0.47 dex in the 2026 re-analysis), while the velocity dispersion has never been resolved (< 2.2 km/s at 90%; < 2.06 km/s in 2026).",
+    "spectroscopy": "yes: 25 to 29 members",
+    "papers": [
+     {
+      "source": "Kirby et al. 2013, ApJ 770, 16 ('We identify Segue 2 as a galaxy rather than a star cluster based the wide dispersion in [Fe/H]')",
+      "url": "https://doi.org/10.1088/0004-637X/770/1/16"
+     },
+     {
+      "source": "Geha 2026, arXiv:2602.10202 (preprint; Keck/DEIMOS Stellar Archive II), Table of systems",
+      "url": "https://arxiv.org/abs/2602.10202"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/segue_2.yaml",
+    "caveat": "There is no dynamical evidence of dark matter; only an upper limit on the mass."
+   },
+   {
+    "name": "Triangulum II",
+    "key": "triangulum_2",
+    "rank": 8,
+    "distance_kpc": 28.4,
+    "list_json_candidate_flag": false,
+    "verdict": "confirmed",
+    "reason": "Counted a galaxy for its range of metallicities and depleted neutron-capture elements, but the velocity dispersion is unresolved (< 3.4 km/s) and the metallicity spread 'hinges on the membership of the two most metal-rich stars'.",
+    "spectroscopy": "yes: 13 to 16 members",
+    "papers": [
+     {
+      "source": "Kirby et al. 2017, ApJ 838, 83 (the stars' metallicity range indicates it 'possesses or once possessed a massive dark matter halo'; but its low stellar mass 'might indicate that Triangulum II is either a star cluster or a tidally stripped dwarf galaxy')",
+      "url": "https://doi.org/10.3847/1538-4357/aa6570"
+     },
+     {
+      "source": "Buttry et al. 2022, MNRAS 514, 1706 (multi-epoch: 'a 95% confidence upper limit of sigma_v <~ 3.4 km/s')",
+      "url": "https://doi.org/10.1093/mnras/stac1441"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/triangulum_2.yaml",
+    "caveat": "The weakest of the 'confirmed' here: its own key paper leaves a star cluster open. A reader strict about it would call it disputed."
+   },
+   {
+    "name": "Sagittarius",
+    "key": "sagittarius_1",
+    "rank": 5,
+    "distance_kpc": 26.3,
+    "list_json_candidate_flag": false,
+    "verdict": "confirmed",
+    "reason": "A dwarf spheroidal galaxy beyond question (velocity dispersion 11.4 km/s, its own globular clusters, an extended star-formation history), being torn into the Sagittarius stream.",
+    "spectroscopy": "yes",
+    "papers": [
+     {
+      "source": "Ibata et al. 1994, Nature 370, 194 (discovery)",
+      "url": "https://doi.org/10.1038/370194a0"
+     },
+     {
+      "source": "McConnachie 2012, AJ 144, 4 (the compilation LVDB takes its distance and dispersion from)",
+      "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/sagittarius_1.yaml",
+    "caveat": "Tidally disrupting (LVDB note), so an equilibrium mass does not apply; and its 26.3 kpc distance is the McConnachie (2012) compilation value, with no later measurement adopted. Neither paper was re-opened for this review: the statement of its nature is from LVDB's record and flags."
+   },
+   {
+    "name": "Leo Minor I",
+    "key": "leo_minor_1",
+    "rank": 33,
+    "distance_kpc": 81.7,
+    "list_json_candidate_flag": false,
+    "verdict": "confirmed",
+    "reason": "Spectroscopically confirmed in October 2026: seven members, an unambiguous metallicity spread of 0.57 +0.23/-0.18 dex, velocity dispersion < 7.8 km/s; 'we confidently classify Bootes V and Leo Minor I as dwarf galaxies'.",
+    "spectroscopy": "yes: 7 members",
+    "papers": [
+     {
+      "source": "Cerny et al. 2026, arXiv:2610.07182 (preprint, 'to be submitted')",
+      "url": "https://arxiv.org/abs/2610.07182"
+     },
+     {
+      "source": "Cerny et al. 2023, ApJ 953, 1 (discovery)",
+      "url": "https://doi.org/10.3847/1538-4357/acdd78"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/leo_minor_1.yaml",
+    "caveat": "On the strength of one unrefereed preprint, and on metallicity only."
+   },
+   {
+    "name": "DELVE 2",
+    "key": "delve_2",
+    "rank": 28,
+    "distance_kpc": 71.1,
+    "list_json_candidate_flag": false,
+    "verdict": "confirmed",
+    "reason": "'Most likely a dwarf galaxy': a tentative velocity dispersion of 2.1 +1.5/-0.9 km/s and a 'modestly significant' metallicity spread of 0.52 dex across three stars; shown to be a bound satellite of the LMC.",
+    "spectroscopy": "yes: 7 members",
+    "papers": [
+     {
+      "source": "Cerny et al. 2026, arXiv:2610.07182 (preprint, 'to be submitted')",
+      "url": "https://arxiv.org/abs/2610.07182"
+     },
+     {
+      "source": "Cerny et al. 2021, ApJ 910, 18 (discovery: size and luminosity 'consistent with both' faint clusters and the smallest dwarfs)",
+      "url": "https://doi.org/10.3847/1538-4357/abe1af"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/delve_2.yaml",
+    "caveat": "Likely, not secure: the authors' own word is 'most likely', LVDB's note is 'classified as likely dwarf galaxy', and the paper is an unrefereed preprint. Its LMC host in list.json comes from the same paper."
+   },
+   {
+    "name": "Carina IV",
+    "key": "carina_4",
+    "rank": 43,
+    "distance_kpc": 104.7,
+    "list_json_candidate_flag": false,
+    "verdict": "candidate",
+    "reason": "Announced as one of 'three Milky Way satellite candidates': imaging, Gaia proper motions and narrow-band metallicity photometry only. Its 40 pc half-light radius is 'consistent with the known population of dwarf galaxies'; no spectroscopy.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Tan et al. 2026, ApJ 1000, 46",
+      "url": "https://doi.org/10.3847/1538-4357/ae43e2"
+     },
+     {
+      "source": "Cerny et al. 2026, arXiv:2610.07182 (preprint; Bootes V, Leo Minor I, DELVE 2), Sec. 7: one of six that 'lack sufficient spectroscopic measurements'",
+      "url": "https://arxiv.org/abs/2610.07182"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/carina_4.yaml",
+    "note": "LVDB sets confirmed_galaxy = 1, so list.json has candidate: false. On the definition used for the other rows this should be flagged a candidate."
+   },
+   {
+    "name": "Pegasus V",
+    "key": "pegasus_5",
+    "rank": 97,
+    "distance_kpc": 755.1,
+    "list_json_candidate_flag": false,
+    "verdict": "confirmed",
+    "reason": "An M31 ultra-faint dwarf confirmed by deep Gemini and then HST imaging (horizontal-branch distance, star-formation history ending soon after reionization, no HI): at 89 pc and M_V = -6.3 it cannot be a cluster. No stellar spectroscopy exists.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Collins et al. 2022, MNRAS 515, L72",
+      "url": "https://doi.org/10.1093/mnrasl/slac063"
+     },
+     {
+      "source": "Jones et al. 2026, ApJ 998, 142",
+      "url": "https://doi.org/10.3847/1538-4357/ae3172"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/pegasus_5.yaml",
+    "caveat": "Confirmed by imaging, not kinematics. Its distance moved from 692 +33/-31 kpc (discovery) to 755 +54/-50 kpc (HST), which is what puts it at rank 97; within that 1-sigma error it could sit anywhere from about rank 82 to about rank 109 (a comparison against list.json's central values, not a measurement)."
+   },
+   {
+    "name": "Pegasus VII",
+    "key": "pegasus_7",
+    "rank": 94,
+    "distance_kpc": 751.6,
+    "list_json_candidate_flag": false,
+    "verdict": "confirmed",
+    "reason": "An M31-group dwarf found in UNIONS and confirmed with CFHT and Gemini imaging: half-light radius 177 pc, 'about 5 times more extended than the most extended M31 globular clusters'. No spectroscopy.",
+    "spectroscopy": "none",
+    "papers": [
+     {
+      "source": "Smith et al. 2025, ApJ 983, 59",
+      "url": "https://doi.org/10.3847/1538-4357/adb4f3"
+     }
+    ],
+    "lvdb": "https://raw.githubusercontent.com/apace7/local_volume_database/v1.1.2/data_input/pegasus_7.yaml",
+    "caveat": "Confirmed by imaging only. Distance 752 +61/-60 kpc (LVDB's conversion of the paper's modulus): the largest distance error in the top 100, so its rank of 94 is nominal (about rank 80 to 110 within 1 sigma)."
+   }
+  ],
+  "also_noted": {
+   "Tucana V (rank 21)": "Not asked about, but the Cetus II paper recalls that the same team's deep imaging of Tucana V also 'shows no evidence of a concentrated overdensity' (Conn et al. 2018, ApJ 852, 68, https://doi.org/10.3847/1538-4357/aa9eda). LVDB counts it a confirmed galaxy on later spectroscopy (ref_vlos Hansen et al. 2024, ApJ 968, 21); that later paper was not opened here.",
+   "Andromeda XXXVI (runner-up)": "Imaging only and no measured distance (see `missing` and `m31_and_cutoff`)."
+  }
+ },
+ "lvdb_columns": {
+  "release": "v1.1.2 (GitHub release published 2026-11-04)",
+  "sources": [
+   {
+    "source": "LVDB documentation, 'Usage & Description of tables'",
+    "url": "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+    "note": "read as docs/source/usage.rst in the v1.1.2 source archive (https://github.com/apace7/local_volume_database/tree/v1.1.2/docs/source), the file readthedocs is built from"
+   },
+   {
+    "source": "Pace, A. B. 2025, 'The Local Volume Database: a library of the observed properties of nearby dwarf galaxies and star clusters', Open Journal of Astrophysics 8, 142",
+    "url": "https://arxiv.org/abs/2411.07424",
+    "ads": "https://ui.adsabs.harvard.edu/abs/2025OJAp....8E.142P/abstract"
+   },
+   {
+    "source": "LVDB v1.1.2 source code: scripts/combine_table_general.py and src/local_volume_database/lvdb_functions.py, read directly where the docs and paper give no number",
+    "url": [
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/scripts/combine_table_general.py",
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/src/local_volume_database/lvdb_functions.py"
+    ]
+   }
+  ],
+  "error_columns": {
+   "definition": "_em = minus 1 sigma (16%), _ep = plus 1 sigma (84%), _ul = upper limit at 95% ('some are at 5sigma, 90% or 84%, but the goal is to make it consistent'), _ll = lower limit at 5%.",
+   "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2)",
+   "url": "https://local-volume-database.readthedocs.io/en/latest/usage.html"
+  },
+  "the_three_things_asked": {
+   "mass_stellar_mass_to_light": "M*/L_V = 2 in solar units for every system (docs: 'log10 stellar mass assuming M/L=2'; paper A.1: 'assuming a mass-to-light ratio of 2'), with M_V,sun = 4.83 (code).",
+   "mass_dynamical_wolf_estimator": "Wolf et al. 2010 (MNRAS 406, 1220): M(r_1/2) = 930 sigma_los^2 R_1/2 M_sun, R_1/2 the azimuthally averaged projected half-light radius in pc and sigma in km/s; the mass inside the 3-D half-light radius, stored as log10, Monte Carlo errors.",
+   "velocity_gsr_and_distance_gc_frame": "Not stated in the docs or the paper. From the code: astropy's Galactocentric frame defaults ('v4.0' for distance_gc, 'latest' for velocity_gsr; the same numbers in astropy 4.0 through 8.0): Sun to Galactic centre 8.122 kpc, Sun 20.8 pc above the plane, solar velocity (12.9, 245.6, 7.78) km/s. velocity_lg uses a hard-coded apex of 316 km/s toward (l, b) = (93, -4) deg.",
+   "url": [
+    "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+    "https://arxiv.org/abs/2411.07424",
+    "https://github.com/apace7/local_volume_database/blob/v1.1.2/scripts/combine_table_general.py",
+    "https://docs.astropy.org/en/stable/api/astropy.coordinates.galactocentric_frame_defaults.html"
+   ]
+  },
+  "columns": {
+   "rhalf": {
+    "definition": "Projected (2-D) half-light radius along the MAJOR axis of the half-light ellipse, angular.",
+    "unit": "arcmin",
+    "kind": "measured (input)",
+    "docs_text": "rhalf: projected (2D) semi-major axis of the half-light ellipse defined by `ellipticity` and `position_angle` in units of [arcmin]. Note that input yaml files can have arcsec or arcmin input units but the combined catalogs are in arcmin.",
+    "paper_text": "rhalf: Projected (2D) half-light radius along the major axis of the system in angular units. The units are specified in the spatial_unit key. If the spatial_unit is not included, the default units are arcmin.",
+    "must_know": "A semi-major axis, not a circularised radius; multiply by sqrt(1 - ellipticity) for the azimuthally averaged radius (that is what rhalf_sph_physical holds). The fitted profile differs by object (plummer, exponential, sersic, king: YAML key spatial_model), so radii are not strictly like for like.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424"
+    ]
+   },
+   "distance": {
+    "definition": "Heliocentric distance, computed from the adopted distance modulus, d = 10^(mu/5 + 1) pc; distance_em / distance_ep are the modulus errors propagated.",
+    "unit": "kpc",
+    "kind": "value-added (derived)",
+    "docs_text": "distance: heliocentric distance, computed from the distance_modulus column [kpc]",
+    "paper_text": "distance — Heliocentric distance to the system, computed from the distance modulus [kpc].",
+    "code": "d, dem, dep = dist_mod(input_table['distance_modulus'], input_table['distance_modulus_em'], input_table['distance_modulus_ep'])",
+    "must_know": "One adopted measurement per system, chosen by the maintainer (paper, Appendix A: 'the decision of which measurement to include is subjective'). Where distance_measurement_method == 'host' the system has NO distance of its own: it is placed at its host's distance and carries no errors (docs: 'When distance_measurement_method==host, distance errors are not included for satellites'). In the nearest-galaxies list that is Andromeda XXXVI (YAML distance_fixed_host: True), whose 776.25 kpc is simply M31's. A 0.0 error in the csv (NGC 6822, IC 1613, Cetus, Leo A in v1.1.2) means the modulus error is absent from the input, not that the distance is exact.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1; LVDB v1.1.2 source code (the script that computes the value-added columns)",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424",
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/scripts/combine_table_general.py"
+    ]
+   },
+   "M_V": {
+    "definition": "Absolute V-band magnitude = apparent_magnitude_v - distance_modulus; apparent_magnitude_v is extinction-corrected.",
+    "unit": "mag",
+    "kind": "value-added (derived)",
+    "docs_text": "M_V: absolute V-band magnitude, computed from distance_modulus and apparent_magnitude_V",
+    "paper_text": "M_V — Absolute magnitude in the V-band (M_V). Computed from the apparent magnitude and distance modulus. Note that the distance errors are commonly not included when computing the the absolute magnitude and I follow that convention here.",
+    "code": "input_table['M_V'] = input_table['apparent_magnitude_v']-input_table['distance_modulus']; M_V_em = apparent_magnitude_v_em; M_V_ep = apparent_magnitude_v_ep",
+    "must_know": "M_V_em / M_V_ep are the apparent-magnitude errors only; the distance error is NOT folded in.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1; LVDB v1.1.2 source code (the script that computes the value-added columns)",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424",
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/scripts/combine_table_general.py"
+    ]
+   },
+   "mass_stellar": {
+    "definition": "log10 of stellar mass, from M_V with a fixed stellar mass-to-light ratio M*/L_V = 2 (solar units) and M_V,sun = 4.83: M* = 2 x 10^(-0.4 (M_V - 4.83)).",
+    "unit": "log10(M_sun)",
+    "kind": "value-added (derived)",
+    "docs_text": "mass_stellar: log10 stellar mass assuming M/L=2 and computed from M_V [log10 Msun]",
+    "paper_text": "mass_stellar — Stellar mass computed from M_V assuming a mass-to-light ratio of 2 [log10 M_sun].",
+    "code": "def lum(m_x, m_x_sun=4.83): return pow(10., -.4*(m_x - m_x_sun)); input_table['mass_stellar'] = np.log10(lum(input_table['M_V']) * 2.)",
+    "must_know": "It is a LOGARITHM, and it is not a measurement: one M/L = 2 for every system, old dSph and star-forming dIrr alike (too high for young populations: LMC, SMC, IC 10, NGC 6822, IC 1613, Leo A). No error column. The solar M_V = 4.83 is in the code, not in the docs.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1; LVDB v1.1.2 source code (the script that computes the value-added columns)",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424",
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/scripts/combine_table_general.py"
+    ]
+   },
+   "flux_HI": {
+    "definition": "Integrated 21-cm (neutral hydrogen) line flux; flux_HI_ul is the upper limit for a non-detection.",
+    "unit": "Jy km/s",
+    "kind": "measured (input)",
+    "docs_text": "flux_HI: flux in HI [Jy km s^-1]",
+    "paper_text": "flux_HI — HI flux of system [Jy km s^-1].",
+    "must_know": "Most Milky Way and M31 satellites carry only flux_HI_ul (a non-detection).",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424"
+    ]
+   },
+   "mass_HI": {
+    "definition": "log10 of the neutral-hydrogen mass, M_HI = 2.356e5 x (d/Mpc)^2 x S, S = flux_HI in Jy km/s, d the catalogue distance. mass_HI_ul is the same from flux_HI_ul.",
+    "unit": "log10(M_sun)",
+    "kind": "value-added (derived)",
+    "docs_text": "mass_HI: log10 HI mass computed from flux_HI and distance [log10 Msun]",
+    "paper_text": "mass_HI — HI (gas) mass. The HI mass is computed from M_HI = 2.356 x 10^5 (d/Mpc)^2 S, where S is the HI flux and d is the distance in Mpc [log10 M_sun].",
+    "code": "input_table['mass_HI'] = np.log10(235600 * input_table['flux_HI']*(input_table['distance']/1000.)**2)",
+    "must_know": "Logarithm. HI only: no helium correction and no molecular gas.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1; LVDB v1.1.2 source code (the script that computes the value-added columns)",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424",
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/scripts/combine_table_general.py"
+    ]
+   },
+   "vlos_sigma": {
+    "definition": "Global (not central) line-of-sight stellar velocity dispersion; vlos_sigma_ul is an upper limit, nominally 95%.",
+    "unit": "km/s",
+    "kind": "measured (input)",
+    "docs_text": "vlos_sigma: velocity dispersion in line-of-sight [km/s]. YAML description: 'vlos_sigma -- stellar velocity dispersion. [km/s]. Sometimes called the global velocity dispersion.' Error columns: '_ul = upper limit at 95% confidence/credible interval (some are at 5sigma, 90% or 84%, but the goal is to make it consistent)'.",
+    "paper_text": "vlos_sigma: Global line-of-sight velocity dispersion [km s^-1].",
+    "must_know": "When a dispersion is unresolved, vlos_sigma is EMPTY and the number is in vlos_sigma_ul (in v1.1.2: Draco II, Tucana III, Triangulum II, Segue 2, Grus II, Bootes V, Leo Minor I, Aquarius III, Hydra II, Reticulum III, Phoenix II). The limits are not all at the same confidence level. For rotating galaxies (LMC, SMC, the dIrrs) a stellar dispersion is not the mass tracer.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424"
+    ]
+   },
+   "mass_dynamical_wolf": {
+    "definition": "log10 of the dynamical mass enclosed within the 3-D (deprojected) half-light radius r_1/2 ~ 4/3 R_1/2, from the Wolf et al. (2010) estimator M_1/2 = 930 x sigma^2 x R_1/2 M_sun, sigma = vlos_sigma in km/s and R_1/2 the azimuthally averaged projected half-light radius in pc. Errors by Monte Carlo over rhalf, ellipticity, distance and sigma; mass_dynamical_wolf_ul uses vlos_sigma_ul.",
+    "unit": "log10(M_sun)",
+    "kind": "value-added (derived)",
+    "docs_text": "mass_dynamical_wolf: Dynamical mass within 3D half-light radius using the dynamical mass estimator in Wolf et al. 2010 [log10 Msun]. This column has errors and upper limit columns (em, ep, ul) using the errors from the half-light radius (rhalf), ellipticity, distance, and velocity dispersion (monte carlo errors).",
+    "paper_text": "mass_dynamical_wolf — Dynamical mass using the Wolf et al. (2010) mass estimator for a pressure-supported system (M(r=r_1/2) = 930 sigma^2 R_1/2). This column includes errors from a Monte Carlo sampling of the velocity dispersion, half-light radius, ellipticity, and distance errors [log10 M_sun].",
+    "code": "comb_mass = 930. * x2 *np.pi/180./60.*1000.*np.sqrt(1. - y2)* z2 * sig2**2   (lvdb_functions.compute_mass_error; x2 = rhalf in arcmin, y2 = ellipticity, z2 = distance in kpc, sig2 = vlos_sigma)",
+    "must_know": "Logarithm. It is the mass inside the half-light radius only, NOT a total or halo mass. The estimator (Wolf et al. 2010, MNRAS 406, 1220) is for a dispersion-supported system in equilibrium: it does not apply to rotating galaxies (LMC, SMC, NGC 6822, IC 10, IC 1613) and is unreliable for tidally disrupting ones (Sagittarius, Tucana III, Bootes III, Antlia II, Crater II). A system with only a dispersion upper limit has mass_dynamical_wolf empty and mass_dynamical_wolf_ul filled. A dynamical M/L from it must use HALF the luminosity.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1; LVDB v1.1.2 source code (the script that computes the value-added columns)",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424",
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/src/local_volume_database/lvdb_functions.py",
+     "https://ui.adsabs.harvard.edu/abs/2010MNRAS.406.1220W/abstract"
+    ]
+   },
+   "rhalf_physical": {
+    "definition": "Projected (2-D) half-light radius along the MAJOR axis in physical units: rhalf x distance, with Monte Carlo errors from rhalf and distance.",
+    "unit": "pc",
+    "kind": "value-added (derived)",
+    "docs_text": "rhalf_physical: projected (2D) half-light radius in physical units -- rhalf * distance [parsec]. Includes monte carlo errors (distance and rhalf errors).",
+    "paper_text": "rhalf_physical — Major-axis of half-light radius in physical units [parsec]. This column includes errors from a Monte Carlo sampling of the half-light radius and distance errors.",
+    "must_know": "Semi-major axis, no ellipticity correction. Parsecs, not kpc.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424"
+    ]
+   },
+   "rhalf_sph_physical": {
+    "definition": "Azimuthally averaged (geometric-mean, 'circularised') projected half-light radius in physical units: rhalf x distance x sqrt(1 - ellipticity), with Monte Carlo errors from rhalf, ellipticity and distance. This is the R_1/2 used by mass_dynamical_wolf and surface_brightness_rhalf.",
+    "unit": "pc",
+    "kind": "value-added (derived)",
+    "docs_text": "rhalf_sph_physical: projected (2D) azimuthally-averaged half-light radius (geometric mean); rhalf * distance * sqrt(1-ellipticity) in [parsec]. Includes monte carlo errors (distance, ellipticity, and rhalf errors).",
+    "paper_text": "rhalf_sph_physical — azimuthally-averaged half-light radius (also referred to as the geometric mean) in physical units [parsec]. This column includes errors from a Monte Carlo sampling of the half-light radius, ellipticity, and distance errors. (Sec. 3.4: R_1/2 = R_h sqrt(1 - epsilon).)",
+    "must_know": "Still a PROJECTED radius despite 'sph' in the name; the 3-D half-light radius is about 4/3 of it (paper, footnote in Sec. 3.5).",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424"
+    ]
+   },
+   "surface_brightness_rhalf": {
+    "definition": "Mean V-band surface brightness inside the azimuthally averaged half-light radius: half the light over pi R_1/2^2.",
+    "unit": "mag arcsec^-2",
+    "kind": "value-added (derived)",
+    "docs_text": "surface_brightness_rhalf: average surface brightness within azimuthally-averaged half-light radius [mag arcsec^-2]",
+    "paper_text": "surface_brightness_rhalf — Average surface brightness enclosed within the azimuthally-averaged half-light radius [mag arcsec^-2].",
+    "code": "surface_brightness_rhalf = M_V + 19.78 + distance_modulus + 2.5*np.log10(np.degrees(np.arctan(rhalf_sph_physical/1000./distance))**2)",
+    "must_know": "An average within R_1/2, not a central surface brightness (the paper says the central value is not included). No error column.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1; LVDB v1.1.2 source code (the script that computes the value-added columns)",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424",
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/scripts/combine_table_general.py"
+    ]
+   },
+   "metallicity": {
+    "definition": "One combined [Fe/H] column: the spectroscopic mean metallicity if there is one, else the photometric (Ca H&K or u-band) one, else the isochrone/CMD-fit one. metallicity_type says which.",
+    "unit": "dex ([Fe/H])",
+    "kind": "value-added (union of inputs)",
+    "docs_text": "metallicity: union of spectroscopic, photometric, and isochrone, spectroscopic preferred over photometric metallicity, and photometric over isochrone [dex]",
+    "paper_text": "metallicity — Combined metallicity column. The order of preference is: spectroscopic, photomteric, and isochrone. metallicity_type — Metallicity type (spectroscopic, photometric, isochrone) of metallicity column.",
+    "must_know": "Always read metallicity_type beside it: an isochrone value (what a galaxy with no spectroscopy has) is a single-population CMD fit, not a measured mean. The dispersion that matters for classifying a system is metallicity_spectroscopic_sigma, a separate column.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424"
+    ]
+   },
+   "velocity_gsr": {
+    "definition": "Line-of-sight velocity in the Galactic standard of rest: vlos_systemic plus the projection of the Sun's Galactocentric velocity on the line of sight. A radial velocity along the Sun's line of sight with the solar motion removed; no proper motion is used, so it is not a Galactocentric radial velocity.",
+    "unit": "km/s",
+    "kind": "value-added (derived)",
+    "docs_text": "velocity_gsr: Velocity in Galactic standard of rest frame [km/s]",
+    "paper_text": "velocity_gsr — Velocity in the Galactic standard of rest [km s^-1].",
+    "code": "coord.galactocentric_frame_defaults.set('latest'); v_sun = coord.Galactocentric().galcen_v_sun.to_cartesian(); ... v_proj = v_sun.dot(unit_vector); vgsr = c_table_input.radial_velocity + v_proj",
+    "must_know": "Neither the docs nor the paper state the solar motion; it is astropy's Galactocentric default, set to 'latest' in the build script. In astropy 4.0 onward that is galcen_v_sun = (12.9, 245.6, 7.78) km/s, the Sun's total velocity (astropy cites Drimmel & Poggio 2018, GRAVITY Collaboration 2018 and Reid & Brunthaler 2004); checked here against an installed astropy 8.0.1, where 'v4.0' and 'latest' are identical. Because the code says 'latest', the value follows whichever astropy built the release. Empty where there is no vlos_systemic.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1; LVDB v1.1.2 source code (the script that computes the value-added columns)",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424",
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/scripts/combine_table_general.py",
+     "https://docs.astropy.org/en/stable/api/astropy.coordinates.galactocentric_frame_defaults.html"
+    ]
+   },
+   "velocity_lg": {
+    "definition": "Line-of-sight velocity relative to the Local Group centroid: vlos_systemic + 316 km/s x cos(angle between the object and the solar apex at Galactic l = 93 deg, b = -4 deg).",
+    "unit": "km/s",
+    "kind": "value-added (derived)",
+    "docs_text": "velocity_lg: Velocity of system relative to the Local Group centroid [km/s]",
+    "paper_text": "velocity_lg — Velocity relative to the Local Group [km s^-1]. (Sec. 3.3: 'The Local Group coordinates are computed following Karachentsev & Makarov (1996); Karachentsev et al. (2002) and I assume that the masses of the MW and M31 are equivalent when computing the Local Group coordinates.')",
+    "code": "vel_lg, angle_lg_l, angle_lg_b = 316, 93, -4; velocity_lg = vlos_systemic + vel_lg*(sin(b) sin(b0) + cos(b) cos(b0) cos(l - l0))",
+    "must_know": "The apex constants (316 km/s toward l = 93, b = -4) are hard-coded and appear only in the code; the paper attributes its Local Group frame to Karachentsev & Makarov (1996, AJ 111, 794). Still a line-of-sight velocity from the Sun's position, corrected for the Sun's motion relative to the Local Group.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1; LVDB v1.1.2 source code (the script that computes the value-added columns)",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424",
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/scripts/combine_table_general.py"
+    ]
+   },
+   "distance_gc": {
+    "definition": "3-D distance from the Galactic centre, from RA, Dec and heliocentric distance through astropy's Galactocentric frame.",
+    "unit": "kpc",
+    "kind": "value-added (derived)",
+    "docs_text": "distance_gc: 3D distance to Galactic center [kpc]",
+    "paper_text": "distance_gc, distance_m31, distance_lg, distance_host — Distance of the system relative to the Galactic center, M31, the Local Group center, and the system's host galaxy, respectively [kpc, kpc, kpc, kpc].",
+    "code": "comb = c_table_input.transform_to(coord.Galactocentric); distance_gc = np.sqrt(comb.x.value**2 + comb.y.value**2 + comb.z.value**2)   (lvdb_functions.py sets coord.galactocentric_frame_defaults.set('v4.0') on import)",
+    "must_know": "The Sun to Galactic-centre distance is not stated in the docs or the paper; it is astropy's Galactocentric default: R0 = 8.122 kpc (astropy cites GRAVITY Collaboration 2018, A&A 615, L15), Sun 20.8 pc above the plane (Bennett & Bovy 2019), Galactic centre at RA 266.4051, Dec -28.936175 (Reid & Brunthaler 2004); checked against astropy 8.0.1. It is the same frame as this project's own FRAME_NOTE in list.json, so the two agree. No error column.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1; LVDB v1.1.2 source code (the script that computes the value-added columns)",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424",
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/scripts/combine_table_general.py",
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/src/local_volume_database/lvdb_functions.py",
+     "https://docs.astropy.org/en/stable/api/astropy.coordinates.galactocentric_frame_defaults.html"
+    ]
+   },
+   "distance_host": {
+    "definition": "3-D separation between the system and the galaxy named in its `host` column, each placed at its catalogue RA, Dec and heliocentric distance.",
+    "unit": "kpc",
+    "kind": "value-added (derived)",
+    "docs_text": "distance_host: 3D distance to host galaxy [kpc]",
+    "paper_text": "distance_gc, distance_m31, distance_lg, distance_host — Distance of the system relative to the Galactic center, M31, the Local Group center, and the system's host galaxy, respectively [kpc, kpc, kpc, kpc].",
+    "code": "coord_host = SkyCoord(ra, dec of the host's YAML, distance=d); coord_dwarf = SkyCoord(ra, dec, distance of the system); 3-D separation of the two",
+    "must_know": "`host` is LVDB's own assignment (mw, lmc, m_031, m_033, or empty for an isolated galaxy) and is not always settled. For an M31 satellite the line-of-sight error (20 to 60 kpc) dominates, so distance_host is far less certain than its two decimals suggest, and for a satellite whose distance is fixed to its host it is only the projected separation. LVDB's M31 is at 776.2 kpc and its M33 at 859 kpc (both Savino et al. 2022; data_input/m_031.yaml, m_033.yaml). No error column.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1; LVDB v1.1.2 source code (the script that computes the value-added columns)",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424",
+     "https://github.com/apace7/local_volume_database/blob/v1.1.2/scripts/combine_table_general.py"
+    ]
+   },
+   "confirmed_real": {
+    "definition": "1 if the system has been confirmed to be a physical stellar system rather than a chance alignment of stars or an artefact (by deeper imaging, spectroscopy, proper motions or other follow-up); 0 if it is still only a candidate detection.",
+    "unit": "integer flag, 0 or 1",
+    "kind": "classification flag",
+    "docs_text": "confirmed_real: system has been confirmed with either deeper photometry, follow-up spectroscopy, proper motion, or other methods (not a chance alignment of stars). YAML description: '1 = confirmed system. To confirm a system, deeper imaging (i.e. HST), spectroscopy, and/or proper motion/astrometry may be required.'",
+    "paper_text": "confirmed_real: Denotes whether the system should be considered a candidate (=0) or whether the system has been confirmed (=1). Confirmation may occur with deeper photometric imaging, astrometry, and/or spectroscopy. For distant dwarf galaxies (d >~ 3 Mpc) this generally requires space based imaging.",
+    "must_know": "It says nothing about WHAT the system is. It is the maintainer's judgement and not uniform: Cetus II is 1 although Conn et al. (2018, ApJ 857, 70) found no overdensity there in deep Gemini imaging, while Cetus III is 0. Known false positives are not in dwarf_all at all: they sit in a separate `candidate` table with false_positive = 1 (Indus II, Canis Major, DES J0225+0304), which is in the release files and YAML inputs but not in data/*.csv.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424"
+    ]
+   },
+   "confirmed_galaxy": {
+    "definition": "1 if the system has been confirmed to be a galaxy, i.e. to have a dark-matter halo (a resolved velocity dispersion giving a high dynamical mass-to-light ratio, a metallicity spread, or deeper photometry showing a galaxy-like size); 0 if that has not been shown. The YAML key, and the column before v1.0.6, is confirmed_dwarf.",
+    "unit": "integer flag, 0 or 1",
+    "kind": "classification flag",
+    "docs_text": "confirmed_galaxy: system has been confirmed to be galaxy based on spectroscopy, and/or deeper photometry. Input YAML key is labeled confirmed_dwarf",
+    "paper_text": "confirmed_dwarf: Dwarf galaxy classification column. 1 corresponds to dwarf galaxy classification. See Section 2.2.2 for details on the classification. (Sec. 2.2.2 follows Willman & Strader 2012 in defining a galaxy as a bound collection of stars whose properties need a dark matter halo; of its methods, the dynamical mass-to-light ratio is 'the gold standard and most direct method'.)",
+    "must_know": "0 means 'not shown to be a galaxy', not 'shown to be a cluster' (that is confirmed_star_cluster = 1, set only in the gc_* tables). 1 is not always spectroscopic: in v1.1.2 Carina IV, Pegasus V, Pegasus VII, Andromeda XXXVI, Leo K and Leo M are 1 on imaging alone, and Draco II, Segue 2, Triangulum II, Bootes V and Leo Minor I are 1 with only an upper limit on the velocity dispersion (classified on metallicity). The TABLE a system is filed in is itself a classification (paper Sec. 2.2.2: 'The inclusion of a system in a table has an implicit classification'): a gc_ambiguous or gc_mw_new object never appears in dwarf_all, whatever its flags.",
+    "source": "LVDB documentation, 'Usage & Description of tables' (docs/source/usage.rst at tag v1.1.2); Pace 2025, Open Journal of Astrophysics 8, 142 (arXiv:2411.07424), Appendix A and A.1",
+    "url": [
+     "https://local-volume-database.readthedocs.io/en/latest/usage.html",
+     "https://arxiv.org/abs/2411.07424"
+    ]
+   }
+  }
+ },
+ "m31_and_cutoff": {
+  "question": "How firm is the 100th place, given that the distance errors of the galaxies ranked 95 to 115 overlap?",
+  "the_cut": {
+   "hundredth": "IC 10",
+   "hundredth_kpc": 769.1,
+   "hundred_and_first": "Andromeda XIV",
+   "hundred_and_first_kpc": 772.7,
+   "gap_kpc": 3.5,
+   "note": "From list.json (LVDB v1.1.2 central values). The gap between the 100th and 101st is 3.5 kpc; a typical 1-sigma distance error here is 17 to 25 kpc."
+  },
+  "ranks_90_to_115": [
+   {
+    "rank_by_central_value": 90,
+    "name": "Lacerta I",
+    "distance_kpc": 744.7,
+    "minus_kpc": 16.95,
+    "plus_kpc": 17.35,
+    "one_sigma_interval_crosses_the_cut": false,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 91,
+    "name": "Andromeda XV",
+    "distance_kpc": 748.2,
+    "minus_kpc": 17.03,
+    "plus_kpc": 17.43,
+    "one_sigma_interval_crosses_the_cut": false,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 92,
+    "name": "Andromeda XI",
+    "distance_kpc": 751.6,
+    "minus_kpc": 23.84,
+    "plus_kpc": 24.62,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 93,
+    "name": "Andromeda XXV",
+    "distance_kpc": 751.6,
+    "minus_kpc": 20.48,
+    "plus_kpc": 24.62,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 94,
+    "name": "Pegasus VII",
+    "distance_kpc": 751.6,
+    "minus_kpc": 59.79,
+    "plus_kpc": 61.21,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2025ApJ...983...59S"
+   },
+   {
+    "rank_by_central_value": 95,
+    "name": "Andromeda XXII",
+    "distance_kpc": 755.1,
+    "minus_kpc": 23.95,
+    "plus_kpc": 24.74,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 96,
+    "name": "Cetus",
+    "distance_kpc": 755.1,
+    "minus_kpc": null,
+    "plus_kpc": null,
+    "one_sigma_interval_crosses_the_cut": null,
+    "distance_source_bibcode": "2012AJ....144....4M"
+   },
+   {
+    "rank_by_central_value": 97,
+    "name": "Pegasus V",
+    "distance_kpc": 755.1,
+    "minus_kpc": 50.4,
+    "plus_kpc": 54.0,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2026ApJ...998..142J"
+   },
+   {
+    "rank_by_central_value": 98,
+    "name": "Andromeda V",
+    "distance_kpc": 758.6,
+    "minus_kpc": 20.67,
+    "plus_kpc": 21.25,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 99,
+    "name": "Andromeda XVII",
+    "distance_kpc": 758.6,
+    "minus_kpc": 24.06,
+    "plus_kpc": 24.85,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 100,
+    "name": "IC 10",
+    "distance_kpc": 769.1,
+    "minus_kpc": 10.55,
+    "plus_kpc": 10.7,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2017ApJ...834...78M"
+   },
+   {
+    "rank_by_central_value": 101,
+    "name": "Andromeda XIV",
+    "distance_kpc": 772.7,
+    "minus_kpc": 21.06,
+    "plus_kpc": 21.65,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 102,
+    "name": "Andromeda XXI",
+    "distance_kpc": 772.7,
+    "minus_kpc": 24.51,
+    "plus_kpc": 21.65,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 103,
+    "name": "M 32",
+    "distance_kpc": 772.7,
+    "minus_kpc": 21.06,
+    "plus_kpc": 21.65,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 104,
+    "name": "Andromeda Galaxy (M31)",
+    "distance_kpc": 776.2,
+    "minus_kpc": 21.0,
+    "plus_kpc": 22.0,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 105,
+    "name": "Andromeda I",
+    "distance_kpc": 776.2,
+    "minus_kpc": 17.67,
+    "plus_kpc": 18.08,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 106,
+    "name": "Andromeda XXXVI",
+    "distance_kpc": 776.2,
+    "minus_kpc": null,
+    "plus_kpc": null,
+    "one_sigma_interval_crosses_the_cut": null,
+    "distance_source_bibcode": ""
+   },
+   {
+    "rank_by_central_value": 107,
+    "name": "Andromeda XXVI",
+    "distance_kpc": 787.0,
+    "minus_kpc": 24.97,
+    "plus_kpc": 22.05,
+    "one_sigma_interval_crosses_the_cut": true,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 108,
+    "name": "Leo A",
+    "distance_kpc": 798.0,
+    "minus_kpc": null,
+    "plus_kpc": null,
+    "one_sigma_interval_crosses_the_cut": null,
+    "distance_source_bibcode": "2002AJ....123.3154D"
+   },
+   {
+    "rank_by_central_value": 109,
+    "name": "Cassiopeia III",
+    "distance_kpc": 801.7,
+    "minus_kpc": 21.85,
+    "plus_kpc": 22.46,
+    "one_sigma_interval_crosses_the_cut": false,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 110,
+    "name": "Andromeda XIX",
+    "distance_kpc": 812.8,
+    "minus_kpc": 29.4,
+    "plus_kpc": 34.4,
+    "one_sigma_interval_crosses_the_cut": false,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 111,
+    "name": "Andromeda XIII",
+    "distance_kpc": 820.4,
+    "minus_kpc": 26.02,
+    "plus_kpc": 26.88,
+    "one_sigma_interval_crosses_the_cut": false,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 112,
+    "name": "Andromeda VII",
+    "distance_kpc": 824.1,
+    "minus_kpc": 22.46,
+    "plus_kpc": 23.09,
+    "one_sigma_interval_crosses_the_cut": false,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 113,
+    "name": "Andromeda XXVII",
+    "distance_kpc": 827.9,
+    "minus_kpc": 44.51,
+    "plus_kpc": 47.04,
+    "one_sigma_interval_crosses_the_cut": false,
+    "distance_source_bibcode": "2011ApJ...732...76R"
+   },
+   {
+    "rank_by_central_value": 114,
+    "name": "Andromeda VI",
+    "distance_kpc": 831.8,
+    "minus_kpc": 22.67,
+    "plus_kpc": 23.3,
+    "one_sigma_interval_crosses_the_cut": false,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   },
+   {
+    "rank_by_central_value": 115,
+    "name": "NGC 205",
+    "distance_kpc": 835.6,
+    "minus_kpc": 22.77,
+    "plus_kpc": 23.41,
+    "one_sigma_interval_crosses_the_cut": false,
+    "distance_source_bibcode": "2022ApJ...938..101S"
+   }
+  ],
+  "galaxies_whose_one_sigma_interval_crosses_the_cut": [
+   "Andromeda XI",
+   "Andromeda XXV",
+   "Pegasus VII",
+   "Andromeda XXII",
+   "Pegasus V",
+   "Andromeda V",
+   "Andromeda XVII",
+   "IC 10",
+   "Andromeda XIV",
+   "Andromeda XXI",
+   "M 32",
+   "Andromeda Galaxy (M31)",
+   "Andromeda I",
+   "Andromeda XXVI"
+  ],
+  "reading": [
+   "Ranks 90 to 115 are a statistical tie: the listed galaxies' 1-sigma intervals cross the 100/101 boundary (computed here from list.json's own errors, a comparison, not a new measurement). Which of them are 'in the nearest 100' is decided by which distance scale is adopted, not by the data.",
+   "Almost all of them (Andromeda satellites, M32, M31) rest on ONE paper and one method, the HST RR Lyrae distances of Savino et al. 2022, so their ORDER relative to each other and to M31 is much better determined than their absolute distances; a different zero point moves the whole group together and does not reshuffle it.",
+   "The exceptions are on other scales and so can jump the queue: IC 10 (the 100th, TRGB, McQuinn et al. 2017), Cetus and Leo A (McConnachie 2012 compilation, Dolphin et al. 2002; no error in LVDB), Pegasus V and Pegasus VII (horizontal-branch distances with 50 to 60 kpc errors), Andromeda XXVII (Richardson et al. 2011) and Andromeda XXXVI, which has no measured distance at all and is placed at M31's.",
+   "M31 itself: published values from 2005 on run from 744 +/- 33 kpc (eclipsing binaries) to 785 +/- 25 kpc (TRGB); the two most precise are 761 +/- 11 kpc (Cepheids, Li et al. 2021) and 776 +22/-21 kpc (RR Lyrae, Savino et al. 2022). At 761 kpc M31 would rank about 100th in this list instead of 104th. M31 is therefore neither safely in nor safely out of 'the 100 nearest galaxies'."
+  ],
+  "m31_distances_2005_onward": [
+   {
+    "paper": "McConnachie et al. 2005, MNRAS 356, 979",
+    "url": "https://arxiv.org/abs/astro-ph/0410489",
+    "doi": "https://doi.org/10.1111/j.1365-2966.2004.08514.x",
+    "method": "Tip of the red giant branch (I band), ground-based INT Wide Field Camera photometry of M31's outer regions",
+    "distance_modulus": 24.47,
+    "distance_modulus_err": 0.07,
+    "distance_kpc": 785,
+    "err_kpc": 25,
+    "as_printed": "(m - M)o = 24.47 +/- 0.07 mags, D_M31 = 785 +/- 25 kpc (text and Table 2)"
+   },
+   {
+    "paper": "Ribas et al. 2005, ApJ 635, L37",
+    "url": "https://arxiv.org/abs/astro-ph/0511045",
+    "doi": "https://doi.org/10.1086/499161",
+    "method": "One detached/semi-detached eclipsing binary (light and radial-velocity curves): a direct, geometric-type distance",
+    "distance_modulus": 24.44,
+    "distance_modulus_err": 0.12,
+    "distance_kpc": 772,
+    "err_kpc": 44,
+    "as_printed": "d = 772 +/- 44 kpc ((m-M)_0 = 24.44 +/- 0.12 mag) (abstract)"
+   },
+   {
+    "paper": "Vilardell et al. 2010, A&A 509, A70",
+    "url": "https://arxiv.org/abs/0911.3391",
+    "doi": "https://doi.org/10.1051/0004-6361/200913299",
+    "method": "Eclipsing binaries: a second system, (m-M)o = 24.30 +/- 0.11, combined with Ribas et al. 2005",
+    "distance_modulus": 24.36,
+    "distance_modulus_err": 0.08,
+    "distance_kpc": 744,
+    "err_kpc": 33,
+    "as_printed": "(m-M)o = 24.36 +/- 0.08 mag (744 +/- 33 kpc) (abstract)",
+    "note": "Journal volume and page (A&A 509, A70) are from memory of the published record and were not re-read here; the arXiv abstract and DOI were."
+   },
+   {
+    "paper": "Jeffery et al. 2011, AJ 141, 171 (RR Lyrae, HST/ACS M31 halo field)",
+    "url": "https://arxiv.org/abs/2206.02801",
+    "method": "RR Lyrae",
+    "distance_modulus": 24.48,
+    "distance_modulus_err": 0.15,
+    "distance_kpc": null,
+    "err_kpc": null,
+    "as_printed": "quoted by Savino et al. 2022, Sec. 4.3: 'Previous analysis of the RR Lyrae stars in the same field resulted in mu = 24.48 +/- 0.15 (Jeffery et al. 2011)'",
+    "secondhand": true,
+    "note": "Value and journal reference read from Savino et al. 2022 (text and reference list), not from Jeffery et al. itself; the url is Savino's."
+   },
+   {
+    "paper": "Riess, Fliri & Valls-Gabaud 2012, ApJ 745, 156",
+    "url": "https://iopscience.iop.org/article/10.1088/0004-637X/745/2/156",
+    "doi": "https://doi.org/10.1088/0004-637X/745/2/156",
+    "method": "Classical Cepheids, near-infrared period-luminosity relation, HST/WFC3 (PHAT), 68 Cepheids",
+    "distance_modulus": 24.38,
+    "distance_modulus_err": "0.06 (statistical) +/- 0.03 (systematic)",
+    "distance_kpc": 752,
+    "err_kpc": 27,
+    "as_printed": "mu_0 = 24.38 +/- 0.06 (statistical) +/- 0.03 (systematic), 752 +/- 27 kpc (published abstract)",
+    "note": "The arXiv preprint (arXiv:1110.3769) prints a different number, mu_0 = 24.42 +/- 0.05 +/- 0.03, 765 +/- 28 kpc, and that preprint value is the one Conn et al. 2012 quote. 752 +/- 27 kpc is the journal version."
+   },
+   {
+    "paper": "Conn et al. 2012, ApJ 758, 11",
+    "url": "https://arxiv.org/abs/1209.4952",
+    "doi": "https://doi.org/10.1088/0004-637X/758/1/11",
+    "method": "Tip of the red giant branch, Bayesian tip-finding on PAndAS (CFHT) photometry",
+    "distance_modulus": 24.46,
+    "distance_modulus_err": 0.05,
+    "distance_kpc": 779,
+    "err_minus_kpc": 18,
+    "err_plus_kpc": 19,
+    "as_printed": "M31: distance modulus 24.46 +0.05/-0.05, 779 +19/-18 kpc (Table 2)"
+   },
+   {
+    "paper": "de Grijs & Bono 2014, AJ 148, 17",
+    "url": "https://arxiv.org/abs/1405.2124",
+    "doi": "https://doi.org/10.1088/0004-6256/148/1/17",
+    "method": "Not a measurement: a statistically weighted combination of published Cepheid, RR Lyrae and TRGB moduli, tied to an LMC modulus of 18.50",
+    "distance_modulus": 24.46,
+    "distance_modulus_err": 0.1,
+    "distance_kpc": null,
+    "err_kpc": null,
+    "as_printed": "recommended distance modulus to M31 of (m-M)_0 = 24.46 +/- 0.10 mag (abstract)",
+    "note": "24.46 is 780 kpc by unit conversion; the abstract gives no kpc figure."
+   },
+   {
+    "paper": "Wagner-Kaiser et al. 2015, MNRAS 451, 724",
+    "url": "https://arxiv.org/abs/1504.05118",
+    "doi": "https://doi.org/10.1093/mnras/stv880",
+    "method": "Classical Cepheids, HST (PHAT) period-luminosity relations",
+    "distance_modulus": "24.51 (near-infrared bands) and 24.32 (visual bands)",
+    "distance_modulus_err": "0.08 and 0.09",
+    "distance_kpc": null,
+    "err_kpc": null,
+    "as_printed": "a distance modulus to M31 of 24.51 +/- 0.08 in the IR bands and 24.32 +/- 0.09 in the visual bands ... disagree at slightly more than a 1 sigma level (abstract)"
+   },
+   {
+    "paper": "Bhardwaj et al. 2016, AJ 151 (page not read) (Cepheids)",
+    "url": "https://arxiv.org/abs/2206.02801",
+    "method": "Classical Cepheids",
+    "distance_modulus": 24.46,
+    "distance_modulus_err": 0.2,
+    "distance_kpc": null,
+    "err_kpc": null,
+    "as_printed": "quoted by Savino et al. 2022, Sec. 4.3: 'mu = 24.46 +/- 0.20 (Bhardwaj et al. 2016)'",
+    "secondhand": true,
+    "note": "Read from Savino et al. 2022, not from the paper itself; journal reference not verified."
+   },
+   {
+    "paper": "Li et al. 2021, ApJ 920, 84",
+    "url": "https://arxiv.org/abs/2107.08029",
+    "doi": "https://doi.org/10.3847/1538-4357/ac1597",
+    "method": "Classical Cepheids (55), HST/WFC3 F555W, F814W, F160W in the same photometric system as the LMC calibration (Riess et al. 2019, 1.28%)",
+    "distance_modulus": 24.407,
+    "distance_modulus_err": 0.032,
+    "distance_kpc": 761,
+    "err_kpc": 11,
+    "as_printed": "mu_0 = 24.407 +/- 0.032, corresponding to 761 +/- 11 kpc and 1.49% uncertainty including all error sources, the most precise determination of its distance to date (abstract)",
+    "note": "Volume and page as printed in the reference list of Pipwala et al. 2025 (arXiv:2510.23220)."
+   },
+   {
+    "paper": "Liu et al. 2022, ApJ (DOI below)",
+    "url": "https://arxiv.org/abs/2204.04849",
+    "doi": "https://doi.org/10.3847/1538-4357/ac69cc",
+    "method": "Blue supergiants: flux-weighted gravity-luminosity relationship (LAMOST and Keck spectra)",
+    "distance_modulus": 24.51,
+    "distance_modulus_err": 0.13,
+    "distance_kpc": null,
+    "err_kpc": null,
+    "as_printed": "a distance modulus of 24.51 +/- 0.13 mag for M 31 (abstract)",
+    "note": "Volume and page not verified; the DOI is from the arXiv record."
+   },
+   {
+    "paper": "Savino et al. 2022, ApJ 938, 101",
+    "url": "https://arxiv.org/abs/2206.02801",
+    "doi": "https://doi.org/10.3847/1538-4357/ac91cb",
+    "method": "RR Lyrae (28 RRab in an archival HST/ACS halo field 11 kpc in projection from the centre), period-Wesenheit-metallicity relation on the Gaia eDR3 scale",
+    "distance_modulus": 24.45,
+    "distance_modulus_err": 0.06,
+    "distance_kpc": 776.2,
+    "err_minus_kpc": 21,
+    "err_plus_kpc": 22,
+    "as_printed": "mu = 24.45 +/- 0.06, which corresponds to a physical distance of 776.2 +22/-21 kpc (Sec. 4.3, Table 5)",
+    "note": "This is the value LVDB and list.json use, and the scale on which 34 of the M31 satellites near the cut are measured: their distances relative to M31 are better known than any of the absolute distances."
+   },
+   {
+    "paper": "Pipwala et al. 2025, arXiv:2510.23220 (preprint)",
+    "url": "https://arxiv.org/abs/2510.23220",
+    "method": "Classical Cepheids and Type II Cepheids, archival ground-based (PAndromeda) photometry, period-luminosity and period-Wesenheit relations calibrated in the LMC",
+    "distance_modulus": "24.487 (classical Cepheids) and 24.409 (Type II Cepheids)",
+    "distance_modulus_err": "0.001 (stat) +/- 0.052 (sys); 0.025 (stat) +/- 0.156 (sys)",
+    "distance_kpc": null,
+    "err_kpc": null,
+    "as_printed": "a distance to M31 of 24.487 +/- 0.001 (statistical) +/- 0.052 (systematic) mag using CCs and of 24.409 +/- 0.025 (statistical) +/- 0.156 (systematic) mag using T2Cs (abstract)",
+    "note": "The only M31 distance later than Savino et al. 2022 that two web searches turned up (27 Nov 2026). Its text also quotes an earlier Type II Cepheid modulus of 24.423 +/- 0.026 from the PAndromeda sample. By unit conversion the two moduli are about 790 and 762 kpc; the paper gives no kpc figure in its abstract."
+   }
+  ],
+  "searches_run": [
+   "web search 'M31 Andromeda distance modulus new measurement 2024 2025 2026 Cepheid TRGB JAGB RR Lyrae kpc'",
+   "web search (extended) for 2023-2026 M31 distance moduli by Mira, JAGB, TRGB, eclipsing binary or RR Lyrae"
+  ],
+  "not_found": "No JWST, JAGB, Mira or new TRGB distance to M31 from 2023 to 2026 turned up in those searches; that is an absence in two searches, not proof that none exists."
+ }
+}

@@ -11,7 +11,7 @@ sheet wins.
 
 | File | Workbook name when exported | Drive file ID | Exported | How |
 | --- | --- | --- | --- | --- |
-| `hybrasil-20261126-2219.xlsx` | `hybrasil-20261126-2219` | private (`sheet_id.txt`) | 2026-11-27 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
+| `hybrasil-20261130-2255.xlsx` | `hybrasil-20261130-2255` | private (`sheet_id.txt`) | 2026-12-01 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
 
 The middle column is the name the workbook carried **at export time**, not its
 name now. Every edit renames the live sheet to a fresh timestamp
@@ -27,7 +27,7 @@ fixes it.
 from the spreadsheet's export URL with the credential `hybrasil/` already
 uses. It carries:
 
-- all 25 tabs, every cell, as **formulas with cached values**;
+- all 26 tabs, every cell, as **formulas with cached values**;
 - the provenance borders exactly as the sheet holds them: orange `FFFF9900`
   and pink `FFFF3399`, checked after export with no palette drift;
 - hover notes, fills (the luminosity colour ramp), column widths, fonts and
@@ -184,3 +184,40 @@ distance error and variability.
 Not settled, for a later pass: `Point luminosity` is the host star's alone wherever no source
 prints a summed figure; extinction is on file for a minority of rows (0 is assumed elsewhere);
 IAU names newer than the 2022 IAU-CSN file (Uridim, Leepwal, Tiansi) are in `Nicknames` only.
+
+## `nearest_galaxies/`
+
+The `100 Nearest Galaxies` tab (27 Nov 2026): the hundred galaxies nearest the Sun, the Milky
+Way first, for the first model beyond stars. It began as the owner's table of 100 galaxies
+(`pasted_table.tsv`), which this work checked and widened to 75 columns: identity, position,
+motion, size and shape, physical properties. M31 falls just outside the hundred by adopted
+distance, and many rows on the tab are its satellites, so the ranking runs on to it: 106 rows,
+every one ranked, M31 the last.
+
+Three decisions of the owner's, 30 Nov 2026, written to the tab by `revise.py`:
+
+- **NGC 6822** is at 1,650 kly (Parada et al. 2023, carbon stars, m-M = 23.52), not the
+  database's 1,860 kly (Higgs et al. 2021), which is the top of the published range.
+- **Balbinot 1 and Eridanus III** are listed as disputed, as Draco II, Tucana III and Cetus II
+  are. The database files them with compact systems that may be star clusters (`ADOPTED` in
+  `research.py`; their research is `research/q6.json`).
+- **M31 is ranked**, and the galaxies between the hundredth and it are listed too (`THROUGH` in
+  `plan.py`).
+
+| File | What it is |
+|---|---|
+| `research.py <cache dir>` | Builds `list.json` from the Local Volume Database v1.1.2 (Pace 2025, CC0): every dwarf it marks a real system, plus the Milky Way and M31, nearest first, with the next 17 and the objects left out; two compact systems it files apart are taken in (`ADOPTED`). A batch of research inputs already written is never rewritten. Computes l, b, X Y Z and everything galactocentric. Writes nothing to the sheet. |
+| `BRIEF.md`, `research/in_q*.json`, `research/q*.json` | The research agents' brief, their inputs and their answers, 23 galaxies each: an independent re-read of every distance and velocity, type, parent, discovery, ages, masses, orbits, each with its citation. |
+| `research/completeness.json` | The completeness check: what is in no list, whether each left-out object is a galaxy, which listed galaxies are candidates or disputed, the database's column definitions, and how firm the 100th place is. |
+| `research/check.json` | The checking agent's rulings on the values that came back in doubt, and under `owner_decision` what the owner decided where the agent recommended nothing. |
+| `plan.py` | Merges them into `plan.json` (rows, orange and pink cells, notes) and `validation.md`, the owner's table checked row by row. Reads nothing online. |
+| `build.py write` | The one writer: adds the tab after 100 Brightest Stars, fills and marks it, records it on Sources & Provenance, Wikipedia sources and Legend & Notes, renames the workbook. `write_log.json` is its log. It aborts once the tab exists. |
+| `revise.py "<what changed>" write` | The writer after that: checks the live tab against the snapshot cell for cell, rewrites it whole from a changed `plan.json`, redraws boxes and notes by galaxy name, reads it back, re-points the Wikipedia sources rows, records the change on Sources & Provenance, renames the workbook. Re-export the snapshot afterwards. |
+
+Not settled, for a later pass: the 100th place is decided inside the distance errors (a dozen
+M31 satellites and M31 itself overlap it); five listed objects are disputed (Draco II, Tucana
+III, Cetus II, Balbinot 1, Eridanus III), and six more compact systems the database files
+apart are open either way (`validation.md`); NGC 6822's distance is a live disagreement in the
+literature (1,450 to 1,860 kly), and its adopted error is statistical only; orbits and
+periods in one row can come from different Milky Way potentials (each source cell says which);
+stellar masses not boxed orange are still mostly luminosity times an assumed ratio.

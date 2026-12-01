@@ -400,3 +400,60 @@ What the research turned up, not yet acted on (the cell notes and research recor
   - GJ 684 B's K3 V: its brightness fits K6-K7.
   - HD 142 B's 3922 K: Mugrauer's extinction is implausible at 26 pc, so it is probably ~3750 K.
 - **Class is still blank** for the hypothetical companions. fill.py's last tier would infer it from the mass too.
+
+## Galaxies (27 November 2026)
+
+The first model beyond stars and stellar motion. The data is the workbook's 100 Nearest Galaxies tab
+(`data/nearest_galaxies/`, read by `hybrasil/data/galaxies_loader.py`); nothing draws it yet. Supernovas and
+Black Holes follow below; FRBs and GRBs come after those and have no section yet.
+
+- [ ] **A Galaxies System Type.** `views.system_kind()` returns `"motion"` for every view, so a galaxies view
+  needs a kind of its own, a pair in `KIND_OPTIONS` and a name in `KIND_NAMES` (`three_viewer.js`), and a
+  caption for its list.
+- [ ] **A scene unit beyond `"AU"` and `"ly"`.** The nearest 100 span about 2.7 million ly. Either kly or Mly
+  as `scene.units`, with the hover tooltip and the info panel reading in it.
+- [ ] **Draw each galaxy as what it is**: an ellipse from its half-light radius, ellipticity and position
+  angle, on the plane of the sky as seen from the Sun; a disc for the Milky Way, M31 and the Magellanic Clouds.
+- [ ] **Motion**: an arrow where there is a proper motion and a radial velocity; a radial-only tick (toward or
+  away) where there is only a radial velocity. Blueshifted and redshifted galaxies told apart.
+- [ ] **Satellites grouped by parent** in the legend (Milky Way, LMC, M31, unbound), and the two satellite
+  planes (the Milky Way's VPOS, M31's) as optional sets.
+- [ ] **Compress distances**, as Brightest Stars does (`brightest_stars.COMPRESS_R0_LY`): the Milky Way's
+  satellites lie within about 1.5 million ly and the M31 group is a clump near 2.5 million.
+- [ ] **Disputed objects drawn hollow**, as the Sgr A* cluster draws its disputed stars.
+- [ ] **Past 100**: the whole Local Group (M33 and the far M31 satellites fall outside the nearest 100), then
+  the Local Volume.
+- [ ] Whatever `data/nearest_galaxies/validation.md` and the tab's `CHECK:` notes leave unsettled.
+
+## Supernovas (27 November 2026)
+
+Not started. To decide before any research:
+
+- [ ] **The list.** Candidates: the historical Milky Way supernovae (SN 185, 1006, 1054, 1181, 1572, 1604,
+  Cas A) and their remnants; SN 1987A; the nearest and the brightest extragalactic ones; the nearest
+  supernova candidates still to go (Betelgeuse, IK Pegasi), which are stars already on other tabs.
+- [ ] **The fields**: type, date of first light, host galaxy, position, distance and its uncertainty, peak
+  apparent and absolute magnitude, progenitor, remnant (and its size and expansion speed), compact object
+  left behind, light-curve reference.
+- [ ] **Sources**: Green's catalogue of Galactic supernova remnants, the Transient Name Server, the Open
+  Supernova Catalog (frozen since 2022).
+- [ ] The tab, its loader, and how it is drawn: a point in time as well as in space, so the view needs a date.
+- [ ] Link each supernova to its host on the 100 Nearest Galaxies tab.
+
+## Black Holes (27 November 2026)
+
+Not started. Sgr A* and its S-stars are already drawn (`data/sgr_a_loader.py`,
+`docs/architecture/galactic-centre.md`); this is the wider list.
+
+- [ ] **The list.** Stellar-mass: the dynamically confirmed X-ray binaries (Cyg X-1, V404 Cyg, A0620-00) and
+  the dormant ones found by astrometry (Gaia BH1, BH2, BH3). Supermassive: the nearest (Sgr A*, M31*, M32) and
+  the two imaged (M87*, Sgr A*). Intermediate-mass candidates (omega Cen) flagged as such.
+- [ ] **The fields**: mass and its method, spin, distance, companion and orbit (period, eccentricity,
+  inclination), detection method, confidence (confirmed, candidate, disputed), host.
+- [ ] **Sources**: BlackCAT, WATCHDOG, the Gaia discovery papers, the Event Horizon Telescope papers.
+- [ ] The tab, its loader, and the view. A black-hole binary with a full orbit is a `StarSystem` and can be
+  drawn as one, the way Sgr A*'s cluster is.
+- [ ] A black hole is not a star by `docs/hybrasil-instructions.md` §6 as written (it never fuses now, though
+  its progenitor did): settle the wording before the tab is filled.
+- [ ] Link each galaxy's central black hole to the `Central black hole mass` column of the 100 Nearest
+  Galaxies tab.
