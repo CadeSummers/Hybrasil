@@ -417,9 +417,28 @@ below; FRBs and GRBs come after those and have no section yet.
 - [x] **Satellites grouped by parent**, or by type at a switch; the two satellite planes as optional sets.
 - [x] **Compress distances.**
 - [x] **Disputed and candidate objects drawn hollow.**
-- [ ] **Near side and line of nodes.** A tilted disc needs to know which edge is nearer, and the LMC's line of
-  nodes is not its photometric position angle. Two columns for the tab; until then every disc is tilted the way
-  M31's is.
+- [ ] **Tilted discs: near side and line of nodes** (opened 1 Dec 2026).
+  - **The issue.** Six rows have an inclination: the LMC, the SMC, Leo T, IC 1613, IC 10 and M31. An
+    inclination and a position angle fix a disc's plane only up to a mirror image: the same ellipse on the sky
+    comes from tilting either edge toward us. The tab has no column that says which edge is nearer, so
+    `viz/galaxies.py` (`outline_axes`) uses one convention for all: the edge a quarter turn anticlockwise on
+    the sky from the position angle is the near one.
+  - **What is right and what is not.** The convention gives M31's north-west edge as nearer, which is the
+    published one (`test_andromeda_is_a_tilted_disc_with_its_north_west_edge_nearer`). For Leo T and IC 1613
+    it is unchecked: a coin toss. For the LMC it is likely wrong in a second way too: the tab's position angle
+    (227 deg) is the photometric major axis, and the LMC's disc tilts about its line of nodes, which the
+    literature puts near 120 to 150 deg with the north-east edge nearer. The SMC and IC 10 have an inclination
+    but no position angle, so they are drawn as circles on the plane of the sky and not tilted at all.
+  - **What it affects.** Only the outline mesh's orientation in 3-D. Seen from the Sun every outline projects
+    to the right ellipse either way; the error shows when the view is rotated. Positions, sizes and arrows do
+    not depend on it. Each panel's "Outline drawn" row already says the near edge is not on file.
+  - **To resolve.** Two new columns on the 100 Nearest Galaxies tab, sourced per galaxy: `Line of nodes
+    position angle (deg)` and `Near side` (a compass direction, or the sign). Then: the loader and
+    `models.Galaxy` read them; `outline_axes` tilts about the line of nodes where there is one (else the
+    position angle) toward the stated near side, and falls back to today's convention, said so in the panel,
+    where there is none; a position angle for the SMC and IC 10; a test per galaxy with a published near side.
+    A column change goes through its own writer, not `data/nearest_galaxies/revise.py` (it asserts the
+    columns are unchanged). See `docs/architecture/galaxies.md`, "One galaxy" and "Not done".
 - [ ] **Plane membership on the galaxies**: mark the members of the VPOS and of M31's plane (the Association
   column names them) when a plane is switched on.
 - [ ] **Play along an orbit**, not a straight line: the tab has pericentre, apocentre and eccentricity for
