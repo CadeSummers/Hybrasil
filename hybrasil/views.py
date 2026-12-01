@@ -40,18 +40,32 @@ def _brightest_star_motion(catalog=None, planetless=None):
     return build_brightest_figure(stars, source)
 
 
+def _nearest_galaxies(catalog=None, planetless=None):
+    from .data.galaxies_loader import load_galaxies_sourced
+    from .viz.galaxies import build_galaxies_figure
+    galaxies, source = load_galaxies_sourced()
+    if not galaxies:
+        raise LookupError("the workbook has no 100 Nearest Galaxies tab")
+    return build_galaxies_figure(galaxies, source)
+
+
 # key -> (button label, builder), in button order.
 FEATURED_VIEWS: dict[str, tuple[str, Callable]] = {
     "nearby-star-motion": ("Nearby Stellar Motion", _nearby_star_motion),
 }
 
 # Views with no featured button: the web app lists them under Stellar Motion, after the featured
-# views, and nothing else shows them.  key -> (name, builder, index fields).
+# views -- or under the System Type their index fields name as `kind` (Nearest Galaxies: "galaxies")
+# -- and nothing else shows them.  key -> (name, builder, index fields).
 LISTED_VIEWS: dict[str, tuple[str, Callable, dict]] = {
     "brightest-star-motion": ("Brightest Stars in the Night Sky", _brightest_star_motion,
                               {"n_stars": 100,
                                "aliases": ["brightest stars", "100 brightest stars", "night sky",
                                            "brightest stars in the sky"]}),
+    "nearest-galaxies": ("Nearest Galaxies", _nearest_galaxies,
+                         {"kind": "galaxies",
+                          "aliases": ["nearest galaxies", "100 nearest galaxies", "Local Group", "galaxies",
+                                      "Milky Way satellites", "Andromeda", "M31", "Magellanic Clouds"]}),
 }
 
 
@@ -67,10 +81,13 @@ def build_view(key: str, catalog: Optional[object] = None, planetless: Optional[
 def system_kind(key: str) -> str:
     """The System Type the viewer's dropdown lists `key` under.
 
-    "motion" for a featured view, the `FEATURED_KINDS` entry for a built-in
-    that has one, else "planetary" -- every catalog system included.
+    "motion" for a view, unless a listed view names a kind of its own ("galaxies");
+    the `FEATURED_KINDS` entry for a built-in that has one, else "planetary" --
+    every catalog system included.
     """
-    if key in FEATURED_VIEWS or key in LISTED_VIEWS:
+    if key in LISTED_VIEWS:
+        return LISTED_VIEWS[key][2].get("kind", "motion")
+    if key in FEATURED_VIEWS:
         return "motion"
     from .data.builtin_systems import FEATURED_KINDS
     return FEATURED_KINDS.get(key, "planetary")

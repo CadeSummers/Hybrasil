@@ -251,6 +251,10 @@ def figure_to_scene(fig: go.Figure) -> dict:
             if bmeta.get("tags"):
                 # Short labels by mode of the scene's `tags` set (its ranks).
                 bodies[-1]["tags"] = bmeta["tags"]
+            if bmeta.get("alt_group"):
+                # Its legend group and colour while the scene's `altGroup` set is on (galaxies: by type).
+                bodies[-1]["altGroup"] = bmeta["alt_group"]
+                bodies[-1]["altColor"] = bmeta.get("alt_colour") or bodies[-1]["color"]
         elif t.type == "scatter3d" and t.mode and "lines" in t.mode \
                 and t.x is not None and len(t.x) > 1:
             line = t.line
@@ -276,6 +280,9 @@ def figure_to_scene(fig: go.Figure) -> dict:
             if meta.get("frame"):
                 # Which motion frame the line is drawn in; see motionFrames.
                 lines[-1]["frame"] = meta["frame"]
+            if meta.get("optional"):
+                # One of an optional set (a plane of satellites): drawn only while the set is on.
+                lines[-1]["optional"] = meta["optional"]
             if meta.get("follows"):
                 # A moon's orbit: moved with this body every frame.
                 lines[-1]["follows"] = meta["follows"]
@@ -304,6 +311,10 @@ def figure_to_scene(fig: go.Figure) -> dict:
                 "legend": t.showlegend is not False,
                 "visible": t.visible is not False and t.visible != "legendonly",
             })
+            if meta.get("owner") and meta.get("kind") != SOLVENT_BAND_META:
+                # A mesh that is a body's own shape (a galaxy's outline): hidden with that body,
+                # coloured as it is, and drawn through the scene's distance map.  Never a solvent band.
+                bands[-1]["owner"] = meta["owner"]
         # Cones (the reference arrows' heads) are left out: the line and its
         # label carry the information.
 
@@ -357,6 +368,8 @@ def figure_to_scene(fig: go.Figure) -> dict:
         "units": meta.get("units", "AU"),
         # The legend heading over grouped bodies, when a figure has groups.
         "groupHeading": meta.get("group_heading"),
+        # The legend heading over the meshes, where "Bands and belts" is the wrong word for them.
+        "bandHeading": meta.get("band_heading"),
         # Alternative frames for the owned lines, and the button that picks
         # one ({title, default, options: [{key, label}]}); None for a system.
         "motionFrames": meta.get("motion_frames"),
@@ -375,7 +388,9 @@ def figure_to_scene(fig: go.Figure) -> dict:
         # A view's switches, each naming the optional set that turns it ({set, ...}); None for a system.
         # altSize: bodies drawn at their `altSize`.  tags: each body labelled with its `tags[mode]`.
         # compress: every distance drawn at log10(1 + r / r0), in its true direction.
+        # altGroup ({set, heading}): bodies grouped and coloured by their `altGroup` / `altColor`.
         "altSize": meta.get("alt_size"),
+        "altGroup": meta.get("alt_group"),
         "tags": meta.get("tags"),
         "compress": meta.get("compress"),
     }

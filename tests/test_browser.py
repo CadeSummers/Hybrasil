@@ -2921,3 +2921,181 @@ def test_app_a_long_panel_scrolls_inside_the_window(app):
     assert box["y"] >= 0 and box["y"] + box["height"] <= 500
     assert app.evaluate("() => { const e = document.getElementById('_sa_info_panel');"
                         " return e.scrollHeight > e.clientHeight; }")
+
+
+# ── Nearest Galaxies: the Galaxies System Type ──────────────────────────────
+
+GALAXIES = "nearest-galaxies"
+M31 = "Andromeda Galaxy (M31)"
+
+# A galaxy's marker, and its outline's centre vertex and widest reach from it, as drawn.
+_GALAXY = """n => { const S = window.__SA3, b = S.bodies().find(b => b.data.name === n);
+  const m = S.bands().find(m => m.userData.owner === n), a = m.geometry.attributes.position.array;
+  const c = [a[0] + m.position.x, a[1] + m.position.y, a[2] + m.position.z];
+  let reach = 0;
+  for (let i = 0; i < a.length; i += 3) reach = Math.max(reach, Math.hypot(a[i] - a[0], a[i + 1] - a[1], a[i + 2] - a[2]));
+  return { at: b.at.toArray(), drawn: b.obj.position.toArray(), centre: c, reach, shown: b.obj.visible,
+           outline: m.visible, colour: '#' + m.material.color.getHexString(), n: a.length }; }"""
+
+
+def _open_galaxies(page):
+    page.evaluate("k => window.__SA3.openSystem(k)", GALAXIES)
+    page.wait_for_function("k => window.__SA3.key === k", arg=GALAXIES, timeout=60_000)
+
+
+def _legend_groups(page):
+    return [t.strip().rsplit(" (", 1)[0] for t in page.locator("label[data-kind=bgroup]").all_inner_texts()]
+
+
+def test_app_nearest_galaxies_is_picked_from_a_galaxies_system_type(app):
+    from hybrasil.viz import galaxies as gx
+    assert app.get_by_role("button", name="Nearest Galaxies").count() == 0
+    app.get_by_role("button", name="More Modeled Systems").click()
+    _system_type(app, "Galaxies").click()
+    assert app.get_by_role("option").count() == 1
+    app.get_by_role("option", name="Nearest Galaxies").click()
+    app.wait_for_function("k => window.__SA3.key === k", arg=GALAXIES, timeout=60_000)
+    r = app.evaluate("""() => { const S = window.__SA3;
+        return { units: S.units(), n: S.bodies().length, title: document.title, sky: S.sky().have,
+                 frame: S.motionFrame(), frames: S.nFrames(),
+                 hollow: S.bodies().filter(b => !b.data.fill).map(b => b.data.name),
+                 outlines: S.bands().filter(m => m.userData.owner && m.visible).length,
+                 shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible),
+                 planes: S.lines().filter(l => l.userData.optional).map(l => l.visible) }; }""")
+    assert r["units"] == "kly" and r["n"] == 107 and r["outlines"] == 106
+    assert "106 galaxies out to 2,532 kly" in r["title"]
+    assert {"Draco II", "Balbinot 1", "Eridanus III"} <= set(r["hollow"]) and len(r["hollow"]) == 15
+    assert r["shells"] == [False, False] and len(r["planes"]) == 12 and not any(r["planes"])
+    # No Milky Way behind a view from outside it, so no Sky button; no bands and nothing to play.
+    assert r["sky"] is False and not app.get_by_role("button", name="Sky:").is_visible()
+    assert r["frame"] == "mw" and app.get_by_role("button", name="Velocity Frame").is_visible()
+    assert not app.get_by_role("button", name="Bands").is_visible()
+    assert r["frames"] <= 1 and not app.get_by_role("button", name="Play").is_visible()
+    assert _legend_groups(app) == [t for t, _ in gx.PARENT_GROUPS.values()]
+    assert [t.strip() for t in app.locator("label[data-kind=band]").all_inner_texts()] == [
+        "Galaxy outlines (true size) (106)"]
+    assert "Nearest Galaxies" in app.get_by_role("button", name="More Modeled Systems").inner_text()
+    # A star system opened afterwards has its sky and its Bands button back.
+    app.get_by_role("button", name="Solar System", exact=True).click()
+    app.wait_for_function("() => window.__SA3.key === 'solar'", timeout=30_000)
+    assert app.get_by_role("button", name="Sky:").is_visible() and app.get_by_role("button", name="Bands").is_visible()
+
+
+def test_app_nearest_galaxies_hover_reads_in_kly_and_a_double_click_frames_the_outline(app):
+    _open_galaxies(app)
+    xy = app.evaluate("""n => { const S = window.__SA3, b = S.bodies().find(b => b.data.name === n);
+        const v = b.obj.position.clone().project(S.camera), r = S.renderer.domElement.getBoundingClientRect();
+        return [(v.x + 1) / 2 * r.width + r.left, (1 - v.y) / 2 * r.height + r.top]; }""", "Leo T")
+    app.mouse.move(*xy)
+    app.wait_for_timeout(200)
+    assert "1,347 kly from the Sun" in app.locator("body").inner_text()
+    app.evaluate("n => window.__SA3.search(n)", "M31")              # found by another of its names
+    app.wait_for_function("() => !window.__SA3.flying()", timeout=20_000)
+    panel = app.locator("#_sa_info_panel").inner_text()
+    assert "spiral (SA)" in panel and "blueshifted" in panel and "a disc tilted 74°" in panel
+    g = app.evaluate(_GALAXY, M31)
+    span = app.evaluate("() => window.__SA3.camera.position.distanceTo(window.__SA3.controls.target)")
+    assert g["reach"] == pytest.approx(68.5, rel=1e-3) and g["reach"] < span < 10 * g["reach"]
+    assert app.get_by_role("button", name="Go to system").count() == 0
+
+
+def test_app_nearest_galaxies_arrows_follow_the_velocity_frame(app):
+    _open_galaxies(app)
+    app.evaluate("() => window.__SA3.setMotionFrame('mw')")
+    shown = """() => { const S = window.__SA3, out = {};
+        for (const l of S.lines()) if (l.userData.frame && l.visible) out[l.userData.frame] = (out[l.userData.frame] || 0) + 1;
+        return out; }"""
+    assert app.evaluate(shown) == {"mw": 93}
+    app.get_by_role("button", name="Velocity Frame").click()
+    assert app.evaluate("() => window.__SA3.motionFrame()") == "sun"
+    assert app.evaluate(shown) == {"sun": 94}                       # the Milky Way moves against the Sun
+    # A legend group switched off takes its galaxies' arrows and outlines with it.
+    app.locator("label[data-kind=bgroup]", has_text="Andromeda").locator("input").uncheck()
+    assert app.evaluate(shown)["sun"] < 94
+    g = app.evaluate(_GALAXY, M31)
+    assert not g["shown"] and not g["outline"]
+    app.locator("label[data-kind=bgroup]", has_text="Andromeda").locator("input").check()
+    assert app.evaluate(_GALAXY, M31)["outline"] and app.evaluate(shown) == {"sun": 94}
+    # The outlines' own row hides every outline and no galaxy.
+    app.locator("label[data-kind=band] input").uncheck()
+    g = app.evaluate(_GALAXY, M31)
+    assert g["shown"] and not g["outline"]
+    app.locator("label[data-kind=band] input").check()
+    app.evaluate("() => window.__SA3.setMotionFrame('mw')")
+
+
+def test_app_nearest_galaxies_compress_distances_moves_outlines_with_their_galaxies_and_back(app):
+    _open_galaxies(app)
+    before = {n: app.evaluate(_GALAXY, n) for n in (M31, "Segue 1", "Milky Way")}
+    for g in before.values():
+        assert g["drawn"] == pytest.approx(g["at"]) and g["centre"] == pytest.approx(g["at"], abs=1e-3)
+    app.get_by_role("button", name="Even more features").click()
+    switch = app.locator("button[data-optional='compress-distances']")
+    switch.click()
+    assert switch.get_attribute("aria-checked") == "true"
+    assert app.evaluate("() => window.__SA3.lines().filter(l => l.userData.compressOnly).map(l => l.visible)") == [True, True]
+    half = 2532 * 1.1
+    want = lambda r: half * math.log10(1 + r / 50) / math.log10(1 + half / 50)
+    for name, was in before.items():
+        g = app.evaluate(_GALAXY, name)
+        true_r, drawn_r = math.hypot(*g["at"]), math.hypot(*g["drawn"])
+        assert g["at"] == pytest.approx(was["at"])                           # where it is has not changed
+        assert drawn_r == pytest.approx(want(true_r), rel=1e-4)
+        assert g["centre"] == pytest.approx(g["drawn"], abs=1e-2) and g["n"] == was["n"]
+    # The near satellite is drawn farther out and its outline far larger; Andromeda's hardly changes.
+    assert app.evaluate(_GALAXY, "Segue 1")["reach"] > 5 * before["Segue 1"]["reach"]
+    assert app.evaluate(_GALAXY, M31)["reach"] == pytest.approx(before[M31]["reach"], rel=0.15)
+    switch.click()
+    for name, was in before.items():
+        g = app.evaluate(_GALAXY, name)
+        assert g["drawn"] == pytest.approx(was["drawn"]) and g["reach"] == pytest.approx(was["reach"], rel=1e-5)
+        assert g["centre"] == pytest.approx(was["centre"], abs=1e-3)
+
+
+def test_app_nearest_galaxies_can_be_grouped_by_type_and_shows_its_satellite_planes(app):
+    from hybrasil.viz import galaxies as gx
+    _open_galaxies(app)
+    fill = ("n => Array.from(window.__SA3.bodies().find(b => b.data.name === n).obj.material.map.image"
+            ".getContext('2d').getImageData(32, 32, 1, 1).data).join(',')")
+    assert app.evaluate(_GALAXY, "Segue 1")["colour"] == gx.PARENT_GROUPS["mw"][1].lower()
+    assert app.evaluate(fill, "Draco II").endswith(",0")                      # a ring: nothing at its centre
+    assert not app.evaluate(fill, "Segue 1").endswith(",0")
+    app.get_by_role("button", name="Even more features").click()
+    by_type = app.locator("button[data-optional='group-by-type']")
+    by_type.click()
+    assert set(_legend_groups(app)) == {t for k, (t, _, _) in gx.TYPE_GROUPS.items() if k != "other"}
+    assert app.get_by_text("Galaxies by type", exact=True).is_visible()
+    assert app.evaluate(_GALAXY, "Segue 1")["colour"] == gx.TYPE_GROUPS["ultrafaint"][1].lower()
+    assert app.evaluate(fill, "Draco II").endswith(",0")                      # still a ring
+    app.locator("label[data-kind=bgroup]", has_text="Ultra-faint").locator("input").uncheck()
+    assert not app.evaluate(_GALAXY, "Segue 1")["shown"] and app.evaluate(_GALAXY, M31)["shown"]
+    # Back by parent, every galaxy is shown again and coloured by its parent.
+    app.get_by_role("button", name="Even more features").click()
+    by_type.click()
+    g = app.evaluate(_GALAXY, "Segue 1")
+    assert g["shown"] and g["outline"] and g["colour"] == gx.PARENT_GROUPS["mw"][1].lower()
+    assert _legend_groups(app) == [t for t, _ in gx.PARENT_GROUPS.values()]
+
+    planes = "k => window.__SA3.lines().filter(l => l.userData.optional === k).map(l => l.visible)"
+    for key, label in ((gx.VPOS_SET, "Milky Way satellite plane (VPOS)"), (gx.GPOA_SET, "M31 satellite plane")):
+        assert app.evaluate(planes, key) == [False] * 6
+        app.evaluate("k => window.__SA3.setOptional(k, true)", key)
+        assert app.evaluate(planes, key) == [True] * 6
+        assert label in [t.strip() for t in app.locator("label[data-kind=lgroup]").all_inner_texts()]
+        app.evaluate("k => window.__SA3.setOptional(k, false)", key)
+        assert app.evaluate(planes, key) == [False] * 6
+
+
+def test_app_a_star_system_after_the_galaxies_still_draws_flat_bands(app):
+    _open_galaxies(app)
+    app.evaluate("() => window.__SA3.setOptional('compress-distances', true)")
+    app.evaluate("() => window.__SA3.setOptional('group-by-type', true)")
+    app.get_by_role("button", name="Alpha Centauri", exact=True).click()
+    app.wait_for_function("() => window.__SA3.key === 'alpha-centauri'", timeout=30_000)
+    app.evaluate("() => window.__SA3.setBands(true)")
+    r = app.evaluate("""() => { const S = window.__SA3; const on = S.bands().filter(m => m.visible);
+        return { flat: on.map(m => window.__t3.planarity(m)), owned: S.bands().filter(m => m.userData.owner).length,
+                 units: S.units(), n: on.length }; }""")
+    assert r["units"] == "AU" and r["owned"] == 0 and r["n"] >= 8 and max(r["flat"]) < 1e-5
+    app.evaluate("() => { window.__SA3.setOptional('compress-distances', false);"
+                 " window.__SA3.setOptional('group-by-type', false); }")

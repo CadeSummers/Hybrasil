@@ -1,0 +1,338 @@
+# SPDX-FileCopyrightText: 2026 Cade Summers
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Nearest Galaxies: the 100 Nearest Galaxies tab drawn as a view (viz/galaxies.py).
+
+What the figure holds and what the three.js scene carries; what the page then draws is
+tests/test_browser.py's.  The data itself is tests/test_nearest_galaxies.py's.
+"""
+
+import math
+
+import pytest
+
+from hybrasil.data.galaxies_loader import load_galaxies
+from hybrasil.views import FEATURED_VIEWS, LISTED_VIEWS, build_view, system_kind
+from hybrasil.viz import galaxies as gx
+from hybrasil.viz.three_viewer import figure_to_scene
+
+KEY = "nearest-galaxies"
+M31 = "Andromeda Galaxy (M31)"
+DISPUTED = {"Draco II", "Tucana III", "Cetus II", "Balbinot 1", "Eridanus III"}
+
+
+@pytest.fixture(scope="module")
+def galaxies():
+    return load_galaxies()
+
+
+@pytest.fixture(scope="module")
+def built():
+    fig, info = build_view(KEY)
+    return fig, info, figure_to_scene(fig)
+
+
+def _body(scene, name):
+    return next(b for b in scene["bodies"] if b["name"] == name)
+
+
+def _xyz(flat):
+    return [tuple(flat[i:i + 3]) for i in range(0, len(flat), 3)]
+
+
+# ── registration ────────────────────────────────────────────────────────────
+
+def test_it_is_a_listed_view_of_a_kind_of_its_own():
+    assert KEY in LISTED_VIEWS and KEY not in FEATURED_VIEWS
+    assert LISTED_VIEWS[KEY][0] == gx.VIEW_NAME == "Nearest Galaxies"
+    assert system_kind(KEY) == "galaxies"
+    assert system_kind("brightest-star-motion") == system_kind("nearby-star-motion") == "motion"
+
+
+def test_the_web_app_lists_it_under_galaxies_and_serves_it():
+    from tests.test_web_app import _library
+    lib = _library()
+    entry = next(e for e in lib.index() if e["id"] == KEY)
+    assert entry["kind"] == "galaxies" and entry["view"] and not entry["featured"]
+    assert "Local Group" in entry["aliases"]
+    payload = lib.scene(KEY)
+    assert payload["scene"]["units"] == "kly" and M31 in payload["body_info"]
+    assert KEY not in [e["id"] for e in _library(use_catalog=False).index()]
+
+
+# ── the scene ───────────────────────────────────────────────────────────────
+
+def test_the_scene_is_in_kly_about_the_sun_with_no_sky_behind_it(built, galaxies):
+    _, _, scene = built
+    far = max(g.distance_kly for g in galaxies)
+    assert scene["units"] == "kly" and scene["sky"] is None
+    assert scene["half"] == pytest.approx(far * gx.MARGIN)
+    # Inside the camera's fixed depth range, which a scene in plain light years would not be.
+    assert scene["half"] * 60 < 1e6
+    assert _body(scene, "Solar System")["pos"] == [0.0, 0.0, 0.0]
+    assert f"{len(galaxies)} galaxies out to {far:,.0f} kly ({M31})" in scene["title"]
+
+
+def test_every_galaxy_is_a_marker_where_the_tab_puts_it(built, galaxies):
+    _, _, scene = built
+    assert len(scene["bodies"]) == len(galaxies) + 1
+    for g in galaxies:
+        if not gx.is_home(g):
+            assert _body(scene, g.name)["pos"] == pytest.approx([g.x_kly, g.y_kly, g.z_kly])
+
+
+def test_the_milky_way_is_drawn_at_its_centre_not_at_the_sun(built, galaxies):
+    _, _, scene = built
+    home = next(g for g in galaxies if gx.is_home(g))
+    assert home.name == "Milky Way"
+    assert _body(scene, "Milky Way")["pos"] == pytest.approx([home.distance_gc_kly, 0.0, 0.0])
+
+
+def test_a_galaxy_not_settled_as_one_is_a_ring(built, galaxies):
+    _, _, scene = built
+    hollow = {b["name"] for b in scene["bodies"] if b["fill"] is None}
+    assert hollow == {g.name for g in galaxies if not g.confirmed} and DISPUTED <= hollow
+    ring = _body(scene, "Draco II")
+    assert ring["edge"] == gx.PARENT_GROUPS["mw"][1] and ring["border"] == 1.5 and ring["size"] == 7.0
+    assert _body(scene, "Segue 1")["fill"] == gx.PARENT_GROUPS["mw"][1]
+
+
+def test_a_brighter_galaxy_is_a_larger_marker(built):
+    _, _, scene = built
+    assert _body(scene, "Milky Way")["size"] > _body(scene, "Large Magellanic Cloud")["size"] \
+        > _body(scene, "Segue 1")["size"] >= 3.5
+    assert gx.marker_size(None) == 4.5
+
+
+# ── grouping ────────────────────────────────────────────────────────────────
+
+def test_galaxies_are_grouped_by_parent_and_carry_their_type_group(built, galaxies):
+    _, _, scene = built
+    assert scene["groupHeading"] == "Galaxies by parent"
+    assert scene["altGroup"] == {"set": gx.TYPE_SET, "heading": "Galaxies by type"}
+    groups = list(dict.fromkeys(b["groupTitle"] for b in scene["bodies"] if b.get("group")))
+    assert groups == [t for t, _ in gx.PARENT_GROUPS.values()]
+    count = lambda key: sum(1 for b in scene["bodies"] if b.get("groupTitle") == gx.PARENT_GROUPS[key][0])
+    assert (count("mw"), count("lmc"), count("m31"), count("isolated")) == (60, 9, 30, 7)
+    assert _body(scene, "Large Magellanic Cloud")["groupTitle"] == gx.PARENT_GROUPS["mw"][0]
+    assert _body(scene, M31)["altGroup"] == gx.TYPE_GROUPS["spiral"][0]
+    assert _body(scene, "Segue 1")["altGroup"] == gx.TYPE_GROUPS["ultrafaint"][0]
+    assert _body(scene, "Segue 1")["altColor"] == gx.TYPE_GROUPS["ultrafaint"][1]
+    assert all(gx.type_group(g) != "other" for g in galaxies)
+    assert "group" not in _body(scene, "Solar System")
+
+
+# ── motion ──────────────────────────────────────────────────────────────────
+
+def test_an_arrow_is_a_hundred_million_years_of_travel(built, galaxies):
+    assert gx.KLY_PER_KMS == pytest.approx(0.33356, rel=1e-4)
+    _, _, scene = built
+    g = next(g for g in galaxies if g.name == "Segue 1")
+    line = next(l for l in scene["lines"] if l.get("owner") == "Segue 1" and l["frame"] == gx.FRAME_MW)
+    base, tip = _xyz(line["pts"])[:2]
+    assert base == pytest.approx((g.x_kly, g.y_kly, g.z_kly))
+    assert math.dist(base, tip) == pytest.approx(g.speed_gc_kms * gx.KLY_PER_KMS, rel=0.01)
+
+
+def test_each_frame_has_a_space_arrow_or_a_radial_one_per_galaxy_with_a_velocity(built, galaxies):
+    _, _, scene = built
+    assert [o["key"] for o in scene["motionFrames"]["options"]] == [gx.FRAME_MW, gx.FRAME_SUN]
+    assert scene["motionFrames"]["default"] == gx.FRAME_MW and scene["drift"] is None
+    space = sum(1 for g in galaxies if g.velocity_gc_kms is not None)
+    radial = sum(1 for g in galaxies if g.velocity_gc_kms is None and g.radial_velocity_kms is not None)
+    assert space >= 70 and radial >= 20
+    for frame, extra in ((gx.FRAME_MW, 0), (gx.FRAME_SUN, 1)):       # the Milky Way moves against the Sun only
+        mine = [l for l in scene["lines"] if l.get("frame") == frame]
+        assert sum(1 for l in mine if l["group"] == gx.MOTION_GROUP) == space + extra
+        assert sum(1 for l in mine if l["group"] == gx.RADIAL_GROUP) == radial
+    assert f"{space} with a measured space velocity, {radial} with a radial velocity only" in scene["title"]
+
+
+def test_the_solar_frame_gives_back_the_radial_velocity_the_tab_measures(galaxies):
+    checked = 0
+    for g in galaxies:
+        if g.velocity_gc_kms is None or g.radial_velocity_kms is None:
+            continue
+        v, kind = gx.velocity_kms(g, gx.FRAME_SUN)
+        along = sum(a * b for a, b in zip(v, gx._unit(gx.position_kly(g))))
+        assert kind == "space" and along == pytest.approx(g.radial_velocity_kms, abs=2.0), g.name
+        checked += 1
+    assert checked >= 70
+
+
+def test_a_radial_only_arrow_lies_along_the_line_of_sight(galaxies):
+    g = next(g for g in galaxies if g.velocity_gc_kms is None and g.radial_velocity_kms is not None)
+    for frame, speed in ((gx.FRAME_MW, g.radial_velocity_gsr_kms), (gx.FRAME_SUN, g.radial_velocity_kms)):
+        v, kind = gx.velocity_kms(g, frame)
+        assert kind == "radial"
+        assert v == pytest.approx(tuple(speed * c for c in gx._unit(gx.position_kly(g))))
+    silent = next(g for g in galaxies if g.radial_velocity_kms is None and not gx.is_home(g))
+    assert gx.velocity_kms(silent, gx.FRAME_MW) is None
+
+
+def test_an_arrow_is_blue_approaching_and_red_receding(built, galaxies):
+    _, _, scene = built
+    m31 = next(g for g in galaxies if g.name == M31)
+    assert m31.blueshifted and gx.approaching(m31, gx.FRAME_SUN) and gx.approaching(m31, gx.FRAME_MW)
+    for frame in (gx.FRAME_MW, gx.FRAME_SUN):
+        line = next(l for l in scene["lines"] if l.get("owner") == M31 and l["frame"] == frame)
+        assert line["color"] == gx.APPROACHING
+    for g in galaxies:
+        if g.velocity_gc_kms is not None and g.radial_velocity_kms is not None and abs(g.radial_velocity_kms) > 5:
+            assert gx.approaching(g, gx.FRAME_SUN) == g.blueshifted, g.name
+    colours = {l["color"] for l in scene["lines"] if l.get("frame")}
+    assert {gx.APPROACHING, gx.RECEDING} <= colours
+
+
+def test_a_weak_proper_motion_is_a_dashed_arrow(built, galaxies):
+    _, _, scene = built
+    weak = {g.name for g in galaxies if gx.weak_motion(g) and g.velocity_gc_kms is not None}
+    assert weak
+    dashed = {l["owner"] for l in scene["lines"] if l.get("frame") and l["dash"] != "solid"}
+    assert dashed == weak
+
+
+# ── outlines ────────────────────────────────────────────────────────────────
+
+def test_every_galaxy_has_an_outline_it_owns(built, galaxies):
+    _, _, scene = built
+    assert scene["bandHeading"] == "Outlines"
+    assert {b["owner"] for b in scene["bands"]} == {g.name for g in galaxies}
+    assert all(not b["solvent"] and b["meta"] is None and b["group"] == gx.OUTLINE_GROUP for b in scene["bands"])
+
+
+def test_an_ellipse_lies_on_the_plane_of_the_sky_at_its_true_size(galaxies):
+    g = next(g for g in galaxies if g.name == "Segue 1")
+    shape, centre, major, minor = gx.outline_axes(g)
+    assert shape == "ellipse"
+    u = gx._unit(centre)
+    assert gx._dot(major, u) == pytest.approx(0, abs=1e-9) and gx._dot(minor, u) == pytest.approx(0, abs=1e-9)
+    assert gx._dot(major, minor) == pytest.approx(0, abs=1e-9)
+    assert gx._norm(major) == pytest.approx(g.diameter_ly / 2000)
+    assert gx._norm(minor) / gx._norm(major) == pytest.approx(1 - g.ellipticity)
+    # Position angle is from north through east.
+    _, north, east = gx.sky_axes(centre)
+    pa = math.degrees(math.atan2(gx._dot(major, east), gx._dot(major, north)))
+    assert pa == pytest.approx(g.position_angle_deg)
+
+
+def test_north_on_the_sky_points_at_the_celestial_pole():
+    from hybrasil.mechanics.orientation import galactic_unit
+    pole = galactic_unit(*gx.NORTH_POLE_LB)
+    u, north, east = gx.sky_axes(galactic_unit(30.0, 10.0))
+    assert gx._dot(north, pole) > 0 and gx._dot(east, pole) == pytest.approx(0, abs=1e-12)
+    assert gx._cross(east, north) == pytest.approx(u)          # east is to the left, looking out
+
+
+def test_andromeda_is_a_tilted_disc_with_its_north_west_edge_nearer(galaxies):
+    g = next(g for g in galaxies if g.name == M31)
+    shape, centre, major, minor = gx.outline_axes(g)
+    assert shape == "disc"
+    assert gx._norm(major) == pytest.approx(gx._norm(minor)) == pytest.approx(g.diameter_ly / 2000)
+    u, north, east = gx.sky_axes(centre)
+    # Seen from the Sun the circle is foreshortened by cos(inclination).
+    across = math.hypot(gx._dot(minor, north), gx._dot(minor, east))
+    assert across / gx._norm(minor) == pytest.approx(math.cos(math.radians(g.inclination_deg)))
+    assert gx._dot(minor, u) < 0 and gx._dot(minor, north) > 0 and gx._dot(minor, east) < 0
+
+
+def test_the_milky_way_is_a_disc_in_its_own_plane_about_its_centre(built, galaxies):
+    _, _, scene = built
+    home = next(g for g in galaxies if gx.is_home(g))
+    mesh = next(b for b in scene["bands"] if b["owner"] == "Milky Way")
+    pts = _xyz(mesh["pos"])
+    assert all(p[2] == 0 for p in pts)
+    reach = max(math.dist(p, (home.distance_gc_kly, 0, 0)) for p in pts)
+    assert reach == pytest.approx(home.diameter_ly / 2000)
+    assert reach > home.distance_gc_kly                # the Sun is inside it
+
+
+def test_an_outline_mesh_is_planar_and_closed(galaxies):
+    g = next(g for g in galaxies if g.name == "Large Magellanic Cloud")
+    _, centre, major, minor = gx.outline_axes(g)
+    pts, tris = gx.outline_mesh(centre, major, minor, rings=3, steps=24)
+    assert len(pts) == 1 + 3 * 24 and len(tris) == 24 + 2 * 2 * 24
+    normal = gx._unit(gx._cross(major, minor))
+    assert all(abs(gx._dot(gx._sub(p, centre), normal)) < 1e-9 for p in pts)
+    assert all(0 <= i < len(pts) for t in tris for i in t)
+
+
+def test_a_galaxy_with_no_position_angle_is_a_circle(galaxies):
+    g = next(g for g in galaxies if g.position_angle_deg is None and not gx.is_home(g))
+    shape, _, major, minor = gx.outline_axes(g)
+    assert shape == "circle" and gx._norm(major) == pytest.approx(gx._norm(minor))
+
+
+# ── switches ────────────────────────────────────────────────────────────────
+
+def test_the_switches_are_rows_of_the_even_more_features_menu(built):
+    _, _, scene = built
+    sets = scene["optionalSets"]
+    assert [o["key"] for o in sets] == [gx.TYPE_SET, gx.COMPRESS_SET, gx.VPOS_SET, gx.GPOA_SET]
+    assert all(o["menu"] == "features" and o["default"] is False and o["title"] for o in sets)
+    assert scene["compress"] == {"set": gx.COMPRESS_SET, "r0": 50.0}
+    shells = [l for l in scene["lines"] if l.get("compressOnly")]
+    assert [l["label"] for l in shells] == ["100 kly", "1,000 kly"]
+
+
+def test_each_satellite_plane_is_rings_square_to_its_published_normal(built):
+    from hybrasil.mechanics.orientation import galactic_unit
+    _, _, scene = built
+    for plane, centre in zip(gx.PLANES, ("Milky Way", M31)):
+        lines = [l for l in scene["lines"] if l.get("optional") == plane["set"]]
+        assert len(lines) == 6 and all(l["owner"] == centre and l["group"] == plane["set"] for l in lines)
+        c = _body(scene, centre)["pos"]
+        n = galactic_unit(*plane["normal_lb"])
+        pts = [p for l in lines for p in _xyz(l["pts"])]
+        assert all(abs(gx._dot(gx._sub(p, c), n)) < 1e-6 for p in pts)
+        assert max(math.dist(p, c) for p in pts) == pytest.approx(plane["radius_kpc"] * gx.KLY_PER_KPC)
+    assert [p["normal_lb"] for p in gx.PLANES] == [(169.5, -2.8), (205.8, 7.6)]
+
+
+def test_the_milky_ways_plane_is_nearly_square_to_its_disc():
+    from hybrasil.mechanics.orientation import galactic_unit
+    assert abs(galactic_unit(*gx.PLANES[0]["normal_lb"])[2]) < 0.06
+
+
+# ── the panel ───────────────────────────────────────────────────────────────
+
+def test_a_panel_says_what_the_galaxy_is_and_how_it_is_drawn(built, galaxies):
+    _, info, _ = built
+    rows = {r[0]: r for r in info[M31]["rows"]}
+    assert rows["Type"][1] == "spiral (SA)" and rows["Classification"][1] == "confirmed"
+    assert rows["Distance rank"][1] == f"{len(galaxies)} of {len(galaxies)}"
+    assert rows["Distance"][1].startswith("2,532 kly") and "kpc" in rows["Distance"][1]
+    assert "blueshifted" in rows["Radial velocity"][1]
+    assert rows["Travel in 100 Myr"][1].endswith(" kly")
+    assert rows["Diameter"][1] == "137,000 ly"
+    assert rows["Outline drawn"][1].startswith("a disc tilted 74°")
+    assert "M31" in info[M31]["aka"]
+    assert info[M31]["zoom_half"] == pytest.approx(2.5 * 68.5)
+    assert info["Segue 1"]["sources"][0][1].startswith("https://simbad")
+
+
+def test_a_bound_is_shown_as_a_bound_and_a_ring_says_why(built, galaxies):
+    _, info, _ = built
+    g = next(g for g in galaxies if "velocity_dispersion_kms" in g.upper_limits)
+    rows = {r[0]: r for r in info[g.name]["rows"]}
+    assert rows["Velocity dispersion"][1].startswith("< ")
+    rows = {r[0]: r for r in info["Draco II"]["rows"]}
+    assert rows["Classification"][1].startswith("disputed") and "ring" in rows["Classification"][2]
+
+
+def test_the_milky_way_and_the_sun_have_panels_of_their_own(built):
+    _, info, _ = built
+    rows = {r[0]: r for r in info["Milky Way"]["rows"]}
+    assert rows["Distance"][1] == "the Sun is inside it" and rows["Outline drawn"][1] == "a disc in the galactic plane"
+    assert info["Solar System"]["goto"] == "solar"
+    assert info["Solar System"]["rows"][0][:2] == ["Position", "the origin"]
+
+
+# ── helpers other views share ───────────────────────────────────────────────
+
+def test_the_shared_arrow_keeps_its_light_year_defaults():
+    from hybrasil.viz import star_motion as sm
+    pts = sm.arrow_points((0, 0, 0), (100.0, 0, 0))
+    assert pts[1][0] == pytest.approx(100 * sm.LY_PER_KMS)
+    assert pts[1][0] - pts[2][0] == pytest.approx(2.5)           # the head's cap, in light years
+    wide = sm.arrow_points((0, 0, 0), (100.0, 0, 0), gx.KLY_PER_KMS, gx.ARROW_HEAD_KLY)
+    assert wide[1][0] == pytest.approx(100 * gx.KLY_PER_KMS)

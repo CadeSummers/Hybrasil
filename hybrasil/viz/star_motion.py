@@ -267,10 +267,15 @@ def drift_ly(star: NearbyStar) -> dict:
     return out
 
 
-def arrow_points(start, velocity) -> list[tuple[float, float, float]]:
-    """Base, tip, then a two-wing head drawn back through the tip, as one polyline."""
+def arrow_points(start, velocity, per_kms: float = LY_PER_KMS,
+                 head_cap: float = 2.5) -> list[tuple[float, float, float]]:
+    """Base, tip, then a two-wing head drawn back through the tip, as one polyline.
+
+    `per_kms` is scene units of length per km/s and `head_cap` the longest head, in scene units: the
+    defaults are this view's light years, and a view in another unit passes its own (viz/galaxies.py).
+    """
     speed = math.sqrt(sum(c * c for c in velocity))
-    length = speed * LY_PER_KMS
+    length = speed * per_kms
     if length <= 0:
         return [start, start]
     d = tuple(c / speed for c in velocity)
@@ -279,7 +284,7 @@ def arrow_points(start, velocity) -> list[tuple[float, float, float]]:
     side = (d[1], -d[0], 0.0)
     n = math.sqrt(side[0] ** 2 + side[1] ** 2)
     side = (1.0, 0.0, 0.0) if n < 1e-6 else (side[0] / n, side[1] / n, 0.0)
-    head = min(0.18 * length, 2.5)
+    head = min(0.18 * length, head_cap)
     back = tuple(t - head * c for t, c in zip(tip, d))
     wing1 = tuple(b + 0.5 * head * s for b, s in zip(back, side))
     wing2 = tuple(b - 0.5 * head * s for b, s in zip(back, side))

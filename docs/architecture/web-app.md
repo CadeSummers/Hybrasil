@@ -86,13 +86,15 @@ A planet ranks a little below the star's own name.
 
 ## The More Modeled Systems list
 
-The dropdown opens on a **System Type:** row with three buttons: **Planetary**
-(the default), **High Star Count (Planetless)** and **Stellar Motion**. Each
-index entry carries a `kind` (`planetary`, `planetless`, `motion`) and the list
+The dropdown opens on a **System Type:** row with four buttons: **Planetary**
+(the default), **High Star Count (Planetless)**, **Stellar Motion** and
+**Galaxies** (1 Dec 2026: the Nearest Galaxies view, `galaxies.md`). Each
+index entry carries a `kind` (`planetary`, `planetless`, `motion`, `galaxies`) and the list
 holds only entries of the chosen one. A typed search looks in every type
 (26 Nov 2026: "Capella" is found from Planetary), and a hit of another type
 says which it is. The kind comes from
-`views.system_kind()`: `motion` for a featured view, `FEATURED_KINDS` in
+`views.system_kind()`: `motion` for a view, unless a listed view's index fields
+name a `kind` of its own (`galaxies`); `FEATURED_KINDS` in
 `builtin_systems.py` for a built-in that has an entry there (none since
 7 Oct 2026, when Castor's brown dwarf became a planet and Castor with it a
 planetary system), `planetary` for everything else, every catalog system
@@ -225,7 +227,7 @@ the first thing painted.
 this.
 
 - **The system** is random, chosen from every index entry except the Stellar
-  Motion ones (`kind: "motion"`, views). It is weighted by the entry's
+  Motion ones and the views (`kind: "motion"`, or `view`: Nearest Galaxies too). It is weighted by the entry's
   `n_bodies`, so each body has about the same chance as any other:
   - the featured systems count every body except a barycentre;
   - catalog and planetless systems count their stars, planets and moons on file.
