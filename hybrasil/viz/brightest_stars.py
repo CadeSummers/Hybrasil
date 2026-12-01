@@ -95,11 +95,11 @@ def _circles(radius: float, steps: int = 72) -> list[tuple[float, float, float]]
     return xy + xz + xy[:steps // 4 + 1] + yz
 
 
-def sphere_trace(radius: float, compress_only: bool = False) -> go.Scatter3d:
-    """A sphere of `radius` ly round the Sun, labelled with its radius.  `compress_only` is one of the
-    shells the viewer draws only while the distances are compressed."""
+def sphere_trace(radius: float, compress_only: bool = False, unit: str = "ly") -> go.Scatter3d:
+    """A sphere of `radius` round the Sun, labelled with its radius in the scene's `unit`.
+    `compress_only` is one of the shells the viewer draws only while the distances are compressed."""
     pts = _circles(radius)
-    label = f"{radius:,.0f} ly"
+    label = f"{radius:,.0f} {unit}"
     return go.Scatter3d(
         x=[p[0] for p in pts], y=[p[1] for p in pts], z=[p[2] for p in pts], mode="lines+text",
         name=f"{label} from the Sun", text=[""] * (len(pts) - 1) + [label],

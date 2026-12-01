@@ -94,6 +94,9 @@ reason it is one in Plotly: it is the same mesh.
    zoom-to-cursor unprojects a point on the far plane. At 1e-11 / 1e10 AU (a
    1e21 ratio, the first try) that point is infinite and the camera went to NaN
    on the first wheel step. The limits are `1e-8` AU (1.5 km) and `1e6` AU.
+   The limits are the same for every scene, so a scene's *unit* is chosen to fit them: the
+   Nearest Galaxies view is in kly because 2.5 million ly would open with the camera past the
+   far plane (`galaxies.md`).
 2. **Nothing reads projected depth.** At that ratio `Vector3.project()` puts
    every point in the scene at depth ≈ 1. "Behind the camera" is judged in
    view space (`applyMatrix4(camera.matrixWorldInverse)`, z ≥ 0) in picking

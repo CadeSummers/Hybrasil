@@ -27,6 +27,8 @@ _NUMBERS = {
     "distance_parent_kly": "distance from parent (kly)", "radial_velocity_kms": "radial velocity (km/s)",
     "redshift": "redshift z", "radial_velocity_gsr_kms": "radial velocity, galactic rest frame (km/s)",
     "pm_ra_mas_yr": "proper motion in ra, μα·cos δ (mas/yr)", "pm_dec_mas_yr": "proper motion in dec, μδ (mas/yr)",
+    "pm_ra_err_mas_yr": "proper motion in ra uncertainty (mas/yr)",
+    "pm_dec_err_mas_yr": "proper motion in dec uncertainty (mas/yr)",
     "speed_gc_kms": "galactocentric speed (km/s)", "pericentre_kly": "orbit pericentre (kly)",
     "apocentre_kly": "orbit apocentre (kly)", "eccentricity": "orbital eccentricity",
     "half_light_radius_arcmin": "half-light radius (arcmin)", "half_light_radius_ly": "half-light radius (ly)",

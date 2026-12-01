@@ -235,6 +235,41 @@ function markerPx(size) {
 function bodySize(D) {
   return sys && sys.altSize && D.altSize != null && optionalOn(sys.altSize.set) ? D.altSize : D.size;
 }
+// A scene with an `altGroup` set (Nearest Galaxies: by type instead of by parent)
+// groups and colours each body by its `altGroup` / `altColor` while that set is on.
+function altGroupOn() { return !!(sys && sys.altGroup && optionalOn(sys.altGroup.set)); }
+function bodyLook(D) {
+  if (!altGroupOn() || !D.altGroup) {
+    return { group: D.group, title: D.groupTitle, color: D.color, fill: D.fill, edge: D.edge };
+  }
+  // A ring stays a ring, a disc a disc: only the colour changes.
+  return { group: D.altGroup, title: D.altGroup, color: D.altColor,
+           fill: D.fill ? D.altColor : null, edge: D.edge ? D.altColor : null };
+}
+function recolour() {
+  const look = new Map();
+  for (const b of bodies) {
+    const k = bodyLook(b.data);
+    look.set(b.data.name, k);
+    b.obj.material.map = markerTexture(k.fill, k.edge, b.data.size, b.data.border);
+    b.obj.material.needsUpdate = true;
+  }
+  for (const m of bandMeshes) {
+    const k = m.userData.owner && look.get(m.userData.owner);
+    if (k) m.material.color.set(k.color);
+  }
+}
+// A scene with compressed distances and no Play (Nearest Galaxies) places its
+// bodies here; one with Play does it every frame (driftFrame).  `at` is where a
+// body is, the marker where the map draws it.
+function placeStill() {
+  const squashed = compressOn();
+  for (const b of bodies) {
+    const p = b.data.pos, at = b.at || (b.at = new THREE.Vector3());
+    at.set(p[0], p[1], p[2]);
+    if (squashed) squash(at.x, at.y, at.z, b.obj.position); else b.obj.position.copy(at);
+  }
+}
 function resizeMarkers() {
   for (const b of bodies) b.obj.material.size = markerPx(bodySize(b.data));
   for (const c of clouds) c.pts.material.size = markerPx(c.data.size);
@@ -322,7 +357,9 @@ function build(key) {
     mesh.renderOrder = 2;
     mesh.userData = { name: B.name, group: B.group, solvent: B.solvent, legend: B.legend,
                       meta: B.meta, on: B.visible, hasRing: false, follows: B.follows || null,
-                      home: new THREE.Vector3(), follow: null, opacity: B.opacity, round: false };
+                      home: new THREE.Vector3(), follow: null, opacity: B.opacity, round: false,
+                      // A body's own shape (a galaxy's outline): see ownerShown and applyCompress.
+                      owner: (!B.solvent && B.owner) || null, shape: (!B.solvent && B.owner) ? B : null };
     setRing(mesh, B.pos, B.index);
     applyBand(mesh);
     bandMeshes.push(mesh);
@@ -409,6 +446,7 @@ function build(key) {
     if (!optionalState.has(o.key)) optionalState.set(o.key, !!o.default);
   }
   applyOptional();
+  if (sys.altGroup) recolour();
   refreshOwnedLines();
   applyTags();
   applyCompress();
@@ -718,8 +756,9 @@ function squash(x, y, z, out) {
 // axis) is cut finer first: the map bends a straight line, and a star playing
 // along its arrow should stay on it.
 const SQUASH_CUTS = 8;
-function squashPts(pts) {
-  const fine = pts.length / 3 <= SQUASH_CUTS ? [] : pts;
+function squashPts(pts, whole) {
+  // `whole`: a mesh's vertices, mapped one for one.
+  const fine = !whole && pts.length / 3 <= SQUASH_CUTS ? [] : pts;
   if (fine !== pts) {
     for (let i = 0; i + 3 < pts.length; i += 3) {
       for (let k = 0; k < SQUASH_CUTS; k++) {
@@ -772,7 +811,15 @@ function applyCompress() {
     if (!!u.squashed !== on) { setLinePts(o, on ? squashPts(u.pts) : u.pts); u.squashed = on; }
     if (u.compressOnly) setShown(o, on);
   }
-  if (sys.drift) driftFrame(anim.frame);
+  // A body's own mesh goes through the same map, vertex by vertex, from the points it was built with.
+  for (const m of bandMeshes) {
+    const u = m.userData;
+    if (!u.owner || !u.shape || !!u.squashed === on) continue;
+    setRing(m, on ? squashPts(u.shape.pos, true) : u.shape.pos, u.shape.index);
+    u.squashed = on;
+    applyBand(m);
+  }
+  if (sys.drift) driftFrame(anim.frame); else placeStill();
 }
 // A scene with `tags` ({set, prefix}) labels each body with its `tags[mode]`
 // in the chosen mode of that set (Brightest Stars: the three ranks), and with
@@ -984,6 +1031,7 @@ function refreshOwnedLines() {
       && (!u.optional || optionalOn(u.optional))
       && (!u.trail || past));
   }
+  for (const m of bandMeshes) if (m.userData.owner) applyBand(m);
   // A cloud shows while its legend row is on and its optional set is; its
   // arrows also follow the motion frame and the Motion legend row.
   for (const c of clouds) {
@@ -1059,6 +1107,11 @@ function setOptional(key, on) {
   if (sys.altSize && key === sys.altSize.set) resizeMarkers();
   if (sys.tags && key === sys.tags.set) applyTags();
   if (sys.compress && key === sys.compress.set) applyCompress();
+  if (sys.altGroup && key === sys.altGroup.set) {
+    // The rows are other groups now: start from every body shown, as a fresh legend does.
+    for (const b of bodies) setShown(b.obj, bodyInSet(b.data));
+    recolour();
+  }
   refreshOwnedLines();
   controls.maxDistance = zoomLimit();
   ui.relegend();          // the set's legend row is listed only while it is on
@@ -1338,7 +1391,14 @@ controls.addEventListener('start', () => {
 // ── Bands ───────────────────────────────────────────────────────────────────
 function solventBands() { return bandMeshes.filter((m) => m.userData.solvent); }
 
-function applyBand(m) { m.visible = !!(m.userData.on && m.userData.hasRing); }
+// A mesh with an owner (a galaxy's outline) is drawn only while its owner is.
+function ownerShown(m) {
+  const name = m.userData.owner;
+  if (!name) return true;
+  const b = bodies.find((x) => x.data.name === name);
+  return !b || b.obj.visible;
+}
+function applyBand(m) { m.visible = !!(m.userData.on && m.userData.hasRing && ownerShown(m)); }
 
 // Replace a band's ring.  `pos` is absolute AU, flat; `index` flat triangles.
 // Empty means no liquid phase: the mesh stays, with nothing in it.
@@ -1862,7 +1922,7 @@ const ui = (() => {
     + 'padding:6px;box-shadow:0 6px 18px rgba(0,0,0,0.5)';
   // The System Type row: which kind of system the list below holds.
   const KIND_OPTIONS = [['planetary', 'Planetary'], ['planetless', 'High Star Count (Planetless)'],
-    ['motion', 'Stellar Motion']];
+    ['motion', 'Stellar Motion'], ['galaxies', 'Galaxies']];
   const kindRow = mk('div');
   kindRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px';
   const kindLabel = mk('span', 'System Type:');
@@ -1896,7 +1956,8 @@ const ui = (() => {
 
   const kindOf = (e) => e.kind || 'planetary';
   // A search hit of another System Type than the chosen one says which it is.
-  const KIND_NAMES = { planetary: 'Planetary', planetless: 'High Star Count', motion: 'Stellar Motion' };
+  const KIND_NAMES = { planetary: 'Planetary', planetless: 'High Star Count', motion: 'Stellar Motion',
+                       galaxies: 'Galaxies' };
   const pool = () => INDEX.filter((e) => kindOf(e) === moreKind);
 
   function paintKinds() {
@@ -2001,7 +2062,8 @@ const ui = (() => {
     hi = 0;
     moreList.innerHTML = '';
     moreList.scrollTop = 0;
-    const count = `${hits.length} system${hits.length === 1 ? '' : 's'}`;
+    const noun = moreKind === 'galaxies' ? 'view' : 'system';
+    const count = `${hits.length} ${noun}${hits.length === 1 ? '' : 's'}`;
     moreCaption.textContent = browsing && hits.length
       ? (planetary ? `${count} · most planets first, then nearest`
         : moreKind === 'planetless' ? `${count} · most stars first, then nearest` : count) : '';
@@ -2566,7 +2628,7 @@ const ui = (() => {
   function buildLegend() {
     legendBody.innerHTML = '';
     let n = 0;
-    const shownBodies = bodies.filter((b) => b.data.legend !== false && !b.data.group);
+    const shownBodies = bodies.filter((b) => b.data.legend !== false && !bodyLook(b.data).group);
     if (shownBodies.length) legendBody.appendChild(heading('Bodies'));
     shownBodies.forEach((b) => {
       const sw = document.createElement('span');
@@ -2585,25 +2647,30 @@ const ui = (() => {
     // its bodies and every line they own (their motion arrows).
     const groups = new Map();
     for (const b of bodies) {
-      if (!b.data.group) continue;
-      if (!groups.has(b.data.group)) groups.set(b.data.group, []);
-      groups.get(b.data.group).push(b);
+      const g = bodyLook(b.data).group;
+      if (!g) continue;
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push(b);
     }
     // A group of an optional set that is off is not listed until its button turns it on.
     for (const [group, members] of groups) {
       if (members.every((b) => b.data.optional && !bodyInSet(b.data))) groups.delete(group);
     }
-    if (groups.size) legendBody.appendChild(heading(sys.groupHeading || 'Groups'));
+    if (groups.size) {
+      legendBody.appendChild(heading((altGroupOn() && sys.altGroup.heading) || sys.groupHeading || 'Groups'));
+    }
     for (const [group, members] of groups) {
       const sw = document.createElement('span');
       // A group drawn with a ring (the planetless systems, every class) shows
       // the ring, not one member's class colour.
-      const ring = members[0].data.edge;
+      // A group with filled members (the galaxies, some of them rings) shows the fill.
+      const lead = bodyLook((members.find((b) => b.data.fill && !b.data.edge) || members[0]).data);
+      const ring = lead.edge;
       sw.style.cssText = 'display:inline-block;width:10px;height:10px;border-radius:50%;box-sizing:border-box;'
         + (ring ? `border:2px solid ${ring};background:transparent;`
-                : `background:${members[0].data.fill || members[0].data.color};`);
+                : `background:${lead.fill || lead.color};`);
       const r = legendRow('bgroup', group, sw);
-      r.text.textContent = `${members[0].data.groupTitle || group} (${members.length})`;
+      r.text.textContent = `${lead.title || group} (${members.length})`;
       r.box.addEventListener('change', () => {
         for (const b of members) setShown(b.obj, r.box.checked);
         refreshOwnedLines(); sync();
@@ -2672,7 +2739,7 @@ const ui = (() => {
                                                          : setGroup(group, r.box.checked)));
       bandRows.push(r.row);
     }
-    if (bandRows.length) legendBody.appendChild(heading('Bands and belts'));
+    if (bandRows.length) legendBody.appendChild(heading(sys.bandHeading || 'Bands and belts'));
     if (bandsCondense()) {
       // Above the rows it changes, so it stays in reach when they run off the bottom of the legend.
       const r = legendRow('perbody', '', document.createElement('span'));
@@ -2750,6 +2817,8 @@ const ui = (() => {
       b.style.background = on ? '#2a2a70' : '#111130';
     }
     skyBtn.textContent = `✦  Sky: ${sky.on ? 'On' : 'Off'}`;
+    // A scene with no sky of its own (the Milky Way seen from outside) has nothing to switch.
+    skyBtn.style.display = SKY_URL && sky.have ? '' : 'none';
     skyCredit.style.display = sky.on && sky.loaded && sky.have ? 'block' : 'none';
     if (panel) panel.el.style.display = solventBands().length ? 'block' : 'none';
     playBtn.textContent = anim.playing ? (compact ? '❚❚' : '❚❚ Pause') : (compact ? '▶' : '▶ Play');
@@ -2781,7 +2850,7 @@ const ui = (() => {
       box.checked = !!(b && b.obj.visible);
     }
     for (const box of legend.querySelectorAll('input[data-kind=bgroup]')) {
-      box.checked = bodies.some((b) => b.data.group === box.dataset.key && b.obj.visible);
+      box.checked = bodies.some((b) => bodyLook(b.data).group === box.dataset.key && b.obj.visible);
     }
     for (const box of legend.querySelectorAll('input[data-kind=cloud]')) {
       const c = clouds.find((x) => x.data.key === box.dataset.key);
@@ -2800,7 +2869,9 @@ const ui = (() => {
       const group = bandMeshes.filter((m) => m.userData.group === box.dataset.key);
       box.checked = group.some((m) => m.userData.on);
       const row = box.parentElement, ring = group.some((m) => m.userData.hasRing);
-      row.querySelector('.sa3-legend-name').textContent = group[0].userData.name;
+      // Bodies' own shapes (galaxy outlines) are one row for them all, named by the group.
+      row.querySelector('.sa3-legend-name').textContent = group[0].userData.owner
+        ? `${box.dataset.key} (${group.length})` : group[0].userData.name;
       row.style.opacity = ring ? '1' : '0.45';
       row.title = ring ? '' : 'No liquid phase at this pressure';
     }
@@ -2851,9 +2922,11 @@ const ui = (() => {
     hover(b, x, y) {
       if (!b) { tip.style.display = 'none'; renderer.domElement.style.cursor = ''; return; }
       const p = b.at || b.obj.position;       // where it is, not where compressed distances draw it
-      tip.innerHTML = sys.units === 'ly'
-        // A view in light years is centred on the Sun: say how far away.
-        ? `<b>${b.data.name}</b><br>${p.length().toFixed(2)} ly from the Sun`
+      const far = p.length();
+      tip.innerHTML = sys.units && sys.units !== 'AU'
+        // A view in light years (or thousands of them) is centred on the Sun: say how far away.
+        ? `<b>${b.data.name}</b><br>${sys.units === 'ly' ? far.toFixed(2)
+          : far.toLocaleString('en-US', { maximumFractionDigits: far < 100 ? 1 : 0 })} ${sys.units} from the Sun`
         : `<b>${b.data.name}</b><br>x ${p.x.toFixed(4)} AU<br>y ${p.y.toFixed(4)} AU<br>z ${p.z.toFixed(4)} AU`;
       Object.assign(tip.style, { display: 'block', left: `${x + 14}px`, top: `${y + 14}px` });
       renderer.domElement.style.cursor = 'pointer';

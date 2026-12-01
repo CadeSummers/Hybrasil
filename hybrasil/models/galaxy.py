@@ -44,6 +44,8 @@ class Galaxy:
     radial_velocity_gsr_kms: Optional[float] = None
     pm_ra_mas_yr: Optional[float] = None
     pm_dec_mas_yr: Optional[float] = None
+    pm_ra_err_mas_yr: Optional[float] = None
+    pm_dec_err_mas_yr: Optional[float] = None
     speed_gc_kms: Optional[float] = None
     velocity_gc_kms: Optional[tuple[float, float, float]] = None
     pericentre_kly: Optional[float] = None
