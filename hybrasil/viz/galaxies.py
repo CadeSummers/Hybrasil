@@ -22,6 +22,7 @@ from ..data.builtin_systems import system_id_for_host
 from ..mechanics.orientation import galactic_unit
 from ..mechanics.units import LY_PER_YEAR_PER_KMS
 from ..models.galaxy import Galaxy
+from . import bursts as burst_overlay
 from . import themes
 from .brightest_stars import sphere_trace
 from .star_motion import REFERENCE, SUN_COLOUR, SUN_NAME, arrow_points
@@ -30,7 +31,9 @@ VIEW_KEY = "nearest-galaxies"
 VIEW_NAME = "Nearest Galaxies"
 UNITS = "kly"
 KLY_PER_KPC = 3.261563777
-MARGIN = 1.1
+# The view's half-width, and how far out a burst is taken for its overlay (the owner's figure,
+# 1 Dec 2026).  The farthest galaxy on the tab, M31, is at 2,532 kly.
+RANGE_KLY = 2600.0
 REFERENCE_FRACTION = 0.82
 
 # An arrow's tip is where the galaxy would be after this long at today's velocity, in a straight
@@ -322,14 +325,20 @@ def _xyz(points):
     return [p[0] for p in points], [p[1] for p in points], [p[2] for p in points]
 
 
-def build_galaxies_figure(galaxies: list[Galaxy], source: str = "") -> tuple[go.Figure, dict]:
-    """(figure, body info) for the tab's galaxies, with the Sun at the origin."""
+def build_galaxies_figure(galaxies: list[Galaxy], source: str = "",
+                          bursts: Optional[dict] = None) -> tuple[go.Figure, dict]:
+    """(figure, body info) for the tab's galaxies, with the Sun at the origin.
+
+    `bursts` is `bursts_loader.load_bursts()`'s dict: those within RANGE_KLY become markers of the
+    optional set `bursts.OVERLAY_SET`.
+    """
     placed = [g for g in galaxies if g.has_position or is_home(g)]
     # The legend lists groups in the order it first meets them.
     order = list(PARENT_GROUPS)
     placed.sort(key=lambda g: (order.index(parent_group(g)), g.rank or 0))
     far = max(placed, key=lambda g: g.distance_kly or 0.0)
-    half = far.distance_kly * MARGIN
+    half = RANGE_KLY
+    assert far.distance_kly <= RANGE_KLY, f"{far.name} is beyond the view's range"
 
     traces = [go.Scatter3d(
         x=[0.0], y=[0.0], z=[0.0], mode="markers+text", name=SUN_NAME, text=[SUN_NAME],
@@ -395,6 +404,8 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "") -> tuple[go.
             opacity=0.6, showlegend=True, hoverinfo="skip",
         ))
     traces += [sphere_trace(r, True, UNITS) for r in SHELLS_KLY]
+    burst_traces, burst_info = burst_overlay.overlay_traces(bursts or {}, RANGE_KLY)
+    traces += burst_traces
     traces += outlines
 
     n = len(placed)
@@ -410,6 +421,11 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "") -> tuple[go.
          "title": "Draw each galaxy at the logarithm of its distance, in its true direction, so the Milky "
                   f"Way's satellites and Andromeda's share the screen; shells mark {shells} kly"},
     ] + [{"key": p["set"], "label": p["label"], "title": p["title"]} for p in planes]
+    if burst_traces:
+        sets.append({"key": burst_overlay.OVERLAY_SET, "label": burst_overlay.OVERLAY_HEADING,
+                     "title": f"The {len(burst_traces)} fast radio burst sources and magnetar giant flares within "
+                              f"{RANGE_KLY:,.0f} kly: a disc for a radio burst source, a square for a giant flare, "
+                              "hollow where the origin is in doubt. The Bursts view has the rest"})
     meta = {
         "units": UNITS, "view": VIEW_KEY, "group_heading": PARENT_HEADING, "band_heading": OUTLINE_HEADING,
         # No Milky Way backdrop: this is the Milky Way seen from outside.
@@ -427,7 +443,7 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "") -> tuple[go.
         meta=meta,
         **themes.LAYOUT_DEFAULTS,
     )
-    return fig, galaxies_info(placed)
+    return fig, {**burst_info, **galaxies_info(placed)}
 
 
 # ── the info panel ─────────────────────────────────────────────────────────

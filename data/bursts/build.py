@@ -1,0 +1,319 @@
+# SPDX-FileCopyrightText: 2026 Cade Summers
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Write the three burst tabs from list.json -- the only writer.
+
+    python data/bursts/build.py          what it would do; touches nothing (writes plan.json)
+    python data/bursts/build.py write    add the tabs, fill them, mark them, record them, rename the workbook
+
+The tabs are new, so every cell is expected blank before it is written; a tab of one of the
+names already there aborts the run. The pattern is `data/nearest_galaxies/build.py`'s:
+addSheet after 100 Nearest Galaxies, the header's look copied from the Systems tab, a grey
+rule on every cell, a basic filter, then orange boxes (inferred) and notes keyed by the
+row's name, re-read from column A and never assumed from a row number.
+"""
+from __future__ import annotations
+
+import datetime
+import importlib.util
+import json
+import math
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+
+
+def _module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+kin = _module("kinematics_common", ROOT / "data" / "known_within_100ly" / "kinematics" / "common.py")
+gal = _module("galaxies_build", ROOT / "data" / "nearest_galaxies" / "build.py")
+letter, q, sheets, now = kin.letter, kin.q, kin.sheets, kin.now
+
+from hybrasil.data.bursts_loader import FLARE_TAB, FRB_TAB, GRB_TAB  # noqa: E402
+
+LIST, PLAN, LOG = HERE / "list.json", HERE / "plan.json", HERE / "write_log.json"
+SP, LG, SYS, AFTER = "Sources & Provenance", "Legend & Notes", "Systems within 100 ly", "100 Nearest Galaxies"
+GREY_RULE = "FFBFBFBF"
+DATE = datetime.date.today().strftime("%d %b %Y").lstrip("0").upper()
+POSITION = ["Galactic longitude l (deg)", "Galactic latitude b (deg)", "RA (deg, ICRS)", "Dec (deg, ICRS)"]
+XYZ = "X ({u}, toward galactic centre)", "Y ({u}, toward l = 90)", "Z ({u}, toward north galactic pole)"
+FRB_HEADERS = ["FRB source", "Distance rank", "Class", "Distance confidence", "Distance (Mly)", "Distance low (Mly)",
+               "Distance high (Mly)", "Redshift z", "Light-travel time (Myr)", *POSITION,
+               *(h.format(u="Mly") for h in XYZ), "Distance basis", "Host galaxy", "Dispersion measure (pc/cm3)",
+               "First detected", "Notes", "Position source", "Class source", "Dispersion measure source",
+               "Owner's sheet rank"]
+GRB_HEADERS = ["GRB event", "Distance rank", "Class", "Distance confidence", "Distance (Mly)", "Redshift z",
+               "Redshift implied by distance", "Light-travel time (Myr)", *POSITION,
+               *(h.format(u="Mly") for h in XYZ), "Distance basis", "Date", "Time (UTC)", "Duration T90 (s)",
+               "Fluence (erg/cm2)", "Found by", "Supernova / kilonova", "Notes", "Position source", "Class source",
+               "T90 source", "Found-by source", "Supernova / kilonova source"]
+FLARE_HEADERS = ["Flare event", "Distance rank", "Magnetar", "Class", "Confidence", "Host galaxy", "Date",
+                 "Distance (kly)", "Distance low (kly)", "Distance high (kly)", *POSITION,
+                 *(h.format(u="kly") for h in XYZ), "Distance basis", "Notes", "Position source", "Distance source",
+                 "Event source"]
+WIDE = {"FRB source": 150, "GRB event": 130, "Flare event": 210, "Notes": 420, "Class source": 380, "Host galaxy": 240,
+        "Position source": 260, "Distance source": 300, "Event source": 380, "Dispersion measure source": 300,
+        "T90 source": 300, "Found-by source": 300, "Supernova / kilonova": 240, "Supernova / kilonova source": 300,
+        "Distance basis": 240, "Class": 150, "Magnetar": 140}
+N_XYZ = "INFERRED: Distance x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at " \
+        "the north galactic pole; the Sun is the origin."
+N_RANK = "INFERRED: this row's place by Distance among the rows of this tab."
+N_LB = "INFERRED: RA and Dec through the ICRS-to-galactic rotation."
+
+
+def b(v):
+    return "" if v is None else v
+
+
+def sig(x, n=5):
+    return 0 if not x else round(x, n - 1 - int(math.floor(math.log10(abs(x)))))
+
+
+def xyz(lon, lat, r):
+    lo, la = math.radians(lon), math.radians(lat)
+    return [sig(r * math.cos(la) * math.cos(lo)), sig(r * math.cos(la) * math.sin(lo)), sig(r * math.sin(la))]
+
+
+def tabs(lst):
+    cosmo = lst["cosmology"]
+    n_dc = f"INFERRED: comoving distance from Redshift z in {cosmo}. It is where the source is now; the light " \
+           "travelled for the time in Light-travel time."
+    n_lt = f"INFERRED: lookback time to the redshift, in {cosmo}."
+    out = []
+    # FRBs
+    rows, inferred = [], {}
+    for r in lst["frb"]:
+        rows.append([r["name"], r["rank"], r["cls"], r["confidence"], r["mly"], b(r.get("mly_low")), b(r.get("mly_high")),
+                     b(r["z"]), b(r["lookback_myr"]), r["l"], r["b"], r["ra"], r["dec"], *xyz(r["l"], r["b"], r["mly"]),
+                     r["basis"], r["host"], b(r["dm"]), r["date"], r["notes"], r["position_source"], r["class_source"],
+                     r["dm_source"], b(r["sheet_rank"])])
+        k = r["name"] + "|"
+        inferred[k + "Distance rank"] = N_RANK
+        for h in FRB_HEADERS[13:16]:
+            inferred[k + h] = N_XYZ
+        for h in POSITION[:2]:
+            inferred[k + h] = N_LB
+        if r["z"] is not None:
+            inferred[k + "Distance (Mly)"] = n_dc
+            inferred[k + "Light-travel time (Myr)"] = n_lt
+    out.append(dict(tab=FRB_TAB, headers=FRB_HEADERS, rows=rows, inferred=inferred, distance="Distance (Mly)"))
+    # GRBs
+    rows, inferred = [], {}
+    for r in lst["grb"]:
+        rows.append([r["name"], r["rank"], r["cls"], r["confidence"], r["mly"], b(r["z"]), b(r["z_implied"]),
+                     b(r["lookback_myr"]), r["l"], r["b"], r["ra"], r["dec"], *xyz(r["l"], r["b"], r["mly"]),
+                     r["basis"], r["date"], r["time_utc"], b(r["t90"]), b(r["fluence"]), r["instrument"],
+                     r["counterpart"], r["notes"], r["position_source"], r["class_source"], r["t90_source"],
+                     r["instrument_source"], r["counterpart_source"]])
+        k = r["name"] + "|"
+        inferred[k + "Distance rank"] = N_RANK
+        for h in GRB_HEADERS[12:15]:
+            inferred[k + h] = N_XYZ
+        for h in POSITION[:2]:
+            inferred[k + h] = N_LB
+        inferred[k + "Light-travel time (Myr)"] = n_lt
+        if r["z"] is not None:
+            inferred[k + "Distance (Mly)"] = n_dc
+        else:
+            inferred[k + "Redshift implied by distance"] = \
+                f"INFERRED: the redshift whose comoving distance in {cosmo} is this row's Distance. The owner's sheet " \
+                "gave the distance without its redshift."
+    out.append(dict(tab=GRB_TAB, headers=GRB_HEADERS, rows=rows, inferred=inferred, distance="Distance (Mly)"))
+    # Flares
+    rows, inferred = [], {}
+    for r in lst["flare"]:
+        rows.append([r["name"], r["rank"], r["source"], r["cls"], r["confidence"], r["host"], r["date"], r["kly"],
+                     r["kly_low"], r["kly_high"], r["l"], r["b"], r["ra"], r["dec"], *xyz(r["l"], r["b"], r["kly"]),
+                     "The magnetar's own distance" if r.get("magnetar") else "The host galaxy's distance",
+                     r["notes"], r["position"], r["distance_source"], r["cite"]])
+        k = r["name"] + "|"
+        inferred[k + "Distance rank"] = N_RANK
+        for h in FLARE_HEADERS[14:17]:
+            inferred[k + h] = N_XYZ
+        for h in POSITION[:2]:
+            inferred[k + h] = N_LB
+        for h in FLARE_HEADERS[7:10]:
+            inferred[k + h] = f"INFERRED: {r['kpc']:g} kpc (-{r['kpc_err'][0]:g}, +{r['kpc_err'][1]:g}) x 3.26156 kly per kpc."
+    out.append(dict(tab=FLARE_TAB, headers=FLARE_HEADERS, rows=rows, inferred=inferred, distance="Distance (kly)"))
+    for t in out:
+        assert all(len(r) == len(t["headers"]) for r in t["rows"]), t["tab"]
+        assert len({r[0] for r in t["rows"]}) == len(t["rows"]), t["tab"]
+    return out
+
+
+def sp_column_rows(lst):
+    c = lst["cosmology"]
+    return [
+        [f"{FRB_TAB}, {GRB_TAB}: the lists, Distance (Mly), Redshift z, RA, Dec, Distance confidence, Distance basis",
+         "The owner's sheet of the 100 nearest fast radio burst sources and gamma-ray bursts with a usable distance "
+         "(data/Burst_distance_rankings.xlsx; its Methods tab names the catalogues: arXiv:2611.31805, "
+         "arXiv:2606.29761, J. Greiner's GRB table, GRBweb, the BRIGHT short-burst host catalogue, the Swift table, "
+         "GCN circulars). Checked on " + DATE + " against arXiv:2611.31805 Table A1, arXiv:2606.29761 Appendix A, "
+         "GRBweb and Greiner's table (data/bursts/validation.md). Two FRB pairs proved to be one source each and "
+         "were merged; the next two by redshift were added. 'tentative' is the sheet's own flag for an uncertain "
+         "host or a disputed redshift.",
+         "High for the redshifts of confirmed rows. The lists are the nearest KNOWN: most bursts have no distance, "
+         "and both follow where telescopes look. The GRB list is not settled: 33 more bursts carry a smaller "
+         "redshift in GRBweb than the hundredth row and were not ruled on (validation.md)",
+         "data/bursts/research.py rebuilds list.json from data/bursts/research/*.json"],
+        [f"{FRB_TAB}, {GRB_TAB}: Distance (Mly) where Distance basis is 'Comoving from redshift', Light-travel "
+         "time, Redshift implied by distance, Galactic l and b, X Y Z, Distance rank",
+         f"INFERRED (orange). Comoving distance and lookback time from the redshift in {c}. l, b: RA and Dec "
+         "through the ICRS-to-galactic rotation. X, Y, Z: distance x the unit vector toward (l, b), Sun at the "
+         "origin. Redshift implied: the inverse of the distance relation, for a row whose distance came without "
+         "its redshift.",
+         "As good as the redshift. A different Hubble constant rescales every comoving distance together (67.4 "
+         "in place of 70 makes each about 4% larger). Below about 300 Mly a galaxy's own motion matters and the "
+         "nearby rows use their host's measured distance",
+         "Recompute from the row's Redshift z, RA and Dec"],
+        [f"{FRB_TAB}: Class, Dispersion measure, Host galaxy, Notes. {GRB_TAB}: Class, Duration T90, Time, Fluence, "
+         "Found by, Supernova / kilonova, Notes",
+         "FRB class: arXiv:2606.29761's type column (1 or 2 a repeater, 3 not), with the repeaters it misses named "
+         "in Class source. Dispersion measure: arXiv:2611.31805 Table A1, else arXiv:2606.29761. GRB class: 'short' "
+         "for T90 under 2 s (GRBweb) or a row from the BRIGHT short-burst catalogue, else 'long'; the bursts that "
+         "rule gets wrong are named in Class source with their paper. T90, time and fluence: GRBweb. Found by: "
+         "Greiner's table. Supernova / kilonova: the paper in the source column.",
+         "Medium. The classes that are exceptions, the supernova and kilonova names and the notes are the "
+         "literature as recalled on " + DATE + " with the paper named, not re-read that day. 'one-off so far' means "
+         "no repeat burst reported, not that the source cannot repeat",
+         "The paper named in the row's source cell; ui.adsabs.harvard.edu"],
+        [f"{FLARE_TAB}: every column",
+         "Giant flares of magnetars, which are neither FRBs nor GRBs: the three seen from known magnetars in the "
+         "Milky Way and the Large Magellanic Cloud, and four short bursts taken to be giant flares in nearby "
+         "galaxies. Positions and distances of the three magnetars: McGill Online Magnetar Catalog (Olausen & Kaspi "
+         "2014). An extragalactic row takes its host galaxy's distance and, where the burst's error box is "
+         "arcminutes wide, the host's centre as its position (Position source says which). Distance in kly is "
+         "INFERRED (orange) from kpc.",
+         "High for the three known magnetars (distances to 15 to 20%). The four extragalactic rows are 'candidate': "
+         "the link to the galaxy is a matter of position and energy. Dates, hosts and papers are as recalled on "
+         + DATE + ", not re-read that day",
+         "The papers in Event source; www.physics.mcgill.ca/~pulsar/magnetar/main.html"],
+    ]
+
+
+def sp_lines(plans, lst, n_orange):
+    rep = lst["report"]
+    return [
+        "",
+        f"BURST TABS ADDED, {DATE} (data/bursts/, log write_log.json).",
+        "Why: a model of where fast radio bursts and gamma-ray bursts come from, relative to the Solar System. "
+        + "; ".join(f"{p['tab']}: {len(p['rows'])} rows in {len(p['headers'])} columns" for p in plans) + ".",
+        "The lists are the owner's sheet (data/Burst_distance_rankings.xlsx), checked against the catalogues it "
+        "names. Distances are from the Sun, in million light years (thousands on the flares tab), comoving where "
+        "they come from a redshift.",
+        "Changed from the owner's sheet: " + "; ".join(f"{a} merged into {b_} (one source)" for a, b_, *_ in rep["merged"])
+        + "; added " + ", ".join(f"{n} (z = {z})" for n, z in rep["added"]) + ". Everything else is the sheet's value.",
+        f"Orange (inferred) cells: {n_orange}. Each cell's note gives the method. No Wikipedia-derived cell.",
+        "Known limits: validation.md. The GRB list's membership is not settled; classes that are exceptions, "
+        "supernova names and the flares tab's dates and papers were recalled, not re-read.",
+    ]
+
+
+def mark_and_check(gs, api, sid, plan):
+    tab, headers, rows = plan["tab"], plan["headers"], plan["rows"]
+    col = {h: i for i, h in enumerate(headers)}
+    nrows, ncols = len(rows) + 1, len(headers)
+    last = f"{letter(ncols - 1)}{nrows}"
+    names = [r[0] for r in gs.read_cells(sid, [f"{q(tab)}!A2:A{nrows}"])[f"{q(tab)}!A2:A{nrows}"]]
+    assert names == [r[0] for r in rows], "column A is not the plan's order"
+    at = {n: i + 2 for i, n in enumerate(names)}
+
+    def cell(key):
+        name, h = key.split("|", 1)
+        return f"{q(tab)}!{letter(col[h])}{at[name]}"
+    notes = {cell(k): n for k, n in plan["inferred"].items()}
+    orange = list(notes)
+    for s in range(0, len(orange), 200):
+        gs.set_border(sid, orange[s:s + 200], gs.INFERRED_BORDER)
+    items = list(notes.items())
+    for s in range(0, len(items), 300):
+        gs.set_note(sid, dict(items[s:s + 300]))
+    back = api.values().get(spreadsheetId=sid, range=f"{q(tab)}!A1:{last}",
+                            valueRenderOption="UNFORMATTED_VALUE").execute()["values"]
+    for i, (got, want) in enumerate(zip(back, [headers] + rows)):
+        got = list(got) + [""] * (ncols - len(got))
+        for j, (x, y) in enumerate(zip(got, want)):
+            if not (x == y or (isinstance(x, (int, float)) and isinstance(y, (int, float))
+                               and abs(x - y) <= 1e-9 * max(1.0, abs(y)))):
+                raise AssertionError(f"{tab} row {i + 1} {headers[j]}: wrote {y!r}, reads {x!r}")
+    assert len(gs.get_notes(sid, f"{q(tab)}!A1:{last}")) == len(notes), "notes differ from the plan"
+    return len(orange), len(notes)
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    write = "write" in sys.argv[1:]
+    lst = json.loads(LIST.read_text(encoding="utf-8"))
+    plans = tabs(lst)
+    PLAN.write_text(json.dumps(plans, indent=1, ensure_ascii=False), encoding="utf-8")
+    for p in plans:
+        far = max(p["rows"], key=lambda r: r[p["headers"].index(p["distance"])])
+        print(f"{p['tab']}: {len(p['rows'])} rows x {len(p['headers'])} columns; {len(p['inferred'])} orange cells; "
+              f"farthest {far[0]}")
+    if not write:
+        return
+    gs, sid, api = sheets()
+    meta = {s["properties"]["title"]: s["properties"] for s in
+            api.get(spreadsheetId=sid, fields="sheets.properties").execute()["sheets"]}
+    for p in plans:
+        assert p["tab"] not in meta, f"{p['tab']} already exists"
+    index, source, log = meta[AFTER]["index"], meta[SYS], {"at": now(), "tabs": {}}
+    grey = {"style": "SOLID", "color": gs._hex_to_color(GREY_RULE)}
+    n_orange = 0
+    for n, p in enumerate(plans, 1):
+        tab, headers, rows = p["tab"], p["headers"], p["rows"]
+        nrows, ncols = len(rows) + 1, len(headers)
+        last = f"{letter(ncols - 1)}{nrows}"
+        res = api.batchUpdate(spreadsheetId=sid, body={"requests": [{"addSheet": {"properties": {
+            "title": tab, "index": index + n,
+            "gridProperties": {"rowCount": nrows, "columnCount": ncols, "frozenRowCount": 1,
+                               "frozenColumnCount": 1}}}}]}).execute()
+        tid = res["replies"][0]["addSheet"]["properties"]["sheetId"]
+        gs.invalidate_cache(sid)
+        api.batchUpdate(spreadsheetId=sid, body={"requests": [
+            {"copyPaste": {"source": gal.rng(source["sheetId"], 0, 1, 0, 1),
+                           "destination": gal.rng(tid, 0, 1, 0, ncols), "pasteType": "PASTE_FORMAT"}}]}).execute()
+        gs.update_cells(sid, {f"{q(tab)}!A1:{last}": [headers] + rows},
+                        expect={f"{q(tab)}!A1": "", f"{q(tab)}!A2": "", f"{q(tab)}!{last}": ""})
+        widths = [{"updateDimensionProperties": {
+            "range": {"sheetId": tid, "dimension": "COLUMNS", "startIndex": i, "endIndex": i + 1},
+            "properties": {"pixelSize": WIDE.get(h, 115)}, "fields": "pixelSize"}} for i, h in enumerate(headers)]
+        api.batchUpdate(spreadsheetId=sid, body={"requests": widths + [
+            {"updateBorders": {"range": gal.rng(tid, 1, nrows, 0, ncols), "top": grey, "bottom": grey, "left": grey,
+                               "right": grey, "innerHorizontal": grey, "innerVertical": grey}},
+            {"repeatCell": {"range": gal.rng(tid, 1, nrows, 0, ncols), "cell": {"userEnteredFormat": {
+                "verticalAlignment": "TOP", "wrapStrategy": "CLIP"}},
+                "fields": "userEnteredFormat.verticalAlignment,userEnteredFormat.wrapStrategy"}},
+            {"setBasicFilter": {"filter": {"range": gal.rng(tid, 0, nrows, 0, ncols)}}},
+        ]}).execute()
+        orange, notes = mark_and_check(gs, api, sid, p)
+        n_orange += orange
+        log["tabs"][tab] = {"sheet_id": tid, "rows": len(rows), "cols": ncols, "orange": orange, "notes": notes}
+    log["sp_column_rows"] = gal.column_table_rows(gs, api, sid, meta, sp_column_rows(lst))
+    log["sp_block"] = gal.append_rows(gs, api, sid, SP, sp_lines(plans, lst, n_orange))
+    lv = api.values().get(spreadsheetId=sid, range=f"{q(LG)}!A1:A3000").execute().get("values", [])
+    row = len(lv) + 2
+    gs.update_cells(sid, {f"{q(LG)}!A{row}": [[
+        f"BURSTS ({DATE}): the tabs '{FRB_TAB}' and '{GRB_TAB}' list the nearest fast radio burst sources and "
+        "gamma-ray bursts with a known distance, in million light years (Mly) from the Sun; a distance from a "
+        f"redshift is comoving. '{FLARE_TAB}' lists magnetar giant flares, in thousands of light years (kly). "
+        "FRB classes: repeater, one-off so far. GRB classes: long (a collapsing star), short (a merger of neutron "
+        "stars), long-duration merger, X-ray flash. 'tentative' or 'candidate' marks a doubtful host, redshift or "
+        "origin. Orange cells are computed. Sources on Sources & Provenance under "
+        f"'BURST TABS ADDED, {DATE}'."]]}, expect={f"{q(LG)}!A{row}": ""})
+    log["legend_row"] = row
+    log["title"] = gs.rename_workbook(None, gs.versioned_title())
+    gs.invalidate_cache(sid)
+    LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
+    print("done:", json.dumps(log, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

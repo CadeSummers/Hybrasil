@@ -120,6 +120,33 @@ move to Planets.
     only through the built-in systems (Alpha Centauri, Castor). Add a
     synthetic G star plus red dwarf, and a case of three or more nearby stars,
     in 2D and in the shells.
+- [ ] **A stale systems list for up to an hour after a deploy** (opened 1 Dec 2026). Not urgent: it
+  clears itself, and an hour's wait is accepted for now.
+  - **What was seen.** After the Galaxies deploy (#23), hybrasil.app in a regular window showed the
+    Galaxies System Type with "Search 0 systems" and "No systems of this type yet". An incognito
+    window showed Nearest Galaxies. Screenshot: `tests/screenshots/galaxies not appearing.png`.
+  - **Why.** Cloudflare serves the page with `max-age=0, must-revalidate`, so a browser always
+    gets the newest one. Everything under `/api/` (the systems list and every scene) is served
+    with `max-age=3600`, from `HEADERS` in `hybrasil/web/static_site.py`. A browser that visited
+    in the hour before a deploy pairs the new page with its cached old list. Incognito starts
+    with an empty cache.
+  - **The same hazard for scenes.** A cached old scene can be drawn by a new page after any
+    deploy that changes the scene format. Not seen yet; it follows from the same header.
+  - **Option 1, revalidate `/api/*` every time.** Change that header to
+    `max-age=0, must-revalidate`. The systems list already carries an ETag, so an unchanged file
+    costs a short "not modified" reply and no download. One line and a test
+    (`tests/test_static_site.py`). Recommended.
+  - **Option 2, stamp each build.** Put a build hash on the list and scene URLs
+    (`systems.json?v=abc123`), then cache them for as long as wanted. Repeat visits make no
+    requests at all. Touches the page builder (`app_page`'s `index_url`), each index entry's
+    `url` and the tests.
+  - **Neither option affects the arrival map fade.** The page decides to play it from the
+    navigation type (`_INTRO_PICK` in `viz/three_viewer.py`), not from anything cached, and the
+    maps are under `/intro/` with their own one-day header. Under option 1 a repeat visitor's
+    browser makes one short round trip each for the list and the scene, inside the map's 1.5 s
+    hold. Read from the code, not timed against the live site.
+  - **Until then, to force it:** clear cached files for hybrasil.app, or reload with DevTools
+    open and "Disable cache" ticked.
 
 ## Unconfirmed-candidate search: finished 27 September 2026, follow-ups
 
@@ -405,8 +432,8 @@ What the research turned up, not yet acted on (the cell notes and research recor
 
 The first model beyond stars and stellar motion. The data is the workbook's 100 Nearest Galaxies tab
 (`data/nearest_galaxies/`, read by `hybrasil/data/galaxies_loader.py`), drawn since 1 Dec 2026 by the Nearest
-Galaxies view (`hybrasil/viz/galaxies.py`, `docs/architecture/galaxies.md`). Supernovas and Black Holes follow
-below; FRBs and GRBs come after those and have no section yet.
+Galaxies view (`hybrasil/viz/galaxies.py`, `docs/architecture/galaxies.md`). Bursts, Supernovas and Black Holes
+follow below.
 
 - [x] **A Galaxies System Type**: a listed view's own `kind`, `KIND_OPTIONS` / `KIND_NAMES`.
 - [x] **A scene unit beyond `"AU"` and `"ly"`**: kly.
@@ -446,6 +473,30 @@ below; FRBs and GRBs come after those and have no section yet.
 - [ ] **Past 100**: the whole Local Group (M33 and the far M31 satellites fall outside the nearest 100), then
   the Local Volume.
 - [ ] Whatever `data/nearest_galaxies/validation.md` and the tab's `CHECK:` notes leave unsettled.
+
+## Bursts (1 December 2026)
+
+FRBs, GRBs and magnetar giant flares: the workbook's 100 Nearest FRBs, 100 Nearest GRBs and Magnetar Giant
+Flares tabs (`data/bursts/`, read by `hybrasil/data/bursts_loader.py`), drawn by the Nearest Bursts view
+(`hybrasil/viz/bursts.py`, `docs/architecture/bursts.md`) and, for the five within 2,600 kly, by a switch in
+Nearest Galaxies.
+
+- [x] **The owner's sheet checked** against the catalogues it names (`data/bursts/validation.md`).
+- [x] **A Bursts System Type and a view in Mly**: shape by kind, colour by class, hollow where in doubt.
+- [x] **The bursts inside the Galaxies view's range**, as an Even more features switch there.
+- [ ] **Settle the GRB list.** GRBweb gives 33 bursts a redshift under the hundredth row's that the sheet does
+  not list (`data/bursts/research/grbweb_nearer.json`). Each needs a ruling: a real host and redshift, a
+  candidate to list hollow, or an error in GRBweb. Until then the tab is the sheet's 100, not the nearest 100.
+- [ ] **Re-read what was recalled.** The classes that are exceptions to the duration rule, the supernova and
+  kilonova names, the repeaters paper B misses, and the flares tab's dates and papers were written from
+  memory with the paper named (`RECALLED` in `data/bursts/research.py`). Check each against its paper.
+- [ ] **The telescope that found each FRB**, and host galaxy names beyond the five on the sheet. Asked for,
+  not researched: no table read on the day carried them.
+- [ ] **The rows that disagree between sources** (GRB 140129B, GRB 061006; `validation.md`).
+- [ ] **A sky-map mode**: every burst at one distance, as the owner's Burst sky map draws them, for reading
+  directions without depth.
+- [ ] **More flares**: other candidate giant flares in nearby galaxies (GRB 180128A in NGC 253, GRB 070222 in
+  M83), and the FRB-like bursts of other Galactic magnetars.
 
 ## Supernovas (27 November 2026)
 

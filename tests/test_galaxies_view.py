@@ -65,7 +65,8 @@ def test_the_scene_is_in_kly_about_the_sun_with_no_sky_behind_it(built, galaxies
     _, _, scene = built
     far = max(g.distance_kly for g in galaxies)
     assert scene["units"] == "kly" and scene["sky"] is None
-    assert scene["half"] == pytest.approx(far * gx.MARGIN)
+    # The owner's range (1 Dec 2026), which every galaxy on the tab is inside.
+    assert scene["half"] == gx.RANGE_KLY == 2600.0 and far <= gx.RANGE_KLY
     # Inside the camera's fixed depth range, which a scene in plain light years would not be.
     assert scene["half"] * 60 < 1e6
     assert _body(scene, "Solar System")["pos"] == [0.0, 0.0, 0.0]
@@ -74,7 +75,8 @@ def test_the_scene_is_in_kly_about_the_sun_with_no_sky_behind_it(built, galaxies
 
 def test_every_galaxy_is_a_marker_where_the_tab_puts_it(built, galaxies):
     _, _, scene = built
-    assert len(scene["bodies"]) == len(galaxies) + 1
+    # The bursts of the optional overlay are bodies too (tests/test_bursts_view.py).
+    assert len([b for b in scene["bodies"] if not b.get("optional")]) == len(galaxies) + 1
     for g in galaxies:
         if not gx.is_home(g):
             assert _body(scene, g.name)["pos"] == pytest.approx([g.x_kly, g.y_kly, g.z_kly])
@@ -89,7 +91,7 @@ def test_the_milky_way_is_drawn_at_its_centre_not_at_the_sun(built, galaxies):
 
 def test_a_galaxy_not_settled_as_one_is_a_ring(built, galaxies):
     _, _, scene = built
-    hollow = {b["name"] for b in scene["bodies"] if b["fill"] is None}
+    hollow = {b["name"] for b in scene["bodies"] if b["fill"] is None and not b.get("optional")}
     assert hollow == {g.name for g in galaxies if not g.confirmed} and DISPUTED <= hollow
     ring = _body(scene, "Draco II")
     assert ring["edge"] == gx.PARENT_GROUPS["mw"][1] and ring["border"] == 1.5 and ring["size"] == 7.0
@@ -109,7 +111,7 @@ def test_galaxies_are_grouped_by_parent_and_carry_their_type_group(built, galaxi
     _, _, scene = built
     assert scene["groupHeading"] == "Galaxies by parent"
     assert scene["altGroup"] == {"set": gx.TYPE_SET, "heading": "Galaxies by type"}
-    groups = list(dict.fromkeys(b["groupTitle"] for b in scene["bodies"] if b.get("group")))
+    groups = list(dict.fromkeys(b["groupTitle"] for b in scene["bodies"] if b.get("group") and not b.get("optional")))
     assert groups == [t for t, _ in gx.PARENT_GROUPS.values()]
     count = lambda key: sum(1 for b in scene["bodies"] if b.get("groupTitle") == gx.PARENT_GROUPS[key][0])
     assert (count("mw"), count("lmc"), count("m31"), count("isolated")) == (60, 9, 30, 7)
@@ -267,7 +269,7 @@ def test_a_galaxy_with_no_position_angle_is_a_circle(galaxies):
 def test_the_switches_are_rows_of_the_even_more_features_menu(built):
     _, _, scene = built
     sets = scene["optionalSets"]
-    assert [o["key"] for o in sets] == [gx.TYPE_SET, gx.COMPRESS_SET, gx.VPOS_SET, gx.GPOA_SET]
+    assert [o["key"] for o in sets] == [gx.TYPE_SET, gx.COMPRESS_SET, gx.VPOS_SET, gx.GPOA_SET, "bursts"]
     assert all(o["menu"] == "features" and o["default"] is False and o["title"] for o in sets)
     assert scene["compress"] == {"set": gx.COMPRESS_SET, "r0": 50.0}
     shells = [l for l in scene["lines"] if l.get("compressOnly")]

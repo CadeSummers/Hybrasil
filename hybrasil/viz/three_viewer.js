@@ -184,17 +184,24 @@ function rebased(flat, about) {
 
 // A body marker drawn the way Plotly draws it: a filled disc, a disc with an
 // edge (a star's white outline), or an edge alone (a hypothetical or
-// candidate body's hollow ring).  One texture per fill/edge pair.
+// candidate body's hollow ring).  One texture per fill/edge pair.  `shape` is
+// 'diamond' or 'square' where the scene asks for one (the Bursts view: an FRB
+// is a disc, a GRB a diamond, a magnetar flare a square); anything else is a disc.
 const _markerTex = new Map();
-function markerTexture(fill, edge, sizePx, borderPx) {
-  const key = `${fill}|${edge}|${sizePx}|${borderPx}`;
+function markerTexture(fill, edge, sizePx, borderPx, shape) {
+  const key = `${fill}|${edge}|${sizePx}|${borderPx}|${shape || ''}`;
   if (_markerTex.has(key)) return _markerTex.get(key);
   const c = document.createElement('canvas'); c.width = c.height = 64;
   const g = c.getContext('2d');
   // The edge is borderPx wide on a sizePx marker; scale it to the canvas.
   const lw = edge ? Math.max(3, 64 * (borderPx || 2) / Math.max(sizePx, 1)) : 0;
   const r = 31 - lw / 2;
-  g.beginPath(); g.arc(32, 32, r, 0, Math.PI * 2);
+  g.beginPath();
+  if (shape === 'diamond') {
+    g.moveTo(32, 32 - r); g.lineTo(32 + r, 32); g.lineTo(32, 32 + r); g.lineTo(32 - r, 32); g.closePath();
+  } else if (shape === 'square') {
+    const h = r * 0.86; g.rect(32 - h, 32 - h, 2 * h, 2 * h);
+  } else g.arc(32, 32, r, 0, Math.PI * 2);
   if (fill) { g.fillStyle = fill; g.fill(); }
   if (edge) { g.lineWidth = lw; g.strokeStyle = edge; g.stroke(); }
   const tex = new THREE.CanvasTexture(c);
@@ -251,7 +258,7 @@ function recolour() {
   for (const b of bodies) {
     const k = bodyLook(b.data);
     look.set(b.data.name, k);
-    b.obj.material.map = markerTexture(k.fill, k.edge, b.data.size, b.data.border);
+    b.obj.material.map = markerTexture(k.fill, k.edge, b.data.size, b.data.border, b.data.shape);
     b.obj.material.needsUpdate = true;
   }
   for (const m of bandMeshes) {
@@ -370,7 +377,7 @@ function build(key) {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3), 3));
     const mat = new THREE.PointsMaterial({ size: markerPx(bodySize(D)), sizeAttenuation: false,
-      map: markerTexture(D.fill, D.edge, D.size, D.border), alphaTest: 0.3, transparent: true });
+      map: markerTexture(D.fill, D.edge, D.size, D.border, D.shape), alphaTest: 0.3, transparent: true });
     const obj = new THREE.Points(geo, mat);
     obj.position.set(D.pos[0], D.pos[1], D.pos[2]);
     obj.renderOrder = 3;
@@ -1922,7 +1929,7 @@ const ui = (() => {
     + 'padding:6px;box-shadow:0 6px 18px rgba(0,0,0,0.5)';
   // The System Type row: which kind of system the list below holds.
   const KIND_OPTIONS = [['planetary', 'Planetary'], ['planetless', 'High Star Count (Planetless)'],
-    ['motion', 'Stellar Motion'], ['galaxies', 'Galaxies']];
+    ['motion', 'Stellar Motion'], ['galaxies', 'Galaxies'], ['bursts', 'Bursts']];
   const kindRow = mk('div');
   kindRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px';
   const kindLabel = mk('span', 'System Type:');
@@ -1957,7 +1964,7 @@ const ui = (() => {
   const kindOf = (e) => e.kind || 'planetary';
   // A search hit of another System Type than the chosen one says which it is.
   const KIND_NAMES = { planetary: 'Planetary', planetless: 'High Star Count', motion: 'Stellar Motion',
-                       galaxies: 'Galaxies' };
+                       galaxies: 'Galaxies', bursts: 'Bursts' };
   const pool = () => INDEX.filter((e) => kindOf(e) === moreKind);
 
   function paintKinds() {
@@ -2062,7 +2069,7 @@ const ui = (() => {
     hi = 0;
     moreList.innerHTML = '';
     moreList.scrollTop = 0;
-    const noun = moreKind === 'galaxies' ? 'view' : 'system';
+    const noun = hits.length && hits.every((h) => h.entry.view) ? 'view' : 'system';
     const count = `${hits.length} ${noun}${hits.length === 1 ? '' : 's'}`;
     moreCaption.textContent = browsing && hits.length
       ? (planetary ? `${count} · most planets first, then nearest`
@@ -2664,9 +2671,12 @@ const ui = (() => {
       // A group drawn with a ring (the planetless systems, every class) shows
       // the ring, not one member's class colour.
       // A group with filled members (the galaxies, some of them rings) shows the fill.
-      const lead = bodyLook((members.find((b) => b.data.fill && !b.data.edge) || members[0]).data);
+      const leadBody = (members.find((b) => b.data.fill && !b.data.edge) || members[0]).data;
+      const lead = bodyLook(leadBody);
       const ring = lead.edge;
-      sw.style.cssText = 'display:inline-block;width:10px;height:10px;border-radius:50%;box-sizing:border-box;'
+      const shape = leadBody.shape === 'diamond' ? 'transform:rotate(45deg) scale(0.8);'
+        : leadBody.shape === 'square' ? '' : 'border-radius:50%;';
+      sw.style.cssText = `display:inline-block;width:10px;height:10px;${shape}box-sizing:border-box;`
         + (ring ? `border:2px solid ${ring};background:transparent;`
                 : `background:${lead.fill || lead.color};`);
       const r = legendRow('bgroup', group, sw);
@@ -2789,7 +2799,8 @@ const ui = (() => {
     bandsBtn.textContent = compact ? bandsText.replace('  Bands:', '') : bandsText;
     if (compact) bandsBtn.setAttribute('aria-label', bandsText.slice(3)); else bandsBtn.removeAttribute('aria-label');
     const mf = sys && sys.motionFrames;
-    bandsBtn.style.display = mf ? 'none' : '';
+    // No Bands button for a scene with a frame button, or one not in AU (a view: it has no solvent bands).
+    bandsBtn.style.display = mf || (sys && sys.units && sys.units !== 'AU') ? 'none' : '';
     frameBtn.style.display = mf ? '' : 'none';
     if (mf) {
       const o = mf.options.find((x) => x.key === motionFrame) || mf.options[0];
@@ -2926,7 +2937,8 @@ const ui = (() => {
       tip.innerHTML = sys.units && sys.units !== 'AU'
         // A view in light years (or thousands of them) is centred on the Sun: say how far away.
         ? `<b>${b.data.name}</b><br>${sys.units === 'ly' ? far.toFixed(2)
-          : far.toLocaleString('en-US', { maximumFractionDigits: far < 100 ? 1 : 0 })} ${sys.units} from the Sun`
+          : far.toLocaleString('en-US', far < 1 ? { maximumSignificantDigits: 2 }
+            : { maximumFractionDigits: far < 100 ? 1 : 0 })} ${sys.units} from the Sun`
         : `<b>${b.data.name}</b><br>x ${p.x.toFixed(4)} AU<br>y ${p.y.toFixed(4)} AU<br>z ${p.z.toFixed(4)} AU`;
       Object.assign(tip.style, { display: 'block', left: `${x + 14}px`, top: `${y + 14}px` });
       renderer.domElement.style.cursor = 'pointer';

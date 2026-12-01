@@ -229,6 +229,9 @@ def figure_to_scene(fig: go.Figure) -> dict:
                 "legend": t.showlegend is not False,
                 "pos": [float(t.x[0]), float(t.y[0]), float(t.z[0])],
             })
+            if marker.symbol in ("diamond", "square"):
+                # Any other symbol is the disc every body has been (the Bursts view's GRBs and flares).
+                bodies[-1]["shape"] = marker.symbol
             # A body in a legend group is listed once per group, not by name
             # (the Nearby Stellar Motion view: one row per spectral class).
             if t.legendgroup:
