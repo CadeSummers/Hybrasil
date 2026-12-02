@@ -10,6 +10,7 @@ tab in thousands; a `Burst` is always in Mly. Drawn by `viz/bursts.py`
 """
 from __future__ import annotations
 
+import re
 import sys
 from typing import Optional
 
@@ -34,7 +35,21 @@ _MEASURES = {
 _NUMERIC = {"dispersion measure (pc/cm3)", "duration t90 (s)", "fluence (erg/cm2)", "redshift implied by distance",
             "discovery burst fluence (jy ms)", "discovery burst width (ms)", "observing frequency (mhz)"}
 _SOURCES = ("position source", "class source", "dispersion measure source", "t90 source", "found-by source",
-            "supernova / kilonova source", "distance source", "event source", "discovery burst source")
+            "supernova / kilonova source", "distance source", "event source", "discovery burst source",
+            "redshift source")
+# One line of a Links cell: "label: address". Only a web address is taken, since the viewer
+# makes it a link.
+_LINK = re.compile(r"^(.*?): (https?://\S+)$")
+
+
+def parse_links(cell: str) -> list[tuple[str, str]]:
+    """A Links cell as (label, address) pairs, a line that is not one of them left out."""
+    out = []
+    for line in (cell or "").splitlines():
+        m = _LINK.match(line.strip())
+        if m:
+            out.append((m.group(1).strip(), m.group(2)))
+    return out
 
 
 def burst_table(workbook: dict, kind: str) -> Optional[Table]:
@@ -83,7 +98,8 @@ def parse_bursts(workbook: dict, kind: str) -> list[Burst]:
             z_mly=length(row, f"z ({u}, toward north galactic pole)"), basis=text(row, "distance basis"),
             host=text(row, "host galaxy"), date=text(row, "date") or text(row, "first detected"),
             notes=text(row, "notes"), measures=measures,
-            sources={h: text(row, h) for h in _SOURCES if text(row, h)}))
+            sources={h: text(row, h) for h in _SOURCES if text(row, h)},
+            links=parse_links(text(row, "links"))))
     out.sort(key=lambda b: (b.rank is None, b.rank or 0, b.distance_mly or 0.0))
     return out
 

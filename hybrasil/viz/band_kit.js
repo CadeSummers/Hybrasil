@@ -463,7 +463,9 @@
       return '<tr>'
         + '<td style="color:#778899;padding:2px 10px 2px 0;white-space:nowrap;vertical-align:top;">'
         + lbl + '</td>'
-        + '<td style="padding:2px 0;color:#aaddff;">' + val + n + '</td>'
+        // A source note can hold an address with no space in it: let it break, or the
+        // whole table grows wider than the panel and every row is cut off at its edge.
+        + '<td style="padding:2px 0;color:#aaddff;overflow-wrap:anywhere;">' + val + n + '</td>'
         + '</tr>';
     }
 

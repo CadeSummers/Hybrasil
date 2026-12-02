@@ -1,0 +1,191 @@
+{
+ "read": "the papers named (arxiv.org) and the Transient Name Server, opened 2 Dec 2026",
+ "what": "The seven FRB sources the owner's sheet gave a distance with no redshift: the host, the measurement its distance rests on and the paper that adopts it.",
+ "sources": [
+  {
+   "name": "FRB 200428",
+   "host": "Milky Way: magnetar SGR 1935+2154 in SNR G57.2+0.8",
+   "z": null,
+   "z_ref": null,
+   "distance_mpc": 0.009,
+   "distance_low_mpc": 0.0066,
+   "distance_high_mpc": 0.0125,
+   "distance_kind": "Galactic; no single accepted distance. Central value: Zhong et al. 2020 synthesis (FRB dispersion measure + SNR constraints), 9.0 +/- 2.5 kpc. Low end: kinematic distance of molecular clouds the SNR is striking (Zhou et al. 2020). High end: SNR placed in the Outer spiral arm (Kothes et al. 2018)",
+   "distance_ref": "Zhong, Dai, Zhang & Deng 2020 (doi:10.3847/2041-8213/aba262): 9.0 +/- 2.5 kpc (6.5-11.5 kpc). Range ends: Zhou et al. 2020 (doi:10.3847/1538-4357/abc34a) 6.6 +/- 0.7 kpc; Kothes et al. 2018 (doi:10.3847/1538-4357/aa9e89) 12.5 +/- 1.5 kpc",
+   "links": [
+    [
+     "arXiv:2005.11109",
+     "https://arxiv.org/abs/2005.11109"
+    ],
+    [
+     "arXiv:2005.03517",
+     "https://arxiv.org/abs/2005.03517"
+    ],
+    [
+     "arXiv:1711.11146",
+     "https://arxiv.org/abs/1711.11146"
+    ],
+    [
+     "arXiv:2103.06052",
+     "https://arxiv.org/abs/2103.06052"
+    ],
+    [
+     "McGill Online Magnetar Catalog",
+     "http://www.physics.mcgill.ca/~pulsar/magnetar/main.html"
+    ],
+    [
+     "TNS FRB20200428A",
+     "https://www.wis-tns.org/object/FRB20200428A"
+    ]
+   ],
+   "read": true,
+   "note": "Agrees with the table: 9.0 kpc = 0.029 Mly; 6.6-12.5 kpc = 0.0215-0.0408 Mly. The 6.6-12.5 kpc range is not from one paper: it is the lowest and highest of the published central values, Zhou 2020 (CO J=1-0, clouds at LSR ~30 km/s, kinematic distance 6.6 +/- 0.7 kpc) and Kothes 2018 (lower limit 10.9 kpc from comparing the SNR's RM with pulsar B1930+22, then 12.5 +/- 1.5 kpc by putting the SNR at the centre of the Outer arm). Zhong 2020's own interval is 6.5-11.5 kpc. Bailes et al. 2021 (doi:10.1093/mnras/stab749) argue for nearer: 1.5-6.5 kpc from optical extinction/DM/N_H relations, favouring ~6.5 kpc, so the table's low bound is not a hard floor. Other values quoted inside those papers (not opened themselves): Surnis 2016 11.7 +/- 2.8 kpc, Ranasinghe 2018 4.5-9.0 kpc, Mereghetti 2020 2.2-7.1 kpc, Pavlovic 2013 ~9.1 kpc. McGill catalogue: the SGR 1935+2154 row lists NO distance (the cells read '...'); it gives only the association SNR G57.2+0.8 [GCN16533]. TNS: /object/FRB20200428A returned HTTP 200 with page title FRB20200428A (so did FRB20200428D); content not read beyond the title."
+  },
+  {
+   "name": "FRB 20200120E",
+   "host": "globular cluster [PR95] 30244 of M81",
+   "z": null,
+   "z_ref": null,
+   "distance_mpc": 3.63,
+   "distance_low_mpc": 3.29,
+   "distance_high_mpc": 3.97,
+   "distance_kind": "the host galaxy's distance (Cepheids, HST Key Project)",
+   "distance_ref": "Bhardwaj et al. 2021 (doi:10.3847/2041-8213/abeaa6), adopting M81 at 3.63 +/- 0.34 Mpc (Freedman et al. 1994, ApJ 427, 628; Karachentsev et al. 2002); Kirsten et al. 2022 (doi:10.1038/s41586-021-04354-w) for the globular cluster, citing Freedman et al. 1994 for 3.6 Mpc",
+   "links": [
+    [
+     "arXiv:2103.01295",
+     "https://arxiv.org/abs/2103.01295"
+    ],
+    [
+     "arXiv:2105.11445",
+     "https://arxiv.org/abs/2105.11445"
+    ],
+    [
+     "TNS FRB20200120E",
+     "https://www.wis-tns.org/object/FRB20200120E"
+    ]
+   ],
+   "read": true,
+   "note": "Agrees: 3.6 Mpc = 11.74 Mly (3.63 Mpc = 11.84 Mly). Bhardwaj 2021 text: 'M81 ... at 3.63 +/- 0.34 Mpc (Freedman et al. 1994; Karachentsev et al. 2002)'; its Table 3 credits the same number to Karachentsev et al. (2013). Kirsten 2022: 'M81 ... at 3.6 Mpc' citing Freedman 1994, uses 3.63 Mpc for the cluster's size, and its table cites Karachentsev 2005 (AJ 129, 178) for 3.6 Mpc. No redshift is used. TNS page opened: type FRB, CHIME/FRB, discovery 2020-01-20, DM 88.96, redshift field empty."
+  },
+  {
+   "name": "FRB 20181030A",
+   "host": "NGC 3252",
+   "z": 0.00385,
+   "z_ref": "Masters et al. 2014, as cited by Bhardwaj et al. 2021 (z = 0.00385(2), via NED)",
+   "distance_mpc": 20.0,
+   "distance_low_mpc": 15.0,
+   "distance_high_mpc": 25.0,
+   "distance_kind": "redshift-independent catalogue distance (Cosmicflows-3, Tully et al. 2016), quoted as a luminosity distance",
+   "distance_ref": "Bhardwaj et al. 2021 (doi:10.3847/2041-8213/ac223b), Table 6: luminosity distance 20 +/- 5 Mpc, reference Tully et al. (2016)",
+   "links": [
+    [
+     "arXiv:2108.12122",
+     "https://arxiv.org/abs/2108.12122"
+    ],
+    [
+     "TNS FRB20181030A",
+     "https://www.wis-tns.org/object/FRB20181030A"
+    ]
+   ],
+   "read": true,
+   "note": "Agrees: 20 Mpc = 65.2 Mly. The paper's Table 3 footnote rounds the redshift to 0.0039 ('spectroscopic redshift = 0.0039 (20 Mpc)'). Uncertainty is large, +/- 5 Mpc (25%). Table 6 was read from a PDF text extraction with scrambled columns; the 20 +/- 5 / Tully et al. (2016) pairing is the evident one but worth a glance. The association is 'most promising host': the only galaxy in the 90% region below the DM-derived z_max = 0.05. The arXiv page shows the DOI and 'accepted for publication in ApJL' but not volume/page, so 'ApJL 919, L24' was not confirmed here. TNS page returned 200 with title FRB20181030A."
+  },
+  {
+   "name": "FRB 20171020A",
+   "host": "ESO 601-G036",
+   "z": 0.00867,
+   "z_ref": "HIPASS H I emission (Meyer et al. 2004), as cited by Mahony et al. 2018; 2584 km/s per Lee-Waddell et al. 2023",
+   "distance_mpc": 37.0,
+   "distance_low_mpc": null,
+   "distance_high_mpc": null,
+   "distance_kind": "from the host's redshift, corrected for local flows (Mould et al. 2000 model)",
+   "distance_ref": "Mahony et al. 2018 (doi:10.3847/2041-8213/aae7cb): 37 Mpc 'using the Mould et al. (2000) model'; repeated by Lee-Waddell et al. 2023 (doi:10.1017/pasa.2023.27)",
+   "links": [
+    [
+     "arXiv:1810.04354",
+     "https://arxiv.org/abs/1810.04354"
+    ],
+    [
+     "arXiv:2305.17960",
+     "https://arxiv.org/abs/2305.17960"
+    ],
+    [
+     "TNS FRB20171020A",
+     "https://www.wis-tns.org/object/FRB20171020A"
+    ]
+   ],
+   "read": true,
+   "note": "Agrees: 37 Mpc = 120.7 Mly. Mahony 2018 attaches the 37 Mpc to the optical velocity 2539 km/s (z = 0.0085, da Costa et al. 1998); the H I redshift is 0.00867. No uncertainty is given. The host is a probabilistic association of an ASKAP fly's-eye burst with a large error region, not an interferometric localisation: Lee-Waddell 2023 call it the 'putative host' and give a 98% confidence level. TNS page returned 200 with title FRB20171020A."
+  },
+  {
+   "name": "FRB 20250316A",
+   "host": "NGC 4141",
+   "z": 0.0065,
+   "z_ref": "CHIME/FRB Collaboration 2025 (arXiv:2506.19006): nebular lines near the burst position at z = 0.0065 (their spectroscopy); they also quote z ~ 0.0067 from Connor et al. 2025 (ATel 17091)",
+   "distance_mpc": 40.0,
+   "distance_low_mpc": 37.0,
+   "distance_high_mpc": 44.0,
+   "distance_kind": "redshift-independent (Tully-Fisher)",
+   "distance_ref": "CHIME/FRB Collaboration 2025, arXiv:2506.19006 (submitted to ApJL): 'NGC 4141 has a Tully-Fisher distance of 37-44 Mpc (Sorce et al. 2014; Tully et al. 2016)'; d_L ~ 40 Mpc adopted throughout",
+   "links": [
+    [
+     "arXiv:2506.19006",
+     "https://arxiv.org/abs/2506.19006"
+    ],
+    [
+     "TNS FRB20250316A",
+     "https://www.wis-tns.org/object/FRB20250316A"
+    ]
+   ],
+   "read": true,
+   "note": "Agrees: 40 Mpc = 130.5 Mly; the paper's own range 37-44 Mpc = 121-144 Mly. The arXiv page (v1) lists no journal reference, only 'submitted to ApJL'. Insecure point, from a search-result summary only and NOT opened: a later GMRT H I paper (arXiv:2509.04563) is said to use a Tully-Fisher distance of 33.2 Mpc (Tully et al. 2023), which would be 108 Mly, 17% below the table. TNS page returned 200 with title FRB20250316A."
+  },
+  {
+   "name": "FRB 20220319D",
+   "host": "IRAS 02044+7048",
+   "z": 0.0111,
+   "z_ref": "Ravi et al. 2023 (arXiv:2301.01000), own Palomar 200-inch spectrum: 0.0111 +/- 0.0004; NED lists 0.011",
+   "distance_mpc": 49.6,
+   "distance_low_mpc": null,
+   "distance_high_mpc": null,
+   "distance_kind": "luminosity distance from the host's redshift (no flow correction stated)",
+   "distance_ref": "Ravi et al. 2023, arXiv:2301.01000, Table 3: redshift 0.0111(4), luminosity distance 49.6 Mpc ('a 50 Mpc fast radio burst' in the title)",
+   "links": [
+    [
+     "arXiv:2301.01000",
+     "https://arxiv.org/abs/2301.01000"
+    ],
+    [
+     "TNS FRB20220319D",
+     "https://www.wis-tns.org/object/FRB20220319D"
+    ]
+   ],
+   "read": true,
+   "note": "Agrees within 1%: 49.6 Mpc = 161.8 Mly; the rounded 50 Mpc = 163.1 Mly is what the table holds. A redshift error of +/- 0.0004 is about +/- 1.8 Mpc, before peculiar velocity, which the passages read do not treat. The version read was v1 (3 Jan 2023, 'submitted to AAS Journals'); no journal reference was shown. Law et al. 2024 was not opened. TNS page returned 200 with title FRB20220319D."
+  },
+  {
+   "name": "FRB 20221022A",
+   "host": "MCG+14-02-011",
+   "z": 0.0149,
+   "z_ref": "Mckinven et al. (arXiv:2402.09304), own GTC spectrum: z_spec = 0.0149(3)",
+   "distance_mpc": 65.2,
+   "distance_low_mpc": 63.9,
+   "distance_high_mpc": 66.5,
+   "distance_kind": "luminosity distance from the host's redshift (H0 = 69.32 km/s/Mpc, WMAP 9-year; no flow correction)",
+   "distance_ref": "Mckinven et al., arXiv:2402.09304 (published in Nature per search results; journal reference not shown on the arXiv page): D_L = 65.2(1.3) Mpc",
+   "links": [
+    [
+     "arXiv:2402.09304",
+     "https://arxiv.org/abs/2402.09304"
+    ],
+    [
+     "TNS FRB20221022A",
+     "https://www.wis-tns.org/object/FRB20221022A"
+    ]
+   ],
+   "read": true,
+   "note": "Table is 2.7% below the paper: 65.2 Mpc = 212.7 Mly against 207 Mly (63.5 Mpc) -- inside the 5% limit. The table's figure is nearer the comoving distance, 65.2/1.0149 = 64.2 Mpc = 209.5 Mly; worth deciding which the column means. Host association by PATH, posterior ~99%. Nimmo et al. 2025 was not opened. TNS page returned 200 with title FRB20221022A."
+  }
+ ]
+}

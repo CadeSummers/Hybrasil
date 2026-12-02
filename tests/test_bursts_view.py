@@ -123,6 +123,103 @@ def test_an_frb_source_carries_its_discovery_burst(bursts):
     assert "lower limit" in r1.measures["fluence note"] and r1.measures["observing frequency (mhz)"] == 600
 
 
+def _json(name):
+    import json
+    path = Path(__file__).resolve().parents[1] / "data" / "bursts" / "research" / f"{name}.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_every_distance_names_what_it_rests_on(bursts):
+    """No row is left with a distance and nothing to check it against (6 Dec 2026)."""
+    for b in bursts["grb"]:
+        assert b.sources.get("redshift source"), b.name
+        assert "original atlas" not in b.basis, b.name
+    for b in bursts["frb"]:
+        assert b.sources.get("distance source"), b.name
+        assert "original atlas" not in b.basis, b.name
+    for b in bursts["flare"]:
+        assert b.sources.get("distance source"), b.name
+    # The one gamma-ray burst near enough for a measured distance to beat a redshift.
+    near = next(b for b in bursts["grb"] if b.name == "GRB 170817A")
+    assert near.redshift is None and "measured distance" in near.basis and "40.7 Mpc" in near.sources["redshift source"]
+    assert sum(b.redshift is not None for b in bursts["grb"]) == 99
+
+
+def test_the_fifty_traced_redshifts_are_the_tabs(bursts):
+    traced = _json("grb_redshift_sources")["bursts"]
+    assert len(traced) == 50 and all(t["z_ref"] and t["read"] for t in traced)
+    by = {b.name: b for b in bursts["grb"]}
+    for t in traced:
+        b = by[t["name"]]
+        if t.get("distance_mpc"):
+            continue
+        assert b.redshift == t["z"] and b.basis == "Comoving from redshift", t["name"]
+        assert t["z_ref"] in b.sources["redshift source"], t["name"]
+        # A host whose link to the burst is in doubt says so where the redshift is cited.
+        assert ("Not secure" in b.sources["redshift source"]) == (not t["secure"]), t["name"]
+    seven = _json("frb_distance_sources")["sources"]
+    frb = {b.name: b for b in bursts["frb"]}
+    assert len(seven) == 7 and {s["name"] for s in seven} == {b.name for b in bursts["frb"] if b.redshift is None}
+    for s in seven:
+        assert s["distance_ref"] in frb[s["name"]].sources["distance source"], s["name"]
+
+
+def test_every_gamma_ray_burst_says_who_found_it_and_how_long_it_lasted(bursts):
+    for b in bursts["grb"]:
+        assert b.measures.get("found by") and b.sources.get("found-by source"), b.name
+        # A duration, or the circular that says why there is none.
+        assert b.sources.get("t90 source"), b.name
+    none = {b.name for b in bursts["grb"] if b.measures.get("duration t90 (s)") is None}
+    assert none == {"GRB 150518A", "GRB 251129A"}
+
+
+def test_every_row_has_links_and_each_is_one_that_answered(bursts):
+    book = _json("links")
+    assert not book["dead"], book["dead"]
+    for kind, rows in bursts.items():
+        for b in rows:
+            assert b.links, b.name
+            assert all(url.startswith("https://") and label for label, url in b.links), b.name
+            assert len({url for _, url in b.links}) == len(b.links), b.name
+    grb = {b.name: dict(b.links) for b in bursts["grb"]}
+    assert grb["GRB 980425"]["Galama et al. 1998, Nature 395, 670"] == "https://doi.org/10.1038/27150"
+    assert grb["GRB 110106A"]["GCN 11526"] == "https://gcn.nasa.gov/circulars/11526"
+    assert "https://www.mpe.mpg.de/~jcg/grb060218.html" in grb["GRB 060218"].values()
+    frb = {b.name: dict(b.links) for b in bursts["frb"]}
+    assert "https://www.wis-tns.org/object/FRB20200120E" in frb["FRB 20200120E"].values()
+    assert frb["FRB 20121102A"]["Transient Name Server"] == "https://www.wis-tns.org/object/FRB20121102A"
+    assert "https://arxiv.org/abs/2611.31805" in frb["FRB 20121102A"].values()
+    # A paper is linked only on an exact match, so some citations stay unlinked and are listed.
+    assert all(v["url"].startswith("https://doi.org/10.") for v in book["papers"].values())
+    assert not set(book["unresolved"]) & set(book["papers"])
+
+
+def test_a_links_cell_is_read_line_by_line_and_takes_web_addresses_only():
+    from hybrasil.data.bursts_loader import parse_links
+    cell = "GCN 4792: https://gcn.nasa.gov/circulars/4792\nA & B 2020, ApJ 1, 2: https://doi.org/10.1/x\n" \
+           "bad: javascript:alert(1)\nno address here\n"
+    assert parse_links(cell) == [("GCN 4792", "https://gcn.nasa.gov/circulars/4792"),
+                                 ("A & B 2020, ApJ 1, 2", "https://doi.org/10.1/x")]
+    assert parse_links("") == []
+
+
+def test_citations_are_found_in_a_source_cell():
+    path = Path(__file__).resolve().parents[1] / "data" / "bursts" / "links.py"
+    spec = importlib.util.spec_from_file_location("bursts_links", path)
+    lk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lk)
+    f = lk.found("GCN 10428, 10429 and 10435; Dichiara et al. 2020, MNRAS 492, 5011; table (arXiv:2601.09399; x); "
+                 "Bochenek et al. 2020 Nature 587, 59; doi:10.3847/2041-8213/aba262).")
+    assert f["gcn"] == ["10428", "10429", "10435"] and f["arxiv"] == ["2601.09399"]
+    assert f["papers"] == ["Dichiara et al. 2020, MNRAS 492, 5011", "Bochenek et al. 2020, Nature 587, 59"]
+    assert f["doi"] == ["10.3847/2041-8213/aba262"]
+    book = {"papers": {"Dichiara et al. 2020, MNRAS 492, 5011": {"url": "https://doi.org/10.1/a"}},
+            "dead": {"https://gcn.nasa.gov/circulars/10429": 404}}
+    got = lk.links_in(["GCN 10428, 10429; Dichiara et al. 2020, MNRAS 492, 5011; Nobody et al. 2020, ApJ 1, 2"], book)
+    assert got == [["GCN 10428", "https://gcn.nasa.gov/circulars/10428"],
+                   ["Dichiara et al. 2020, MNRAS 492, 5011", "https://doi.org/10.1/a"]]
+
+
 # ── the view ────────────────────────────────────────────────────────────────
 
 def test_it_is_a_listed_view_of_a_kind_of_its_own():
@@ -192,6 +289,26 @@ def test_the_panel_says_what_a_burst_is(built):
     assert "where it is now" in frb["Distance"][2] and "Light-travel time" in frb
     hollow = {r[0]: r for r in info["GRB 070201"]["rows"]}
     assert hollow["Confidence"][1] == "candidate" and "hollow" in hollow["Confidence"][2]
+
+
+def test_the_panel_cites_the_distance_and_links_its_sources(built, bursts):
+    _, info, scene = built
+    near = {r[0]: r for r in info["GRB 170817A"]["rows"]}
+    assert near["Distance rests on"][1] == "40.7 Mpc" and "Cantiello" in near["Distance rests on"][2] and "not what the distance comes from" in near["Redshift"][2]
+    grb = {r[0]: r for r in info["GRB 060218"]["rows"]}
+    assert "GCN" in grb["Redshift"][2] and "Distance rests on" not in grb
+    assert grb["Found by"][1] == "Swift" and "Greiner" in grb["Found by"][2]
+    frb = {r[0]: r for r in info["FRB 20200120E"]["rows"]}
+    assert frb["Distance rests on"][1] == "its host's distance" and "Bhardwaj" in frb["Distance rests on"][2]
+    rep = {r[0]: r for r in info["FRB 20121102A"]["rows"]}["Distance rests on"]
+    assert rep[1].startswith("redshift 0.") and "arXiv:2611.31805" in rep[2]
+    assert {r[0]: r for r in info["GRB 251129A"]["rows"]}["Duration (T90)"][1] == "none published"
+    # The Links cell is the panel's Sources list, on every burst.
+    for rows in bursts.values():
+        for b in rows:
+            assert info[b.name]["sources"] == [[label, url] for label, url in b.links], b.name
+    assert ["GCN 4792", "https://gcn.nasa.gov/circulars/4792"] in info["GRB 060218"]["sources"] or \
+        any(u.startswith("https://gcn.nasa.gov/circulars/") for _, u in info["GRB 060218"]["sources"])
 
 
 # ── what is drawn behind a switch ───────────────────────────────────────────
@@ -284,7 +401,7 @@ def test_size_by_brightness_grows_with_the_fluence_received(built, bursts):
     rows = {r[0]: r for r in info["FRB 20180916B"]["rows"]}
     assert rows["Found by"][1] == "CHIME/FRB" and "Jy ms" in rows["Discovery burst: fluence"][1]
     assert "lower limit" in rows["Discovery burst: fluence"][2] and "ms" in rows["Discovery burst: width"][1]
-    energy = {r[0]: r for r in info["GRB 221009A"]["rows"]}["Energy, if sent equally all ways"]
+    energy = {r[0]: r for r in info["GRB 221009A"]["rows"]}["Energy if isotropic"]
     assert energy[1].endswith("e+54 erg")
 
 

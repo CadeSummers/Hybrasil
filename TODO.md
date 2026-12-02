@@ -493,6 +493,16 @@ Nearest Galaxies.
   switch in the Bursts view.
 - [x] **Expansion arrows, jets, host galaxies and size by brightness**, each behind an Even more features
   switch that says what it is and is not (`docs/architecture/bursts.md`).
+- [x] **What each distance rests on, and links** (2 Dec 2026). The 57 distances the owner's sheet gave with
+  no redshift are each traced to the circular or paper that measured them (`research/grb_redshift_sources.json`,
+  `research/frb_distance_sources.json`); every GRB has a Found by and a duration or the reason there is none;
+  every row has a Links cell the info panel draws (`data/bursts/links.py`).
+- [ ] **Settle GRB 261010A.** Its 0.070 is a galaxy 25 arcsec away; a galaxy 2 arcsec from the afterglow is at
+  0.785 (GCN 45928). At 0.785 it leaves the tab. Also undecided: GRB 130822A (0.154 or 0.045) and GRB 061201.
+- [ ] **Trace the other fifty GRB redshifts** to their circulars, as the fifty without a redshift were. They
+  cite the owner's catalogue; GRB 061006, 140129B and 070809 disagree with GRBweb or Greiner.
+- [ ] **Four citations with no DOI found** (`research/links.json`, `unresolved`): recalled, so check the page
+  numbers. Michalowski et al. 2018, Yang et al. 2015, Troja et al. 2019, Lu et al. 2022.
 - [ ] **Read the short-burst host papers themselves** (Fong et al. 2022, Nugent et al. 2022, the BRIGHT
   catalogue). Four of the six bursts ruled in rest on photometric redshifts quoted from them at second hand,
   and GRB 090417A (a galaxy at the edge of its BAT circle, 97% by its finders) is the nearest miss.
