@@ -489,6 +489,8 @@ Nearest Galaxies.
   were rejected, and the sheet's six farthest rows left the tab.
 - [x] **The telescope that found each FRB, and its discovery burst's fluence and width**
   (`data/bursts/research/frb_measures.json`): a telescope for all 100, a fluence for 81, a width for 85.
+- [x] **Andromeda's distance as a yardstick**: a sphere round the Sun at 2.532 Mly, an Even more features
+  switch in the Bursts view.
 - [x] **Expansion arrows, jets, host galaxies and size by brightness**, each behind an Even more features
   switch that says what it is and is not (`docs/architecture/bursts.md`).
 - [ ] **Read the short-burst host papers themselves** (Fong et al. 2022, Nugent et al. 2022, the BRIGHT

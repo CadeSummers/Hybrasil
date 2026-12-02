@@ -22,7 +22,7 @@ import plotly.graph_objects as go
 from ..data.builtin_systems import system_id_for_host
 from ..models.burst import Burst
 from . import themes
-from .brightest_stars import sphere_trace
+from .brightest_stars import _circles, sphere_trace
 from .star_motion import REFERENCE, SUN_COLOUR, SUN_NAME, arrow_points
 
 VIEW_KEY = "nearest-bursts"
@@ -99,6 +99,12 @@ SIZE_RANGE = (3.0, 14.0)
 SIZE_ZERO = {"frb": -1.0, "grb": -8.0, "flare": -8.0}      # log10 fluence drawn at the smallest size
 SIZE_PER_DEX = {"frb": 1.5, "grb": 1.8, "flare": 1.8}
 CM_PER_MLY = 9.4607e23
+# A yardstick: a sphere round the Sun at the Andromeda Galaxy's distance, the farthest thing the
+# eye can see.  The distance is the 100 Nearest Galaxies tab's (2,532 kly).
+ANDROMEDA_SET = "andromeda-distance"
+ANDROMEDA_MLY = 2.532
+ANDROMEDA_COLOUR = "#C9A0FF"
+ANDROMEDA_NAME = "Distance of the Andromeda Galaxy"
 # The set of the Nearest Galaxies view that shows the bursts inside it.
 OVERLAY_SET = "bursts"
 OVERLAY_HEADING = "Bursts and magnetar flares"
@@ -216,6 +222,17 @@ def _mesh_trace(pts, tris, colour: str, opacity: float, name: str, owner: str, o
         legendgroup=optional, meta={"owner": owner, "optional": optional})
 
 
+def andromeda_trace() -> go.Scatter3d:
+    """Three great circles at Andromeda's distance, behind their switch, owned by the Sun's marker."""
+    pts = _circles(ANDROMEDA_MLY)
+    label = f"Andromeda Galaxy: {ANDROMEDA_MLY:g} Mly"
+    return go.Scatter3d(
+        x=[p[0] for p in pts], y=[p[1] for p in pts], z=[p[2] for p in pts], mode="lines+text",
+        name=ANDROMEDA_NAME, text=[""] * (len(pts) - 1) + [label],
+        line=dict(color=ANDROMEDA_COLOUR, width=2), opacity=0.8, showlegend=False, hoverinfo="skip",
+        meta={"owner": SUN_NAME, "optional": ANDROMEDA_SET})
+
+
 def _marker_trace(b: Burst, scale: float, meta: dict | None = None) -> go.Scatter3d:
     title, _ = group_of(b)
     return go.Scatter3d(
@@ -280,6 +297,7 @@ def build_bursts_figure(bursts: dict[str, list[Burst]], source: str = "") -> tup
         line=dict(color=PLANE_COLOUR, width=1), opacity=0.45, showlegend=True, hoverinfo="skip"))
     traces.append(sphere_trace(SPHERE_MLY, False, UNITS))
     traces += [sphere_trace(r, True, UNITS) for r in SHELLS_MLY]
+    traces.append(andromeda_trace())
     traces += meshes
 
     n = {k: sum(1 for b in placed if b.kind == k) for k in ("frb", "grb", "flare")}
@@ -309,6 +327,11 @@ def build_bursts_figure(bursts: dict[str, list[Burst]], source: str = "") -> tup
                   "galaxy is, facing the Sun: a stand-in, since no host's true size or tilt is on the tabs. Zoom "
                   "in on a burst to see it. The Milky Way, the Large Magellanic Cloud and Andromeda are their own "
                   "sizes, and the Milky Way's disc is its own plane"},
+        {"key": ANDROMEDA_SET, "label": "Andromeda's distance",
+         "title": f"A sphere round the Sun at the distance of the Andromeda Galaxy, {ANDROMEDA_MLY:g} Mly: the "
+                  "farthest thing the eye can see, for scale. The farthest burst here is "
+                  f"{far.distance_mly / ANDROMEDA_MLY:,.0f} times as far, so zoom in on the Sun or compress the "
+                  "distances to see it"},
         {"key": SIZE_SET, "label": "Size by brightness",
          "title": "Size each marker by the energy received here per unit area (fluence), on a logarithmic scale: "
                   "a gamma-ray burst's in gamma rays, a radio source's discovery burst in radio. It says as much "

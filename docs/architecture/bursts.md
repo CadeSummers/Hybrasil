@@ -52,6 +52,13 @@ Read `galaxies.md` first: this view is built the same way and this file says wha
   way in to the Milky Way's magnetars; shells at 0.1, 10, 100 and 1,000 Mly) and Lines from the
   Sun (one line per burst, owned by it, so a class switched off takes its lines).
 
+## A yardstick
+
+**Andromeda's distance** (`ANDROMEDA_SET`): a sphere round the Sun at 2.532 Mly, the 100 Nearest
+Galaxies tab's distance for M31, owned by the Sun's marker and off by default. It is to this view
+what the reference orbits are to a star system. The farthest burst is some 2,500 times as far, so
+it shows once the distances are compressed or the camera is at the Sun.
+
 ## Four switches that draw more than a burst is
 
 A burst is a direction and a distance. Each of these draws something else, is off by default, and

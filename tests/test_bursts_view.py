@@ -172,7 +172,8 @@ def test_shape_says_the_kind_and_a_ring_says_doubt(built, bursts):
 def test_the_optional_sets(built):
     _, _, scene = built
     sets = {o["key"]: o for o in scene["optionalSets"]}
-    assert list(sets) == [bx.COMPRESS_SET, bx.LINES_SET, bx.EXPANSION_SET, bx.JETS_SET, bx.HOSTS_SET, bx.SIZE_SET]
+    assert list(sets) == [bx.COMPRESS_SET, bx.LINES_SET, bx.EXPANSION_SET, bx.JETS_SET, bx.HOSTS_SET, bx.ANDROMEDA_SET,
+                         bx.SIZE_SET]
     assert all(o["menu"] == "features" and o["default"] is False for o in sets.values())
     assert scene["compress"] == {"set": bx.COMPRESS_SET, "r0": bx.COMPRESS_R0_MLY}
     sight = [ln for ln in scene["lines"] if ln.get("optional") == bx.LINES_SET]
@@ -251,6 +252,18 @@ def test_a_host_is_a_stand_in_disc_and_the_milky_way_is_its_own_plane(built, bur
     assert all(abs(sum((p[k] - c[k]) * c[k] for k in range(3))) < 1e-6 * grb.distance_mly for p in pts)
     lmc = next(b for b in bursts["flare"] if b.name == "5 March 1979 event")
     assert bx.host_radius_mly(lmc) == pytest.approx(0.009075) and bx.host_radius_mly(grb) == bx.HOST_RADIUS_MLY
+
+
+def test_andromedas_distance_is_a_sphere_round_the_sun_behind_a_switch(built):
+    _, _, scene = built
+    ring = [ln for ln in scene["lines"] if ln.get("optional") == bx.ANDROMEDA_SET]
+    assert len(ring) == 1 and ring[0]["owner"] == "Solar System" and "2.532 Mly" in ring[0]["label"]
+    pts = [ring[0]["pts"][i:i + 3] for i in range(0, len(ring[0]["pts"]), 3)]
+    assert all(math.hypot(*p) == pytest.approx(bx.ANDROMEDA_MLY) for p in pts)
+    # The tab's own figure for Andromeda, in the Galaxies view's kly.
+    from hybrasil.data.galaxies_loader import load_galaxies_sourced
+    m31 = next(g for g in load_galaxies_sourced()[0] if g.name == gx.M31_NAME)
+    assert m31.distance_kly == pytest.approx(bx.ANDROMEDA_MLY * 1000)
 
 
 def test_size_by_brightness_grows_with_the_fluence_received(built, bursts):

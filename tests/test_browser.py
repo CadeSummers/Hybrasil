@@ -3214,6 +3214,13 @@ def test_app_nearest_bursts_arrows_jets_hosts_and_sizes_each_wait_for_their_swit
     for key in (*want, "compress-distances"):
         app.evaluate("k => window.__SA3.setOptional(k, false)", key)
         assert app.evaluate(count, key)["meshes"] == 0
+    # Andromeda's distance: one sphere, inside the nearest shell but one once compressed.
+    assert app.evaluate(count, "andromeda-distance")["lines"] == 0
+    app.evaluate("() => window.__SA3.setOptional('andromeda-distance', true)")
+    assert app.evaluate(count, "andromeda-distance")["lines"] == 1
+    assert "Andromeda Galaxy: 2.532 Mly" in app.locator("body").inner_text()
+    app.evaluate("() => window.__SA3.setOptional('andromeda-distance', false)")
+    assert app.evaluate(count, "andromeda-distance")["lines"] == 0
     # Size by brightness: the brightest burst recorded grows, and goes back.
     size = "n => window.__SA3.bodies().find(b => b.data.name === n).obj.material.size"
     was = app.evaluate(size, "GRB 221009A")
