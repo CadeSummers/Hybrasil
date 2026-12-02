@@ -1,0 +1,1002 @@
+{
+ "200428": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 700000,
+  "fluence_note": "sum of two components (480 + 220 kJy ms), 400-800 MHz average, far-sidelobe detection, factor ~2 systematic; STARE2 measured 1.5(3) MJy ms at 1.4 GHz for the same event",
+  "width_ms": 0.585,
+  "width_kind": "intrinsic (scattering-corrected), first component; second component 0.335 ms; STARE2 intrinsic FWHM 0.61 ms",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Collab. 2020 Nature 587, 54 (arXiv:2005.10324), Table 1 and text; STARE2: Bochenek et al. 2020 Nature 587, 59 (arXiv:2005.10828) Table 1. In Catalog 2 this event is FRB20200428D (sidelobe, no fluence); Blinkverse FRB20200428A is an unrelated CHIME burst the same day",
+  "read": true
+ },
+ "20200120E": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 1.594,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 1.966,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20200120E sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.218 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=707 MHz)",
+  "read": true
+ },
+ "20181030A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 2.278,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 1.966,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20181030A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.426 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=646 MHz)",
+  "read": true
+ },
+ "20171020A": {
+  "telescope": "ASKAP (fly's-eye)",
+  "fluence_jy_ms": 200,
+  "fluence_note": "+500/-100",
+  "width_ms": 1.7,
+  "width_kind": "as compiled (Shannon et al. 2018 width)",
+  "frequency_mhz": 1320,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing Shannon et al. 2018 Nature 562, 386 (doi 10.1038/s41586-018-0588-y), not the paper itself; frequency = centre of the 1152-1488 MHz band listed there; telescope also in Connor et al. 2025 table",
+  "read": true
+ },
+ "20250316A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 1700,
+  "fluence_note": "band-averaged; +/-200",
+  "width_ms": 0.0228,
+  "width_kind": "intrinsic, component 1 (component 2: 0.226 ms; scattering 0.0851 ms at 600 MHz fitted separately)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Collab. 2025 ApJL (arXiv:2506.19006), Table 1 Measured Radio Properties",
+  "read": true
+ },
+ "20220319D": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": 8.0,
+  "fluence_note": "contains 90% of flux density",
+  "width_ms": 0.3,
+  "width_kind": "boxcar (S/N-maximising, brightest component)",
+  "frequency_mhz": 1405,
+  "source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
+  "read": true
+ },
+ "20221022A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 22.811,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 1.966,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20221022A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.680 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=421 MHz)",
+  "read": true
+ },
+ "20231229A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 95.47,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
+  "read": true
+ },
+ "20240210A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 26.0,
+  "fluence_note": "",
+  "width_ms": 9.5,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 863.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 26(2))",
+  "read": true
+ },
+ "20181220A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 3.247,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 0.983,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20181220A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.181 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=431 MHz)",
+  "read": true
+ },
+ "20231230A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 37.1,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
+  "read": true
+ },
+ "20181223C": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 3.016,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 1.966,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20181223C sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.638 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=503 MHz)",
+  "read": true
+ },
+ "20190425A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 33.268,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 1.966,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20190425A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.225 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=590 MHz)",
+  "read": true
+ },
+ "20180916B": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 6.933,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 3.932,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20180916B sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=1.060 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=610 MHz)",
+  "read": true
+ },
+ "20230718A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 14.0,
+  "fluence_note": "",
+  "width_ms": 3.5,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 1271.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 14(1))",
+  "read": true
+ },
+ "20231120A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 4.194,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/3ghe-8e93; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20240201A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 47.0,
+  "fluence_note": "",
+  "width_ms": 9.5,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 920.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 47(3)). NOTE: the table prints the same UTC for 20240201A and 20240208A (apparent typo in the paper)",
+  "read": true
+ },
+ "20220207C": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": 16.2,
+  "fluence_note": "contains 90% of flux density",
+  "width_ms": 0.5,
+  "width_kind": "boxcar (S/N-maximising, brightest component)",
+  "frequency_mhz": 1405,
+  "source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
+  "read": true
+ },
+ "20211127I": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 35.0,
+  "fluence_note": "",
+  "width_ms": 3.5,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 1271.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 35(1))",
+  "read": true
+ },
+ "20201123A": {
+  "telescope": "MeerKAT (MeerTRAP)",
+  "fluence_jy_ms": 1.4,
+  "fluence_note": "lower limit (limit symbol in table); Blinkverse lists width 3.1 ms instead",
+  "width_ms": 4.6,
+  "width_kind": "as tabulated (burst shows significant scattering; broadened)",
+  "frequency_mhz": 1284,
+  "source": "Rajwade et al. 2022 MNRAS 514, 1961 (arXiv:2205.14600), Table 1",
+  "read": true
+ },
+ "20230926A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 28.41,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
+  "read": true
+ },
+ "20230918A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 58.22,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
+  "read": true
+ },
+ "20200223B": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 1.488,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 2.949,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20200223B sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=1.341 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=720 MHz)",
+  "read": true
+ },
+ "20190303A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 2.282,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 6.881,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20190303A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=2.288 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=635 MHz)",
+  "read": true
+ },
+ "20231206A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 179.43,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
+  "read": true
+ },
+ "20210405I": {
+  "telescope": "MeerKAT (MeerTRAP)",
+  "fluence_jy_ms": 120.8,
+  "fluence_note": "inferred; TNS/Blinkverse list 28.6",
+  "width_ms": 11.81,
+  "width_kind": "equivalent width W_eq, scattering-broadened (W50 9.79 ms, tau_s 8.67 ms)",
+  "frequency_mhz": 1284,
+  "source": "Driessen et al. 2024 MNRAS 527, 3659 (arXiv:2302.09787), Table 1",
+  "read": true
+ },
+ "20180814A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 1.059,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 7.864,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20180814A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=2.272 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=463 MHz)",
+  "read": true
+ },
+ "20211212A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 131.0,
+  "fluence_note": "",
+  "width_ms": 5.9,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 1631.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 131(7))",
+  "read": true
+ },
+ "20190418A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 2.66,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 2.949,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20190418A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.413 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=400 MHz)",
+  "read": true
+ },
+ "20231005A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 60.02,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
+  "read": true
+ },
+ "20231123A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 56.84,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
+  "read": true
+ },
+ "20220912A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 1.976,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 1.966,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20220912A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.334 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=483 MHz). NOTE: Catalog 2 lists an earlier burst of this repeater, FRB20220911B (MJD 59833.316, fluence 1.471 Jy ms, bc_width 2.949 ms)",
+  "read": true
+ },
+ "20231011A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 58.32,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
+  "read": true
+ },
+ "20220509G": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": 5.8,
+  "fluence_note": "contains 90% of flux density",
+  "width_ms": 0.5,
+  "width_kind": "boxcar (S/N-maximising, brightest component)",
+  "frequency_mhz": 1405,
+  "source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
+  "read": true
+ },
+ "20230930A": {
+  "telescope": "VLA (realfast)",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 8.7,
+  "width_kind": "as tabulated (10 ms sampling)",
+  "frequency_mhz": null,
+  "source": "Anna-Thomas et al. 2025 (arXiv:2503.02947), burst properties table; L-band (centre frequency not stated in the text read)",
+  "read": true
+ },
+ "20230124A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 4.194,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/mvef-jx26; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20201124A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 6.422,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 94.372,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20201124A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=10.369 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=466 MHz)",
+  "read": true
+ },
+ "20230708A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 111.0,
+  "fluence_note": "",
+  "width_ms": 23.6,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 920.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 111(4))",
+  "read": true
+ },
+ "20231223C": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 287.17,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
+  "read": true
+ },
+ "20191106C": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 1.679,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 12.78,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20191106C sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=4.910 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=645 MHz)",
+  "read": true
+ },
+ "20230222B": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 37.55,
+  "fluence_note": "beam-corrected at the KKO position; Catalog 2 lower limit is smaller",
+  "width_ms": 1.966,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20230222B sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.394 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=559 MHz). CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%) gives 37.55 Jy ms for the same burst at its localised position (used here; Catalog 2 lower limit is 8.797 Jy ms)",
+  "read": true
+ },
+ "20231201A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 10.83,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
+  "read": true
+ },
+ "20220914A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": 2.6,
+  "fluence_note": "contains 90% of flux density",
+  "width_ms": 0.5,
+  "width_kind": "boxcar (S/N-maximising, brightest component)",
+  "frequency_mhz": 1405,
+  "source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
+  "read": true
+ },
+ "20190608B": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 28.0,
+  "fluence_note": "",
+  "width_ms": 8.6,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 1271.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 28(2))",
+  "read": true
+ },
+ "20230703A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 8.45,
+  "fluence_note": "beam-corrected at the KKO position; Catalog 2 lower limit is smaller",
+  "width_ms": 3.932,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20230703A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.371 ms, 2 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=681 MHz). CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%) gives 8.45 Jy ms for the same burst at its localised position (used here; Catalog 2 lower limit is 5.432 Jy ms)",
+  "read": true
+ },
+ "20240213A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 2.097,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/n9cs-ws08; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20230222A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 129.17,
+  "fluence_note": "beam-corrected at the KKO position; Catalog 2 lower limit is smaller",
+  "width_ms": 42.271,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20230222A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=3.726 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=466 MHz). CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%) gives 129.17 Jy ms for the same burst at its localised position (used here; Catalog 2 lower limit is 92.561 Jy ms)",
+  "read": true
+ },
+ "20190110C": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 1.916,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 1.966,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20190110C sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.635 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=423 MHz)",
+  "read": true
+ },
+ "20230628A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 1.049,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/38ym-5t25; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20240310A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 35.0,
+  "fluence_note": "",
+  "width_ms": 7.1,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 920.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 35(2))",
+  "read": true
+ },
+ "20190417A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 3.676,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 17.695,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20190417A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=2.703 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=561 MHz)",
+  "read": true
+ },
+ "20210807D": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 100.0,
+  "fluence_note": "",
+  "width_ms": 17.7,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 920.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 100(3))",
+  "read": true
+ },
+ "20240114A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) source/burst records citing ATel 16420 and TNS; no fluence or width listed for the discovery burst",
+  "read": true
+ },
+ "20240209A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 324.9,
+  "fluence_note": "+/-33.4",
+  "width_ms": 23.4,
+  "width_kind": "as tabulated for burst B1 (scattering < 0.2 ms)",
+  "frequency_mhz": 600,
+  "source": "Shah et al. 2025 ApJL (arXiv:2410.23374), burst table row B1 (2024-02-09 07:10:14)",
+  "read": true
+ },
+ "20210410D": {
+  "telescope": "MeerKAT (MeerTRAP)",
+  "fluence_jy_ms": 35.4,
+  "fluence_note": "inferred (incoherent-beam detection)",
+  "width_ms": 26.6,
+  "width_kind": "S/N-optimising boxcar, scattering-broadened (tau_s 29.4 ms at 1 GHz)",
+  "frequency_mhz": 1284,
+  "source": "Caleb et al. 2023 MNRAS 524, 2064 (arXiv:2302.09754), Table 1 and Section 2; 1284 MHz L-band centre read in the companion MeerTRAP papers, not this one",
+  "read": true
+ },
+ "20230203A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 173.03,
+  "fluence_note": "beam-corrected at the KKO position; Catalog 2 lower limit is smaller",
+  "width_ms": 46.203,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20230203A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=4.299 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=443 MHz). CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%) gives 173.03 Jy ms for the same burst at its localised position (used here; Catalog 2 lower limit is 39.591 Jy ms)",
+  "read": true
+ },
+ "20231226A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 78.0,
+  "fluence_note": "",
+  "width_ms": 11.8,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 863.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 78(3))",
+  "read": true
+ },
+ "20230526A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 34.0,
+  "fluence_note": "",
+  "width_ms": 4.7,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 1271.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 34(1))",
+  "read": true
+ },
+ "20220920A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": 3.9,
+  "fluence_note": "contains 90% of flux density",
+  "width_ms": 0.5,
+  "width_kind": "boxcar (S/N-maximising, brightest component)",
+  "frequency_mhz": 1405,
+  "source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
+  "read": true
+ },
+ "20200430A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 35.0,
+  "fluence_note": "",
+  "width_ms": 13.8,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 863.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 35(2))",
+  "read": true
+ },
+ "20241228A": {
+  "telescope": "CHIME",
+  "fluence_jy_ms": 140.0,
+  "fluence_note": "+14/-14",
+  "width_ms": 0.59,
+  "width_kind": "as compiled (scattering 1.05 ms listed separately)",
+  "frequency_mhz": 600,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing doi 10.3847/1538-4357/ae2ea0 (paper itself not opened)",
+  "read": true
+ },
+ "20210603A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 38.48,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 1.966,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20210603A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.408 ms, 3 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=491 MHz)",
+  "read": true
+ },
+ "20220529A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 3.767,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 1.966,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20220529A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.980 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=448 MHz)",
+  "read": true
+ },
+ "20230311A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 12.18,
+  "fluence_note": "beam-corrected at the KKO position; Catalog 2 lower limit is smaller",
+  "width_ms": 1.966,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20230311A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.541 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=678 MHz). CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%) gives 12.18 Jy ms for the same burst at its localised position (used here; Catalog 2 lower limit is 8.684 Jy ms)",
+  "read": true
+ },
+ "20220725A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 72.0,
+  "fluence_note": "",
+  "width_ms": 8.3,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 920.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 72(6))",
+  "read": true
+ },
+ "20121102A": {
+  "telescope": "Arecibo (PALFA, ALFA)",
+  "fluence_jy_ms": null,
+  "fluence_note": "paper gives peak flux density 0.4 (+0.4/-0.1) Jy, no fluence; Blinkverse lists 0.1 Jy ms",
+  "width_ms": 3.0,
+  "width_kind": "Gaussian FWHM (broadening < 1.5 ms)",
+  "frequency_mhz": 1375,
+  "source": "Spitler et al. 2014 ApJ 790, 101 (arXiv:1404.2934), Table 1; 1375 MHz is the ALFA frequency quoted for the beam model",
+  "read": true
+ },
+ "20221106A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 80.0,
+  "fluence_note": "",
+  "width_ms": 8.3,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 1631.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 80(2))",
+  "read": true
+ },
+ "20240215A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 2.097,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/088v-wk57; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20230730A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 37.07,
+  "fluence_note": "beam-corrected at the KKO position; Catalog 2 lower limit is smaller",
+  "width_ms": 1.966,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20230730A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.357 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=626 MHz). CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%) gives 37.07 Jy ms for the same burst at its localised position (used here; Catalog 2 lower limit is 8.711 Jy ms)",
+  "read": true
+ },
+ "20210117A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 36.0,
+  "fluence_note": "",
+  "width_ms": 5.9,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 1271.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 36(1))",
+  "read": true
+ },
+ "20191001A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 120.0,
+  "fluence_note": "",
+  "width_ms": 10.4,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 920.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 120(2))",
+  "read": true
+ },
+ "20190714A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 13.0,
+  "fluence_note": "",
+  "width_ms": 3.5,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 1271.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 13(1))",
+  "read": true
+ },
+ "20221101B": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 2.097,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI ['https://doi.org/10.25800/5047-7p24', 'https://doi.org/10.3847/1538-4357/ad275e']; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20190520B": {
+  "telescope": "FAST",
+  "fluence_jy_ms": 0.075,
+  "fluence_note": "earliest listed burst (MJD 58623.716958); paper range 0.03-0.33 Jy ms",
+  "width_ms": 8.7,
+  "width_kind": "as compiled",
+  "frequency_mhz": 1250,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing Niu et al. 2022 Nature 606, 873 (arXiv:2110.07418); frequency = centre of the 1000-1500 MHz band listed",
+  "read": true
+ },
+ "20220825A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": 5.8,
+  "fluence_note": "contains 90% of flux density",
+  "width_ms": 1.0,
+  "width_kind": "boxcar (S/N-maximising, brightest component)",
+  "frequency_mhz": 1405,
+  "source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
+  "read": true
+ },
+ "20240304A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 34.0,
+  "fluence_note": "",
+  "width_ms": 11.8,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 863.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 34(2))",
+  "read": true
+ },
+ "20191228A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 67.0,
+  "fluence_note": "",
+  "width_ms": 17.3,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 1271.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 67(3))",
+  "read": true
+ },
+ "20231017A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 8.19,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
+  "read": true
+ },
+ "20220307B": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": 3.2,
+  "fluence_note": "contains 90% of flux density",
+  "width_ms": 0.5,
+  "width_kind": "boxcar (S/N-maximising, brightest component)",
+  "frequency_mhz": 1405,
+  "source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
+  "read": true
+ },
+ "20221113A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 0.262,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/n41n-km61; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20181119A": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 4.25,
+  "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+  "width_ms": 21.627,
+  "width_kind": "boxcar (detection)",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20181119A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=6.279 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=496 MHz)",
+  "read": true
+ },
+ "20220831A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 2.097,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI ['https://doi.org/10.25800/cnw8-4n46', 'https://doi.org/10.3847/1538-4357/ad275e']; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20231123B": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 2.097,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/6gfg-3s29; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20230307A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 1.049,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/vmyz-bw14; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20221116A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 4.194,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/t9jd-fh86; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20220105A": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 19.0,
+  "fluence_note": "",
+  "width_ms": 5.9,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 1631.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 19(2))",
+  "read": true
+ },
+ "20210320C": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 59.0,
+  "fluence_note": "",
+  "width_ms": 6.9,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 863.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 59(4))",
+  "read": true
+ },
+ "20221012A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": 5.1,
+  "fluence_note": "contains 90% of flux density",
+  "width_ms": 2.0,
+  "width_kind": "boxcar (S/N-maximising, brightest component)",
+  "frequency_mhz": 1405,
+  "source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
+  "read": true
+ },
+ "20240229A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 0.524,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/t2j7-yr14; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20190102C": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 16.0,
+  "fluence_note": "",
+  "width_ms": 2.6,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 1271.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 16.0(9))",
+  "read": true
+ },
+ "20220506D": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": 13.2,
+  "fluence_note": "contains 90% of flux density",
+  "width_ms": 0.5,
+  "width_kind": "boxcar (S/N-maximising, brightest component)",
+  "frequency_mhz": 1405,
+  "source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
+  "read": true
+ },
+ "20230501A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 0.524,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/db06-3y83; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20180924B": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 18.4,
+  "fluence_note": "",
+  "width_ms": 2.6,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 1297.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 18.4(9))",
+  "read": true
+ },
+ "20231025B": {
+  "telescope": "CHIME/FRB",
+  "fluence_jy_ms": 5.23,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 600,
+  "source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
+  "read": true
+ },
+ "20230125D": {
+  "telescope": "MeerKAT (MeerTRAP)",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": null,
+  "source": "Pastor-Marazuela et al. 2025 (arXiv:2507.05982), localisation table (L-band, S/N 88); no fluence or width found",
+  "read": true
+ },
+ "20230626A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 0.524,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/53b2-d260; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20180301A": {
+  "telescope": "Parkes (Breakthrough Listen, multibeam)",
+  "fluence_jy_ms": 1.3,
+  "fluence_note": "over the W10 width",
+  "width_ms": 2.18,
+  "width_kind": "W10 of Gaussian fit",
+  "frequency_mhz": 1361.5,
+  "source": "Price et al. 2019 MNRAS 486, 3636 (arXiv:1901.07412), Section 3 text; frequency = centre of the recorded 1207.5-1515.5 MHz band (arrival time referenced to 1415 MHz)",
+  "read": true
+ },
+ "20231220A": {
+  "telescope": "DSA-110",
+  "fluence_jy_ms": null,
+  "fluence_note": "",
+  "width_ms": 0.524,
+  "width_kind": "boxcar (search width, DSA-110 archive)",
+  "frequency_mhz": 1405,
+  "source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/6jyw-d496; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
+  "read": true
+ },
+ "20211203C": {
+  "telescope": "ASKAP (CRAFT ICS)",
+  "fluence_jy_ms": 30.0,
+  "fluence_note": "",
+  "width_ms": 16.5,
+  "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+  "frequency_mhz": 920.5,
+  "source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 30(2))",
+  "read": true
+ },
+ "20230808F": {
+  "telescope": "MeerKAT (MeerTRAP)",
+  "fluence_jy_ms": 1.72,
+  "fluence_note": "+/-0.01",
+  "width_ms": null,
+  "width_kind": "",
+  "frequency_mhz": 1284,
+  "source": "Hanmer et al. 2025 MNRAS 538, 1800 (arXiv:2502.10153), abstract and Section 2 (tau_s 3.1 ms at 1563.6 MHz; width not found)",
+  "read": true
+ }
+}

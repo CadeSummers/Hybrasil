@@ -318,6 +318,9 @@ def figure_to_scene(fig: go.Figure) -> dict:
                 # A mesh that is a body's own shape (a galaxy's outline): hidden with that body,
                 # coloured as it is, and drawn through the scene's distance map.  Never a solvent band.
                 bands[-1]["owner"] = meta["owner"]
+                if meta.get("optional"):
+                    # One of an optional set (the Bursts view's jets): drawn only while the set is on.
+                    bands[-1]["optional"] = meta["optional"]
         # Cones (the reference arrows' heads) are left out: the line and its
         # label carry the information.
 

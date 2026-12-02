@@ -366,7 +366,8 @@ function build(key) {
                       meta: B.meta, on: B.visible, hasRing: false, follows: B.follows || null,
                       home: new THREE.Vector3(), follow: null, opacity: B.opacity, round: false,
                       // A body's own shape (a galaxy's outline): see ownerShown and applyCompress.
-                      owner: (!B.solvent && B.owner) || null, shape: (!B.solvent && B.owner) ? B : null };
+                      owner: (!B.solvent && B.owner) || null, shape: (!B.solvent && B.owner) ? B : null,
+                      optional: (!B.solvent && B.owner && B.optional) || null };
     setRing(mesh, B.pos, B.index);
     applyBand(mesh);
     bandMeshes.push(mesh);
@@ -1402,6 +1403,8 @@ function solventBands() { return bandMeshes.filter((m) => m.userData.solvent); }
 function ownerShown(m) {
   const name = m.userData.owner;
   if (!name) return true;
+  // One of an optional set (a burst's jets) is drawn only while that set is on too.
+  if (m.userData.optional && !optionalOn(m.userData.optional)) return false;
   const b = bodies.find((x) => x.data.name === name);
   return !b || b.obj.visible;
 }

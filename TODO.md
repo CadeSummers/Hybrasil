@@ -484,14 +484,26 @@ Nearest Galaxies.
 - [x] **The owner's sheet checked** against the catalogues it names (`data/bursts/validation.md`).
 - [x] **A Bursts System Type and a view in Mly**: shape by kind, colour by class, hollow where in doubt.
 - [x] **The bursts inside the Galaxies view's range**, as an Even more features switch there.
-- [ ] **Settle the GRB list.** GRBweb gives 33 bursts a redshift under the hundredth row's that the sheet does
-  not list (`data/bursts/research/grbweb_nearer.json`). Each needs a ruling: a real host and redshift, a
-  candidate to list hollow, or an error in GRBweb. Until then the tab is the sheet's 100, not the nearest 100.
+- [x] **The GRB list ruled on.** Each of the 33 bursts GRBweb lists nearer than the sheet's hundredth row was
+  checked against the GCN circulars (`data/bursts/research/grb_rulings.json`): six entered as tentative, 27
+  were rejected, and the sheet's six farthest rows left the tab.
+- [x] **The telescope that found each FRB, and its discovery burst's fluence and width**
+  (`data/bursts/research/frb_measures.json`): a telescope for all 100, a fluence for 81, a width for 85.
+- [x] **Expansion arrows, jets, host galaxies and size by brightness**, each behind an Even more features
+  switch that says what it is and is not (`docs/architecture/bursts.md`).
+- [ ] **Read the short-burst host papers themselves** (Fong et al. 2022, Nugent et al. 2022, the BRIGHT
+  catalogue). Four of the six bursts ruled in rest on photometric redshifts quoted from them at second hand,
+  and GRB 090417A (a galaxy at the edge of its BAT circle, 97% by its finders) is the nearest miss.
+- [ ] **Put the FRB fluences on one scale.** A CHIME catalogue fluence is a lower limit, a CHIME/KKO one is
+  beam-corrected, and 19 sources come from the Blinkverse compilation, not their papers. Fifteen DSA-110
+  sources have no published fluence. Size by brightness draws them as they are.
+- [ ] **Real host galaxies.** Each host is a stand-in disc the Milky Way's size, facing the Sun. Sizes, tilts
+  and names (beyond the five on the sheet) would come from the host papers.
+- [ ] **Measured motions.** No burst has one; SGR 1806-20 and SGR 1900+14 have published proper motions,
+  which would be arrows in the Galaxies overlay, not here.
 - [ ] **Re-read what was recalled.** The classes that are exceptions to the duration rule, the supernova and
   kilonova names, the repeaters paper B misses, and the flares tab's dates and papers were written from
   memory with the paper named (`RECALLED` in `data/bursts/research.py`). Check each against its paper.
-- [ ] **The telescope that found each FRB**, and host galaxy names beyond the five on the sheet. Asked for,
-  not researched: no table read on the day carried them.
 - [ ] **The rows that disagree between sources** (GRB 140129B, GRB 061006; `validation.md`).
 - [ ] **A sky-map mode**: every burst at one distance, as the owner's Burst sky map draws them, for reading
   directions without depth.
