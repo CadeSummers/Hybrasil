@@ -17,6 +17,8 @@ class Burst:
     `confidence` is "confirmed", or "tentative" / "candidate" where the host galaxy, the
     redshift or the nature of the event is in doubt. `measures` holds what only one kind has
     (dispersion measure, duration, the supernova seen with it), keyed by the tab's own header.
+    `sources` is the tab's source cells as text; `links` is its Links cell, (label, address)
+    pairs a reader can open, drawn under the info panel.
     """
     name: str
     kind: str
@@ -41,6 +43,7 @@ class Burst:
     notes: str = ""
     measures: dict[str, object] = field(default_factory=dict)
     sources: dict[str, str] = field(default_factory=dict)
+    links: list[tuple[str, str]] = field(default_factory=list)
 
     @property
     def firm(self) -> bool:

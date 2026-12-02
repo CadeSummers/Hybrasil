@@ -11,7 +11,7 @@ sheet wins.
 
 | File | Workbook name when exported | Drive file ID | Exported | How |
 | --- | --- | --- | --- | --- |
-| `hybrasil-20261201-2037.xlsx` | `hybrasil-20261201-2037` | private (`sheet_id.txt`) | 2026-12-02 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
+| `hybrasil-20261202-1242.xlsx` | `hybrasil-20261202-1242` | private (`sheet_id.txt`) | 2026-12-02 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
 
 The middle column is the name the workbook carried **at export time**, not its
 name now. Every edit renames the live sheet to a fresh timestamp
@@ -221,3 +221,22 @@ apart are open either way (`validation.md`); NGC 6822's distance is a live disag
 literature (1,450 to 1,860 kly), and its adopted error is statistical only; orbits and
 periods in one row can come from different Milky Way potentials (each source cell says which);
 stellar masses not boxed orange are still mostly luminosity times an assumed ratio.
+
+## `bursts/`
+
+The `100 Nearest FRBs`, `100 Nearest GRBs` and `Magnetar Giant Flares` tabs (1 Dec 2026), from the
+owner's sheet of the hundred nearest of each with a usable distance, checked and sourced
+(`validation.md`). Read by `hybrasil/data/bursts_loader.py`; drawn by the Nearest Bursts view.
+
+| File | What it is |
+| --- | --- |
+| `extract.py` | Pulls the rows this research needs out of the downloaded catalogues into `research/*.json`. The downloads are not kept. `extract.py greiner <file>` redoes Greiner's table alone. |
+| `research/sheet.json`, `frb_paper_a.json`, `frb_paper_b.json`, `grbweb.json`, `greiner.json`, `mcgill.json` | The owner's sheet and what each catalogue says of its rows. |
+| `research/grb_rulings.json` | The 33 bursts GRBweb lists nearer than the sheet's hundredth row, each ruled in or out from the circulars. |
+| `research/frb_measures.json` | Each FRB source's discovery burst: telescope, fluence, width, frequency. |
+| `research/grb_redshift_sources.json`, `frb_distance_sources.json`, `grb_t90.json` | 2 Dec 2026: the circular or paper behind each distance the sheet gave with no redshift, and a duration where GRBweb has none. `read` says whether the page was opened. |
+| `links.py`, `research/links.json` | A checked address for every source a row names: circulars, arXiv papers, DOIs from Crossref on an exact volume-and-page match. |
+| `research.py` | Builds `list.json`, the three lists, from `research/*.json`. Run it, then `links.py`, then it again. |
+| `build.py` | Made the tabs. Its dry run rewrites `plan.json`, so do not run it once the tabs exist. |
+| `revise.py [write]` | Rewrites the tabs in place from `list.json`, guarded cell for cell against `plan.json` (the tabs as last written), re-marks the orange cells, records the change on Sources & Provenance and renames the workbook. Re-export the snapshot afterwards. |
+| `validation.md` | What was checked against what, what changed, what disagrees and what is still open. |

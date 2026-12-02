@@ -3,6 +3,7 @@
 """Pull the rows this research needs out of the downloaded catalogues, into research/*.json.
 
     python -I data/bursts/extract.py <owner's xlsx> <download dir> [site-packages with openpyxl]
+    python -I data/bursts/extract.py greiner <greiner.html>     research/greiner.json alone, for list.json's bursts
 
 The download dir holds, fetched 1 Dec 2026:
     frb_a.html    arxiv.org/html/2611.31805   (Table A1, "Verified Localized Fast Radio Burst Catalog")
@@ -47,7 +48,48 @@ def num(x):
     return None if v == -999 else v
 
 
+def greiner_table(path: Path) -> dict:
+    """Greiner's table by burst as he files it: the instrument that found it, his redshift, his page.
+
+    His name cell carries a flag after the date and letter (S a short burst, X an X-ray flash),
+    which is dropped: "060218X" is GRB 060218 and "130603BS" is GRB 130603B. The page's file
+    name is the burst's name without it.
+    """
+    out = {}
+    for row in re.split(r"<TR VALIGN=\"TOP\">", path.read_text(encoding="latin-1"))[1:]:
+        cells = re.findall(r"<TD.*?</TD>", row, flags=re.S)
+        page = re.search(r'href="grb(\d{6}[A-Z]?)\.html"', cells[0]) if cells else None
+        if len(cells) >= 10 and page:
+            c = [text(x) for x in cells]
+            out[page.group(1)] = {"instrument": c[3], "z": c[9], "page": f"grb{page.group(1)}.html",
+                                  "listed_as": c[0]}
+    return out
+
+
+def pick(table, key):
+    for k in (key, key + "A", key[:-1] if key.endswith("A") else None):
+        if k and k in table:
+            return k, table[k]
+    return None, None
+
+
+def greiner_only(path: Path):
+    """research/greiner.json again, for the bursts list.json holds now (6 Dec 2026: the name flags)."""
+    table = greiner_table(path)
+    names = [r["name"] for r in json.loads((HERE / "list.json").read_text(encoding="utf-8"))["grb"]]
+    names += [g["name"] for g in json.loads((OUT / "sheet.json").read_text(encoding="utf-8"))["grb"]]
+    out = {}
+    for name in dict.fromkeys(names):
+        _, r = pick(table, name.split()[1])
+        if r:
+            out[name] = r
+    (OUT / "greiner.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    print("greiner", len(out), "of", len(set(names)))
+
+
 def main():
+    if sys.argv[1] == "greiner":
+        return greiner_only(Path(sys.argv[2]))
     xlsx, src = Path(sys.argv[1]), Path(sys.argv[2])
     if len(sys.argv) > 3:
         sys.path.append(sys.argv[3])
@@ -77,17 +119,7 @@ def main():
         if len(p) >= 15 and p[0].startswith("GRB"):
             web[p[0][3:]] = {"t0": p[2], "ra": num(p[3]), "dec": num(p[4]), "pos_error_deg": num(p[5]),
                              "t90": num(p[6]), "fluence": num(p[9]), "z": num(p[11]), "mjd": num(p[14])}
-    greiner = {}
-    for row in re.split(r"<TR VALIGN=\"TOP\">", (src / "greiner.html").read_text(encoding="latin-1"))[1:]:
-        c = [text(x) for x in re.findall(r"<TD.*?</TD>", row, flags=re.S)]
-        if len(c) >= 10:
-            greiner[c[0]] = {"instrument": c[3], "z": c[9]}
-
-    def pick(table, key):
-        for k in (key, key + "A", key[:-1] if key.endswith("A") else None):
-            if k and k in table:
-                return k, table[k]
-        return None, None
+    greiner = greiner_table(src / "greiner.html")
     have = set()
     grb_web, grb_greiner = {}, {}
     for g in sheet["grb"]:
@@ -98,7 +130,7 @@ def main():
             grb_web[g["name"]] = dict(w, listed_as="GRB" + k)
         k, r = pick(greiner, key)
         if r:
-            grb_greiner[g["name"]] = dict(r, listed_as=k)
+            grb_greiner[g["name"]] = r
     zmax = max(g["z"] for g in sheet["grb"] if g["z"] is not None)
     nearer = sorted(({"name": "GRB " + k, **v} for k, v in web.items()
                      if v["z"] and 0 < v["z"] <= zmax and k not in have), key=lambda v: v["z"])

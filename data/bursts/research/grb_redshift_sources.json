@@ -1,0 +1,1024 @@
+{
+ "read": "GCN circulars (gcn.nasa.gov), J. Greiner's per-burst pages and the papers named, opened 2 Dec 2026",
+ "what": "The 50 gamma-ray bursts the owner's sheet gave a distance with no redshift, each traced to the circular or paper that measured the redshift. 'read' is true where a page stating the value was opened on the day; 'secure' is false where the redshift is a galaxy's and the burst's link to that galaxy is in doubt ('caveat' says why).",
+ "bursts": [
+  {
+   "name": "GRB 980425",
+   "z": 0.0085,
+   "z_kind": "host emission lines (H-alpha, [S II]) of ESO 184-G82, host of SN 1998bw",
+   "z_ref": "IAUC 6896 (Tinney, Stathakis, Cannon & Galama 1998); also Galama et al. 1998, Nature 395, 670",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "IAUC 6896 (copy on Greiner's site)",
+     "https://www.mpe.mpg.de/~jcg/grb980425/6896.txt"
+    ],
+    [
+     "arXiv:astro-ph/9806175",
+     "https://arxiv.org/abs/astro-ph/9806175"
+    ]
+   ],
+   "note": "IAUC 6896 gives z = 0.0085 +/- 0.0002 from AAT/2dF. No GCN circular carries the redshift. The association rests on SN 1998bw lying in the BeppoSAX error box; it is the accepted identification."
+  },
+  {
+   "name": "GRB 170817A",
+   "z": 0.009783,
+   "z_kind": "host galaxy spectrum (VLT/MUSE, heliocentric); burst tied to the host through the kilonova AT 2017gfo",
+   "z_ref": "Hjorth et al. 2017, ApJL 848, L31 (z_helio = 0.009783 +/- 0.000023); same value in Levan et al. 2017, ApJL 848, L28",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "arXiv:1710.05856",
+     "https://arxiv.org/abs/1710.05856"
+    ],
+    [
+     "arXiv:1710.05444",
+     "https://arxiv.org/abs/1710.05444"
+    ],
+    [
+     "arXiv:1801.06080",
+     "https://arxiv.org/abs/1801.06080"
+    ]
+   ],
+   "note": "Table value 0.0093 vs measured heliocentric 0.009783 (difference 0.0005, inside the 0.003 tolerance; Hjorth's flow-corrected 'cosmic' redshift is 0.00980 +/- 0.00079). DIRECT DISTANCE of NGC 4993: 40.7 +/- 1.4 (random) +/- 1.9 (systematic) Mpc, surface brightness fluctuations with HST, Cantiello et al. 2018, ApJL 854, L31, arXiv:1801.06080 (the abstract calls it the most precise to date). Hjorth et al. 2017 give 41.0 +/- 3.1 Mpc (redshift plus Fundamental Plane combined; 40.4 +/- 3.4 from redshift alone, 44.0 +/- 7.5 from the Fundamental Plane alone). All values read in the arXiv abstracts. Journal volume/page for Cantiello 2018 and Levan 2017 are from memory; their DOIs (10.3847/2041-8213/aaad64, 10.3847/2041-8213/aa905f) were read on arXiv. Greiner's page for this burst states no redshift.",
+   "distance_mpc": 40.7,
+   "distance_ref": "surface brightness fluctuations of the host NGC 4993, 40.7 +/- 1.4 +/- 1.9 Mpc (Cantiello et al. 2018, arXiv:1801.06080)"
+  },
+  {
+   "name": "GRB 111005A",
+   "z": 0.01326,
+   "z_kind": "host galaxy catalogue redshift (ESO 580-49); association by position",
+   "z_ref": "GCN 12414 (Levan, Tanvir, Wiersema & O'Brien) quoting the catalogue redshift; association established by Michalowski et al. 2018, A&A 616, A169",
+   "read": true,
+   "secure": false,
+   "caveat": "a catalogue redshift of the host ESO 580-49 quoted in GCN 12414; the original measurement was not traced",
+   "links": [
+    [
+     "GCN 12414",
+     "https://gcn.nasa.gov/circulars/12414"
+    ],
+    [
+     "arXiv:1610.06928",
+     "https://arxiv.org/abs/1610.06928"
+    ]
+   ],
+   "note": "No one measured a redshift for the burst: GCN 12414 notes that the BAT error circle contains ESO 580-49 'at a redshift 0.01326 (~55 Mpc)' - an existing catalogue value whose original measurement I did not trace. Michalowski et al. (abstract) place the radio afterglow in the galaxy's disc, ~1 arcsec from its centre, and repeat z = 0.01326. No optical afterglow or supernova was seen. Table value 0.0133 agrees."
+  },
+  {
+   "name": "GRB 060218",
+   "z": 0.0331,
+   "z_kind": "host emission lines (H-beta, [O III], H-alpha) under the afterglow",
+   "z_ref": "GCN 4792 (Mirabal & Halpern)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 4792",
+     "https://gcn.nasa.gov/circulars/4792"
+    ]
+   ],
+   "note": "MDM 2.4 m spectrum, z = 0.0331. Confirmed as z = 0.033 by later VLT and Gemini circulars quoted on Greiner's page; SN 2006aj."
+  },
+  {
+   "name": "GRB 171205A",
+   "z": 0.0368,
+   "z_kind": "host emission lines, with tentative Na I absorption in the continuum",
+   "z_ref": "GCN 22180 (Izzo et al.)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 22180",
+     "https://gcn.nasa.gov/circulars/22180"
+    ]
+   ],
+   "note": "VLT/X-shooter, z = 0.0368. The host 2MASX J11093966-1235116 already had a 6dF catalogue redshift of 0.037 (noted in an earlier circular on Greiner's page). SN 2017iuk."
+  },
+  {
+   "name": "GRB 260708A",
+   "z": 0.055,
+   "z_kind": "host emission lines, with a Ic-BL supernova spectrum consistent with it",
+   "z_ref": "GCN 45283 (Corcoran et al.)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 45283",
+     "https://gcn.nasa.gov/circulars/45283"
+    ]
+   ],
+   "note": "Circular title: 'Spectroscopic host redshift z = 0.055 and confirmation of an associated type Ic-BL supernova' (SN 2026stf). From a stack of quick-look ESO archive spectra; only three decimals given. The circular calls the galaxy the 'candidate host', but the supernova at the same redshift secures it."
+  },
+  {
+   "name": "GRB 100316D",
+   "z": 0.0591,
+   "z_kind": "host emission lines",
+   "z_ref": "GCN 10512 (Vergani et al.), z = 0.059; refined to 0.0591 +/- 0.0001 by Starling et al. 2011, MNRAS 411, 2792",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 10512",
+     "https://gcn.nasa.gov/circulars/10512"
+    ],
+    [
+     "arXiv:1004.2919",
+     "https://arxiv.org/abs/1004.2919"
+    ]
+   ],
+   "note": "VLT/X-shooter. The circular says only that the source might be a region of the nearby galaxy; Starling et al. (abstract) give z = 0.0591 +/- 0.0001 for the event, and SN 2010bh confirmed it. Table value 0.059 agrees."
+  },
+  {
+   "name": "GRB 230307A",
+   "z": 0.0646,
+   "z_kind": "host galaxy, association by position (galaxy ~30 arcsec / ~40 kpc from the afterglow)",
+   "z_ref": "GCN 33485 (Gillanders et al.), z ~ 0.065; Levan et al. 2024, Nature 626, 737, z = 0.0646 (VLT/MUSE)",
+   "read": true,
+   "secure": false,
+   "caveat": "the galaxy is 30 arcsec (40 kpc) from the burst; it is accepted on the kilonova, not on a redshift of the burst",
+   "links": [
+    [
+     "GCN 33485",
+     "https://gcn.nasa.gov/circulars/33485"
+    ],
+    [
+     "arXiv:2307.02098",
+     "https://arxiv.org/abs/2307.02098"
+    ]
+   ],
+   "note": "No redshift of the burst itself exists. GCN 33485 gives z ~ 0.065 from H-alpha, [N II], [S II] for a bright galaxy the slit happened to cover. Levan et al. (arXiv full text read; z = 0.0646 for galaxy G1) quote a chance-alignment probability of 0.09, call that 'only suggestive', and argue for it from the kilonova's match to AT 2017gfo, which confines z to 0.04-0.08; they also discuss a z = 3.87 galaxy near the position and reject it. Nature volume/page from memory (DOI 10.1038/s41586-023-06759-1 read on arXiv). Table value 0.065 agrees."
+  },
+  {
+   "name": "GRB 261010A",
+   "z": 0.07,
+   "z_kind": "host galaxy, association by position (galaxy 25 arcsec / 34.5 kpc from the afterglow)",
+   "z_ref": "GCN 45912 (Corcoran, Malesani et al.) for LEDA 1781464 at z = 0.070",
+   "read": true,
+   "secure": false,
+   "caveat": "the galaxy is 25 arcsec from the afterglow, and a galaxy 2 arcsec from it is at z = 0.785 (GCN 45928); the circulars read do not settle which is the host",
+   "links": [
+    [
+     "GCN 45912",
+     "https://gcn.nasa.gov/circulars/45912"
+    ],
+    [
+     "GCN 45928",
+     "https://gcn.nasa.gov/circulars/45928"
+    ]
+   ],
+   "note": "INSECURE, TWO CANDIDATE REDSHIFTS. GCN 45912 quotes z = 0.070 for LEDA 1781464 (it does not say who measured it - apparently a catalogue value) and a chance-association probability 'of order 1%', which it says is comparable to that of a fainter red object 2 arcsec from the afterglow. GCN 45928 (Castro-Tirado et al., GTC) then measured that red object: a galaxy at z = 0.785 +/- 0.001, 16 kpc in projection. Later circulars on Greiner's page (e.g. 45944, 45945, 45952) compute energetics at both redshifts; none read here settles it. If z = 0.785 is right the burst does not belong in a nearest-bursts list at all."
+  },
+  {
+   "name": "GRB 211211A",
+   "z": 0.0763,
+   "z_kind": "host galaxy emission line; association by position (galaxy ~5.4 arcsec from the counterpart)",
+   "z_ref": "GCN 31221 (Malesani et al.), z = 0.076; Rastinejad et al. 2022, Nature 612, 223, z = 0.0763",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 31221",
+     "https://gcn.nasa.gov/circulars/31221"
+    ],
+    [
+     "arXiv:2204.10864",
+     "https://arxiv.org/abs/2204.10864"
+    ]
+   ],
+   "note": "GCN 31221 (NOT): one weak line 'which could be due to Halpha at z = 0.076'. Rastinejad et al. (arXiv full text read) give z = 0.0763, confirmed with a Keck II spectrum, for SDSS J140910.47+275320.8, which they call the putative host; the redshift of the galaxy is firm, the tie to the burst is positional plus the kilonova. Troja et al. 2022 (Nature 612, 228, arXiv:2209.03363) reach the same distance, 346 Mpc. Nature volume/page for Rastinejad from memory (DOI 10.1038/s41586-022-05390-w read)."
+  },
+  {
+   "name": "GRB 190829A",
+   "z": 0.0785,
+   "z_kind": "afterglow absorption (Ca II H & K) plus emission lines of the underlying host",
+   "z_ref": "GCN 25565 (Valeev et al., GTC)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 25565",
+     "https://gcn.nasa.gov/circulars/25565"
+    ],
+    [
+     "arXiv:2009.04021",
+     "https://arxiv.org/abs/2009.04021"
+    ]
+   ],
+   "note": "z = 0.0785 +/- 0.005 as printed in the circular (the quoted error is large; SDSS lists the host J025810.28-085719.2 at z = 0.07914, per GCN 25552 on Greiner's page). Hu et al. 2021, A&A 646, A50 use 0.0785. SN 2019oyw."
+  },
+  {
+   "name": "GRB 051109B",
+   "z": 0.08,
+   "z_kind": "host galaxy, association by position (galaxy overlapping the XRT error circle)",
+   "z_ref": "GCN 5387 (Perley, Foley, Bloom & Butler)",
+   "read": true,
+   "secure": false,
+   "caveat": "a galaxy in the X-ray error circle; no afterglow redshift and no supernova",
+   "links": [
+    [
+     "GCN 5387",
+     "https://gcn.nasa.gov/circulars/5387"
+    ]
+   ],
+   "note": "The circular, sent eight months after the burst, is titled 'Bright spiral host galaxy at low redshift' and gives z = 0.080 for the galaxy, which 'lacks any strong emission features'. No afterglow redshift and no supernova; the association is by position only. I found no refereed paper refining it."
+  },
+  {
+   "name": "GRB 060505",
+   "z": 0.0894,
+   "z_kind": "host emission lines (2dFGRS S173Z112); afterglow in a star-forming region of its spiral arm",
+   "z_ref": "GCN 5123 (Ofek et al.), z = 0.089 from the public 2dF spectrum; Ofek et al. 2007, ApJ 662, 1129, z = 0.0894",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 5123",
+     "https://gcn.nasa.gov/circulars/5123"
+    ],
+    [
+     "arXiv:astro-ph/0703192",
+     "https://arxiv.org/abs/astro-ph/0703192"
+    ]
+   ],
+   "note": "The galaxy redshift is firm. GCN 5161 (on Greiner's page) reports VLT spectroscopy showing the afterglow site is part of that galaxy. Table value 0.089 agrees. No supernova was found, which made the burst's class controversial, not its distance."
+  },
+  {
+   "name": "GRB 080517",
+   "z": 0.089,
+   "z_kind": "host emission lines; association by position (galaxy in the XRT error circle)",
+   "z_ref": "Stanway et al. 2015, MNRAS 446, 3911",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "arXiv:1409.5791",
+     "https://arxiv.org/abs/1409.5791"
+    ]
+   ],
+   "note": "z = 0.089 +/- 0.003 (abstract), measured six years after the burst; no circular gave a redshift. No optical afterglow redshift exists, so the tie is positional, though the paper and later literature treat it as the host. Journal volume/page from memory (DOI 10.1093/mnras/stu2286 read on arXiv)."
+  },
+  {
+   "name": "GRB 031203",
+   "z": 0.1055,
+   "z_kind": "host emission lines",
+   "z_ref": "GCN 2482 (Prochaska et al.), z = 0.105; Prochaska et al. 2004, ApJ 611, 200, z = 0.1055 +/- 0.0001",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 2482",
+     "https://gcn.nasa.gov/circulars/2482"
+    ],
+    [
+     "arXiv:astro-ph/0402085",
+     "https://arxiv.org/abs/astro-ph/0402085"
+    ],
+    [
+     "IAUC 8308 (copy on Greiner's site)",
+     "https://www.mpe.mpg.de/~jcg/grb031203/8308.txt"
+    ],
+    [
+     "arXiv:astro-ph/0408095",
+     "https://arxiv.org/abs/astro-ph/0408095"
+    ],
+    [
+     "GCN 2459",
+     "https://gcn.nasa.gov/circulars/2459"
+    ],
+    [
+     "GCN 2460",
+     "https://gcn.nasa.gov/circulars/2460"
+    ]
+   ],
+   "note": "Magellan/IMACS spectrum of the galaxy within 1 arcsec of the radio source. SN 2003lw (IAUC 8308) secures the association. Table value 0.105 agrees. DURATION: no formal T90 found in what I read. Sazonov, Lutovinov & Sunyaev 2004 (Nature 430, 646) say 'a duration of 40 s' and 'a pulse of 40 s-duration' (INTEGRAL/IBIS); GCN 2460 (Mereghetti & Gotz) says 'a single peak lasting about 30 s'; the discovery circular GCN 2459 says 'a 20 s long GRB'."
+  },
+  {
+   "name": "GRB 061201",
+   "z": 0.111,
+   "z_kind": "host galaxy, association by position (galaxy 17 arcsec / ~34 kpc from the afterglow)",
+   "z_ref": "GCN 5952 (Berger)",
+   "read": true,
+   "secure": false,
+   "caveat": "the nearest bright galaxy, 34 kpc from the afterglow; the cluster Abell 995 at z = 0.087 is the alternative",
+   "links": [
+    [
+     "GCN 5952",
+     "https://gcn.nasa.gov/circulars/5952"
+    ],
+    [
+     "arXiv:0708.3553",
+     "https://arxiv.org/abs/0708.3553"
+    ]
+   ],
+   "note": "INSECURE. z = 0.111 is the nearest bright galaxy, 17 arcsec NW. The alternative is the cluster Abell 995: GCN 5944 first put it at z ~ 0.237, and GCN 5995 corrected its members to z ~ 0.085-0.088 (both read on Greiner's page only, not opened at gcn.nasa.gov). Stratta et al. 2007 (abstract): no host under the afterglow to R ~ 26, 'no secure redshift could be measured for this burst'. Short burst."
+  },
+  {
+   "name": "GRB 180728A",
+   "z": 0.117,
+   "z_kind": "afterglow absorption lines (Mg II, Mg I, Ca II)",
+   "z_ref": "GCN 23055 (Rossi et al.)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 23055",
+     "https://gcn.nasa.gov/circulars/23055"
+    ]
+   ],
+   "note": "VLT/X-shooter, 'which we propose as the redshift of the GRB'. A later circular on Greiner's page (GCN 23142) reports continued follow-up at z = 0.117."
+  },
+  {
+   "name": "GRB 080905A",
+   "z": 0.1218,
+   "z_kind": "host galaxy spectrum; afterglow lies in a spiral arm, ~18.5 kpc from the centre",
+   "z_ref": "Rowlinson et al. 2010, MNRAS 408, 383",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "arXiv:1006.0487",
+     "https://arxiv.org/abs/1006.0487"
+    ]
+   ],
+   "note": "z = 0.1218 (abstract); chance-alignment probability < 1%. Short burst, no afterglow redshift, so the tie is positional but strong. Greiner has no page for this burst (HTTP 404), and I did not look for a circular."
+  },
+  {
+   "name": "GRB 060614",
+   "z": 0.125,
+   "z_kind": "host emission lines",
+   "z_ref": "GCN 5275 (Price, Berger & Fox); confirmed by GCN 5276 (Fugazza et al.)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 5275",
+     "https://gcn.nasa.gov/circulars/5275"
+    ],
+    [
+     "GCN 5276",
+     "https://gcn.nasa.gov/circulars/5276"
+    ],
+    [
+     "arXiv:astro-ph/0608257",
+     "https://arxiv.org/abs/astro-ph/0608257"
+    ]
+   ],
+   "note": "GCN 5275 sees one line in the host (so z = 0.98 or 0.13) and fixes it by a galaxy 17 arcsec away with the same line at a secure z = 0.125. GCN 5276 (VLT) then finds H-alpha, H-beta and [O III] in the host itself and confirms z = 0.125. Gal-Yam et al. 2006 (Nature 444, 1053) use 0.125."
+  },
+  {
+   "name": "GRB 150101B",
+   "z": 0.1343,
+   "z_kind": "host absorption lines (Mg b, Na D); early-type galaxy at the X-ray afterglow position",
+   "z_ref": "GCN 17281 (Levan et al.), z = 0.134; Fong et al. 2016, ApJ 833, 151, z = 0.1343 +/- 0.0030",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 17281",
+     "https://gcn.nasa.gov/circulars/17281"
+    ],
+    [
+     "arXiv:1608.08626",
+     "https://arxiv.org/abs/1608.08626"
+    ]
+   ],
+   "note": "An earlier circular (GCN 17278, on Greiner's page) proposed z = 0.093 from one faint line; GCN 17281 superseded it. Short burst, positional tie to the host, 7.35 kpc offset. Fong's journal volume/page inferred from the DOI 10.3847/1538-4357/833/2/151, read on arXiv. Table value 0.134 agrees."
+  },
+  {
+   "name": "GRB 130702A",
+   "z": 0.145,
+   "z_kind": "emission lines in the transient's own spectrum and Ca II absorption/emission of the adjacent galaxy",
+   "z_ref": "GCN 14983 (Leloudas et al.) and GCN 14985 (Mulchaey, Kasliwal et al.)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 14983",
+     "https://gcn.nasa.gov/circulars/14983"
+    ],
+    [
+     "GCN 14985",
+     "https://gcn.nasa.gov/circulars/14985"
+    ],
+    [
+     "arXiv:1502.04883",
+     "https://arxiv.org/abs/1502.04883"
+    ]
+   ],
+   "note": "GCN 14983 (opened) gives z = 0.145 for the bright galaxy 7.6 arcsec away and says it matches the transient. GCN 14985 and 14984 (text read on Greiner's page, not opened at gcn.nasa.gov) report weak H-alpha and [O III] at z = 0.145 in the afterglow spectrum itself; the first report was ATel 5191 (Mulchaey et al.), not read. D'Elia et al. 2015, A&A 577, A116 use 0.145 (SN 2013dx)."
+  },
+  {
+   "name": "GRB 161219B",
+   "z": 0.1475,
+   "z_kind": "afterglow absorption lines (Mg II, Mg I, Ca H & K) plus host emission lines",
+   "z_ref": "GCN 20321 (Tanvir et al.)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 20321",
+     "https://gcn.nasa.gov/circulars/20321"
+    ],
+    [
+     "arXiv:1704.05401",
+     "https://arxiv.org/abs/1704.05401"
+    ]
+   ],
+   "note": "VLT/X-shooter. Cano et al. 2017, A&A 605, A107 use 0.1475. SN 2016jca."
+  },
+  {
+   "name": "GRB 221009A",
+   "z": 0.151,
+   "z_kind": "afterglow absorption lines (Ca II, Ca I, Na I D)",
+   "z_ref": "GCN 32648 (de Ugarte Postigo et al.); paper: Malesani et al. 2025, A&A 701, A134",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 32648",
+     "https://gcn.nasa.gov/circulars/32648"
+    ],
+    [
+     "arXiv:2302.07891",
+     "https://arxiv.org/abs/2302.07891"
+    ]
+   ],
+   "note": "VLT/X-shooter. The paper (abstract) reports absorption and emission lines from the host at z = 0.151."
+  },
+  {
+   "name": "GRB 260310A",
+   "z": 0.153,
+   "z_kind": "host emission lines",
+   "z_ref": "GCN 43977 (Hinds et al., P200), one line; confirmed by GCN 43984 (de Ugarte Postigo et al., GTC)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 43977",
+     "https://gcn.nasa.gov/circulars/43977"
+    ],
+    [
+     "GCN 43984",
+     "https://gcn.nasa.gov/circulars/43984"
+    ]
+   ],
+   "note": "GCN 43977 rests on a single narrow line taken as H-alpha from the 'candidate host'. GCN 43984 (title: 'OSIRIS+/GTC spectroscopy confirms redshift z = 0.153') finds [O II], [O III], H-beta, H-alpha, [N II], [S II] close to the transient's location. The galaxy's photometric redshift was 0.11. Whether a supernova later confirmed the association I did not check."
+  },
+  {
+   "name": "GRB 130822A",
+   "z": 0.154,
+   "z_kind": "host galaxy, association by position (galaxy 58 kpc from the afterglow)",
+   "z_ref": "GCN 15178 (Wiersema, Levan, Cenko & Tanvir)",
+   "read": true,
+   "secure": false,
+   "caveat": "one of two candidate hosts (the other is at z = 0.045); GCN 15178 does not choose",
+   "links": [
+    [
+     "GCN 15178",
+     "https://gcn.nasa.gov/circulars/15178"
+    ]
+   ],
+   "note": "INSECURE, TWO CANDIDATE HOSTS. Short burst with nothing in the XRT error circle. GCN 15178 measures two nearby galaxies: G1 at z = 0.154 (58 kpc away) and G2 at z = 0.045 (72 kpc away), and does not choose between them. The table's 0.154 is G1."
+  },
+  {
+   "name": "GRB 050709",
+   "z": 0.1606,
+   "z_kind": "host emission lines; host identified by the optical/X-ray afterglow lying on it",
+   "z_ref": "GCN 3605 (Price, Roth & Fox; z = 0.16, first measurement); Fox et al. 2005, Nature 437, 845 (z = 0.160); Covino et al. 2006, A&A 447, L5 (z = 0.1606 +/- 0.0002)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 3605",
+     "https://gcn.nasa.gov/circulars/3605"
+    ],
+    [
+     "arXiv:astro-ph/0510110",
+     "https://arxiv.org/abs/astro-ph/0510110"
+    ],
+    [
+     "arXiv:astro-ph/0509144",
+     "https://arxiv.org/abs/astro-ph/0509144"
+    ],
+    [
+     "arXiv:2206.01763",
+     "https://arxiv.org/abs/2206.01763"
+    ]
+   ],
+   "note": "GCN 3605 gives only z = 0.16 (Halpha, [O III], Hbeta of 'Source B'). Precise values: Fox et al. 0.160 (read in the PDF), Covino et al. 0.1606 +/- 0.0002 (read in the abstract). The table's 0.1607 is the value in Fong et al. 2022 Table 2 (0.1607 +/- 0.0004, citing earlier work); all agree within 0.001. T90 is of the short hard spike; a soft bump with T90 = 130 +/- 7 s (2-25 keV) follows it."
+  },
+  {
+   "name": "GRB 160821B",
+   "z": 0.1619,
+   "z_kind": "host emission lines; host association by position (afterglow ~5.5 arcsec, ~16 kpc, from the galaxy)",
+   "z_ref": "GCN 19846 (Levan et al.; provisional z = 0.16, WHT); precise value Fong et al. 2022, ApJ 940, 56 (arXiv:2206.01763), Tables 2 and 4: 0.1619 +/- 0.0002 ('this work')",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 19846",
+     "https://gcn.nasa.gov/circulars/19846"
+    ],
+    [
+     "arXiv:2206.01763",
+     "https://arxiv.org/abs/2206.01763"
+    ],
+    [
+     "arXiv:1905.02159",
+     "https://arxiv.org/abs/1905.02159"
+    ],
+    [
+     "arXiv:1905.01290",
+     "https://arxiv.org/abs/1905.01290"
+    ]
+   ],
+   "note": "Three slightly different values in the literature: 0.162 (Lamb et al. 2019, abstract), 0.1613 (Troja et al. 2019, abstract), 0.1619 +/- 0.0002 (Fong et al. 2022). All within 0.001 of the table. GCN 19846 itself says a chance alignment cannot be ruled out; the association is generally accepted."
+  },
+  {
+   "name": "GRB 030329",
+   "z": 0.1685,
+   "z_kind": "afterglow absorption lines (Mg I, Mg II) plus host emission lines (Hbeta, [O III], Halpha), VLT/UVES",
+   "z_ref": "GCN 2020 (Greiner et al.)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 2020",
+     "https://gcn.nasa.gov/circulars/2020"
+    ]
+   ],
+   "note": "Secure; SN 2003dh. GCN 2013 and 2015 first gave z = 0.57 from a single emission line taken as [O II]; GCN 2053 (as quoted on Greiner's page) re-identified it as [O III] 5007, confirming GCN 2020."
+  },
+  {
+   "name": "GRB 050219A",
+   "z": 0.211,
+   "z_kind": "host galaxy (VLT/X-shooter), association by position in the XRT error circle",
+   "z_ref": "Rossi et al. 2014, A&A 572, A47",
+   "read": true,
+   "secure": false,
+   "caveat": "a putative early-type host; no optical afterglow",
+   "links": [
+    [
+     "arXiv:1409.0017",
+     "https://arxiv.org/abs/1409.0017"
+    ]
+   ],
+   "note": "No circular redshift. The galaxy is an old, quiescent early-type, unexpected for a long GRB; the paper calls it the 'putative host'. No optical afterglow, so the association rests on the X-ray position: treat as insecure. Greiner files the burst as grb050219.html (no 'A')."
+  },
+  {
+   "name": "GRB 050509B",
+   "z": 0.2248,
+   "z_kind": "host absorption lines (Ca H&K etc.); host galaxy, association by position",
+   "z_ref": "GCN 3390 (Prochaska et al.; z = 0.226); GCN 3399 (Prochaska et al.; 0.2249 +/- 0.0008); Bloom et al. 2006, ApJ 638, 354 (z = 0.2248)",
+   "read": true,
+   "secure": false,
+   "caveat": "no optical afterglow; the elliptical galaxy is the host by probability",
+   "links": [
+    [
+     "GCN 3390",
+     "https://gcn.nasa.gov/circulars/3390"
+    ],
+    [
+     "GCN 3399",
+     "https://gcn.nasa.gov/circulars/3399"
+    ],
+    [
+     "arXiv:astro-ph/0505480",
+     "https://arxiv.org/abs/astro-ph/0505480"
+    ]
+   ],
+   "note": "No optical afterglow; the burst is known only to an XRT error circle beside a bright elliptical in a cluster. The galaxy's redshift is secure; the association is probabilistic (widely accepted, never proven)."
+  },
+  {
+   "name": "GRB 120305A",
+   "z": 0.225,
+   "z_kind": "host emission lines (Halpha, [O III]), LBT/MODS; host association by position",
+   "z_ref": "Fong et al. 2022, ApJ 940, 56 (arXiv:2206.01763), Table 2: 0.225 +/- 0.001 ('this work')",
+   "read": true,
+   "secure": false,
+   "caveat": "the host is assigned by position only",
+   "links": [
+    [
+     "arXiv:2206.01763",
+     "https://arxiv.org/abs/2206.01763"
+    ]
+   ],
+   "note": "No circular redshift. Value read on Greiner's page (which credits Fong et al. 2022) and in the text of the paper; the paper's Table 2 extracts from the PDF with its columns scrambled, so the row was matched through the spectroscopy table (LBT/MODS, [O III]5007, Halpha) and Greiner's line. Fong et al. grade the host association 'Silver' (chance probability ~0.02), i.e. not certain."
+  },
+  {
+   "name": "GRB 211227A",
+   "z": 0.228,
+   "z_kind": "host emission and absorption lines (VLT/X-shooter); host galaxy, association by position",
+   "z_ref": "GCN 31324 (Malesani et al.)",
+   "read": true,
+   "secure": false,
+   "caveat": "no optical afterglow and the galaxy's core is outside the X-ray circle; a background burst is not ruled out (GCN 31324)",
+   "links": [
+    [
+     "GCN 31324",
+     "https://gcn.nasa.gov/circulars/31324"
+    ],
+    [
+     "arXiv:2201.06395",
+     "https://arxiv.org/abs/2201.06395"
+    ],
+    [
+     "arXiv:2309.03000",
+     "https://arxiv.org/abs/2309.03000"
+    ]
+   ],
+   "note": "No optical afterglow; the galaxy's core is 3.66 arcsec from the XRT centre (2.4 arcsec error radius). The circular's title carries a question mark and it says a background long GRB 'remains a viable possibility'. Later papers (Lu et al. 2022, ApJL 931, L23; Ferro et al. 2023, A&A 678, A142) adopt z = 0.228."
+  },
+  {
+   "name": "GRB 240821A",
+   "z": 0.238,
+   "z_kind": "host emission lines ([O II], Halpha, [N II]), VLT/X-shooter; optical afterglow 0.5 arcsec from the host nucleus",
+   "z_ref": "GCN 37731 (Schneider et al.); confirmed by GCN 37931 (Zheng et al., Keck/LRIS)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 37731",
+     "https://gcn.nasa.gov/circulars/37731"
+    ],
+    [
+     "GCN 37931",
+     "https://gcn.nasa.gov/circulars/37931"
+    ],
+    [
+     "GCN 37369",
+     "https://gcn.nasa.gov/circulars/37369"
+    ]
+   ],
+   "note": "The first spectrum (GCN 37369) showed a single line and left z = 1.18 / 0.62 / 0.24 open; GCN 37731 resolved it with two further lines. The lines are faint (the Keck detections are 'marginal') and the Legacy Survey photo-z was 0.488 +/- 0.074."
+  },
+  {
+   "name": "GRB 210919A",
+   "z": 0.2415,
+   "z_kind": "host emission lines; host galaxy, association by position",
+   "z_ref": "GCN 31453 (Rossi et al., LBT/MODS; z = 0.2411); Fong et al. 2022, ApJ 940, 56 (arXiv:2206.01763), Tables 2 and 4: 0.2415 +/- 0.001 (Keck/DEIMOS, 'this work')",
+   "read": true,
+   "secure": false,
+   "caveat": "two galaxies at this redshift lie 3.4 and 13 arcsec from the candidate afterglow",
+   "links": [
+    [
+     "GCN 31453",
+     "https://gcn.nasa.gov/circulars/31453"
+    ],
+    [
+     "arXiv:2206.01763",
+     "https://arxiv.org/abs/2206.01763"
+    ]
+   ],
+   "note": "Two values: 0.2411 (GCN) and 0.2415 (Fong et al.), agreeing within errors. Two galaxies at the same redshift lie 3.4 and 13 arcsec from the candidate afterglow; Fong et al. list an offset of 13.3 arcsec (51 kpc) and grade the association 'Silver'. A fainter source at the edge of the XRT circle gave no spectrum, so the association is not certain."
+  },
+  {
+   "name": "GRB 191019A",
+   "z": 0.248,
+   "z_kind": "host absorption lines (Ca H&K, Na D, Balmer, G band), NOT/ALFOSC; burst lies near the galaxy's nucleus",
+   "z_ref": "GCN 26041 (Fynbo et al.); Levan et al. 2023, Nature Astronomy 7, 976",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 26041",
+     "https://gcn.nasa.gov/circulars/26041"
+    ],
+    [
+     "arXiv:2303.12912",
+     "https://arxiv.org/abs/2303.12912"
+    ]
+   ],
+   "note": "The circular calls the association 'unclear' (old stellar population, long GRB); Levan et al. 2023 place the burst <100 pc in projection from the nucleus of this galaxy and adopt z = 0.248. The journal reference for Levan et al. is from memory; the arXiv abstract was read."
+  },
+  {
+   "name": "XRF 020903",
+   "z": 0.251,
+   "z_kind": "host emission lines (Magellan), under a supernova-like continuum",
+   "z_ref": "GCN 1554 (Soderberg et al.; z = 0.25 +/- 0.01); Soderberg et al. 2004, ApJ 606, 994 (z = 0.251)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 1554",
+     "https://gcn.nasa.gov/circulars/1554"
+    ],
+    [
+     "arXiv:astro-ph/0311050",
+     "https://arxiv.org/abs/astro-ph/0311050"
+    ]
+   ],
+   "note": "A neighbouring elliptical (G2) is at z = 0.23 and is not the host. T90 is an X-ray duration: the burst had no significant flux above 10 keV."
+  },
+  {
+   "name": "GRB 050724",
+   "z": 0.257,
+   "z_kind": "host absorption lines (Ca H&K, G band, 4000 A break); host fixed by the radio/optical afterglow",
+   "z_ref": "GCN 3679 (Prochaska et al.; possible z = 0.257); GCN 3700 (Prochaska et al.; 0.258 +/- 0.002, Keck); Berger et al. 2005, Nature 438, 988 (z = 0.257)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 3679",
+     "https://gcn.nasa.gov/circulars/3679"
+    ],
+    [
+     "GCN 3700",
+     "https://gcn.nasa.gov/circulars/3700"
+    ],
+    [
+     "arXiv:astro-ph/0508115",
+     "https://arxiv.org/abs/astro-ph/0508115"
+    ],
+    [
+     "arXiv:2206.01763",
+     "https://arxiv.org/abs/2206.01763"
+    ]
+   ],
+   "note": "DIFFERS from the table: the primary measurements are 0.257-0.258; the table's 0.254 is 0.003-0.004 lower. 0.254 +/- 0.001 is the value in Fong et al. 2022 (Tables 2 and 4), who re-reduced the Berger et al. Gemini spectrum. Redshift and host are secure either way."
+  },
+  {
+   "name": "GRB 150518A",
+   "z": 0.256,
+   "z_kind": "host emission lines (VLT/X-shooter) at the counterpart position",
+   "z_ref": "GCN 17832 (Xu et al.)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 17832",
+     "https://gcn.nasa.gov/circulars/17832"
+    ]
+   ],
+   "note": "The circular's title says 'likely host galaxy'; the spectrum is of the optical counterpart (host plus afterglow light). NO T90 exists: MAXI/GSC is a scanning instrument and Konus-Wind saw the burst only in waiting mode. Konus-Wind: a burst of ~250 s about 15 min before the MAXI trigger (GCN 17837); MAXI: the duration 'can be >1000 s', possibly ultra-long (GCN 17860). 250 s is a rough duration, not a T90, so t90_s is left null."
+  },
+  {
+   "name": "GRB 231117A",
+   "z": 0.257,
+   "z_kind": "host emission lines, with Mg II absorption at the same z in the counterpart spectrum",
+   "z_ref": "GCN 35093 (Ahumada et al., Keck/LRIS); confirmed by GCN 35098 (ePESSTO+)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 35093",
+     "https://gcn.nasa.gov/circulars/35093"
+    ],
+    [
+     "GCN 35098",
+     "https://gcn.nasa.gov/circulars/35098"
+    ],
+    [
+     "arXiv:2407.13822",
+     "https://arxiv.org/abs/2407.13822"
+    ]
+   ],
+   "note": "Secure; afterglow ~2 kpc from the host (Schroeder et al., arXiv:2407.13822, abstract)."
+  },
+  {
+   "name": "GRB 150818A",
+   "z": 0.282,
+   "z_kind": "host emission lines ([O II], Hbeta, [O III]) at the afterglow position, GTC",
+   "z_ref": "GCN 18177 (Sanchez-Ramirez et al.)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 18177",
+     "https://gcn.nasa.gov/circulars/18177"
+    ]
+   ],
+   "note": "No afterglow absorption lines; the emission lines come from a diffuse object within 1 arcsec. A supernova was later reported at this redshift (GCN 18205 and 18213, as quoted on Greiner's page)."
+  },
+  {
+   "name": "GRB 120422A",
+   "z": 0.283,
+   "z_kind": "host emission lines plus Mg II absorption in the afterglow, VLT/X-shooter",
+   "z_ref": "GCN 13251 (Tanvir et al.; z = 0.28, Gemini); GCN 13257 (Schulze et al.; z = 0.283)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 13251",
+     "https://gcn.nasa.gov/circulars/13251"
+    ],
+    [
+     "GCN 13257",
+     "https://gcn.nasa.gov/circulars/13257"
+    ],
+    [
+     "arXiv:1401.3774",
+     "https://arxiv.org/abs/1401.3774"
+    ]
+   ],
+   "note": "Secure; SN 2012bz."
+  },
+  {
+   "name": "GRB 060502B",
+   "z": 0.287,
+   "z_kind": "host absorption lines (Ca H&K); host galaxy, association by position",
+   "z_ref": "GCN 5238 (Bloom et al.); Bloom et al. 2007, ApJ 654, 878",
+   "read": true,
+   "secure": false,
+   "caveat": "the galaxy is 17 arcsec from the X-ray position, outside its circle; its finders call it putative",
+   "links": [
+    [
+     "GCN 5238",
+     "https://gcn.nasa.gov/circulars/5238"
+    ],
+    [
+     "arXiv:astro-ph/0607223",
+     "https://arxiv.org/abs/astro-ph/0607223"
+    ]
+   ],
+   "note": "INSECURE association: the galaxy is ~17 arcsec (tens of kpc) from the XRT position, outside the error circle; the paper's own title calls it 'putative'. No optical afterglow."
+  },
+  {
+   "name": "GRB 220219B",
+   "z": 0.293,
+   "z_kind": "host emission lines (Gemini/GMOS-N) of the galaxy under the optical transient ZTF22aabjpxh / AT2022cva",
+   "z_ref": "GCN 31629 (Fremling et al.)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 31629",
+     "https://gcn.nasa.gov/circulars/31629"
+    ]
+   ],
+   "note": "The redshift is of the host of the ZTF transient; it applies to the GRB through the identification of AT2022cva as its afterglow (circulars 31643-31739 on Greiner's page adopt it). The circular is filed under the ZTF name, not the GRB name."
+  },
+  {
+   "name": "GRB 050826",
+   "z": 0.297,
+   "z_kind": "host emission lines ([O II], [O III]), MDM 2.4 m",
+   "z_ref": "GCN 5982 (z = 0.297 +/- 0.001)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 5982",
+     "https://gcn.nasa.gov/circulars/5982"
+    ],
+    [
+     "arXiv:1006.3560",
+     "https://arxiv.org/abs/1006.3560"
+    ]
+   ],
+   "note": "Measured from the host more than a year after the burst. Levesque et al. 2010 (arXiv:1006.3560) give 0.296."
+  },
+  {
+   "name": "GRB 111225A",
+   "z": 0.297,
+   "z_kind": "faint host emission features ([O II], Hbeta, [O III]) and marginal Ca II absorption in the afterglow spectrum, GTC",
+   "z_ref": "GCN 16079",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 16079",
+     "https://gcn.nasa.gov/circulars/16079"
+    ],
+    [
+     "arXiv:1606.01983",
+     "https://arxiv.org/abs/1606.01983"
+    ]
+   ],
+   "note": "Reported ~2.3 years after the burst from a re-reduction; the features are faint and the absorption 'marginal', so less robust than most. Niino et al. 2017 (PASJ 69, 27) adopt it."
+  },
+  {
+   "name": "GRB 250424A",
+   "z": 0.31,
+   "z_kind": "afterglow absorption lines (incl. Fe II* fine structure) plus host emission lines, VLT/X-shooter",
+   "z_ref": "GCN 40228 (Saccardi et al.)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 40228",
+     "https://gcn.nasa.gov/circulars/40228"
+    ]
+   ],
+   "note": "Secure."
+  },
+  {
+   "name": "GRB 150727A",
+   "z": 0.313,
+   "z_kind": "host emission lines (Halpha, Hbeta, [O III]) in the afterglow spectrum, VLT/X-shooter",
+   "z_ref": "GCN 18080 (Tanvir et al.)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 18080",
+     "https://gcn.nasa.gov/circulars/18080"
+    ]
+   ],
+   "note": "Called 'preliminary' in the circular and 'tentative' in GCN 18089; no absorption lines, so the redshift is that of emission lines assumed to be the host's. No later paper was found."
+  },
+  {
+   "name": "GRB 171010A",
+   "z": 0.3285,
+   "z_kind": "host emission lines; supernova SN 2017htp at the same redshift",
+   "z_ref": "GCN 22002 (Kankare et al.; z = 0.33, NTT); GCN 22096 (z = 0.3285, VLT/X-shooter); Melandri et al. 2019 (arXiv:1910.14160), MNRAS 490, 5366",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 22002",
+     "https://gcn.nasa.gov/circulars/22002"
+    ],
+    [
+     "GCN 22096",
+     "https://gcn.nasa.gov/circulars/22096"
+    ],
+    [
+     "arXiv:1910.14160",
+     "https://arxiv.org/abs/1910.14160"
+    ]
+   ],
+   "note": "The table's 0.3293 was not found on any page opened: GCN 22096 gives 0.3285 for the galaxy nucleus and Melandri et al. 2019 quote only 0.33. The difference (0.0008) is under the 0.003 threshold, but the source of 0.3293 is unidentified. MNRAS volume and page for Melandri et al. are from memory; the arXiv paper was read."
+  },
+  {
+   "name": "GRB 130427A",
+   "z": 0.3399,
+   "z_kind": "afterglow absorption lines plus host emission lines",
+   "z_ref": "GCN 14455 (Levan et al.; z = 0.34, Gemini-N); GCN 14478 (Xu et al.; 0.338 +/- 0.002, NOT); GCN 14491 (Flores et al.; 0.3399 +/- 0.0002, VLT/X-shooter)",
+   "read": true,
+   "secure": true,
+   "caveat": "",
+   "links": [
+    [
+     "GCN 14455",
+     "https://gcn.nasa.gov/circulars/14455"
+    ],
+    [
+     "GCN 14478",
+     "https://gcn.nasa.gov/circulars/14478"
+    ],
+    [
+     "GCN 14491",
+     "https://gcn.nasa.gov/circulars/14491"
+    ]
+   ],
+   "note": "Secure; SN 2013cq."
+  },
+  {
+   "name": "GRB 090417B",
+   "z": 0.345,
+   "z_kind": "host emission lines ([O II], [O III], Halpha), Gemini-N/GMOS; host galaxy, association by position",
+   "z_ref": "GCN 9156 (Berger & Fox)",
+   "read": true,
+   "secure": false,
+   "caveat": "an optically dark burst; the redshift is of the galaxy in the X-ray circle",
+   "links": [
+    [
+     "GCN 9156",
+     "https://gcn.nasa.gov/circulars/9156"
+    ],
+    [
+     "arXiv:1005.1675",
+     "https://arxiv.org/abs/1005.1675"
+    ]
+   ],
+   "note": "Optically dark burst: no optical afterglow, the redshift is that of the SDSS galaxy inside the XRT error circle. Holland et al. 2010 (ApJ 717, 223) adopt it. Accepted, but an association by position."
+  }
+ ]
+}

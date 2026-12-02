@@ -30,6 +30,19 @@ Read `galaxies.md` first: this view is built the same way and this file says wha
   +70. The view's title says so.
 - **A `Burst` is always in Mly.** The FRB and GRB tabs are in Mly; the flares tab is in kly and
   the loader converts (`TABS`).
+- **Every distance names what it rests on.** A GRB's `Redshift source` is the circular or paper
+  that measured the redshift (`research/grb_redshift_sources.json` for the fifty the owner's sheet
+  gave without one) and says "Not secure" where the galaxy's link to the burst is in doubt. An
+  FRB's `Distance source` is the paper its redshift is from, or the paper that gives its host's
+  distance (`research/frb_distance_sources.json`). GRB 170817A alone among the GRBs has a measured
+  distance and no `Redshift z`.
+- **Every row has a `Links` cell**: one `label: address` per line, read by
+  `bursts_loader.parse_links()` into `Burst.links` and drawn as the info panel's Sources list.
+  Only an `http(s)` address is taken, since the viewer makes it a link. `data/bursts/links.py`
+  builds them from the row's own source cells and never guesses one: a circular and an arXiv paper
+  are addressed by their number, and a journal paper's DOI is taken from Crossref only on an exact
+  journal, volume and page match. It fetches every address; one that does not answer is left off.
+  Rebuild order: `research.py`, `links.py`, `research.py`, then `revise.py write`.
 - **A distance from a redshift is comoving**: where the source is now. The light-travel time is
   beside it. Both use the sheet's cosmology (flat, H0 70, Omega_m 0.3), written once in
   `data/bursts/research.py`.
@@ -81,7 +94,7 @@ its set (`meta.optional`), so a class switched off takes them with it.
   radio fluence for an FRB source. **It measures the telescope and the distance as much as the
   burst.** A row with no fluence keeps its size; no flare has one on its tab.
 
-The panel adds two computed rows: Receding at (`recession_kms()`) and a GRB's Energy, if sent
+The panel adds two computed rows: Receding at (`recession_kms()`) and a GRB's Energy if isotropic, as if sent
 equally all ways (`energy_erg()`: `4 pi D_L^2 S / (1 + z)`, in the detector's band).
 
 ## What the map still leaves out

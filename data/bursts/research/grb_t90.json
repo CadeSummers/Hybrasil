@@ -1,0 +1,106 @@
+{
+ "read": "GCN circulars and the papers named, opened 2 Dec 2026",
+ "what": "A duration for the bursts GRBweb's table gives none. t90_s is null where none is published; a value the source calls a duration and not a T90 says so in t90_ref.",
+ "bursts": [
+  {
+   "name": "GRB 031203",
+   "t90_s": 40,
+   "t90_ref": "Sazonov, Lutovinov & Sunyaev 2004, Nature 430, 646 (arXiv:astro-ph/0408095): 'duration of 40 s', INTEGRAL/IBIS - a total duration, not a stated T90; GCN 2460 gives ~30 s",
+   "links": []
+  },
+  {
+   "name": "GRB 050709",
+   "t90_s": 0.07,
+   "t90_ref": "GCN 3653 (HETE team): T90 = 70 +/- 10 ms in 30-400 keV (220 +/- 50 ms in 2-25 keV); same figures in Villasenor et al. 2005, Nature 437, 855",
+   "links": [
+    [
+     "GCN 3653",
+     "https://gcn.nasa.gov/circulars/3653"
+    ],
+    [
+     "arXiv:astro-ph/0510190",
+     "https://arxiv.org/abs/astro-ph/0510190"
+    ]
+   ]
+  },
+  {
+   "name": "GRB 030329",
+   "t90_s": 22.8,
+   "t90_ref": "Vanderspek et al. 2004, ApJ 617, 1251, Table 1: T90 = 22.8 +/- 0.5 s (HETE FREGATE 30-400 keV); the text gives 22.9 s; 34.7 +/- 1.5 s in SXC 2-10 keV. GCN 1997 (HETE) said only '> 25 s'",
+   "links": [
+    [
+     "arXiv:astro-ph/0401311",
+     "https://arxiv.org/abs/astro-ph/0401311"
+    ],
+    [
+     "GCN 1997",
+     "https://gcn.nasa.gov/circulars/1997"
+    ]
+   ]
+  },
+  {
+   "name": "XRF 020903",
+   "t90_s": 9.8,
+   "t90_ref": "Sakamoto et al. (HETE-2 team), arXiv:astro-ph/0309455, Table 1: t90 = 9.8 +/- 0.6 s in 2-10 keV (10.6 +/- 0.2 s in 2-5 keV). Published as ApJ 602, 875 (2004) -- that journal reference is from memory. GCN 1530 gave ~3.3 s in WXM 2-25 keV",
+   "links": [
+    [
+     "arXiv:astro-ph/0309455",
+     "https://arxiv.org/abs/astro-ph/0309455"
+    ],
+    [
+     "GCN 1530",
+     "https://gcn.nasa.gov/circulars/1530"
+    ]
+   ]
+  },
+  {
+   "name": "GRB 150518A",
+   "t90_s": null,
+   "t90_ref": "No T90 published. GCN 17837 (Konus-Wind): duration ~250 s, waiting mode; GCN 17860 (MAXI/GSC): duration possibly >1000 s",
+   "links": [
+    [
+     "GCN 17837",
+     "https://gcn.nasa.gov/circulars/17837"
+    ],
+    [
+     "GCN 17860",
+     "https://gcn.nasa.gov/circulars/17860"
+    ]
+   ]
+  },
+  {
+   "name": "GRB 250806A",
+   "t90_s": 20,
+   "t90_ref": "GCN 41287 (SVOM/ECLAIRs refined analysis): single peak, duration about 20 s -- a duration, not a formal T90; same in the detection circular GCN 41243",
+   "links": [
+    [
+     "GCN 41287",
+     "https://gcn.nasa.gov/circulars/41287"
+    ],
+    [
+     "GCN 41243",
+     "https://gcn.nasa.gov/circulars/41243"
+    ]
+   ]
+  },
+  {
+   "name": "GRB 251129A",
+   "t90_s": null,
+   "t90_ref": "No T90. GCN 42985 (SVOM/ECLAIRs refined analysis): detected from T0-41 s to T0+3200 s",
+   "links": [
+    [
+     "GCN 42985",
+     "https://gcn.nasa.gov/circulars/42985"
+    ],
+    [
+     "GCN 42877",
+     "https://gcn.nasa.gov/circulars/42877"
+    ],
+    [
+     "GCN 43249",
+     "https://gcn.nasa.gov/circulars/43249"
+    ]
+   ]
+  }
+ ]
+}

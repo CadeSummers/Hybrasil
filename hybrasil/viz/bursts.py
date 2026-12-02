@@ -395,7 +395,17 @@ def burst_rows(b: Burst, n: int, unit: str = UNITS) -> list[list]:
                  b.basis + (" · where it is now, not how far its light travelled" if b.redshift is not None else "")])
     z = b.redshift if b.redshift is not None else m.get("redshift implied by distance")
     if z is not None:
-        rows.append(["Redshift", f"{z:g}", "" if b.redshift is not None else "implied by the distance on file"])
+        rows.append(["Redshift", f"{z:g}", src.get("redshift source", "") if b.redshift is not None
+                     else "implied by the distance; not what the distance comes from"])
+    # What the distance rests on, where the Redshift row has not just said it.
+    rests = src.get("redshift source", "") if b.kind == "grb" and b.redshift is None else \
+        src.get("distance source", "") if b.kind == "frb" else ""
+    if rests:
+        # "40.7 Mpc: the paper" and "redshift 0.19: the paper" read as a value and its source;
+        # anything else is all source.
+        head, _, tail = rests.partition(": ")
+        short = bool(tail) and len(head) <= 24
+        rows.append(["Distance rests on", head if short else "its host's distance", tail if short else rests])
     if b.lookback_myr is not None:
         rows.append(["Light-travel time", f"{b.lookback_myr:,.0f} million years", "how long ago it happened"])
     v = recession_kms(b)
@@ -417,15 +427,19 @@ def burst_rows(b: Burst, n: int, unit: str = UNITS) -> list[list]:
         rows.append(["Dispersion measure", f"{m['dispersion measure (pc/cm3)']:,.1f} pc/cm³",
                      "how much gas the burst crossed: " + src.get("dispersion measure source", "")])
     if m.get("duration t90 (s)") is not None:
-        rows.append(["Duration (T90)", f"{m['duration t90 (s)']:,.3g} s", "the time 90% of its gamma rays took"])
+        rows.append(["Duration (T90)", f"{m['duration t90 (s)']:,.3g} s",
+                     "the time 90% of its gamma rays took: " + src.get("t90 source", "")])
+    elif b.kind == "grb" and src.get("t90 source"):
+        rows.append(["Duration (T90)", "none published", src["t90 source"]])
     if m.get("fluence (erg/cm2)") is not None:
         rows.append(["Fluence", f"{m['fluence (erg/cm2)']:.2e} erg/cm²", "energy received here, per unit area"])
     e = energy_erg(b)
     if e is not None:
-        rows.append(["Energy, if sent equally all ways", f"{e:.1e} erg",
-                     "from the fluence and the distance, in the detector's band; a jet sends far less"])
+        rows.append(["Energy if isotropic", f"{e:.1e} erg",
+                     "as if sent equally all ways: from the fluence and the distance, in the detector's band; a jet sends far less"])
     if m.get("found by"):
-        rows.append(["Found by", str(m["found by"]), src.get("discovery burst source", "")])
+        rows.append(["Found by", str(m["found by"]),
+                     src.get("discovery burst source", "") or src.get("found-by source", "")])
     if m.get(FLUENCE["frb"]) is not None:
         rows.append(["Discovery burst: fluence", f"{m[FLUENCE['frb']]:,.3g} Jy ms",
                      "; ".join(x for x in (str(m.get("fluence note") or ""), "energy received here per unit "
@@ -454,5 +468,7 @@ def bursts_info(bursts: list[Burst], totals: dict, unit: str = UNITS) -> dict:
     scale = KLY_PER_MLY if unit == "kly" else 1.0
     for b in bursts:
         out[b.name] = {"rows": burst_rows(b, totals.get(b.kind, 0), unit),
-                       "zoom_half": max(0.08 * (b.distance_mly or 0.0), 0.004) * scale, "sources": []}
+                       "zoom_half": max(0.08 * (b.distance_mly or 0.0), 0.004) * scale,
+                       # The row's Links cell: every address a reader can open to check it.
+                       "sources": [[label, url] for label, url in b.links]}
     return out

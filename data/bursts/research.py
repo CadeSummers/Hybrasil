@@ -14,6 +14,12 @@ The owner's sheet (research/sheet.json, from data/Burst_distance_rankings.xlsx) 
 list; this file checks it against the catalogues `extract.py` read, settles the rows that
 disagree, and adds a class and a few measures to each row. What it found is validation.md.
 
+Every row also names what its distance rests on (6 Dec 2026): a GRB's Redshift source, an FRB's
+Distance source, and a Links cell of addresses a reader can open (`links.py`, research/links.json).
+research/grb_redshift_sources.json and research/frb_distance_sources.json are the bursts the
+owner's sheet gave a distance with no redshift, each traced to the circular or paper that
+measured it; "read" there says whether the page was opened on the day.
+
 The dictionaries below marked RECALLED are the literature as the assistant remembers it,
 with the paper named, and were not re-read on the day. validation.md says so.
 """
@@ -21,7 +27,11 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import links as linkbook  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RES = HERE / "research"
@@ -34,6 +44,12 @@ PAPER_B = "Zhang et al. 2026, arXiv:2606.29761, Appendix A"
 GRBWEB = "GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026"
 GREINER = "J. Greiner's table of localized GRBs (mpe.mpg.de/~jcg/grbgen.html), read 1 Dec 2026"
 MCGILL = "McGill Online Magnetar Catalog (Olausen & Kaspi 2014, ApJS 212, 6), read 1 Dec 2026"
+GRBWEB_URL = "https://user-web.icecube.wisc.edu/~grbweb_public/Summary_table.txt"
+GREINER_URL = "https://www.mpe.mpg.de/~jcg/"
+MCGILL_URL = "https://www.physics.mcgill.ca/~pulsar/magnetar/main.html"
+TNS_URL = "https://www.wis-tns.org/object/"
+TNS_NAMES = {"FRB 200428": "FRB20200428A"}
+Z_TOLERANCE = 0.003                    # a published redshift this close to the sheet's is the same measurement
 
 # ── FRBs ────────────────────────────────────────────────────────────────────────────────────
 # Two pairs on the sheet are one source each: same position to 0.5 arcmin, same dispersion
@@ -113,6 +129,8 @@ COUNTERPART = {
     "GRB 050709": ("kilonova candidate", "Jin et al. 2016, Nat. Commun. 7, 12898"),
     "GRB 060614": ("kilonova candidate", "Yang et al. 2015, Nat. Commun. 6, 7323"),
 }
+# Read 2 Dec 2026: a burst Greiner's table does not list yet.
+GRB_FOUND_BY = {"GRB 261010A": ("Swift", "GCN 45889 (Lien et al.), as GCN 45912 cites it: 'the Swift and Fermi GRB 261010A'")}
 GRB_NOTES = {
     "GRB 980425": "The first burst tied to a supernova, and the nearest. Far fainter than a usual long burst.",
     "GRB 170817A": "The only burst seen with gravitational waves.",
@@ -255,7 +273,8 @@ def frbs(sheet, a, b, report):
             else (PAPER_B + " (type 3)" if pb else "no repeat burst reported in the sources read"),
             mly=f["mly"], z=f["z"], l=f["l"], b=f["b"], ra=f["ra"], dec=f["dec"],
             confidence="tentative" if f["tentative"] else "confirmed", basis=f["basis"],
-            position_source=f["position_source"], dm=(pa or pb or {}).get("dm"),
+            position_source=f["position_source"], distance_source=frb_distance_source(f, pa, pb),
+            dm=(pa or pb or {}).get("dm"),
             dm_source=PAPER_A if pa else PAPER_B if pb else "", date=date_of(f["name"]) if key != "200428" else "2020-04-28",
             notes=" ".join(notes), sheet_rank=f["rank"])
         if key == "200428":
@@ -289,6 +308,7 @@ def frbs(sheet, a, b, report):
                          mly=round(comoving_mly(z), 1), z=z, l=round(la, 4), b=round(ba, 4), ra=round(a[k]["ra"], 4),
                          dec=round(a[k]["dec"], 4), confidence="confirmed", basis="Comoving from redshift",
                          position_source="Wang & Fang · Table A1", dm=a[k]["dm"], dm_source=PAPER_A,
+                         distance_source=f"redshift {z:g}: {PAPER_A}",
                          date=date_of("FRB " + k), notes="Added to make up the hundred after two pairs on the owner's "
                                                          "sheet proved to be one source each.", sheet_rank=None))
         report["added"].append(("FRB " + k, z))
@@ -297,10 +317,28 @@ def frbs(sheet, a, b, report):
              "FRB 20171020A": "ESO 601-G036", "FRB 20250316A": "NGC 4141"}
     # The discovery burst's measures (research/frb_measures.json): only values read from a table.
     measures = load("frb_measures")
+    direct = {d["name"]: d for d in load("frb_distance_sources")["sources"]}
+    book = load("links")
     for i, r in enumerate(rows, 1):
         r["rank"] = i
         r.setdefault("host", hosts.get(r["name"], ""))
         r["kind"] = "frb"
+        d = direct.get(r["name"])
+        given = []
+        if r["z"] is None:
+            # No redshift on the owner's sheet: the distance is the host's, traced to its paper.
+            assert d and d["distance_ref"], r["name"]
+            mly = d["distance_mpc"] * MLY_PER_MPC
+            agrees = abs(mly - r["mly"]) <= 0.05 * r["mly"] or (
+                d.get("distance_low_mpc") is not None
+                and d["distance_low_mpc"] * MLY_PER_MPC <= r["mly"] <= d["distance_high_mpc"] * MLY_PER_MPC)
+            report["frb_direct"].append((r["name"], r["mly"], round(mly, 2), d["read"], agrees))
+            r["basis"] = "Not from a redshift: " + d["distance_kind"]
+            r["distance_source"] = d["distance_ref"] + ("" if d["read"] else " (recalled, not opened)") + (
+                "" if agrees else f". The paper adopts {d['distance_mpc']:g} Mpc ({mly:,.1f} Mly); the row keeps "
+                                  "the owner's sheet's value")
+            r["host"] = r["host"] or d.get("host") or ""
+            given = d.get("links", [])
         m = measures.get(r["name"].replace("FRB ", "")) or {}
         got = m if m.get("read") else {}
         r.update(found_by=got.get("telescope") or "", fluence_jy_ms=got.get("fluence_jy_ms"),
@@ -311,25 +349,87 @@ def frbs(sheet, a, b, report):
                  burst_source=got.get("source") or "")
         if got:
             report["frb_measured"].append(r["name"])
+        r["links"] = merge(given, linkbook.links_in(
+            [r["distance_source"], r["class_source"], r["dm_source"], r["burst_source"], r["notes"]], book),
+            [["Transient Name Server", TNS_URL + TNS_NAMES.get(r["name"], r["name"].replace(" ", ""))]],
+            book=book)
     return rows
+
+
+def frb_distance_source(f, pa, pb) -> str:
+    """Which paper gives the redshift an FRB row's distance comes from."""
+    if f["z"] is None:
+        return ""
+    for paper, rec in ((PAPER_A, pa), (PAPER_B, pb)):
+        if rec and rec["z"] is not None and abs(rec["z"] - f["z"]) <= 0.0006:
+            return f"redshift {f['z']:g}: {paper}"
+    return f"redshift {f['z']:g}: the owner's sheet ({f['position_source']}); not in the two papers read at that value"
+
+
+def merge(*lists, book=None) -> list[list[str]]:
+    """Link lists joined in order, each address once, none that did not answer when checked."""
+    out, seen = [], set()
+    for lst in lists:
+        for label, url in lst:
+            if url.startswith("https://") and url not in seen and url not in (book or {}).get("dead", {}):
+                seen.add(url)
+                out.append([label, url])
+    return out
 
 
 def grbs(sheet, web, greiner, report):
     rows = []
+    traced = {t["name"]: t for t in load("grb_redshift_sources")["bursts"]}
+    durations = {t["name"]: t for t in load("grb_t90")["bursts"]}
+    book = load("links")
     for g in sheet:
         w, gr = web.get(g["name"]), greiner.get(g["name"])
         z = g["z"] if g["z"] is not None else round(redshift_for(g["mly"]), 4)
         t90 = w["t90"] if w else None
+        t90_source = GRBWEB if t90 is not None else ""
+        if t90 is None and g["name"] in durations:
+            t90, t90_source = durations[g["name"]]["t90_s"], durations[g["name"]]["t90_ref"]
+        # What the distance rests on. A row the owner's sheet gave no redshift takes the published
+        # one where it is the distance's own (research/grb_redshift_sources.json).
+        tr, mly, zrow, basis, given = traced.get(g["name"]), g["mly"], g["z"], g["basis"], []
+        if g["z"] is not None:
+            same = [n for n, v in (("GRBweb", (w or {}).get("z")), ("Greiner's table", _number((gr or {}).get("z"))))
+                    if v is not None and abs(v - g["z"]) <= Z_TOLERANCE]
+            z_source = (f"the owner's sheet ({g['position_source']})"
+                        + (f"; {' and '.join(same)} give{'s' if len(same) == 1 else ''} the same value" if same
+                           else "; not confirmed in GRBweb or Greiner's table"))
+        elif tr and tr.get("distance_mpc"):
+            basis = "The host galaxy's measured distance"
+            z_source = (f"{tr['distance_mpc']:g} Mpc: {tr['distance_ref']}. Redshift {tr['z']:g}: {tr['z_ref']}"
+                        + ("" if tr["read"] else " (recalled, not opened)"))
+            given = tr.get("links", [])
+            report["grb_traced"].append((g["name"], z, tr["z"], "host distance", tr["read"]))
+        elif tr and tr.get("z_ref") and abs(tr["z"] - z) <= Z_TOLERANCE + 1e-9:
+            zrow, basis = tr["z"], "Comoving from redshift"
+            mly = g["mly"] if abs(comoving_mly(zrow) - g["mly"]) <= max(1.0, 0.002 * g["mly"]) \
+                else float(round(comoving_mly(zrow)))
+            z_source = f"{tr['z_kind']}: {tr['z_ref']}" + ("" if tr["read"] else " (recalled, not opened)") \
+                + (f". Not secure: {tr['caveat']}" if tr["caveat"] else "")
+            given = tr.get("links", [])
+            report["grb_traced"].append((g["name"], z, tr["z"], g["mly"] if mly == g["mly"] else (g["mly"], mly),
+                                         tr["read"]))
+        else:
+            z_source = ("no source found for this distance" if not (tr and tr.get("z_ref")) else
+                        f"published {tr['z']:g} ({tr['z_ref']}) differs from the {z:g} this distance implies; "
+                        "the row keeps the owner's sheet's distance")
+            given = (tr or {}).get("links", [])
+            report["grb_untraced"].append((g["name"], z, (tr or {}).get("z"), (tr or {}).get("note", "")))
+        z = zrow if zrow is not None else z
         short_source = "BRIGHT" in (g["position_source"] or "")
         if g["name"] in GRB_CLASS:
             cls, why = GRB_CLASS[g["name"]]
         elif short_source:
             cls, why = "short", "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)"
         elif t90 is not None:
-            cls, why = ("short", f"T90 {t90:g} s, under 2 s ({GRBWEB})") if t90 < 2 else \
-                       ("long", f"T90 {t90:g} s, 2 s or over ({GRBWEB})")
+            cls, why = ("short", f"T90 {t90:g} s, under 2 s ({t90_source})") if t90 < 2 else \
+                       ("long", f"T90 {t90:g} s, 2 s or over ({t90_source})")
         else:
-            cls, why = "long", "long by its discovery papers; no T90 in the tables read"
+            cls, why = "long", "long by its discovery papers; no T90 published"
         other = COUNTERPART.get(g["name"])
         if g["name"] == "GRB 260708A" and not other:
             other = ("SN 2026stf", "the owner's sheet (Notes)")
@@ -347,16 +447,35 @@ def grbs(sheet, web, greiner, report):
         if not w and not gr:
             report["grb_unmatched"].append(g["name"])
         rows.append(dict(
-            kind="grb", rank=g["rank"], name=g["name"], cls=cls, class_source=why, mly=g["mly"],
-            z=g["z"], z_implied=None if g["z"] is not None else z, l=g["l"], b=g["b"], ra=g["ra"], dec=g["dec"],
-            confidence="tentative" if g["tentative"] else "confirmed", basis=g["basis"],
+            kind="grb", rank=g["rank"], name=g["name"], cls=cls, class_source=why, mly=mly,
+            z=zrow, z_implied=None if zrow is not None else z, l=g["l"], b=g["b"], ra=g["ra"], dec=g["dec"],
+            confidence="tentative" if g["tentative"] else "confirmed", basis=basis, z_source=z_source,
             position_source=g["position_source"], date=date_of(g["name"]), time_utc=(w or {}).get("t0") or "",
-            t90=t90, t90_source=GRBWEB if t90 is not None else "",
-            fluence=(w or {}).get("fluence"), instrument=(gr or {}).get("instrument") or "",
-            instrument_source=GREINER if gr and gr.get("instrument") else "",
+            t90=t90, t90_source=t90_source,
+            fluence=(w or {}).get("fluence"),
+            instrument=(gr or {}).get("instrument") or GRB_FOUND_BY.get(g["name"], ("", ""))[0],
+            instrument_source=GREINER if gr and gr.get("instrument") else GRB_FOUND_BY.get(g["name"], ("", ""))[1],
             counterpart=other[0] if other else "", counterpart_source=other[1] if other else "",
-            notes=" ".join(notes), sheet_rank=g["rank"]))
-    return ruled(rows, report)
+            notes=" ".join(notes), sheet_rank=g["rank"],
+            links_given=merge(given, durations.get(g["name"], {}).get("links", [])), in_grbweb=bool(w),
+            page=(gr or {}).get("page", "")))
+    rows = ruled(rows, report)
+    for r in rows:
+        if not r["instrument"]:
+            report["grb_no_instrument"].append(r["name"])
+        page = r.pop("page")
+        r["links"] = merge(
+            r.pop("links_given"),
+            linkbook.links_in([r["z_source"], r["position_source"], r["class_source"], r["t90_source"],
+                               r["instrument_source"], r["counterpart_source"], r["notes"]], book),
+            [["J. Greiner's page for this burst", GREINER_URL + page]] if page else [],
+            [["GRBweb summary table", GRBWEB_URL]] if r.pop("in_grbweb") else [], book=book)
+    return rows
+
+
+def _number(text):
+    digits = "".join(ch for ch in text or "" if ch.isdigit() or ch == ".")
+    return float(digits) if digits else None
 
 
 def ruled(rows, report):
@@ -387,6 +506,8 @@ def ruled(rows, report):
             z=r["z"], z_implied=None, l=round(lon, 4), b=round(lat, 4), ra=r["ra"], dec=r["dec"],
             confidence="tentative", basis="Comoving from redshift",
             position_source="the afterglow's position: " + r["refs"], date=date_of(name), time_utc=w["t0"] or "",
+            z_source=f"{r['why']} ({r['refs']})", links_given=[], in_grbweb=True,
+            page=(load("greiner").get(name) or {}).get("page", ""),
             t90=t90, t90_source=GRBWEB, fluence=w["fluence"], instrument=r["found_by"],
             instrument_source="the circulars named in Position source", counterpart="", counterpart_source="",
             notes=f"Not on the owner's sheet; added on a ruling of 1 Dec 2026. The redshift is {r['why']}.",
@@ -401,7 +522,7 @@ def ruled(rows, report):
 
 
 def flares(mcgill):
-    rows = []
+    rows, book = [], load("links")
     for f in FLARES:
         r = dict(f, kind="flare", cls="giant flare")
         if f.get("magnetar"):
@@ -414,6 +535,8 @@ def flares(mcgill):
         r.update(l=round(lon, 4), b=round(lat, 4), kly=round(r["kpc"] * KLY_PER_KPC, 1),
                  kly_low=round((r["kpc"] - r["kpc_err"][0]) * KLY_PER_KPC, 1),
                  kly_high=round((r["kpc"] + r["kpc_err"][1]) * KLY_PER_KPC, 1))
+        r["links"] = merge(linkbook.links_in([r["position"], r["distance_source"], r["cite"]], book),
+                           [["McGill Online Magnetar Catalog", MCGILL_URL]] if f.get("magnetar") else [], book=book)
         rows.append(r)
     rows.sort(key=lambda r: r["kly"])
     for i, r in enumerate(rows, 1):
@@ -424,7 +547,8 @@ def flares(mcgill):
 def main():
     sheet = load("sheet")
     report = {k: [] for k in ("merged", "added", "frb_z", "frb_pos", "frb_unmatched", "grb_z", "grb_pos",
-                              "grb_unmatched", "ruled", "grb_added", "grb_dropped", "frb_measured")}
+                              "grb_unmatched", "ruled", "grb_added", "grb_dropped", "frb_measured", "frb_direct",
+                              "grb_traced", "grb_untraced", "grb_no_instrument")}
     out = {"frb": frbs(sheet["frb"], load("frb_paper_a"), load("frb_paper_b"), report),
            "grb": grbs(sheet["grb"], load("grbweb"), load("greiner"), report),
            "flare": flares(load("mcgill")),

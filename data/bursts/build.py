@@ -42,24 +42,25 @@ LIST, PLAN, LOG = HERE / "list.json", HERE / "plan.json", HERE / "write_log.json
 SP, LG, SYS, AFTER = "Sources & Provenance", "Legend & Notes", "Systems within 100 ly", "100 Nearest Galaxies"
 GREY_RULE = "FFBFBFBF"
 DATE = datetime.date.today().strftime("%d %b %Y").lstrip("0").upper()
+BUILT = "1 DEC 2026"                   # the day the tabs were made and their first sources read
 POSITION = ["Galactic longitude l (deg)", "Galactic latitude b (deg)", "RA (deg, ICRS)", "Dec (deg, ICRS)"]
 XYZ = "X ({u}, toward galactic centre)", "Y ({u}, toward l = 90)", "Z ({u}, toward north galactic pole)"
 FRB_HEADERS = ["FRB source", "Distance rank", "Class", "Distance confidence", "Distance (Mly)", "Distance low (Mly)",
                "Distance high (Mly)", "Redshift z", "Light-travel time (Myr)", *POSITION,
                *(h.format(u="Mly") for h in XYZ), "Distance basis", "Host galaxy", "Dispersion measure (pc/cm3)",
                "First detected", "Found by", "Discovery burst fluence (Jy ms)", "Fluence note", "Discovery burst width (ms)",
-               "Width kind", "Observing frequency (MHz)", "Notes", "Position source", "Class source",
-               "Dispersion measure source", "Discovery burst source", "Owner's sheet rank"]
+               "Width kind", "Observing frequency (MHz)", "Notes", "Position source", "Distance source",
+               "Class source", "Dispersion measure source", "Discovery burst source", "Owner's sheet rank", "Links"]
 GRB_HEADERS = ["GRB event", "Distance rank", "Class", "Distance confidence", "Distance (Mly)", "Redshift z",
                "Redshift implied by distance", "Light-travel time (Myr)", *POSITION,
                *(h.format(u="Mly") for h in XYZ), "Distance basis", "Date", "Time (UTC)", "Duration T90 (s)",
-               "Fluence (erg/cm2)", "Found by", "Supernova / kilonova", "Notes", "Position source", "Class source",
-               "T90 source", "Found-by source", "Supernova / kilonova source"]
+               "Fluence (erg/cm2)", "Found by", "Supernova / kilonova", "Notes", "Position source", "Redshift source",
+               "Class source", "T90 source", "Found-by source", "Supernova / kilonova source", "Links"]
 FLARE_HEADERS = ["Flare event", "Distance rank", "Magnetar", "Class", "Confidence", "Host galaxy", "Date",
                  "Distance (kly)", "Distance low (kly)", "Distance high (kly)", *POSITION,
                  *(h.format(u="kly") for h in XYZ), "Distance basis", "Notes", "Position source", "Distance source",
-                 "Event source"]
-WIDE = {"FRB source": 150, "GRB event": 130, "Flare event": 210, "Notes": 420, "Class source": 380, "Host galaxy": 240,
+                 "Event source", "Links"]
+WIDE = {"Links": 420, "Redshift source": 380, "FRB source": 150, "GRB event": 130, "Flare event": 210, "Notes": 420, "Class source": 380, "Host galaxy": 240,
         "Position source": 260, "Distance source": 300, "Event source": 380, "Dispersion measure source": 300,
         "T90 source": 300, "Found-by source": 300, "Supernova / kilonova": 240, "Supernova / kilonova source": 300,
         "Distance basis": 240, "Class": 150, "Magnetar": 140, "Found by": 150, "Width kind": 220, "Fluence note": 220,
@@ -72,6 +73,11 @@ N_LB = "INFERRED: RA and Dec through the ICRS-to-galactic rotation."
 
 def b(v):
     return "" if v is None else v
+
+
+def links_cell(pairs):
+    """A row's links as one cell: "label: address", one to a line. `bursts_loader` reads it back."""
+    return "\n".join(f"{label}: {url}" for label, url in pairs)
 
 
 def sig(x, n=5):
@@ -95,8 +101,9 @@ def tabs(lst):
         rows.append([r["name"], r["rank"], r["cls"], r["confidence"], r["mly"], b(r.get("mly_low")), b(r.get("mly_high")),
                      b(r["z"]), b(r["lookback_myr"]), r["l"], r["b"], r["ra"], r["dec"], *xyz(r["l"], r["b"], r["mly"]),
                      r["basis"], r["host"], b(r["dm"]), r["date"], r["found_by"], b(r["fluence_jy_ms"]), r["fluence_note"], b(r["width_ms"]),
-                     r["width_kind"], b(r["frequency_mhz"]), r["notes"], r["position_source"], r["class_source"],
-                     r["dm_source"], r["burst_source"], b(r["sheet_rank"])])
+                     r["width_kind"], b(r["frequency_mhz"]), r["notes"], r["position_source"],
+                     r["distance_source"], r["class_source"], r["dm_source"], r["burst_source"], b(r["sheet_rank"]),
+                     links_cell(r["links"])])
         k = r["name"] + "|"
         inferred[k + "Distance rank"] = N_RANK
         for h in FRB_HEADERS[13:16]:
@@ -113,8 +120,8 @@ def tabs(lst):
         rows.append([r["name"], r["rank"], r["cls"], r["confidence"], r["mly"], b(r["z"]), b(r["z_implied"]),
                      b(r["lookback_myr"]), r["l"], r["b"], r["ra"], r["dec"], *xyz(r["l"], r["b"], r["mly"]),
                      r["basis"], r["date"], r["time_utc"], b(r["t90"]), b(r["fluence"]), r["instrument"],
-                     r["counterpart"], r["notes"], r["position_source"], r["class_source"], r["t90_source"],
-                     r["instrument_source"], r["counterpart_source"]])
+                     r["counterpart"], r["notes"], r["position_source"], r["z_source"], r["class_source"],
+                     r["t90_source"], r["instrument_source"], r["counterpart_source"], links_cell(r["links"])])
         k = r["name"] + "|"
         inferred[k + "Distance rank"] = N_RANK
         for h in GRB_HEADERS[12:15]:
@@ -126,8 +133,8 @@ def tabs(lst):
             inferred[k + "Distance (Mly)"] = n_dc
         else:
             inferred[k + "Redshift implied by distance"] = \
-                f"INFERRED: the redshift whose comoving distance in {cosmo} is this row's Distance. The owner's sheet " \
-                "gave the distance without its redshift."
+                f"INFERRED: the redshift whose comoving distance in {cosmo} is this row's Distance, which is not " \
+                "from a redshift (Distance basis, Redshift source)."
     out.append(dict(tab=GRB_TAB, headers=GRB_HEADERS, rows=rows, inferred=inferred, distance="Distance (Mly)"))
     # Flares
     rows, inferred = [], {}
@@ -135,7 +142,7 @@ def tabs(lst):
         rows.append([r["name"], r["rank"], r["source"], r["cls"], r["confidence"], r["host"], r["date"], r["kly"],
                      r["kly_low"], r["kly_high"], r["l"], r["b"], r["ra"], r["dec"], *xyz(r["l"], r["b"], r["kly"]),
                      "The magnetar's own distance" if r.get("magnetar") else "The host galaxy's distance",
-                     r["notes"], r["position"], r["distance_source"], r["cite"]])
+                     r["notes"], r["position"], r["distance_source"], r["cite"], links_cell(r["links"])])
         k = r["name"] + "|"
         inferred[k + "Distance rank"] = N_RANK
         for h in FLARE_HEADERS[14:17]:
@@ -158,7 +165,7 @@ def sp_column_rows(lst):
          "The owner's sheet of the 100 nearest fast radio burst sources and gamma-ray bursts with a usable distance "
          "(data/Burst_distance_rankings.xlsx; its Methods tab names the catalogues: arXiv:2611.31805, "
          "arXiv:2606.29761, J. Greiner's GRB table, GRBweb, the BRIGHT short-burst host catalogue, the Swift table, "
-         "GCN circulars). Checked on " + DATE + " against arXiv:2611.31805 Table A1, arXiv:2606.29761 Appendix A, "
+         "GCN circulars). Checked on " + BUILT + " against arXiv:2611.31805 Table A1, arXiv:2606.29761 Appendix A, "
          "GRBweb and Greiner's table (data/bursts/validation.md). Two FRB pairs proved to be one source each and "
          "were merged; the next two by redshift were added. The 33 bursts GRBweb lists nearer than the sheet's "
          "hundredth GRB were each ruled on from the GCN circulars (data/bursts/research/grb_rulings.json): the six "
@@ -177,21 +184,40 @@ def sp_column_rows(lst):
          "its redshift.",
          "As good as the redshift. A different Hubble constant rescales every comoving distance together (67.4 "
          "in place of 70 makes each about 4% larger). Below about 300 Mly a galaxy's own motion matters and the "
-         "nearby rows use their host's measured distance",
+         "nearby FRB rows and GRB 170817A use their host's measured distance",
          "Recompute from the row's Redshift z, RA and Dec"],
+        [f"{FRB_TAB}: Distance source, Links. {GRB_TAB}: Redshift source, Links. {FLARE_TAB}: Links",
+         "What each row's distance rests on, and addresses a reader can open. FRB Distance source: the paper whose "
+         "redshift the distance is computed from, or, for the seven sources with no redshift on the owner's sheet, "
+         "the paper that gives the host's distance (data/bursts/research/frb_distance_sources.json). GRB Redshift "
+         "source: for the fifty rows the owner's sheet gave a distance with no redshift, the GCN circular or paper "
+         "that measured it and what was measured (data/bursts/research/grb_redshift_sources.json; the published "
+         "value replaced the implied one where the two agree to 0.003); for the others, the owner's sheet's "
+         "catalogue and whether GRBweb and Greiner's table give the same value. Links: one 'label: address' per "
+         "line, from the row's own source cells: a GCN circular by its number (gcn.nasa.gov/circulars), an arXiv "
+         "paper by its ID, a journal paper by its DOI, looked up at Crossref and kept only where one record has "
+         "the cited journal, volume and first page (data/bursts/links.py, research/links.json), J. Greiner's page "
+         "for the burst, the Transient Name Server page of an FRB, the GRBweb table, the McGill catalogue.",
+         "High that an address is the cited work: every one was fetched on " + DATE + " and a paper is linked "
+         "only on an exact volume-and-page match. A citation with no such match has no link (links.json, "
+         "'unresolved'). A link shows where a value can be checked, not that it was re-read: the research files "
+         "say which sources were opened on the day",
+         "Open the row's Links; data/bursts/links.py re-checks every address"],
         [f"{FRB_TAB}: Class, Dispersion measure, Host galaxy, Notes, Found by, Discovery burst fluence and width, "
          f"Observing frequency. {GRB_TAB}: Class, Duration T90, Time, Fluence, Found by, Supernova / kilonova, Notes",
          "FRB class: arXiv:2606.29761's type column (1 or 2 a repeater, 3 not), with the repeaters it misses named "
          "in Class source. Dispersion measure: arXiv:2611.31805 Table A1, else arXiv:2606.29761. GRB class: 'short' "
          "for T90 under 2 s (GRBweb) or a row from the BRIGHT short-burst catalogue, else 'long'; the bursts that "
          "rule gets wrong are named in Class source with their paper. T90, time and fluence: GRBweb. Found by: "
-         "Greiner's table. Supernova / kilonova: the paper in the source column. FRB Found by, Discovery burst "
+         "Greiner's table, matched by the burst's name without his S and X flags. Supernova / kilonova: the paper in the source column. FRB Found by, Discovery burst "
          "fluence, width and Observing frequency: the first-detected burst of each source, from the table named in "
          "Discovery burst source (CHIME/FRB Catalog 2, arXiv:2601.09399; the CHIME/KKO Outrigger catalogue, "
          "arXiv:2502.11217; Shannon et al. 2025, arXiv:2408.02083; Law et al. 2024, arXiv:2307.03344; discovery "
-         "papers; the Blinkverse compilation for 19 sources), read " + DATE + ".",
+         "papers; the Blinkverse compilation for 19 sources), read " + BUILT + ". T90 where GRBweb has none, and "
+         "Found by for a burst not yet in Greiner's table: the circular or paper in the row's source cell "
+         "(data/bursts/research/grb_t90.json), read 2 DEC 2026.",
          "Medium. The classes that are exceptions, the supernova and kilonova names and the notes are the "
-         "literature as recalled on " + DATE + " with the paper named, not re-read that day. 'one-off so far' means "
+         "literature as recalled on " + BUILT + " with the paper named, not re-read that day. 'one-off so far' means "
          "no repeat burst reported, not that the source cannot repeat. FRB fluences are not on one scale: a CHIME "
          "catalogue value is a lower limit (Fluence note), widths are of several kinds (Width kind), and other "
          "bursts of a repeater differ",
@@ -205,7 +231,7 @@ def sp_column_rows(lst):
          "INFERRED (orange) from kpc.",
          "High for the three known magnetars (distances to 15 to 20%). The four extragalactic rows are 'candidate': "
          "the link to the galaxy is a matter of position and energy. Dates, hosts and papers are as recalled on "
-         + DATE + ", not re-read that day",
+         + BUILT + ", not re-read that day",
          "The papers in Event source; www.physics.mcgill.ca/~pulsar/magnetar/main.html"],
     ]
 

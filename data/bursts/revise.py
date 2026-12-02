@@ -6,7 +6,8 @@
     python data/bursts/revise.py write    rewrite the two tabs, re-mark them, record it, rename the workbook
 
 `build.py` adds the tabs and refuses where they exist. This is the path for a later change
-to their rows or columns (1 Dec 2026: the GRB rulings, the FRB discovery-burst columns).
+to their rows or columns (1 Dec 2026: the GRB rulings, the FRB discovery-burst columns;
+6 Dec 2026: what each distance rests on, the cells Greiner's table fills, and Links).
 plan.json is the tabs as last written: each live tab must still equal it, cell for cell,
 before anything is touched. Then the tab's notes and orange boxes are cleared, the new rows
 written, and the marks put back by the row's name, as `build.py` does. The two rows of the
@@ -32,7 +33,7 @@ def _module(name, path):
 
 bld = _module("bursts_build", HERE / "build.py")
 gal, q, letter, sheets, now = bld.gal, bld.q, bld.letter, bld.sheets, bld.now
-REVISED = (bld.FRB_TAB, bld.GRB_TAB)
+REVISED = (bld.FRB_TAB, bld.GRB_TAB, bld.FLARE_TAB)
 
 
 def same(x, y):
@@ -50,22 +51,55 @@ def changes(old, new):
 
 def revision_lines(log, lst):
     rep = lst["report"]
-    verdicts = [v for _, _, v in rep["ruled"]]
+    book = json.loads((HERE / "research" / "links.json").read_text(encoding="utf-8"))
+    moved = [(n, d[0], d[1]) for n, _, _, d, _ in rep["grb_traced"] if isinstance(d, list)]
+    insecure = [t["name"] for t in json.loads((HERE / "research" / "grb_redshift_sources.json").read_text(
+        encoding="utf-8"))["bursts"] if not t["secure"]]
+    n_links = sum(len(r["links"]) for k in ("frb", "grb", "flare") for r in lst[k])
     return [
         "",
-        f"BURST TABS REVISED, {bld.DATE} (data/bursts/revise.py, log write_log.json).",
-        f"{bld.GRB_TAB}: the {len(verdicts)} bursts GRBweb lists with a smaller redshift than the owner's hundredth "
-        f"row were each ruled on from the GCN circulars, J. Greiner's pages and the papers named "
-        f"(data/bursts/research/grb_rulings.json). {verdicts.count('tentative')} entered as tentative: "
-        + ", ".join(f"{n} (z = {z})" for n, z in rep["grb_added"]) + ". The rule: an arcsecond afterglow position and "
-        "a redshift of the galaxy or cluster at it. " + f"{verdicts.count('reject')} were rejected: a galaxy that only "
-        "lies in an arcminute or degree error box, an unrelated transient's host, a lower limit or a pseudo-redshift. "
-        "Left the tab, as the farthest: " + ", ".join(f"{n} ({d:,.0f} Mly)" for n, d in rep["grb_dropped"]) + ".",
-        f"{bld.FRB_TAB}: columns added for each source's first-detected burst: Found by, Discovery burst fluence "
-        "(Jy ms), Fluence note, Discovery burst width (ms), Width kind, Observing frequency (MHz), Discovery burst "
-        f"source. {len(rep['frb_measured'])} sources have an entry, each read from the table its source cell names "
-        "(data/bursts/research/frb_measures.json). A CHIME catalogue fluence is a lower limit; widths are of "
-        "several kinds; a band-centre frequency is the band's, not the burst's.",
+        f"BURST TABS: WHAT EACH DISTANCE RESTS ON, AND LINKS, {bld.DATE} (data/bursts/revise.py, log write_log.json).",
+        "Why: 57 rows carried a distance from the owner's sheet with no redshift and no citation ('Distance adopted "
+        "from original atlas'), 36 gamma-ray bursts had no Found by, 7 no duration, and no row had an address a "
+        "reader could open.",
+        f"{bld.GRB_TAB}, new column Redshift source: each of the {len(rep['grb_traced'])} bursts with no redshift on "
+        "the owner's sheet was traced to the GCN circular or paper that measured it, every one opened on 2 DEC 2026 "
+        "(data/bursts/research/grb_redshift_sources.json). The published redshift is now in Redshift z and the "
+        "distance is its comoving distance; the owner's distance is kept where the two agree to 1 Mly or 0.2%, and "
+        "recomputed for " + (", ".join(f"{n} ({a:,.0f} to {b:,.0f} Mly)" for n, a, b in moved) or "none") + ". GRB "
+        "170817A keeps a measured distance of its host, NGC 4993 (40.7 Mpc, surface brightness fluctuations, Cantiello "
+        "et al. 2018), with no Redshift z. For the fifty rows that had a redshift, the cell names the owner's "
+        "catalogue and says whether GRBweb and Greiner's table give the same value.",
+        "A redshift that is a galaxy's, where the burst's link to that galaxy is in doubt, says 'Not secure' and why "
+        "in Redshift source: " + ", ".join(insecure) + ". Distance confidence is unchanged from the owner's sheet.",
+        f"{bld.FRB_TAB}, new column Distance source: the paper whose redshift the distance comes from, and for the "
+        "seven sources with no redshift the paper that gives the host's distance and how it was measured "
+        "(data/bursts/research/frb_distance_sources.json): " + "; ".join(
+            f"{n} {a:g} Mly (paper {b:g})" for n, a, b, _, _ in rep["frb_direct"]) + ". Each agrees with the owner's "
+        "value to 5% or lies in the published range, and the owner's value is kept.",
+        f"{bld.GRB_TAB}, Found by: Greiner's table flags a short burst 'S' and an X-ray flash 'X' after its name, "
+        "which hid 34 bursts from the first match; matched without the flag, every row but one has his instrument. "
+        "GRB 261010A, not yet in his table: Swift, from GCN 45889 as GCN 45912 cites it. Duration T90: GRB 030329, GRB "
+        "031203, GRB 050709, XRF 020903 and GRB 250806A from the circular or paper in T90 source; GRB 150518A and GRB "
+        "251129A have no published T90, and T90 source says what was reported (data/bursts/research/grb_t90.json).",
+        f"All three tabs, new column Links: {n_links} 'label: address' lines, built from each row's own source cells "
+        f"by data/bursts/links.py. {len(book['papers'])} journal papers are linked by DOI, looked up at Crossref and "
+        "kept only where one record has the cited journal, volume and first page; "
+        f"{len(book['unresolved'])} citations had no such record and stay unlinked ("
+        + "; ".join(book["unresolved"]) + f"). {book['checked']}.",
+        "RESOURCES USED for the burst tabs, with where to open them:",
+        "GCN circulars, NASA General Coordinates Network: https://gcn.nasa.gov/circulars (a circular is "
+        "https://gcn.nasa.gov/circulars/<number>)",
+        "J. Greiner's table of localized GRBs and his page for each burst: https://www.mpe.mpg.de/~jcg/grbgen.html",
+        "GRBweb summary table (IceCube): https://user-web.icecube.wisc.edu/~grbweb_public/Summary_table.txt",
+        "Wang & Fang 2026, Table A1: https://arxiv.org/abs/2611.31805 ; Zhang et al. 2026, Appendix A: "
+        "https://arxiv.org/abs/2606.29761",
+        "CHIME/FRB Catalog 2: https://arxiv.org/abs/2601.09399 ; CHIME/KKO Outrigger catalogue: "
+        "https://arxiv.org/abs/2502.11217 ; Shannon et al. 2025: https://arxiv.org/abs/2408.02083 ; Law et al. 2024: "
+        "https://arxiv.org/abs/2307.03344",
+        "Transient Name Server (an FRB source is https://www.wis-tns.org/object/FRB<name>): https://www.wis-tns.org",
+        "McGill Online Magnetar Catalog: https://www.physics.mcgill.ca/~pulsar/magnetar/main.html",
+        "Crossref, for each paper's DOI: https://api.crossref.org ; arXiv, for each paper read: https://arxiv.org",
         "Orange (inferred) cells after the revision: "
         + "; ".join(f"{t}: {v['orange']}" for t, v in log["tabs"].items()) + ". No Wikipedia-derived cell.",
     ]
@@ -137,16 +171,19 @@ def main():
     # The column table's rows for these tabs, found by their first words and rewritten whole.
     sp = api.values().get(spreadsheetId=sid, range=f"{q(bld.SP)}!A1:A200").execute()["values"]
     log["sp_rows"] = []
-    for row in bld.sp_column_rows(lst)[:3]:
+    fresh = []
+    for row in bld.sp_column_rows(lst):
         head = row[0][:60]
         at = [i + 1 for i, r in enumerate(sp) if r and str(r[0])[:60] == head]
-        if len(at) != 1:
-            # The third row's first cell names the columns, so its own text changed: match on the tab name.
-            at = [i + 1 for i, r in enumerate(sp) if r and str(r[0]).startswith(row[0][:len(bld.FRB_TAB) + 8])]
+        if not at:
+            fresh.append(row)                      # a row for columns this revision adds
+            continue
         assert len(at) == 1, (head, at)
         gs.update_cells(sid, {f"{q(bld.SP)}!A{at[0]}:D{at[0]}": [row]},
                         expect={f"{q(bld.SP)}!A{at[0]}": sp[at[0] - 1][0]})
         log["sp_rows"].append(at[0])
+    if fresh:
+        log["sp_rows_added"] = gal.column_table_rows(gs, api, sid, meta, fresh)
     log["sp_block"] = gal.append_rows(gs, api, sid, bld.SP, revision_lines(log, lst))
     log["title"] = gs.rename_workbook(None, gs.versioned_title())
     gs.invalidate_cache(sid)
