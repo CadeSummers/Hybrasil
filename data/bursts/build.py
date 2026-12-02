@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Cade Summers
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Write the three burst tabs from list.json -- the only writer.
+"""Write the three burst tabs from list.json. `revise.py` rewrites them once they exist.
 
     python data/bursts/build.py          what it would do; touches nothing (writes plan.json)
     python data/bursts/build.py write    add the tabs, fill them, mark them, record them, rename the workbook
@@ -47,8 +47,9 @@ XYZ = "X ({u}, toward galactic centre)", "Y ({u}, toward l = 90)", "Z ({u}, towa
 FRB_HEADERS = ["FRB source", "Distance rank", "Class", "Distance confidence", "Distance (Mly)", "Distance low (Mly)",
                "Distance high (Mly)", "Redshift z", "Light-travel time (Myr)", *POSITION,
                *(h.format(u="Mly") for h in XYZ), "Distance basis", "Host galaxy", "Dispersion measure (pc/cm3)",
-               "First detected", "Notes", "Position source", "Class source", "Dispersion measure source",
-               "Owner's sheet rank"]
+               "First detected", "Found by", "Discovery burst fluence (Jy ms)", "Fluence note", "Discovery burst width (ms)",
+               "Width kind", "Observing frequency (MHz)", "Notes", "Position source", "Class source",
+               "Dispersion measure source", "Discovery burst source", "Owner's sheet rank"]
 GRB_HEADERS = ["GRB event", "Distance rank", "Class", "Distance confidence", "Distance (Mly)", "Redshift z",
                "Redshift implied by distance", "Light-travel time (Myr)", *POSITION,
                *(h.format(u="Mly") for h in XYZ), "Distance basis", "Date", "Time (UTC)", "Duration T90 (s)",
@@ -61,7 +62,8 @@ FLARE_HEADERS = ["Flare event", "Distance rank", "Magnetar", "Class", "Confidenc
 WIDE = {"FRB source": 150, "GRB event": 130, "Flare event": 210, "Notes": 420, "Class source": 380, "Host galaxy": 240,
         "Position source": 260, "Distance source": 300, "Event source": 380, "Dispersion measure source": 300,
         "T90 source": 300, "Found-by source": 300, "Supernova / kilonova": 240, "Supernova / kilonova source": 300,
-        "Distance basis": 240, "Class": 150, "Magnetar": 140}
+        "Distance basis": 240, "Class": 150, "Magnetar": 140, "Found by": 150, "Width kind": 220, "Fluence note": 220,
+        "Discovery burst source": 380}
 N_XYZ = "INFERRED: Distance x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at " \
         "the north galactic pole; the Sun is the origin."
 N_RANK = "INFERRED: this row's place by Distance among the rows of this tab."
@@ -92,8 +94,9 @@ def tabs(lst):
     for r in lst["frb"]:
         rows.append([r["name"], r["rank"], r["cls"], r["confidence"], r["mly"], b(r.get("mly_low")), b(r.get("mly_high")),
                      b(r["z"]), b(r["lookback_myr"]), r["l"], r["b"], r["ra"], r["dec"], *xyz(r["l"], r["b"], r["mly"]),
-                     r["basis"], r["host"], b(r["dm"]), r["date"], r["notes"], r["position_source"], r["class_source"],
-                     r["dm_source"], b(r["sheet_rank"])])
+                     r["basis"], r["host"], b(r["dm"]), r["date"], r["found_by"], b(r["fluence_jy_ms"]), r["fluence_note"], b(r["width_ms"]),
+                     r["width_kind"], b(r["frequency_mhz"]), r["notes"], r["position_source"], r["class_source"],
+                     r["dm_source"], r["burst_source"], b(r["sheet_rank"])])
         k = r["name"] + "|"
         inferred[k + "Distance rank"] = N_RANK
         for h in FRB_HEADERS[13:16]:
@@ -157,11 +160,14 @@ def sp_column_rows(lst):
          "arXiv:2606.29761, J. Greiner's GRB table, GRBweb, the BRIGHT short-burst host catalogue, the Swift table, "
          "GCN circulars). Checked on " + DATE + " against arXiv:2611.31805 Table A1, arXiv:2606.29761 Appendix A, "
          "GRBweb and Greiner's table (data/bursts/validation.md). Two FRB pairs proved to be one source each and "
-         "were merged; the next two by redshift were added. 'tentative' is the sheet's own flag for an uncertain "
-         "host or a disputed redshift.",
+         "were merged; the next two by redshift were added. The 33 bursts GRBweb lists nearer than the sheet's "
+         "hundredth GRB were each ruled on from the GCN circulars (data/bursts/research/grb_rulings.json): the six "
+         "with an arcsecond afterglow position and a redshift of the galaxy or cluster there entered as "
+         "'tentative', the sheet's six farthest rows left, and 27 were rejected. 'tentative' is otherwise the "
+         "sheet's own flag for an uncertain host or a disputed redshift.",
          "High for the redshifts of confirmed rows. The lists are the nearest KNOWN: most bursts have no distance, "
-         "and both follow where telescopes look. The GRB list is not settled: 33 more bursts carry a smaller "
-         "redshift in GRBweb than the hundredth row and were not ruled on (validation.md)",
+         "and both follow where telescopes look. The six bursts ruled in rest on a photometric or candidate-host "
+         "redshift (validation.md)",
          "data/bursts/research.py rebuilds list.json from data/bursts/research/*.json"],
         [f"{FRB_TAB}, {GRB_TAB}: Distance (Mly) where Distance basis is 'Comoving from redshift', Light-travel "
          "time, Redshift implied by distance, Galactic l and b, X Y Z, Distance rank",
@@ -173,16 +179,22 @@ def sp_column_rows(lst):
          "in place of 70 makes each about 4% larger). Below about 300 Mly a galaxy's own motion matters and the "
          "nearby rows use their host's measured distance",
          "Recompute from the row's Redshift z, RA and Dec"],
-        [f"{FRB_TAB}: Class, Dispersion measure, Host galaxy, Notes. {GRB_TAB}: Class, Duration T90, Time, Fluence, "
-         "Found by, Supernova / kilonova, Notes",
+        [f"{FRB_TAB}: Class, Dispersion measure, Host galaxy, Notes, Found by, Discovery burst fluence and width, "
+         f"Observing frequency. {GRB_TAB}: Class, Duration T90, Time, Fluence, Found by, Supernova / kilonova, Notes",
          "FRB class: arXiv:2606.29761's type column (1 or 2 a repeater, 3 not), with the repeaters it misses named "
          "in Class source. Dispersion measure: arXiv:2611.31805 Table A1, else arXiv:2606.29761. GRB class: 'short' "
          "for T90 under 2 s (GRBweb) or a row from the BRIGHT short-burst catalogue, else 'long'; the bursts that "
          "rule gets wrong are named in Class source with their paper. T90, time and fluence: GRBweb. Found by: "
-         "Greiner's table. Supernova / kilonova: the paper in the source column.",
+         "Greiner's table. Supernova / kilonova: the paper in the source column. FRB Found by, Discovery burst "
+         "fluence, width and Observing frequency: the first-detected burst of each source, from the table named in "
+         "Discovery burst source (CHIME/FRB Catalog 2, arXiv:2601.09399; the CHIME/KKO Outrigger catalogue, "
+         "arXiv:2502.11217; Shannon et al. 2025, arXiv:2408.02083; Law et al. 2024, arXiv:2307.03344; discovery "
+         "papers; the Blinkverse compilation for 19 sources), read " + DATE + ".",
          "Medium. The classes that are exceptions, the supernova and kilonova names and the notes are the "
          "literature as recalled on " + DATE + " with the paper named, not re-read that day. 'one-off so far' means "
-         "no repeat burst reported, not that the source cannot repeat",
+         "no repeat burst reported, not that the source cannot repeat. FRB fluences are not on one scale: a CHIME "
+         "catalogue value is a lower limit (Fluence note), widths are of several kinds (Width kind), and other "
+         "bursts of a repeater differ",
          "The paper named in the row's source cell; ui.adsabs.harvard.edu"],
         [f"{FLARE_TAB}: every column",
          "Giant flares of magnetars, which are neither FRBs nor GRBs: the three seen from known magnetars in the "

@@ -3134,7 +3134,7 @@ def test_app_nearest_bursts_is_picked_from_a_bursts_system_type(app):
                  hollow: S.bodies().filter(b => !b.data.fill).length,
                  sight: S.lines().filter(l => l.userData.optional === 'sun-lines').map(l => l.visible),
                  shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }""")
-    assert r["units"] == "Mly" and r["n"] == 208 and r["hollow"] == 23
+    assert r["units"] == "Mly" and r["n"] == 208 and r["hollow"] == 28
     assert len(r["sight"]) == 207 and not any(r["sight"]) and r["shells"] == [False] * len(bx.SHELLS_MLY)
     # Nothing to play, no sky from outside the galaxy, and no solvent bands on a map of bursts.
     assert r["sky"] is False and not app.get_by_role("button", name="Sky:").is_visible()
@@ -3143,7 +3143,7 @@ def test_app_nearest_bursts_is_picked_from_a_bursts_system_type(app):
     assert _legend_groups(app) == [t for t, _ in bx.CLASS_GROUPS.values()]
     # A disc, a diamond and a square; a ring where the distance is in doubt.
     frb, grb, flare, ring = (app.evaluate(_MARKER, n) for n in (
-        "FRB 20121102A", "GRB 100621A", "27 December 2004 giant flare", "GRB 261010A"))
+        "FRB 20121102A", "GRB 251129A", "27 December 2004 giant flare", "GRB 261010A"))
     assert (frb["shape"], grb["shape"], flare["shape"]) == ("disc", "diamond", "square")
     assert frb["centre"] and grb["centre"] and flare["centre"] and not ring["centre"]
     assert flare["corner"] and not frb["corner"] and not grb["corner"] and grb["edge"]
@@ -3169,7 +3169,7 @@ def test_app_nearest_bursts_hover_panel_and_switches(app):
     app.evaluate("() => window.__SA3.setOptional('sun-lines', true)")
     assert app.evaluate(sight) == 207
     app.locator("label[data-kind=bgroup]", has_text="GRBs: short").locator("input").uncheck()
-    assert app.evaluate(sight) == 207 - 33
+    assert app.evaluate(sight) == 207 - 36
     app.locator("label[data-kind=bgroup]", has_text="GRBs: short").locator("input").check()
     app.evaluate("() => window.__SA3.setOptional('sun-lines', false)")
     # Compressed, the Milky Way's magnetar is drawn well clear of the Sun, in the same direction.
@@ -3182,6 +3182,45 @@ def test_app_nearest_bursts_hover_panel_and_switches(app):
     assert unit(now["drawn"]) == pytest.approx(unit(was["drawn"]), abs=1e-4)
     app.evaluate("() => window.__SA3.setOptional('compress-distances', false)")
     assert app.evaluate(_MARKER, "FRB 200428")["drawn"] == pytest.approx(was["drawn"])
+
+
+def test_app_nearest_bursts_arrows_jets_hosts_and_sizes_each_wait_for_their_switch(app):
+    _open_bursts(app)
+    count = """k => { const S = window.__SA3;
+        const of = (xs) => xs.filter(o => o.userData.optional === k);
+        return { lines: of(S.lines()).filter(l => l.visible).length, meshes: of(S.bands()).filter(m => m.visible).length,
+                 rows: [...document.querySelectorAll('label[data-kind=band]')].length }; }"""
+    want = {"expansion": (198, 0), "jets": (0, 100), "hosts": (0, 205)}
+    for key, (lines, meshes) in want.items():
+        assert app.evaluate(count, key) == {"lines": 0, "meshes": 0, "rows": 0}, key
+        assert app.locator(f"button[data-optional='{key}']").count() == 1
+        app.evaluate("k => window.__SA3.setOptional(k, true)", key)
+        # Behind its switch alone: no legend row of its own.
+        assert app.evaluate(count, key) == {"lines": lines, "meshes": meshes, "rows": 0}, key
+    # A class switched off takes its jets and hosts with it.
+    app.locator("label[data-kind=bgroup]", has_text="GRBs: short").locator("input").uncheck()
+    assert app.evaluate(count, "jets")["meshes"] == 100 - 36
+    assert app.evaluate(count, "hosts")["meshes"] == 205 - 36
+    app.locator("label[data-kind=bgroup]", has_text="GRBs: short").locator("input").check()
+    # Compressed, a jet still starts at its burst's marker.
+    app.evaluate("() => window.__SA3.setOptional('compress-distances', true)")
+    off = app.evaluate("""n => { const S = window.__SA3, b = S.bodies().find(b => b.data.name === n);
+        const m = S.bands().find(m => m.userData.owner === n && m.userData.optional === 'jets');
+        const p = m.geometry.getAttribute('position');
+        const apex = new THREE_V(p.getX(0), p.getY(0), p.getZ(0)).add(m.position);
+        return apex.distanceTo(b.obj.position) / b.obj.position.length(); }"""
+                       .replace("new THREE_V(", "S.camera.position.clone().set("), "GRB 980425")
+    assert off < 1e-4
+    for key in (*want, "compress-distances"):
+        app.evaluate("k => window.__SA3.setOptional(k, false)", key)
+        assert app.evaluate(count, key)["meshes"] == 0
+    # Size by brightness: the brightest burst recorded grows, and goes back.
+    size = "n => window.__SA3.bodies().find(b => b.data.name === n).obj.material.size"
+    was = app.evaluate(size, "GRB 221009A")
+    app.evaluate("() => window.__SA3.setOptional('size-by-brightness', true)")
+    assert app.evaluate(size, "GRB 221009A") > 2 * was
+    app.evaluate("() => window.__SA3.setOptional('size-by-brightness', false)")
+    assert app.evaluate(size, "GRB 221009A") == was
 
 
 def test_app_nearest_galaxies_shows_the_bursts_inside_it_at_a_switch(app):
