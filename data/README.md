@@ -11,7 +11,7 @@ sheet wins.
 
 | File | Workbook name when exported | Drive file ID | Exported | How |
 | --- | --- | --- | --- | --- |
-| `hybrasil-20261201-1654.xlsx` | `hybrasil-20261201-1654` | private (`sheet_id.txt`) | 2026-12-01 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
+| `hybrasil-20261201-2037.xlsx` | `hybrasil-20261201-2037` | private (`sheet_id.txt`) | 2026-12-02 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
 
 The middle column is the name the workbook carried **at export time**, not its
 name now. Every edit renames the live sheet to a fresh timestamp

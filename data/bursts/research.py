@@ -7,7 +7,7 @@
 Three lists come out, one per workbook tab:
 
     frb     the 100 nearest fast radio burst sources with a host distance
-    grb     the 100 nearest gamma-ray bursts on the owner's sheet
+    grb     the 100 nearest gamma-ray bursts: the owner's sheet, and the bursts ruled in since
     flare   magnetar giant flares, which are neither
 
 The owner's sheet (research/sheet.json, from data/Burst_distance_rankings.xlsx) is the
@@ -295,10 +295,22 @@ def frbs(sheet, a, b, report):
     rows.sort(key=lambda r: r["mly"])
     hosts = {"FRB 20200120E": "M81 (a globular cluster in its halo)", "FRB 20181030A": "NGC 3252",
              "FRB 20171020A": "ESO 601-G036", "FRB 20250316A": "NGC 4141"}
+    # The discovery burst's measures (research/frb_measures.json): only values read from a table.
+    measures = load("frb_measures")
     for i, r in enumerate(rows, 1):
         r["rank"] = i
         r.setdefault("host", hosts.get(r["name"], ""))
         r["kind"] = "frb"
+        m = measures.get(r["name"].replace("FRB ", "")) or {}
+        got = m if m.get("read") else {}
+        r.update(found_by=got.get("telescope") or "", fluence_jy_ms=got.get("fluence_jy_ms"),
+                 fluence_note=(got.get("fluence_note") or "") if got.get("fluence_jy_ms") is not None else "",
+                 width_ms=got.get("width_ms"),
+                 width_kind=(got.get("width_kind") or "") if got.get("width_ms") is not None else "",
+                 frequency_mhz=got.get("frequency_mhz"),
+                 burst_source=got.get("source") or "")
+        if got:
+            report["frb_measured"].append(r["name"])
     return rows
 
 
@@ -344,6 +356,47 @@ def grbs(sheet, web, greiner, report):
             instrument_source=GREINER if gr and gr.get("instrument") else "",
             counterpart=other[0] if other else "", counterpart_source=other[1] if other else "",
             notes=" ".join(notes), sheet_rank=g["rank"]))
+    return ruled(rows, report)
+
+
+def ruled(rows, report):
+    """The sheet's rows with the bursts research/grb_rulings.json lets in, nearest hundred kept.
+
+    GRBweb lists 33 bursts the sheet does not with a redshift under its hundredth row's. Each was
+    ruled on from the circulars (the file says how); the few that pass enter as tentative, and
+    as many of the sheet's farthest rows leave.
+    """
+    rulings = load("grb_rulings")
+    web = {r["name"]: r for r in load("grbweb_nearer")}
+    for r in rulings["rulings"]:
+        report["ruled"].append((r["name"], r["grbweb_z"], r["verdict"]))
+        if r["verdict"] != "tentative":
+            continue
+        w = web[r["name"]]
+        # The sheet's spelling: a lone burst of its day before 2010 carries no letter.
+        name = r["name"][:-1] if r["name"] == "GRB 070729A" else r["name"]
+        lon, lat = galactic(r["ra"], r["dec"])
+        t90 = w["t90"]
+        if r.get("cls"):
+            cls, why = r["cls"], r["cls_why"]
+        else:
+            cls, why = ("short", f"T90 {t90:g} s, under 2 s ({GRBWEB})") if t90 < 2 else \
+                       ("long", f"T90 {t90:g} s, 2 s or over ({GRBWEB})")
+        rows.append(dict(
+            kind="grb", rank=None, name=name, cls=cls, class_source=why, mly=round(comoving_mly(r["z"]), 1),
+            z=r["z"], z_implied=None, l=round(lon, 4), b=round(lat, 4), ra=r["ra"], dec=r["dec"],
+            confidence="tentative", basis="Comoving from redshift",
+            position_source="the afterglow's position: " + r["refs"], date=date_of(name), time_utc=w["t0"] or "",
+            t90=t90, t90_source=GRBWEB, fluence=w["fluence"], instrument=r["found_by"],
+            instrument_source="the circulars named in Position source", counterpart="", counterpart_source="",
+            notes=f"Not on the owner's sheet; added on a ruling of 1 Dec 2026. The redshift is {r['why']}.",
+            sheet_rank=None))
+        report["grb_added"].append((name, r["z"]))
+    rows.sort(key=lambda r: r["mly"])
+    report["grb_dropped"] = [(r["name"], r["mly"]) for r in rows[100:]]
+    rows = rows[:100]
+    for i, r in enumerate(rows, 1):
+        r["rank"] = i
     return rows
 
 
@@ -371,7 +424,7 @@ def flares(mcgill):
 def main():
     sheet = load("sheet")
     report = {k: [] for k in ("merged", "added", "frb_z", "frb_pos", "frb_unmatched", "grb_z", "grb_pos",
-                              "grb_unmatched")}
+                              "grb_unmatched", "ruled", "grb_added", "grb_dropped", "frb_measured")}
     out = {"frb": frbs(sheet["frb"], load("frb_paper_a"), load("frb_paper_b"), report),
            "grb": grbs(sheet["grb"], load("grbweb"), load("greiner"), report),
            "flare": flares(load("mcgill")),

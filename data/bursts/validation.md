@@ -13,6 +13,8 @@ What was checked in the owner's sheet (`data/Burst_distance_rankings.xlsx`, 100 
 | GRBweb summary table | GRB position, T90, time, fluence, redshift |
 | J. Greiner's table of localized GRBs | GRB redshift, the instrument that found it |
 | McGill Online Magnetar Catalog | the three giant-flare magnetars |
+| GCN circulars, Greiner's per-burst pages, and the papers named in `research/grb_rulings.json` | the 33 GRB rulings |
+| CHIME/FRB Catalog 2 (arXiv:2601.09399), the CHIME/KKO Outrigger catalogue (arXiv:2502.11217), Shannon et al. 2025 (arXiv:2408.02083), Law et al. 2024 (arXiv:2307.03344), discovery papers, the Blinkverse compilation | each FRB source's discovery burst |
 
 Not read: the BRIGHT short-burst catalogue, the Swift table and the GCN circulars the sheet's
 Methods tab also names. Rows that rest on those alone were not checked against them.
@@ -39,7 +41,54 @@ Methods tab also names. Rows that rest on those alone were not checked against t
   name is a burst of the repeater. The tab keeps the repeater's row.
 - **Two FRBs added** to make up the hundred, the next two by redshift in Table A1:
   FRB 20211203C (z = 0.34386) and FRB 20230808F (z = 0.3472).
+- **Six GRBs added, six dropped** (the rulings below). Added, all tentative: GRB 110106A (z = 0.093),
+  GRB 081211B (0.216), GRB 041219A (0.31), GRB 210726A (0.37), GRB 200219A (0.48), GRB 070729 (0.52).
+  Dropped, as the farthest: GRB 100508A, GRB 260114A, GRB 081007, GRB 060729, GRB 090618, GRB 100621A.
 - Nothing else on the tabs differs from the sheet's own value.
+
+## The 33 GRB rulings
+
+GRBweb gives 33 bursts a redshift under the sheet's hundredth row (0.542) that the sheet does not
+list. Each was looked up in the circulars; `research/grb_rulings.json` has the verdict, the reason
+and the circulars for every one.
+
+- **The rule.** A burst enters, as tentative, where it has an arcsecond afterglow position and a
+  redshift of the galaxy or cluster at that position.
+- **None is secure.** No afterglow spectrum, and no host both spectroscopic and certain.
+- **Six pass**, on these grounds:
+
+| Burst | Redshift | What it rests on |
+|---|---|---|
+| GRB 110106A | 0.093 | a spectrum of a galaxy 4.3 arcsec from the XRT position (GCN 11530) |
+| GRB 081211B | 0.216 | a galaxy cluster the XRT position lies in; no host found under it (GCN 8914) |
+| GRB 041219A | 0.31 (+0.54, -0.26) | photometric, of a faint host at the afterglow (Goetz et al. 2011) |
+| GRB 210726A | 0.37 (+0.32, -0.17) | photometric, of a candidate host 3 arcsec away (Nugent et al. 2022) |
+| GRB 200219A | 0.48 | photometric, of a host 1 arcsec from the XRT position (Nugent et al. 2022) |
+| GRB 070729 | 0.52 (+1.19, -0.28) | photometric, of the one galaxy in the XRT circle (Nugent et al. 2022) |
+
+- **27 fail.** Sixteen are the host of an unrelated transient or source in a wide error region,
+  four a galaxy that only lies inside an arcminute box, three a galaxy near the afterglow that its
+  finders do not call the host, two not a measurement (a limit or a pseudo-redshift), one a value
+  in no source read, and one (GRB 180618A) a real host at 0.554, beyond the hundredth row.
+- **The nearest miss** is GRB 090417A (z = 0.088): a spectroscopic galaxy at the edge of the 2.8
+  arcmin BAT circle, with no afterglow position. Its finders put 97% on the link.
+- **Second hand.** The Nugent et al. 2022 values are as quoted on Greiner's pages; the paper, Fong
+  et al. 2022 and the BRIGHT catalogue were not opened.
+
+## The FRB discovery bursts
+
+`research/frb_measures.json`: for each source, the telescope that found it and its first-detected
+burst's fluence, width and observing frequency, each read from the table its `source` names.
+
+- **Coverage.** Telescope 100, fluence 81, width 85, frequency 98.
+- **Not one scale.** A CHIME catalogue fluence is a lower limit; a CHIME/KKO one is beam-corrected
+  and 1.4 to 8 times larger for the same burst. Widths are boxcar, intrinsic or scattered: the tab's
+  Width kind says which.
+- **From a compilation, not the paper:** 19 sources (Blinkverse), among them 15 DSA-110 bursts with
+  a search width and no fluence.
+- **FRB 20220912A:** the entry is the burst that carries the name; the catalogue lists an earlier
+  burst of the same repeater a day before.
+- **Band centres:** 600 MHz for CHIME and 1405 MHz for DSA-110 are the band's, not the burst's.
 
 ## What disagrees, left as the sheet has it
 
@@ -60,11 +109,8 @@ Methods tab also names. Rows that rest on those alone were not checked against t
 
 ## Open
 
-- **The GRB list's membership is not settled.** GRBweb gives 33 bursts a redshift under the
-  hundredth row's 0.542 that the sheet does not list (`research/grbweb_nearer.json`; GRB
-  100216A at 0.038 is the nearest). Many are candidate host associations of the kind the sheet
-  marks tentative elsewhere, and GRBweb's redshift column has errors (GRB 211211A above), so
-  none was added. Each needs a ruling before the tab can be called the nearest 100.
+- **The GRB list is the nearest 100 by the sources read**, not by a search of every burst: a burst
+  in neither the sheet nor GRBweb's redshift column was never a candidate.
 - **FRB 20221027A** has z = 0.229 in Zhang et al. and is not on the sheet. Wang & Fang's
   verified catalogue gives it a different redshift; left out.
 - **FRB 20221022A, FRB 200428, GRB 050709 and XRF 020903** are in none of the tables read.
@@ -74,7 +120,7 @@ Methods tab also names. Rows that rest on those alone were not checked against t
   the flares tab's dates, hosts and papers are the literature as the assistant recalled it on
   the day, each with its paper named. The three magnetars' positions and distances are the
   McGill catalogue's.
-- **Not researched.** The discovering telescope of each FRB, host galaxy names beyond the five
-  the sheet gives, and GRB energies.
-- **Events after mid-2026** (GRB 260708A, 261010A, 260310A, 260610B, 260114A) were checked
+- **Not researched.** Host galaxy names beyond the five the sheet gives, and host sizes and tilts.
+  A GRB's energy in the viewer is arithmetic on the tab's fluence and distance, not a published value.
+- **Events after mid-2026** (GRB 260708A, 261010A, 260310A, 260610B) were checked
   against GRBweb and Greiner only.

@@ -23,6 +23,13 @@
    "host": "Milky Way (SGR 1935+2154, in supernova remnant G57.2+0.8)",
    "rank": 1,
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 700000,
+   "fluence_note": "sum of two components (480 + 220 kJy ms), 400-800 MHz average, far-sidelobe detection, factor ~2 systematic; STARE2 measured 1.5(3) MJy ms at 1.4 GHz for the same event",
+   "width_ms": 0.585,
+   "width_kind": "intrinsic (scattering-corrected), first component; second component 0.335 ms; STARE2 intrinsic FWHM 0.61 ms",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Collab. 2020 Nature 587, 54 (arXiv:2005.10324), Table 1 and text; STARE2: Bochenek et al. 2020 Nature 587, 59 (arXiv:2005.10828) Table 1. In Catalog 2 this event is FRB20200428D (sidelobe, no fluence); Blinkverse FRB20200428A is an unrelated CHIME burst the same day",
    "lookback_myr": null
   },
   {
@@ -46,6 +53,13 @@
    "rank": 2,
    "host": "M81 (a globular cluster in its halo)",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 1.594,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 1.966,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20200120E sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.218 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=707 MHz)",
    "lookback_myr": null
   },
   {
@@ -69,6 +83,13 @@
    "rank": 3,
    "host": "NGC 3252",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 2.278,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 1.966,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20181030A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.426 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=646 MHz)",
    "lookback_myr": null
   },
   {
@@ -92,6 +113,13 @@
    "rank": 4,
    "host": "ESO 601-G036",
    "kind": "frb",
+   "found_by": "ASKAP (fly's-eye)",
+   "fluence_jy_ms": 200,
+   "fluence_note": "+500/-100",
+   "width_ms": 1.7,
+   "width_kind": "as compiled (Shannon et al. 2018 width)",
+   "frequency_mhz": 1320,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing Shannon et al. 2018 Nature 562, 386 (doi 10.1038/s41586-018-0588-y), not the paper itself; frequency = centre of the 1152-1488 MHz band listed there; telescope also in Connor et al. 2025 table",
    "lookback_myr": null
   },
   {
@@ -115,6 +143,13 @@
    "rank": 5,
    "host": "NGC 4141",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 1700,
+   "fluence_note": "band-averaged; +/-200",
+   "width_ms": 0.0228,
+   "width_kind": "intrinsic, component 1 (component 2: 0.226 ms; scattering 0.0851 ms at 600 MHz fitted separately)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Collab. 2025 ApJL (arXiv:2506.19006), Table 1 Measured Radio Properties",
    "lookback_myr": null
   },
   {
@@ -138,6 +173,13 @@
    "rank": 6,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": 8.0,
+   "fluence_note": "contains 90% of flux density",
+   "width_ms": 0.3,
+   "width_kind": "boxcar (S/N-maximising, brightest component)",
+   "frequency_mhz": 1405,
+   "burst_source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
    "lookback_myr": null
   },
   {
@@ -161,6 +203,13 @@
    "rank": 7,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 22.811,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 1.966,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20221022A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.680 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=421 MHz)",
    "lookback_myr": null
   },
   {
@@ -184,6 +233,13 @@
    "rank": 8,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 95.47,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
    "lookback_myr": 261.8
   },
   {
@@ -207,6 +263,13 @@
    "rank": 9,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 26.0,
+   "fluence_note": "",
+   "width_ms": 9.5,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 863.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 26(2))",
    "lookback_myr": 325.3
   },
   {
@@ -230,6 +293,13 @@
    "rank": 10,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 3.247,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 0.983,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20181220A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.181 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=431 MHz)",
    "lookback_myr": 376.6
   },
   {
@@ -253,6 +323,13 @@
    "rank": 11,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 37.1,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
    "lookback_myr": 407.4
   },
   {
@@ -276,6 +353,13 @@
    "rank": 12,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 3.016,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 1.966,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20181223C sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.638 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=503 MHz)",
    "lookback_myr": 412.8
   },
   {
@@ -299,6 +383,13 @@
    "rank": 13,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 33.268,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 1.966,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20190425A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.225 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=590 MHz)",
    "lookback_myr": 426.4
   },
   {
@@ -322,6 +413,13 @@
    "rank": 14,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 6.933,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 3.932,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20180916B sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=1.060 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=610 MHz)",
    "lookback_myr": 459.5
   },
   {
@@ -345,6 +443,13 @@
    "rank": 15,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 14.0,
+   "fluence_note": "",
+   "width_ms": 3.5,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 1271.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 14(1))",
    "lookback_myr": 476.7
   },
   {
@@ -368,6 +473,13 @@
    "rank": 16,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 4.194,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/3ghe-8e93; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 500.6
   },
   {
@@ -391,6 +503,13 @@
    "rank": 17,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 47.0,
+   "fluence_note": "",
+   "width_ms": 9.5,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 920.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 47(3)). NOTE: the table prints the same UTC for 20240201A and 20240208A (apparent typo in the paper)",
    "lookback_myr": 578.8
   },
   {
@@ -414,6 +533,13 @@
    "rank": 18,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": 16.2,
+   "fluence_note": "contains 90% of flux density",
+   "width_ms": 0.5,
+   "width_kind": "boxcar (S/N-maximising, brightest component)",
+   "frequency_mhz": 1405,
+   "burst_source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
    "lookback_myr": 586.3
   },
   {
@@ -437,6 +563,13 @@
    "rank": 19,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 35.0,
+   "fluence_note": "",
+   "width_ms": 3.5,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 1271.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 35(1))",
    "lookback_myr": 633.5
   },
   {
@@ -460,6 +593,13 @@
    "rank": 20,
    "host": "",
    "kind": "frb",
+   "found_by": "MeerKAT (MeerTRAP)",
+   "fluence_jy_ms": 1.4,
+   "fluence_note": "lower limit (limit symbol in table); Blinkverse lists width 3.1 ms instead",
+   "width_ms": 4.6,
+   "width_kind": "as tabulated (burst shows significant scattering; broadened)",
+   "frequency_mhz": 1284,
+   "burst_source": "Rajwade et al. 2022 MNRAS 514, 1961 (arXiv:2205.14600), Table 1",
    "lookback_myr": 682.9
   },
   {
@@ -483,6 +623,13 @@
    "rank": 21,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 28.41,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
    "lookback_myr": 742.5
   },
   {
@@ -506,6 +653,13 @@
    "rank": 22,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 58.22,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
    "lookback_myr": 802.9
   },
   {
@@ -529,6 +683,13 @@
    "rank": 23,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 1.488,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 2.949,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20200223B sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=1.341 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=720 MHz)",
    "lookback_myr": 805.5
   },
   {
@@ -552,6 +713,13 @@
    "rank": 24,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 2.282,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 6.881,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20190303A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=2.288 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=635 MHz)",
    "lookback_myr": 854.0
   },
   {
@@ -575,6 +743,13 @@
    "rank": 25,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 179.43,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
    "lookback_myr": 878.2
   },
   {
@@ -598,6 +773,13 @@
    "rank": 26,
    "host": "",
    "kind": "frb",
+   "found_by": "MeerKAT (MeerTRAP)",
+   "fluence_jy_ms": 120.8,
+   "fluence_note": "inferred; TNS/Blinkverse list 28.6",
+   "width_ms": 11.81,
+   "width_kind": "equivalent width W_eq, scattering-broadened (W50 9.79 ms, tau_s 8.67 ms)",
+   "frequency_mhz": 1284,
+   "burst_source": "Driessen et al. 2024 MNRAS 527, 3659 (arXiv:2302.09787), Table 1",
    "lookback_myr": 879.5
   },
   {
@@ -621,6 +803,13 @@
    "rank": 27,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 1.059,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 7.864,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20180814A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=2.272 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=463 MHz)",
    "lookback_myr": 904.9
   },
   {
@@ -644,6 +833,13 @@
    "rank": 28,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 131.0,
+   "fluence_note": "",
+   "width_ms": 5.9,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 1631.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 131(7))",
    "lookback_myr": 939.0
   },
   {
@@ -667,6 +863,13 @@
    "rank": 29,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 2.66,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 2.949,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20190418A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.413 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=400 MHz)",
    "lookback_myr": 946.6
   },
   {
@@ -690,6 +893,13 @@
    "rank": 30,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 60.02,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
    "lookback_myr": 946.6
   },
   {
@@ -713,6 +923,13 @@
    "rank": 31,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 56.84,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
    "lookback_myr": 966.7
   },
   {
@@ -736,6 +953,13 @@
    "rank": 32,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 1.976,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 1.966,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20220912A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.334 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=483 MHz). NOTE: Catalog 2 lists an earlier burst of this repeater, FRB20220911B (MJD 59833.316, fluence 1.471 Jy ms, bc_width 2.949 ms)",
    "lookback_myr": 1019.4
   },
   {
@@ -759,6 +983,13 @@
    "rank": 33,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 58.32,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
    "lookback_myr": 1034.4
   },
   {
@@ -782,6 +1013,13 @@
    "rank": 34,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": 5.8,
+   "fluence_note": "contains 90% of flux density",
+   "width_ms": 0.5,
+   "width_kind": "boxcar (S/N-maximising, brightest component)",
+   "frequency_mhz": 1405,
+   "burst_source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
    "lookback_myr": 1172.0
   },
   {
@@ -805,6 +1043,13 @@
    "rank": 35,
    "host": "",
    "kind": "frb",
+   "found_by": "VLA (realfast)",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 8.7,
+   "width_kind": "as tabulated (10 ms sampling)",
+   "frequency_mhz": null,
+   "burst_source": "Anna-Thomas et al. 2025 (arXiv:2503.02947), burst properties table; L-band (centre frequency not stated in the text read)",
    "lookback_myr": 1210.0
   },
   {
@@ -828,6 +1073,13 @@
    "rank": 36,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 4.194,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/mvef-jx26; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 1227.1
   },
   {
@@ -851,6 +1103,13 @@
    "rank": 37,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 6.422,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 94.372,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20201124A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=10.369 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=466 MHz)",
    "lookback_myr": 1279.5
   },
   {
@@ -874,6 +1133,13 @@
    "rank": 38,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 111.0,
+   "fluence_note": "",
+   "width_ms": 23.6,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 920.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 111(4))",
    "lookback_myr": 1361.7
   },
   {
@@ -897,6 +1163,13 @@
    "rank": 39,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 287.17,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
    "lookback_myr": 1372.5
   },
   {
@@ -920,6 +1193,13 @@
    "rank": 40,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 1.679,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 12.78,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20191106C sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=4.910 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=645 MHz)",
    "lookback_myr": 1394.1
   },
   {
@@ -943,6 +1223,13 @@
    "rank": 41,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 37.55,
+   "fluence_note": "beam-corrected at the KKO position; Catalog 2 lower limit is smaller",
+   "width_ms": 1.966,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20230222B sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.394 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=559 MHz). CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%) gives 37.55 Jy ms for the same burst at its localised position (used here; Catalog 2 lower limit is 8.797 Jy ms)",
    "lookback_myr": 1421.6
   },
   {
@@ -966,6 +1253,13 @@
    "rank": 42,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 10.83,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
    "lookback_myr": 1444.2
   },
   {
@@ -989,6 +1283,13 @@
    "rank": 43,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": 2.6,
+   "fluence_note": "contains 90% of flux density",
+   "width_ms": 0.5,
+   "width_kind": "boxcar (S/N-maximising, brightest component)",
+   "frequency_mhz": 1405,
+   "burst_source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
    "lookback_myr": 1468.0
   },
   {
@@ -1012,6 +1313,13 @@
    "rank": 44,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 28.0,
+   "fluence_note": "",
+   "width_ms": 8.6,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 1271.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 28(2))",
    "lookback_myr": 1514.0
   },
   {
@@ -1035,6 +1343,13 @@
    "rank": 45,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 8.45,
+   "fluence_note": "beam-corrected at the KKO position; Catalog 2 lower limit is smaller",
+   "width_ms": 3.932,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20230703A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.371 ms, 2 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=681 MHz). CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%) gives 8.45 Jy ms for the same burst at its localised position (used here; Catalog 2 lower limit is 5.432 Jy ms)",
    "lookback_myr": 1521.3
   },
   {
@@ -1058,6 +1373,13 @@
    "rank": 46,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 2.097,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/n9cs-ws08; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 1522.5
   },
   {
@@ -1081,6 +1403,13 @@
    "rank": 47,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 129.17,
+   "fluence_note": "beam-corrected at the KKO position; Catalog 2 lower limit is smaller",
+   "width_ms": 42.271,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20230222A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=3.726 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=466 MHz). CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%) gives 129.17 Jy ms for the same burst at its localised position (used here; Catalog 2 lower limit is 92.561 Jy ms)",
    "lookback_myr": 1567.2
   },
   {
@@ -1104,6 +1433,13 @@
    "rank": 48,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 1.916,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 1.966,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20190110C sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.635 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=423 MHz)",
    "lookback_myr": 1568.4
   },
   {
@@ -1127,6 +1463,13 @@
    "rank": 49,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 1.049,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/38ym-5t25; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 1622.2
   },
   {
@@ -1150,6 +1493,13 @@
    "rank": 50,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 35.0,
+   "fluence_note": "",
+   "width_ms": 7.1,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 920.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 35(2))",
    "lookback_myr": 1622.2
   },
   {
@@ -1173,6 +1523,13 @@
    "rank": 51,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 3.676,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 17.695,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20190417A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=2.703 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=561 MHz)",
    "lookback_myr": 1635.8
   },
   {
@@ -1196,6 +1553,13 @@
    "rank": 52,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 100.0,
+   "fluence_note": "",
+   "width_ms": 17.7,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 920.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 100(3))",
    "lookback_myr": 1648.6
   },
   {
@@ -1219,6 +1583,13 @@
    "rank": 53,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) source/burst records citing ATel 16420 and TNS; no fluence or width listed for the discovery burst",
    "lookback_myr": 1660.5
   },
   {
@@ -1242,6 +1613,13 @@
    "rank": 54,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 324.9,
+   "fluence_note": "+/-33.4",
+   "width_ms": 23.4,
+   "width_kind": "as tabulated for burst B1 (scattering < 0.2 ms)",
+   "frequency_mhz": 600,
+   "burst_source": "Shah et al. 2025 ApJL (arXiv:2410.23374), burst table row B1 (2024-02-09 07:10:14)",
    "lookback_myr": 1754.1
   },
   {
@@ -1265,6 +1643,13 @@
    "rank": 55,
    "host": "",
    "kind": "frb",
+   "found_by": "MeerKAT (MeerTRAP)",
+   "fluence_jy_ms": 35.4,
+   "fluence_note": "inferred (incoherent-beam detection)",
+   "width_ms": 26.6,
+   "width_kind": "S/N-optimising boxcar, scattering-broadened (tau_s 29.4 ms at 1 GHz)",
+   "frequency_mhz": 1284,
+   "burst_source": "Caleb et al. 2023 MNRAS 524, 2064 (arXiv:2302.09754), Table 1 and Section 2; 1284 MHz L-band centre read in the companion MeerTRAP papers, not this one",
    "lookback_myr": 1789.6
   },
   {
@@ -1288,6 +1673,13 @@
    "rank": 56,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 173.03,
+   "fluence_note": "beam-corrected at the KKO position; Catalog 2 lower limit is smaller",
+   "width_ms": 46.203,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20230203A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=4.299 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=443 MHz). CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%) gives 173.03 Jy ms for the same burst at its localised position (used here; Catalog 2 lower limit is 39.591 Jy ms)",
    "lookback_myr": 1845.4
   },
   {
@@ -1311,6 +1703,13 @@
    "rank": 57,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 78.0,
+   "fluence_note": "",
+   "width_ms": 11.8,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 863.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 78(3))",
    "lookback_myr": 1963.8
   },
   {
@@ -1334,6 +1733,13 @@
    "rank": 58,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 34.0,
+   "fluence_note": "",
+   "width_ms": 4.7,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 1271.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 34(1))",
    "lookback_myr": 1964.9
   },
   {
@@ -1357,6 +1763,13 @@
    "rank": 59,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": 3.9,
+   "fluence_note": "contains 90% of flux density",
+   "width_ms": 0.5,
+   "width_kind": "boxcar (S/N-maximising, brightest component)",
+   "frequency_mhz": 1405,
+   "burst_source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
    "lookback_myr": 1978.3
   },
   {
@@ -1380,6 +1793,13 @@
    "rank": 60,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 35.0,
+   "fluence_note": "",
+   "width_ms": 13.8,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 863.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 35(2))",
    "lookback_myr": 2009.5
   },
   {
@@ -1403,6 +1823,13 @@
    "rank": 61,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME",
+   "fluence_jy_ms": 140.0,
+   "fluence_note": "+14/-14",
+   "width_ms": 0.59,
+   "width_kind": "as compiled (scattering 1.05 ms listed separately)",
+   "frequency_mhz": 600,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing doi 10.3847/1538-4357/ae2ea0 (paper itself not opened)",
    "lookback_myr": 2014.0
   },
   {
@@ -1426,6 +1853,13 @@
    "rank": 62,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 38.48,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 1.966,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20210603A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.408 ms, 3 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=491 MHz)",
    "lookback_myr": 2187.8
   },
   {
@@ -1449,6 +1883,13 @@
    "rank": 63,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 3.767,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 1.966,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20220529A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.980 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=448 MHz)",
    "lookback_myr": 2260.3
   },
   {
@@ -1472,6 +1913,13 @@
    "rank": 64,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 12.18,
+   "fluence_note": "beam-corrected at the KKO position; Catalog 2 lower limit is smaller",
+   "width_ms": 1.966,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20230311A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.541 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=678 MHz). CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%) gives 12.18 Jy ms for the same burst at its localised position (used here; Catalog 2 lower limit is 8.684 Jy ms)",
    "lookback_myr": 2345.0
   },
   {
@@ -1495,6 +1943,13 @@
    "rank": 65,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 72.0,
+   "fluence_note": "",
+   "width_ms": 8.3,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 920.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 72(6))",
    "lookback_myr": 2353.6
   },
   {
@@ -1518,6 +1973,13 @@
    "rank": 66,
    "host": "",
    "kind": "frb",
+   "found_by": "Arecibo (PALFA, ALFA)",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 3.0,
+   "width_kind": "Gaussian FWHM (broadening < 1.5 ms)",
+   "frequency_mhz": 1375,
+   "burst_source": "Spitler et al. 2014 ApJ 790, 101 (arXiv:1404.2934), Table 1; 1375 MHz is the ALFA frequency quoted for the beam model",
    "lookback_myr": 2354.9
   },
   {
@@ -1541,6 +2003,13 @@
    "rank": 67,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 80.0,
+   "fluence_note": "",
+   "width_ms": 8.3,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 1631.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 80(2))",
    "lookback_myr": 2478.3
   },
   {
@@ -1564,6 +2033,13 @@
    "rank": 68,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 2.097,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/088v-wk57; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 2536.7
   },
   {
@@ -1587,6 +2063,13 @@
    "rank": 69,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 37.07,
+   "fluence_note": "beam-corrected at the KKO position; Catalog 2 lower limit is smaller",
+   "width_ms": 1.966,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20230730A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=0.357 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=626 MHz). CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%) gives 37.07 Jy ms for the same burst at its localised position (used here; Catalog 2 lower limit is 8.711 Jy ms)",
    "lookback_myr": 2552.3
   },
   {
@@ -1610,6 +2093,13 @@
    "rank": 70,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 36.0,
+   "fluence_note": "",
+   "width_ms": 5.9,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 1271.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 36(1))",
    "lookback_myr": 2583.4
   },
   {
@@ -1633,6 +2123,13 @@
    "rank": 71,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 120.0,
+   "fluence_note": "",
+   "width_ms": 10.4,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 920.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 120(2))",
    "lookback_myr": 2782.4
   },
   {
@@ -1656,6 +2153,13 @@
    "rank": 72,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 13.0,
+   "fluence_note": "",
+   "width_ms": 3.5,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 1271.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 13(1))",
    "lookback_myr": 2807.5
   },
   {
@@ -1679,6 +2183,13 @@
    "rank": 73,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 2.097,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI ['https://doi.org/10.25800/5047-7p24', 'https://doi.org/10.3847/1538-4357/ad275e']; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 2837.6
   },
   {
@@ -1702,6 +2213,13 @@
    "rank": 74,
    "host": "",
    "kind": "frb",
+   "found_by": "FAST",
+   "fluence_jy_ms": 0.075,
+   "fluence_note": "earliest listed burst (MJD 58623.716958); paper range 0.03-0.33 Jy ms",
+   "width_ms": 8.7,
+   "width_kind": "as compiled",
+   "frequency_mhz": 1250,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing Niu et al. 2022 Nature 606, 873 (arXiv:2110.07418); frequency = centre of the 1000-1500 MHz band listed",
    "lookback_myr": 2852.5
   },
   {
@@ -1725,6 +2243,13 @@
    "rank": 75,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": 5.8,
+   "fluence_note": "contains 90% of flux density",
+   "width_ms": 1.0,
+   "width_kind": "boxcar (S/N-maximising, brightest component)",
+   "frequency_mhz": 1405,
+   "burst_source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
    "lookback_myr": 2856.5
   },
   {
@@ -1748,6 +2273,13 @@
    "rank": 76,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 34.0,
+   "fluence_note": "",
+   "width_ms": 11.8,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 863.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 34(2))",
    "lookback_myr": 2865.5
   },
   {
@@ -1771,6 +2303,13 @@
    "rank": 77,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 67.0,
+   "fluence_note": "",
+   "width_ms": 17.3,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 1271.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 67(3))",
    "lookback_myr": 2872.5
   },
   {
@@ -1794,6 +2333,13 @@
    "rank": 78,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 8.19,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
    "lookback_myr": 2892.3
   },
   {
@@ -1817,6 +2363,13 @@
    "rank": 79,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": 3.2,
+   "fluence_note": "contains 90% of flux density",
+   "width_ms": 0.5,
+   "width_kind": "boxcar (S/N-maximising, brightest component)",
+   "frequency_mhz": 1405,
+   "burst_source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
    "lookback_myr": 2923.0
   },
   {
@@ -1840,6 +2393,13 @@
    "rank": 80,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 0.262,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/n41n-km61; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 2946.7
   },
   {
@@ -1863,6 +2423,13 @@
    "rank": 81,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 4.25,
+   "fluence_note": "lower limit (CHIME catalogue fluences assume detection on the meridian)",
+   "width_ms": 21.627,
+   "width_kind": "boxcar (detection)",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB Catalog 2 (arXiv:2601.09399; chimefrbcat2.csv, release 20251231), row tns_name=FRB20181119A sub_num 0: fluence, bc_width (fitburst intrinsic width_fitb=6.279 ms, 1 sub-burst(s)); frequency = centre of the 400-800 MHz band (this sub-burst peak_freq=496 MHz)",
    "lookback_myr": 3045.9
   },
   {
@@ -1886,6 +2453,13 @@
    "rank": 82,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 2.097,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI ['https://doi.org/10.25800/cnw8-4n46', 'https://doi.org/10.3847/1538-4357/ad275e']; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 3059.1
   },
   {
@@ -1909,6 +2483,13 @@
    "rank": 83,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 2.097,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/6gfg-3s29; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 3060.0
   },
   {
@@ -1932,6 +2513,13 @@
    "rank": 84,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 1.049,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/vmyz-bw14; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 3142.0
   },
   {
@@ -1955,6 +2543,13 @@
    "rank": 85,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 4.194,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/t9jd-fh86; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 3197.4
   },
   {
@@ -1978,6 +2573,13 @@
    "rank": 86,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 19.0,
+   "fluence_note": "",
+   "width_ms": 5.9,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 1631.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 19(2))",
    "lookback_myr": 3217.3
   },
   {
@@ -2001,6 +2603,13 @@
    "rank": 87,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 59.0,
+   "fluence_note": "",
+   "width_ms": 6.9,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 863.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 59(4))",
    "lookback_myr": 3228.7
   },
   {
@@ -2024,6 +2633,13 @@
    "rank": 88,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": 5.1,
+   "fluence_note": "contains 90% of flux density",
+   "width_ms": 2.0,
+   "width_kind": "boxcar (S/N-maximising, brightest component)",
+   "frequency_mhz": 1405,
+   "burst_source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
    "lookback_myr": 3275.9
   },
   {
@@ -2047,6 +2663,13 @@
    "rank": 89,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 0.524,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/t2j7-yr14; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 3297.5
   },
   {
@@ -2070,6 +2693,13 @@
    "rank": 90,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 16.0,
+   "fluence_note": "",
+   "width_ms": 2.6,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 1271.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 16.0(9))",
    "lookback_myr": 3336.8
   },
   {
@@ -2093,6 +2723,13 @@
    "rank": 91,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": 13.2,
+   "fluence_note": "contains 90% of flux density",
+   "width_ms": 0.5,
+   "width_kind": "boxcar (S/N-maximising, brightest component)",
+   "frequency_mhz": 1405,
+   "burst_source": "Law et al. 2024 ApJ 967, 29 (arXiv:2307.03344), Table 1, columns Fluence and Width; frequency = centre of 1280-1530 MHz band (band top 1530 MHz read in Law et al.; band edges from Blinkverse)",
    "lookback_myr": 3422.0
   },
   {
@@ -2116,6 +2753,13 @@
    "rank": 92,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 0.524,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/db06-3y83; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 3432.1
   },
   {
@@ -2139,6 +2783,13 @@
    "rank": 93,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 18.4,
+   "fluence_note": "",
+   "width_ms": 2.6,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 1297.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 18.4(9))",
    "lookback_myr": 3611.0
   },
   {
@@ -2162,6 +2813,13 @@
    "rank": 94,
    "host": "",
    "kind": "frb",
+   "found_by": "CHIME/FRB",
+   "fluence_jy_ms": 5.23,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 600,
+   "burst_source": "CHIME/FRB+KKO Outrigger catalog (CHIME/FRB Collab. 2025, ApJS, arXiv:2502.11217; outriggers1.csv column fluence, quoted to 10%); no width in that table; frequency = centre of CHIME 400-800 MHz band",
    "lookback_myr": 3634.3
   },
   {
@@ -2185,6 +2843,13 @@
    "rank": 95,
    "host": "",
    "kind": "frb",
+   "found_by": "MeerKAT (MeerTRAP)",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": null,
+   "burst_source": "Pastor-Marazuela et al. 2025 (arXiv:2507.05982), localisation table (L-band, S/N 88); no fluence or width found",
    "lookback_myr": 3658.3
   },
   {
@@ -2208,6 +2873,13 @@
    "rank": 96,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 0.524,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/53b2-d260; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 3662.8
   },
   {
@@ -2231,6 +2903,13 @@
    "rank": 97,
    "host": "",
    "kind": "frb",
+   "found_by": "Parkes (Breakthrough Listen, multibeam)",
+   "fluence_jy_ms": 1.3,
+   "fluence_note": "over the W10 width",
+   "width_ms": 2.18,
+   "width_kind": "W10 of Gaussian fit",
+   "frequency_mhz": 1361.5,
+   "burst_source": "Price et al. 2019 MNRAS 486, 3636 (arXiv:1901.07412), Section 3 text; frequency = centre of the recorded 1207.5-1515.5 MHz band (arrival time referenced to 1415 MHz)",
    "lookback_myr": 3693.3
   },
   {
@@ -2254,6 +2933,13 @@
    "rank": 98,
    "host": "",
    "kind": "frb",
+   "found_by": "DSA-110",
+   "fluence_jy_ms": null,
+   "fluence_note": "",
+   "width_ms": 0.524,
+   "width_kind": "boxcar (search width, DSA-110 archive)",
+   "frequency_mhz": 1405,
+   "burst_source": "Blinkverse (blinkverse.zero2x.org API, FRB_ANALYSIS_SINGLE; a secondary compilation) record citing the DSA-110 archive DOI https://doi.org/10.25800/6jyw-d496; no fluence published there; telescope also in Connor et al. 2025 (arXiv:2409.16952) sample table, Survey column; frequency = centre of 1280-1530 MHz band",
    "lookback_myr": 3738.0
   },
   {
@@ -2277,6 +2963,13 @@
    "rank": 99,
    "host": "",
    "kind": "frb",
+   "found_by": "ASKAP (CRAFT ICS)",
+   "fluence_jy_ms": 30.0,
+   "fluence_note": "",
+   "width_ms": 16.5,
+   "width_kind": "w as tabulated (CRAFT ICS search width; definition not checked, not scattering-corrected)",
+   "frequency_mhz": 920.5,
+   "burst_source": "Shannon et al. 2025 PASA (arXiv:2408.02083), appendix Table 1 (burst properties), columns nu_c, w, E_nu (E_nu as printed: 30(2))",
    "lookback_myr": 3811.1
   },
   {
@@ -2300,6 +2993,13 @@
    "rank": 100,
    "host": "",
    "kind": "frb",
+   "found_by": "MeerKAT (MeerTRAP)",
+   "fluence_jy_ms": 1.72,
+   "fluence_note": "+/-0.01",
+   "width_ms": null,
+   "width_kind": "",
+   "frequency_mhz": 1284,
+   "burst_source": "Hanmer et al. 2025 MNRAS 538, 1800 (arXiv:2502.10153), abstract and Section 2 (tau_s 3.1 ms at 1563.6 MHz; width not found)",
    "lookback_myr": 3840.1
   }
  ],
@@ -2713,6 +3413,35 @@
   {
    "kind": "grb",
    "rank": 15,
+   "name": "GRB 110106A",
+   "cls": "long",
+   "class_source": "T90 4.3 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
+   "mly": 1271.4,
+   "z": 0.093,
+   "z_implied": null,
+   "l": 147.3293,
+   "b": 14.8034,
+   "ra": 79.3058,
+   "dec": 64.1735,
+   "confidence": "tentative",
+   "basis": "Comoving from redshift",
+   "position_source": "the afterglow's position: GCN 11526, 11527, 11530 (Piranomonte et al.)",
+   "date": "2011-01-06",
+   "time_utc": "15:25:16",
+   "t90": 4.3,
+   "t90_source": "GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026",
+   "fluence": 3e-07,
+   "instrument": "Swift",
+   "instrument_source": "the circulars named in Position source",
+   "counterpart": "",
+   "counterpart_source": "",
+   "notes": "Not on the owner's sheet; added on a ruling of 1 Dec 2026. The redshift is a spectroscopic redshift (TNG, emission lines) of a galaxy whose outskirts overlap the 1.8 arcsec XRT circle, 4.3 arcsec from its nucleus; its finders say the link cannot be conclusively established.",
+   "sheet_rank": null,
+   "lookback_myr": 1216.1
+  },
+  {
+   "kind": "grb",
+   "rank": 16,
    "name": "GRB 031203",
    "cls": "long",
    "class_source": "long by its discovery papers; no T90 in the tables read",
@@ -2741,7 +3470,7 @@
   },
   {
    "kind": "grb",
-   "rank": 16,
+   "rank": 17,
    "name": "GRB 061201",
    "cls": "short",
    "class_source": "T90 0.76 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -2770,7 +3499,7 @@
   },
   {
    "kind": "grb",
-   "rank": 17,
+   "rank": 18,
    "name": "GRB 180728A",
    "cls": "long",
    "class_source": "T90 6.4 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -2799,7 +3528,7 @@
   },
   {
    "kind": "grb",
-   "rank": 18,
+   "rank": 19,
    "name": "GRB 080905A",
    "cls": "short",
    "class_source": "T90 0.96 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -2828,7 +3557,7 @@
   },
   {
    "kind": "grb",
-   "rank": 19,
+   "rank": 20,
    "name": "GRB 060614",
    "cls": "long-duration merger",
    "class_source": "long, with no supernova to deep limits (Gal-Yam et al. 2006, Nature 444, 1053) and a possible kilonova (Yang et al. 2015, Nat. Commun. 6, 7323); a candidate",
@@ -2857,7 +3586,7 @@
   },
   {
    "kind": "grb",
-   "rank": 20,
+   "rank": 21,
    "name": "GRB 150101B",
    "cls": "short",
    "class_source": "T90 0.08 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -2886,7 +3615,7 @@
   },
   {
    "kind": "grb",
-   "rank": 21,
+   "rank": 22,
    "name": "GRB 130702A",
    "cls": "long",
    "class_source": "T90 58.881 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -2915,7 +3644,7 @@
   },
   {
    "kind": "grb",
-   "rank": 22,
+   "rank": 23,
    "name": "GRB 161219B",
    "cls": "long",
    "class_source": "T90 6.94 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -2944,7 +3673,7 @@
   },
   {
    "kind": "grb",
-   "rank": 23,
+   "rank": 24,
    "name": "GRB 221009A",
    "cls": "long",
    "class_source": "T90 325.831 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -2973,7 +3702,7 @@
   },
   {
    "kind": "grb",
-   "rank": 24,
+   "rank": 25,
    "name": "GRB 260310A",
    "cls": "long",
    "class_source": "T90 57.344 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3002,7 +3731,7 @@
   },
   {
    "kind": "grb",
-   "rank": 25,
+   "rank": 26,
    "name": "GRB 130822A",
    "cls": "short",
    "class_source": "T90 0.044 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3031,7 +3760,7 @@
   },
   {
    "kind": "grb",
-   "rank": 26,
+   "rank": 27,
    "name": "GRB 050709",
    "cls": "short",
    "class_source": "a short spike with extended emission (Villasenor et al. 2005, Nature 437, 855)",
@@ -3060,7 +3789,7 @@
   },
   {
    "kind": "grb",
-   "rank": 27,
+   "rank": 28,
    "name": "GRB 160821B",
    "cls": "short",
    "class_source": "T90 1.088 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3089,7 +3818,7 @@
   },
   {
    "kind": "grb",
-   "rank": 28,
+   "rank": 29,
    "name": "GRB 030329",
    "cls": "long",
    "class_source": "long by its discovery papers; no T90 in the tables read",
@@ -3118,7 +3847,7 @@
   },
   {
    "kind": "grb",
-   "rank": 29,
+   "rank": 30,
    "name": "GRB 050219A",
    "cls": "long",
    "class_source": "T90 23.7 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3147,7 +3876,36 @@
   },
   {
    "kind": "grb",
-   "rank": 30,
+   "rank": 31,
+   "name": "GRB 081211B",
+   "cls": "short",
+   "class_source": "a 2.9 s spike seen by Konus-Wind with emission for about 100 s after it: a possible short burst with extended emission (GCN 8676, 8914)",
+   "mly": 2865.4,
+   "z": 0.216,
+   "z_implied": null,
+   "l": 150.3376,
+   "b": 57.7473,
+   "ra": 168.26454,
+   "dec": 53.83003,
+   "confidence": "tentative",
+   "basis": "Comoving from redshift",
+   "position_source": "the afterglow's position: GCN 8666, 8676, 8914 (Perley, Bloom & Butler)",
+   "date": "2008-12-11",
+   "time_utc": "6:15:02",
+   "t90": 64.0,
+   "t90_source": "GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026",
+   "fluence": 6.1e-07,
+   "instrument": "Swift (BAT slew survey)",
+   "instrument_source": "the circulars named in Position source",
+   "counterpart": "",
+   "counterpart_source": "",
+   "notes": "Not on the owner's sheet; added on a ruling of 1 Dec 2026. The redshift is the redshift of a galaxy cluster (Abell 1196) the 2 arcsec XRT position lies in; no host under the position to R > 25. A probable cluster member, by its finders' word.",
+   "sheet_rank": null,
+   "lookback_myr": 2598.9
+  },
+  {
+   "kind": "grb",
+   "rank": 32,
    "name": "GRB 050509B",
    "cls": "short",
    "class_source": "T90 0.073 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3176,7 +3934,7 @@
   },
   {
    "kind": "grb",
-   "rank": 31,
+   "rank": 33,
    "name": "GRB 120305A",
    "cls": "short",
    "class_source": "T90 0.1 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3205,7 +3963,7 @@
   },
   {
    "kind": "grb",
-   "rank": 32,
+   "rank": 34,
    "name": "GRB 211227A",
    "cls": "long-duration merger",
    "class_source": "long, with no supernova, far from its host (Lu et al. 2022, ApJL 931, L23); a candidate",
@@ -3234,7 +3992,7 @@
   },
   {
    "kind": "grb",
-   "rank": 33,
+   "rank": 35,
    "name": "GRB 240821A",
    "cls": "short",
    "class_source": "T90 1.728 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3263,7 +4021,7 @@
   },
   {
    "kind": "grb",
-   "rank": 34,
+   "rank": 36,
    "name": "GRB 210919A",
    "cls": "short",
    "class_source": "T90 0.16 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3292,7 +4050,7 @@
   },
   {
    "kind": "grb",
-   "rank": 35,
+   "rank": 37,
    "name": "GRB 191019A",
    "cls": "long-duration merger",
    "class_source": "long, with no supernova, in the nucleus of an old galaxy (Levan et al. 2023, Nat. Astron. 7, 976); a candidate",
@@ -3321,7 +4079,7 @@
   },
   {
    "kind": "grb",
-   "rank": 36,
+   "rank": 38,
    "name": "XRF 020903",
    "cls": "X-ray flash",
    "class_source": "peak energy of a few keV (Sakamoto et al. 2004, ApJ 602, 875)",
@@ -3350,7 +4108,7 @@
   },
   {
    "kind": "grb",
-   "rank": 37,
+   "rank": 39,
    "name": "GRB 050724",
    "cls": "short",
    "class_source": "a short spike with extended emission, in an elliptical galaxy (Berger et al. 2005, Nature 438, 988)",
@@ -3379,7 +4137,7 @@
   },
   {
    "kind": "grb",
-   "rank": 38,
+   "rank": 40,
    "name": "GRB 150518A",
    "cls": "long",
    "class_source": "long by its discovery papers; no T90 in the tables read",
@@ -3408,7 +4166,7 @@
   },
   {
    "kind": "grb",
-   "rank": 39,
+   "rank": 41,
    "name": "GRB 231117A",
    "cls": "short",
    "class_source": "T90 0.67 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3437,7 +4195,7 @@
   },
   {
    "kind": "grb",
-   "rank": 40,
+   "rank": 42,
    "name": "GRB 150818A",
    "cls": "long",
    "class_source": "T90 123.3 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3466,7 +4224,7 @@
   },
   {
    "kind": "grb",
-   "rank": 41,
+   "rank": 43,
    "name": "GRB 120422A",
    "cls": "long",
    "class_source": "T90 5.35 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3495,7 +4253,7 @@
   },
   {
    "kind": "grb",
-   "rank": 42,
+   "rank": 44,
    "name": "GRB 060502B",
    "cls": "short",
    "class_source": "T90 0.131 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3524,7 +4282,7 @@
   },
   {
    "kind": "grb",
-   "rank": 43,
+   "rank": 45,
    "name": "GRB 220219B",
    "cls": "long",
    "class_source": "T90 54.17 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3553,7 +4311,7 @@
   },
   {
    "kind": "grb",
-   "rank": 44,
+   "rank": 46,
    "name": "GRB 050826",
    "cls": "long",
    "class_source": "T90 35.5 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3582,7 +4340,7 @@
   },
   {
    "kind": "grb",
-   "rank": 45,
+   "rank": 47,
    "name": "GRB 111225A",
    "cls": "long",
    "class_source": "T90 106.8 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3611,7 +4369,7 @@
   },
   {
    "kind": "grb",
-   "rank": 46,
+   "rank": 48,
    "name": "GRB 250424A",
    "cls": "long",
    "class_source": "T90 19.03 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3640,7 +4398,36 @@
   },
   {
    "kind": "grb",
-   "rank": 47,
+   "rank": 49,
+   "name": "GRB 041219A",
+   "cls": "long",
+   "class_source": "T90 520 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
+   "mly": 4015.1,
+   "z": 0.31,
+   "z_implied": null,
+   "l": 119.8593,
+   "b": 0.1319,
+   "ra": 6.11533,
+   "dec": 62.84264,
+   "confidence": "tentative",
+   "basis": "Comoving from redshift",
+   "position_source": "the afterglow's position: Goetz et al. 2011, arXiv:1103.3663; GCN 2866, 2893",
+   "date": "2004-12-19",
+   "time_utc": "1:42:18",
+   "t90": 520.0,
+   "t90_source": "GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026",
+   "fluence": 0.000155,
+   "instrument": "INTEGRAL",
+   "instrument_source": "the circulars named in Position source",
+   "counterpart": "",
+   "counterpart_source": "",
+   "notes": "Not on the owner's sheet; added on a ruling of 1 Dec 2026. The redshift is a photometric redshift of a faint host at the infrared afterglow's position, 0.31 (+0.54, -0.26); no spectrum.",
+   "sheet_rank": null,
+   "lookback_myr": 3509.9
+  },
+  {
+   "kind": "grb",
+   "rank": 50,
    "name": "GRB 150727A",
    "cls": "long",
    "class_source": "T90 49.409 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3669,7 +4456,7 @@
   },
   {
    "kind": "grb",
-   "rank": 48,
+   "rank": 51,
    "name": "GRB 171010A",
    "cls": "long",
    "class_source": "T90 107.266 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3698,7 +4485,7 @@
   },
   {
    "kind": "grb",
-   "rank": 49,
+   "rank": 52,
    "name": "GRB 130427A",
    "cls": "long",
    "class_source": "T90 138.242 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3727,7 +4514,7 @@
   },
   {
    "kind": "grb",
-   "rank": 50,
+   "rank": 53,
    "name": "GRB 090417B",
    "cls": "long",
    "class_source": "T90 266.94 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3756,7 +4543,7 @@
   },
   {
    "kind": "grb",
-   "rank": 51,
+   "rank": 54,
    "name": "GRB 061021",
    "cls": "long",
    "class_source": "T90 46.2 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3785,7 +4572,7 @@
   },
   {
    "kind": "grb",
-   "rank": 52,
+   "rank": 55,
    "name": "GRB 130925A",
    "cls": "long",
    "class_source": "T90 6.4 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3814,7 +4601,7 @@
   },
   {
    "kind": "grb",
-   "rank": 53,
+   "rank": 56,
    "name": "GRB 140903A",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -3843,7 +4630,7 @@
   },
   {
    "kind": "grb",
-   "rank": 54,
+   "rank": 57,
    "name": "GRB 130603B",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -3872,7 +4659,7 @@
   },
   {
    "kind": "grb",
-   "rank": 55,
+   "rank": 58,
    "name": "GRB 011121",
    "cls": "long",
    "class_source": "T90 47 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3901,7 +4688,7 @@
   },
   {
    "kind": "grb",
-   "rank": 56,
+   "rank": 59,
    "name": "GRB 230812B",
    "cls": "long",
    "class_source": "T90 3.264 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3930,7 +4717,7 @@
   },
   {
    "kind": "grb",
-   "rank": 57,
+   "rank": 60,
    "name": "GRB 160623A",
    "cls": "long",
    "class_source": "T90 107.776 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -3959,7 +4746,7 @@
   },
   {
    "kind": "grb",
-   "rank": 58,
+   "rank": 61,
    "name": "GRB 250806A",
    "cls": "long",
    "class_source": "long by its discovery papers; no T90 in the tables read",
@@ -3988,7 +4775,36 @@
   },
   {
    "kind": "grb",
-   "rank": 59,
+   "rank": 62,
+   "name": "GRB 210726A",
+   "cls": "short",
+   "class_source": "T90 0.39 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
+   "mly": 4718.0,
+   "z": 0.37,
+   "z_implied": null,
+   "l": 305.8766,
+   "b": 82.0521,
+   "ra": 193.29042,
+   "dec": 19.19017,
+   "confidence": "tentative",
+   "basis": "Comoving from redshift",
+   "position_source": "the afterglow's position: GCN 30534; Nugent et al. 2022, ApJ 940, 57, as quoted on Greiner's page",
+   "date": "2021-07-26",
+   "time_utc": "19:19:03",
+   "t90": 0.39,
+   "t90_source": "GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026",
+   "fluence": 4.5e-08,
+   "instrument": "Swift",
+   "instrument_source": "the circulars named in Position source",
+   "counterpart": "",
+   "counterpart_source": "",
+   "notes": "Not on the owner's sheet; added on a ruling of 1 Dec 2026. The redshift is a photometric redshift, 0.37 (+0.32, -0.17), of a candidate host 3 arcsec from the Chandra position.",
+   "sheet_rank": null,
+   "lookback_myr": 4034.6
+  },
+  {
+   "kind": "grb",
+   "rank": 63,
    "name": "GRB 071227",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4017,7 +4833,7 @@
   },
   {
    "kind": "grb",
-   "rank": 60,
+   "rank": 64,
    "name": "GRB 140606B",
    "cls": "long",
    "class_source": "T90 22.784 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4046,7 +4862,7 @@
   },
   {
    "kind": "grb",
-   "rank": 61,
+   "rank": 65,
    "name": "GRB 211023A",
    "cls": "long",
    "class_source": "T90 79.106 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4075,7 +4891,7 @@
   },
   {
    "kind": "grb",
-   "rank": 62,
+   "rank": 66,
    "name": "GRB 240619A",
    "cls": "long",
    "class_source": "T90 36.126 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4104,7 +4920,7 @@
   },
   {
    "kind": "grb",
-   "rank": 63,
+   "rank": 67,
    "name": "GRB 120714B",
    "cls": "long",
    "class_source": "T90 159 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4133,7 +4949,7 @@
   },
   {
    "kind": "grb",
-   "rank": 64,
+   "rank": 68,
    "name": "GRB 090515",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4162,7 +4978,7 @@
   },
   {
    "kind": "grb",
-   "rank": 65,
+   "rank": 69,
    "name": "GRB 100206A",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4191,7 +5007,7 @@
   },
   {
    "kind": "grb",
-   "rank": 66,
+   "rank": 70,
    "name": "GRB 061210",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4220,7 +5036,7 @@
   },
   {
    "kind": "grb",
-   "rank": 67,
+   "rank": 71,
    "name": "GRB 101213A",
    "cls": "long",
    "class_source": "T90 45.057 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4249,7 +5065,7 @@
   },
   {
    "kind": "grb",
-   "rank": 68,
+   "rank": 72,
    "name": "GRB 250322A",
    "cls": "short",
    "class_source": "T90 0.62 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4278,7 +5094,7 @@
   },
   {
    "kind": "grb",
-   "rank": 69,
+   "rank": 73,
    "name": "GRB 050803A",
    "cls": "long",
    "class_source": "T90 87.9 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4307,7 +5123,7 @@
   },
   {
    "kind": "grb",
-   "rank": 70,
+   "rank": 74,
    "name": "GRB 190114C",
    "cls": "long",
    "class_source": "T90 116.354 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4336,7 +5152,7 @@
   },
   {
    "kind": "grb",
-   "rank": 71,
+   "rank": 75,
    "name": "GRB 201015A",
    "cls": "long",
    "class_source": "T90 9.78 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4365,7 +5181,7 @@
   },
   {
    "kind": "grb",
-   "rank": 72,
+   "rank": 76,
    "name": "GRB 140129B",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4394,7 +5210,7 @@
   },
   {
    "kind": "grb",
-   "rank": 73,
+   "rank": 77,
    "name": "GRB 990712",
    "cls": "long",
    "class_source": "T90 38 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4423,7 +5239,7 @@
   },
   {
    "kind": "grb",
-   "rank": 74,
+   "rank": 78,
    "name": "GRB 060512A",
    "cls": "long",
    "class_source": "T90 8.5 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4452,7 +5268,7 @@
   },
   {
    "kind": "grb",
-   "rank": 75,
+   "rank": 79,
    "name": "GRB 010921",
    "cls": "long",
    "class_source": "T90 22 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4481,7 +5297,7 @@
   },
   {
    "kind": "grb",
-   "rank": 76,
+   "rank": 80,
    "name": "GRB 181201A",
    "cls": "long",
    "class_source": "T90 118.014 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4510,7 +5326,7 @@
   },
   {
    "kind": "grb",
-   "rank": 77,
+   "rank": 81,
    "name": "GRB 100625A",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4539,7 +5355,7 @@
   },
   {
    "kind": "grb",
-   "rank": 78,
+   "rank": 82,
    "name": "GRB 170428A",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4568,7 +5384,7 @@
   },
   {
    "kind": "grb",
-   "rank": 79,
+   "rank": 83,
    "name": "GRB 101224A",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4597,7 +5413,7 @@
   },
   {
    "kind": "grb",
-   "rank": 80,
+   "rank": 84,
    "name": "GRB 070724",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4626,7 +5442,7 @@
   },
   {
    "kind": "grb",
-   "rank": 81,
+   "rank": 85,
    "name": "GRB 210104A",
    "cls": "long",
    "class_source": "T90 31.745 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4655,7 +5471,7 @@
   },
   {
    "kind": "grb",
-   "rank": 82,
+   "rank": 86,
    "name": "GRB 150120A",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4684,7 +5500,7 @@
   },
   {
    "kind": "grb",
-   "rank": 83,
+   "rank": 87,
    "name": "GRB 061006",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4713,7 +5529,7 @@
   },
   {
    "kind": "grb",
-   "rank": 84,
+   "rank": 88,
    "name": "GRB 150728A",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4742,7 +5558,7 @@
   },
   {
    "kind": "grb",
-   "rank": 85,
+   "rank": 89,
    "name": "GRB 230205A",
    "cls": "long",
    "class_source": "T90 2.3 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4771,7 +5587,7 @@
   },
   {
    "kind": "grb",
-   "rank": 86,
+   "rank": 90,
    "name": "GRB 070809",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4800,7 +5616,7 @@
   },
   {
    "kind": "grb",
-   "rank": 87,
+   "rank": 91,
    "name": "GRB 260610B",
    "cls": "long",
    "class_source": "T90 62.209 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4829,7 +5645,7 @@
   },
   {
    "kind": "grb",
-   "rank": 88,
+   "rank": 92,
    "name": "GRB 111211A",
    "cls": "long",
    "class_source": "T90 25 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4858,7 +5674,7 @@
   },
   {
    "kind": "grb",
-   "rank": 89,
+   "rank": 93,
    "name": "GRB 130831A",
    "cls": "long",
    "class_source": "T90 32.5 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4887,7 +5703,36 @@
   },
   {
    "kind": "grb",
-   "rank": 90,
+   "rank": 94,
+   "name": "GRB 200219A",
+   "cls": "short",
+   "class_source": "a spike of about 1.1 s (Fermi-GBM, AstroSat) with extended emission; Swift-BAT's T90 of 288 s counts the tail (GCN 27148, 27218)",
+   "mly": 5945.1,
+   "z": 0.48,
+   "z_implied": null,
+   "l": 327.6345,
+   "b": -51.8176,
+   "ra": 342.63838,
+   "dec": -59.11956,
+   "confidence": "tentative",
+   "basis": "Comoving from redshift",
+   "position_source": "the afterglow's position: GCN 27126, 27138; Nugent et al. 2022, ApJ 940, 57, as quoted on Greiner's page",
+   "date": "2020-02-19",
+   "time_utc": "7:36:45.513",
+   "t90": 1.152,
+   "t90_source": "GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026",
+   "fluence": 1.5848e-06,
+   "instrument": "Swift",
+   "instrument_source": "the circulars named in Position source",
+   "counterpart": "",
+   "counterpart_source": "",
+   "notes": "Not on the owner's sheet; added on a ruling of 1 Dec 2026. The redshift is a photometric redshift, 0.48 +/- 0.02, of a host 1 arcsec from the 1.8 arcsec XRT position; no spectrum.",
+   "sheet_rank": null,
+   "lookback_myr": 4896.5
+  },
+  {
+   "kind": "grb",
+   "rank": 95,
    "name": "GRB 051117B",
    "cls": "long",
    "class_source": "T90 9 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4916,7 +5761,7 @@
   },
   {
    "kind": "grb",
-   "rank": 91,
+   "rank": 96,
    "name": "GRB 160624A",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -4945,7 +5790,7 @@
   },
   {
    "kind": "grb",
-   "rank": 92,
+   "rank": 97,
    "name": "GRB 091127",
    "cls": "long",
    "class_source": "T90 8.701 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
@@ -4974,7 +5819,7 @@
   },
   {
    "kind": "grb",
-   "rank": 93,
+   "rank": 98,
    "name": "GRB 080123",
    "cls": "short",
    "class_source": "in the BRIGHT catalogue of short-burst hosts (bright.ciera.northwestern.edu)",
@@ -5003,7 +5848,7 @@
   },
   {
    "kind": "grb",
-   "rank": 94,
+   "rank": 99,
    "name": "GRB 251129A",
    "cls": "long",
    "class_source": "long by its discovery papers; no T90 in the tables read",
@@ -5032,177 +5877,32 @@
   },
   {
    "kind": "grb",
-   "rank": 95,
-   "name": "GRB 100508A",
-   "cls": "long",
-   "class_source": "T90 52 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
-   "mly": 6373.1,
-   "z": 0.5201,
-   "z_implied": null,
-   "l": 221.3452,
-   "b": -32.2889,
-   "ra": 76.2458,
-   "dec": -20.7114,
-   "confidence": "confirmed",
-   "basis": "Comoving from redshift",
-   "position_source": "Greiner localized GRBs · GRBweb position",
-   "date": "2010-05-08",
-   "time_utc": "9:20:42",
-   "t90": 52.0,
-   "t90_source": "GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026",
-   "fluence": 7e-07,
-   "instrument": "Swift",
-   "instrument_source": "J. Greiner's table of localized GRBs (mpe.mpg.de/~jcg/grbgen.html), read 1 Dec 2026",
-   "counterpart": "",
-   "counterpart_source": "",
-   "notes": "",
-   "sheet_rank": 95,
-   "lookback_myr": 5181.9
-  },
-  {
-   "kind": "grb",
-   "rank": 96,
-   "name": "GRB 260114A",
+   "rank": 100,
+   "name": "GRB 070729",
    "cls": "short",
-   "class_source": "T90 0.32 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
-   "mly": 6414.2,
-   "z": 0.524,
+   "class_source": "T90 0.9 s, under 2 s (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
+   "mly": 6372.1,
+   "z": 0.52,
    "z_implied": null,
-   "l": 207.0591,
-   "b": -28.742,
-   "ra": 74.5979,
-   "dec": -8.0144,
+   "l": 242.9927,
+   "b": -52.0676,
+   "ra": 56.31383,
+   "dec": -39.324,
    "confidence": "tentative",
    "basis": "Comoving from redshift",
-   "position_source": "Swift · putative host spectrum · GRBweb position",
-   "date": "2026-01-14",
-   "time_utc": "11:40:26",
-   "t90": 0.32,
+   "position_source": "the afterglow's position: GCN 6680, 6682, 6686; Nugent et al. 2022, ApJ 940, 57, as quoted on Greiner's page",
+   "date": "2007-07-29",
+   "time_utc": "0:25:53",
+   "t90": 0.9,
    "t90_source": "GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026",
-   "fluence": 4.6507e-06,
-   "instrument": "",
-   "instrument_source": "",
+   "fluence": 1e-07,
+   "instrument": "Swift",
+   "instrument_source": "the circulars named in Position source",
    "counterpart": "",
    "counterpart_source": "",
-   "notes": "",
-   "sheet_rank": 96,
-   "lookback_myr": 5208.9
-  },
-  {
-   "kind": "grb",
-   "rank": 97,
-   "name": "GRB 081007",
-   "cls": "long",
-   "class_source": "T90 10 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
-   "mly": 6472,
-   "z": 0.5295,
-   "z_implied": null,
-   "l": 358.8262,
-   "b": -59.9048,
-   "ra": 339.96,
-   "dec": -40.1469,
-   "confidence": "confirmed",
-   "basis": "Comoving from redshift",
-   "position_source": "Greiner localized GRBs · GRBweb position",
-   "date": "2008-10-07",
-   "time_utc": "5:21:51",
-   "t90": 10.0,
-   "t90_source": "GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026",
-   "fluence": 7.1e-07,
-   "instrument": "Swift",
-   "instrument_source": "J. Greiner's table of localized GRBs (mpe.mpg.de/~jcg/grbgen.html), read 1 Dec 2026",
-   "counterpart": "SN 2008hw",
-   "counterpart_source": "Cano et al. 2017, Adv. Astron. 2017, 8929054",
-   "notes": "",
-   "sheet_rank": 97,
-   "lookback_myr": 5246.8
-  },
-  {
-   "kind": "grb",
-   "rank": 98,
-   "name": "GRB 060729",
-   "cls": "long",
-   "class_source": "T90 115.3 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
-   "mly": 6581.8,
-   "z": 0.54,
-   "z_implied": null,
-   "l": 271.7898,
-   "b": -27.2383,
-   "ra": 95.3825,
-   "dec": -62.3701,
-   "confidence": "confirmed",
-   "basis": "Comoving from redshift",
-   "position_source": "Greiner localized GRBs · GRBweb position",
-   "date": "2006-07-29",
-   "time_utc": "19:12:29",
-   "t90": 115.3,
-   "t90_source": "GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026",
-   "fluence": 2.61e-06,
-   "instrument": "Swift",
-   "instrument_source": "J. Greiner's table of localized GRBs (mpe.mpg.de/~jcg/grbgen.html), read 1 Dec 2026",
-   "counterpart": "",
-   "counterpart_source": "",
-   "notes": "",
-   "sheet_rank": 98,
-   "lookback_myr": 5318.3
-  },
-  {
-   "kind": "grb",
-   "rank": 99,
-   "name": "GRB 090618",
-   "cls": "long",
-   "class_source": "T90 112.386 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
-   "mly": 6581.8,
-   "z": 0.54,
-   "z_implied": null,
-   "l": 110.3809,
-   "b": 24.3251,
-   "ra": 293.9945,
-   "dec": 78.3568,
-   "confidence": "confirmed",
-   "basis": "Comoving from redshift",
-   "position_source": "Greiner localized GRBs · GRBweb position",
-   "date": "2009-06-18",
-   "time_utc": "8:28:24.974",
-   "t90": 112.386,
-   "t90_source": "GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026",
-   "fluence": 0.00026845,
-   "instrument": "Swift",
-   "instrument_source": "J. Greiner's table of localized GRBs (mpe.mpg.de/~jcg/grbgen.html), read 1 Dec 2026",
-   "counterpart": "",
-   "counterpart_source": "",
-   "notes": "",
-   "sheet_rank": 99,
-   "lookback_myr": 5318.3
-  },
-  {
-   "kind": "grb",
-   "rank": 100,
-   "name": "GRB 100621A",
-   "cls": "long",
-   "class_source": "T90 63.6 s, 2 s or over (GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026)",
-   "mly": 6602.6,
-   "z": 0.542,
-   "z_implied": null,
-   "l": 347.4376,
-   "b": -40.8962,
-   "ra": 315.3046,
-   "dec": -51.1064,
-   "confidence": "confirmed",
-   "basis": "Comoving from redshift",
-   "position_source": "Greiner localized GRBs · GRBweb position",
-   "date": "2010-06-21",
-   "time_utc": "3:03:32",
-   "t90": 63.6,
-   "t90_source": "GRBweb summary table (user-web.icecube.wisc.edu/~grbweb_public), read 1 Dec 2026",
-   "fluence": 2.1e-05,
-   "instrument": "Swift",
-   "instrument_source": "J. Greiner's table of localized GRBs (mpe.mpg.de/~jcg/grbgen.html), read 1 Dec 2026",
-   "counterpart": "",
-   "counterpart_source": "",
-   "notes": "",
-   "sheet_rank": 100,
-   "lookback_myr": 5331.8
+   "notes": "Not on the owner's sheet; added on a ruling of 1 Dec 2026. The redshift is a photometric redshift, 0.52 (+1.19, -0.28), of the one galaxy inside the 4.5 arcsec XRT circle.",
+   "sheet_rank": null,
+   "lookback_myr": 5181.2
   }
  ],
  "flare": [
@@ -5541,6 +6241,327 @@
   "grb_unmatched": [
    "GRB 050709",
    "XRF 020903"
+  ],
+  "ruled": [
+   [
+    "GRB 100216A",
+    0.038,
+    "reject"
+   ],
+   [
+    "GRB 080121A",
+    0.046,
+    "reject"
+   ],
+   [
+    "GRB 210826A",
+    0.05,
+    "reject"
+   ],
+   [
+    "GRB 251026B",
+    0.055,
+    "reject"
+   ],
+   [
+    "GRB 240514B",
+    0.0579,
+    "reject"
+   ],
+   [
+    "GRB 231024A",
+    0.0647,
+    "reject"
+   ],
+   [
+    "GRB 140906A",
+    0.0838,
+    "reject"
+   ],
+   [
+    "GRB 090417A",
+    0.088,
+    "reject"
+   ],
+   [
+    "GRB 230328B",
+    0.09,
+    "reject"
+   ],
+   [
+    "GRB 110106A",
+    0.093,
+    "tentative"
+   ],
+   [
+    "GRB 091117A",
+    0.096,
+    "reject"
+   ],
+   [
+    "GRB 141118A",
+    0.108,
+    "reject"
+   ],
+   [
+    "GRB 121031A",
+    0.1126,
+    "reject"
+   ],
+   [
+    "GRB 260607A",
+    0.1185,
+    "reject"
+   ],
+   [
+    "GRB 260127B",
+    0.12,
+    "reject"
+   ],
+   [
+    "GRB 230427A",
+    0.1412,
+    "reject"
+   ],
+   [
+    "GRB 240209A",
+    0.1785,
+    "reject"
+   ],
+   [
+    "GRB 260705A",
+    0.181,
+    "reject"
+   ],
+   [
+    "GRB 260818A",
+    0.1898,
+    "reject"
+   ],
+   [
+    "GRB 081211B",
+    0.216,
+    "tentative"
+   ],
+   [
+    "GRB 210510A",
+    0.221,
+    "reject"
+   ],
+   [
+    "GRB 260822A",
+    0.291,
+    "reject"
+   ],
+   [
+    "GRB 041219A",
+    0.3,
+    "tentative"
+   ],
+   [
+    "GRB 210726A",
+    0.36,
+    "tentative"
+   ],
+   [
+    "GRB 110721A",
+    0.382,
+    "reject"
+   ],
+   [
+    "GRB 100628A",
+    0.386,
+    "reject"
+   ],
+   [
+    "GRB 240511A",
+    0.416,
+    "reject"
+   ],
+   [
+    "GRB 250506A",
+    0.46,
+    "reject"
+   ],
+   [
+    "GRB 180618A",
+    0.477,
+    "reject"
+   ],
+   [
+    "GRB 200219A",
+    0.48,
+    "tentative"
+   ],
+   [
+    "GRB 140829A",
+    0.483,
+    "reject"
+   ],
+   [
+    "GRB 070729A",
+    0.52,
+    "tentative"
+   ],
+   [
+    "GRB 220211A",
+    0.53,
+    "reject"
+   ]
+  ],
+  "grb_added": [
+   [
+    "GRB 110106A",
+    0.093
+   ],
+   [
+    "GRB 081211B",
+    0.216
+   ],
+   [
+    "GRB 041219A",
+    0.31
+   ],
+   [
+    "GRB 210726A",
+    0.37
+   ],
+   [
+    "GRB 200219A",
+    0.48
+   ],
+   [
+    "GRB 070729",
+    0.52
+   ]
+  ],
+  "grb_dropped": [
+   [
+    "GRB 100508A",
+    6373.1
+   ],
+   [
+    "GRB 260114A",
+    6414.2
+   ],
+   [
+    "GRB 081007",
+    6472
+   ],
+   [
+    "GRB 060729",
+    6581.8
+   ],
+   [
+    "GRB 090618",
+    6581.8
+   ],
+   [
+    "GRB 100621A",
+    6602.6
+   ]
+  ],
+  "frb_measured": [
+   "FRB 200428",
+   "FRB 20200120E",
+   "FRB 20181030A",
+   "FRB 20171020A",
+   "FRB 20250316A",
+   "FRB 20220319D",
+   "FRB 20221022A",
+   "FRB 20231229A",
+   "FRB 20240210A",
+   "FRB 20181220A",
+   "FRB 20231230A",
+   "FRB 20181223C",
+   "FRB 20190425A",
+   "FRB 20180916B",
+   "FRB 20230718A",
+   "FRB 20231120A",
+   "FRB 20240201A",
+   "FRB 20220207C",
+   "FRB 20211127I",
+   "FRB 20201123A",
+   "FRB 20230926A",
+   "FRB 20230918A",
+   "FRB 20200223B",
+   "FRB 20190303A",
+   "FRB 20231206A",
+   "FRB 20210405I",
+   "FRB 20180814A",
+   "FRB 20211212A",
+   "FRB 20190418A",
+   "FRB 20231005A",
+   "FRB 20231123A",
+   "FRB 20220912A",
+   "FRB 20231011A",
+   "FRB 20220509G",
+   "FRB 20230930A",
+   "FRB 20230124A",
+   "FRB 20201124A",
+   "FRB 20230708A",
+   "FRB 20231223C",
+   "FRB 20191106C",
+   "FRB 20230222B",
+   "FRB 20231201A",
+   "FRB 20220914A",
+   "FRB 20190608B",
+   "FRB 20230703A",
+   "FRB 20240213A",
+   "FRB 20230222A",
+   "FRB 20190110C",
+   "FRB 20230628A",
+   "FRB 20240310A",
+   "FRB 20190417A",
+   "FRB 20210807D",
+   "FRB 20240114A",
+   "FRB 20240209A",
+   "FRB 20210410D",
+   "FRB 20230203A",
+   "FRB 20231226A",
+   "FRB 20230526A",
+   "FRB 20220920A",
+   "FRB 20200430A",
+   "FRB 20241228A",
+   "FRB 20210603A",
+   "FRB 20220529A",
+   "FRB 20230311A",
+   "FRB 20220725A",
+   "FRB 20121102A",
+   "FRB 20221106A",
+   "FRB 20240215A",
+   "FRB 20230730A",
+   "FRB 20210117A",
+   "FRB 20191001A",
+   "FRB 20190714A",
+   "FRB 20221101B",
+   "FRB 20190520B",
+   "FRB 20220825A",
+   "FRB 20240304A",
+   "FRB 20191228A",
+   "FRB 20231017A",
+   "FRB 20220307B",
+   "FRB 20221113A",
+   "FRB 20181119A",
+   "FRB 20220831A",
+   "FRB 20231123B",
+   "FRB 20230307A",
+   "FRB 20221116A",
+   "FRB 20220105A",
+   "FRB 20210320C",
+   "FRB 20221012A",
+   "FRB 20240229A",
+   "FRB 20190102C",
+   "FRB 20220506D",
+   "FRB 20230501A",
+   "FRB 20180924B",
+   "FRB 20231025B",
+   "FRB 20230125D",
+   "FRB 20230626A",
+   "FRB 20180301A",
+   "FRB 20231220A",
+   "FRB 20211203C",
+   "FRB 20230808F"
   ]
  },
  "nearer_grbs": [

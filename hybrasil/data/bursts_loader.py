@@ -25,14 +25,16 @@ TABS = {
 }
 _UNIT = {1.0: "mly", 0.001: "kly"}
 _MEASURES = {
-    "frb": ("dispersion measure (pc/cm3)", "first detected"),
+    "frb": ("dispersion measure (pc/cm3)", "first detected", "found by", "discovery burst fluence (jy ms)",
+            "fluence note", "discovery burst width (ms)", "width kind", "observing frequency (mhz)"),
     "grb": ("time (utc)", "duration t90 (s)", "fluence (erg/cm2)", "found by", "supernova / kilonova",
             "redshift implied by distance"),
     "flare": ("magnetar",),
 }
-_NUMERIC = {"dispersion measure (pc/cm3)", "duration t90 (s)", "fluence (erg/cm2)", "redshift implied by distance"}
+_NUMERIC = {"dispersion measure (pc/cm3)", "duration t90 (s)", "fluence (erg/cm2)", "redshift implied by distance",
+            "discovery burst fluence (jy ms)", "discovery burst width (ms)", "observing frequency (mhz)"}
 _SOURCES = ("position source", "class source", "dispersion measure source", "t90 source", "found-by source",
-            "supernova / kilonova source", "distance source", "event source")
+            "supernova / kilonova source", "distance source", "event source", "discovery burst source")
 
 
 def burst_table(workbook: dict, kind: str) -> Optional[Table]:
