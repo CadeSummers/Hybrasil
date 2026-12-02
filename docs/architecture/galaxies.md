@@ -21,7 +21,7 @@ what is different.
 - **Units are kly** (`layout.meta.units = "kly"`), thousands of light years, the tab's own unit.
   The camera's depth range is fixed at 1e-8..1e6 scene units for every scene
   (`three-renderer.md`, rule 1); the tab reaches 2.5 million ly, so a scene in plain light years
-  would open with the camera beyond the far plane. In kly the half-width is about 2,800.
+  would open with the camera beyond the far plane. In kly the half-width is 2,600 (`RANGE_KLY`, the owner's figure; M31, the farthest row, is at 2,532).
 - **The Sun is the origin**, on galactic axes, exactly as the tab's X, Y, Z columns are. A small
   green Solar System marker sits there and opens the Solar System.
 - **The Milky Way is drawn at its centre**, not at the Sun. The tab gives it distance 0 (the Sun
@@ -63,7 +63,7 @@ what is different.
 
 ## Even more features
 
-Four optional sets, all off to begin with.
+Five optional sets, all off to begin with.
 
 - **Group by galaxy type** (`alt_group`): the legend and the colours switch from parent to
   type. See "Viewer" below.
@@ -73,6 +73,9 @@ Four optional sets, all off to begin with.
   published plane through the host (`PLANES`). The normals are Pawlowski, Kroupa & Jerjen 2013
   (the VPOS-3 fit, and the 19-galaxy Great Plane of Andromeda fit); the radii are the
   structures' reach. They are constants in the code with their citations, not workbook values.
+- **Bursts and magnetar flares** (`bursts.OVERLAY_SET`): the fast radio burst sources and magnetar
+  giant flares within `RANGE_KLY`, five of them, drawn as the Bursts view draws them
+  (`viz/bursts.py`, `overlay_traces()`; `bursts.md`). Absent when the workbook has no burst tabs.
 
 ## Viewer: what this view added
 

@@ -86,10 +86,11 @@ A planet ranks a little below the star's own name.
 
 ## The More Modeled Systems list
 
-The dropdown opens on a **System Type:** row with four buttons: **Planetary**
-(the default), **High Star Count (Planetless)**, **Stellar Motion** and
-**Galaxies** (1 Dec 2026: the Nearest Galaxies view, `galaxies.md`). Each
-index entry carries a `kind` (`planetary`, `planetless`, `motion`, `galaxies`) and the list
+The dropdown opens on a **System Type:** row with five buttons: **Planetary**
+(the default), **High Star Count (Planetless)**, **Stellar Motion**,
+**Galaxies** (1 Dec 2026: the Nearest Galaxies view, `galaxies.md`) and **Bursts** (1 Dec 2026: the Nearest
+Bursts view, `bursts.md`). Each
+index entry carries a `kind` (`planetary`, `planetless`, `motion`, `galaxies`, `bursts`) and the list
 holds only entries of the chosen one. A typed search looks in every type
 (26 Nov 2026: "Capella" is found from Planetary), and a hit of another type
 says which it is. The kind comes from
@@ -227,7 +228,7 @@ the first thing painted.
 this.
 
 - **The system** is random, chosen from every index entry except the Stellar
-  Motion ones and the views (`kind: "motion"`, or `view`: Nearest Galaxies too). It is weighted by the entry's
+  Motion ones and the views (`kind: "motion"`, or `view`: Nearest Galaxies and Nearest Bursts too). It is weighted by the entry's
   `n_bodies`, so each body has about the same chance as any other:
   - the featured systems count every body except a barycentre;
   - catalog and planetless systems count their stars, planets and moons on file.

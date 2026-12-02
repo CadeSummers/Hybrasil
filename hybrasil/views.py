@@ -43,10 +43,21 @@ def _brightest_star_motion(catalog=None, planetless=None):
 def _nearest_galaxies(catalog=None, planetless=None):
     from .data.galaxies_loader import load_galaxies_sourced
     from .viz.galaxies import build_galaxies_figure
+    from .data.bursts_loader import load_bursts_sourced
     galaxies, source = load_galaxies_sourced()
     if not galaxies:
         raise LookupError("the workbook has no 100 Nearest Galaxies tab")
-    return build_galaxies_figure(galaxies, source)
+    # The bursts inside the view's range, behind a switch; a workbook without the tabs has none.
+    return build_galaxies_figure(galaxies, source, bursts=load_bursts_sourced()[0])
+
+
+def _nearest_bursts(catalog=None, planetless=None):
+    from .data.bursts_loader import load_bursts_sourced
+    from .viz.bursts import build_bursts_figure
+    bursts, source = load_bursts_sourced()
+    if not any(bursts.values()):
+        raise LookupError("the workbook has no burst tabs")
+    return build_bursts_figure(bursts, source)
 
 
 # key -> (button label, builder), in button order.
@@ -66,6 +77,10 @@ LISTED_VIEWS: dict[str, tuple[str, Callable, dict]] = {
                          {"kind": "galaxies",
                           "aliases": ["nearest galaxies", "100 nearest galaxies", "Local Group", "galaxies",
                                       "Milky Way satellites", "Andromeda", "M31", "Magellanic Clouds"]}),
+    "nearest-bursts": ("Nearest Bursts (FRBs and GRBs)", _nearest_bursts,
+                       {"kind": "bursts",
+                        "aliases": ["bursts", "FRB", "FRBs", "fast radio bursts", "GRB", "GRBs", "gamma-ray bursts",
+                                    "gamma ray bursts", "magnetar flares", "nearest bursts"]}),
 }
 
 

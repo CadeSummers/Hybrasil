@@ -2958,11 +2958,13 @@ def test_app_nearest_galaxies_is_picked_from_a_galaxies_system_type(app):
     r = app.evaluate("""() => { const S = window.__SA3;
         return { units: S.units(), n: S.bodies().length, title: document.title, sky: S.sky().have,
                  frame: S.motionFrame(), frames: S.nFrames(),
-                 hollow: S.bodies().filter(b => !b.data.fill).map(b => b.data.name),
+                 hollow: S.bodies().filter(b => !b.data.fill && !b.data.optional).map(b => b.data.name),
+                 overlay: S.bodies().filter(b => b.data.optional === 'bursts' && b.obj.visible).length,
                  outlines: S.bands().filter(m => m.userData.owner && m.visible).length,
                  shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible),
                  planes: S.lines().filter(l => l.userData.optional).map(l => l.visible) }; }""")
-    assert r["units"] == "kly" and r["n"] == 107 and r["outlines"] == 106
+    # 106 galaxies, the Sun, and five bursts that stay hidden until their switch is on.
+    assert r["units"] == "kly" and r["n"] == 112 and r["overlay"] == 0 and r["outlines"] == 106
     assert "106 galaxies out to 2,532 kly" in r["title"]
     assert {"Draco II", "Balbinot 1", "Eridanus III"} <= set(r["hollow"]) and len(r["hollow"]) == 15
     assert r["shells"] == [False, False] and len(r["planes"]) == 12 and not any(r["planes"])
@@ -3034,7 +3036,7 @@ def test_app_nearest_galaxies_compress_distances_moves_outlines_with_their_galax
     switch.click()
     assert switch.get_attribute("aria-checked") == "true"
     assert app.evaluate("() => window.__SA3.lines().filter(l => l.userData.compressOnly).map(l => l.visible)") == [True, True]
-    half = 2532 * 1.1
+    half = 2600.0
     want = lambda r: half * math.log10(1 + r / 50) / math.log10(1 + half / 50)
     for name, was in before.items():
         g = app.evaluate(_GALAXY, name)
@@ -3099,3 +3101,119 @@ def test_app_a_star_system_after_the_galaxies_still_draws_flat_bands(app):
     assert r["units"] == "AU" and r["owned"] == 0 and r["n"] >= 8 and max(r["flat"]) < 1e-5
     app.evaluate("() => { window.__SA3.setOptional('compress-distances', false);"
                  " window.__SA3.setOptional('group-by-type', false); }")
+
+
+# ── Nearest Bursts: the Bursts System Type, and the Galaxies view's overlay ──
+
+BURSTS = "nearest-bursts"
+
+# The colour at a marker's centre and at the corner of its texture: a disc and a diamond leave
+# the corner empty where a square does not, and a ring leaves the centre empty.
+_MARKER = """n => { const S = window.__SA3, b = S.bodies().find(b => b.data.name === n);
+  const g = b.obj.material.map.image.getContext('2d');
+  const a = (x, y) => g.getImageData(x, y, 1, 1).data[3];
+  return { shape: b.data.shape || 'disc', centre: a(32, 32), corner: a(8, 8), edge: a(32, 6),
+           shown: b.obj.visible, at: b.at.toArray(), drawn: b.obj.position.toArray() }; }"""
+
+
+def _open_bursts(page):
+    page.evaluate("k => window.__SA3.openSystem(k)", BURSTS)
+    page.wait_for_function("k => window.__SA3.key === k", arg=BURSTS, timeout=60_000)
+
+
+def test_app_nearest_bursts_is_picked_from_a_bursts_system_type(app):
+    from hybrasil.viz import bursts as bx
+    app.get_by_role("button", name="More Modeled Systems").click()
+    _system_type(app, "Bursts").click()
+    assert app.get_by_role("option").count() == 1
+    assert "1 view" in app.locator("body").inner_text()
+    app.get_by_role("option", name="Nearest Bursts").click()
+    app.wait_for_function("k => window.__SA3.key === k", arg=BURSTS, timeout=60_000)
+    r = app.evaluate("""() => { const S = window.__SA3;
+        return { units: S.units(), n: S.bodies().length, sky: S.sky().have, frames: S.nFrames(),
+                 hollow: S.bodies().filter(b => !b.data.fill).length,
+                 sight: S.lines().filter(l => l.userData.optional === 'sun-lines').map(l => l.visible),
+                 shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }""")
+    assert r["units"] == "Mly" and r["n"] == 208 and r["hollow"] == 23
+    assert len(r["sight"]) == 207 and not any(r["sight"]) and r["shells"] == [False] * len(bx.SHELLS_MLY)
+    # Nothing to play, no sky from outside the galaxy, and no solvent bands on a map of bursts.
+    assert r["sky"] is False and not app.get_by_role("button", name="Sky:").is_visible()
+    assert not app.get_by_role("button", name="Bands").is_visible()
+    assert r["frames"] <= 1 and not app.get_by_role("button", name="Play").is_visible()
+    assert _legend_groups(app) == [t for t, _ in bx.CLASS_GROUPS.values()]
+    # A disc, a diamond and a square; a ring where the distance is in doubt.
+    frb, grb, flare, ring = (app.evaluate(_MARKER, n) for n in (
+        "FRB 20121102A", "GRB 100621A", "27 December 2004 giant flare", "GRB 261010A"))
+    assert (frb["shape"], grb["shape"], flare["shape"]) == ("disc", "diamond", "square")
+    assert frb["centre"] and grb["centre"] and flare["centre"] and not ring["centre"]
+    assert flare["corner"] and not frb["corner"] and not grb["corner"] and grb["edge"]
+    app.get_by_role("button", name="Solar System", exact=True).click()
+    app.wait_for_function("() => window.__SA3.key === 'solar'", timeout=30_000)
+    assert app.get_by_role("button", name="Bands").is_visible()
+
+
+def test_app_nearest_bursts_hover_panel_and_switches(app):
+    _open_bursts(app)
+    app.evaluate("n => window.__SA3.search(n)", "GRB 980425")
+    app.wait_for_function("() => !window.__SA3.flying()", timeout=20_000)
+    panel = app.locator("#_sa_info_panel").inner_text()
+    assert "gamma-ray burst" in panel and "SN 1998bw" in panel and "119 Mly" in panel
+    xy = app.evaluate("""n => { const S = window.__SA3, b = S.bodies().find(b => b.data.name === n);
+        const v = b.obj.position.clone().project(S.camera), r = S.renderer.domElement.getBoundingClientRect();
+        return [(v.x + 1) / 2 * r.width + r.left, (1 - v.y) / 2 * r.height + r.top]; }""", "GRB 980425")
+    app.mouse.move(*xy)
+    app.wait_for_timeout(200)
+    assert "119 Mly from the Sun" in app.locator("body").inner_text()
+    # Lines from the Sun follow their bursts: a class switched off takes its lines with it.
+    sight = "() => window.__SA3.lines().filter(l => l.userData.optional === 'sun-lines' && l.visible).length"
+    app.evaluate("() => window.__SA3.setOptional('sun-lines', true)")
+    assert app.evaluate(sight) == 207
+    app.locator("label[data-kind=bgroup]", has_text="GRBs: short").locator("input").uncheck()
+    assert app.evaluate(sight) == 207 - 33
+    app.locator("label[data-kind=bgroup]", has_text="GRBs: short").locator("input").check()
+    app.evaluate("() => window.__SA3.setOptional('sun-lines', false)")
+    # Compressed, the Milky Way's magnetar is drawn well clear of the Sun, in the same direction.
+    was = app.evaluate(_MARKER, "FRB 200428")
+    app.evaluate("() => window.__SA3.setOptional('compress-distances', true)")
+    now = app.evaluate(_MARKER, "FRB 200428")
+    assert now["at"] == pytest.approx(was["at"])
+    assert math.hypot(*now["drawn"]) > 20 * math.hypot(*was["drawn"])
+    unit = lambda v: [x / math.hypot(*v) for x in v]
+    assert unit(now["drawn"]) == pytest.approx(unit(was["drawn"]), abs=1e-4)
+    app.evaluate("() => window.__SA3.setOptional('compress-distances', false)")
+    assert app.evaluate(_MARKER, "FRB 200428")["drawn"] == pytest.approx(was["drawn"])
+
+
+def test_app_nearest_galaxies_shows_the_bursts_inside_it_at_a_switch(app):
+    _open_galaxies(app)
+    near = ["FRB 200428", "27 December 2004 giant flare", "27 August 1998 giant flare", "5 March 1979 event",
+            "GRB 070201"]
+    assert not any(app.evaluate(_MARKER, n)["shown"] for n in near)
+    app.get_by_role("button", name="Even more features").click()
+    switch = app.locator("button[data-optional='bursts']")
+    switch.click()
+    assert switch.get_attribute("aria-checked") == "true"
+    marks = {n: app.evaluate(_MARKER, n) for n in near}
+    assert all(m["shown"] for m in marks.values())
+    assert marks["FRB 200428"]["shape"] == "disc" and marks["5 March 1979 event"]["shape"] == "square"
+    assert not marks["GRB 070201"]["centre"]                            # a candidate: a ring
+    assert math.hypot(*marks["FRB 200428"]["at"]) == pytest.approx(30.0, rel=1e-3)      # kly
+    assert {"FRB sources: repeaters", "Magnetar giant flares"} <= set(_legend_groups(app))
+    app.evaluate("n => window.__SA3.search(n)", "5 March 1979 event")
+    app.wait_for_function("() => !window.__SA3.flying()", timeout=20_000)
+    panel = app.locator("#_sa_info_panel").inner_text()
+    assert "magnetar giant flare" in panel and "SGR 0526-66" in panel and "kly" in panel
+    app.evaluate("() => window.__SA3.setOptional('bursts', false)")
+    assert not any(app.evaluate(_MARKER, n)["shown"] for n in near)
+
+
+def test_app_a_star_system_after_the_bursts_still_draws_flat_bands(app):
+    _open_bursts(app)
+    app.evaluate("() => window.__SA3.setOptional('compress-distances', true)")
+    app.get_by_role("button", name="Alpha Centauri", exact=True).click()
+    app.wait_for_function("() => window.__SA3.key === 'alpha-centauri'", timeout=30_000)
+    app.evaluate("() => window.__SA3.setBands(true)")
+    r = app.evaluate("""() => { const S = window.__SA3; const on = S.bands().filter(m => m.visible);
+        return { flat: on.map(m => window.__t3.planarity(m)), units: S.units(), n: on.length,
+                 shapes: S.bodies().filter(b => b.data.shape).length }; }""")
+    assert r["units"] == "AU" and r["shapes"] == 0 and r["n"] >= 8 and max(r["flat"]) < 1e-5

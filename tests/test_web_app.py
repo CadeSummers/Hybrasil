@@ -95,8 +95,8 @@ class TestTheMoreSystemsList:
 class TestSystemTypes:
     """The dropdown's System Type row filters on each entry's `kind`."""
 
-    def test_every_entry_has_one_of_the_four_kinds(self, library):
-        assert {e["kind"] for e in library.index()} <= {"planetary", "planetless", "motion", "galaxies"}
+    def test_every_entry_has_one_of_the_five_kinds(self, library):
+        assert {e["kind"] for e in library.index()} <= {"planetary", "planetless", "motion", "galaxies", "bursts"}
 
     def test_castor_is_planetary_since_its_brown_dwarf_is_a_planet(self, library):
         # Until 7 Oct 2026 it was 'Castor (Planetless)', under High Star Count (Planetless).
@@ -126,6 +126,7 @@ class TestSystemTypes:
             kind = LISTED_VIEWS[key][2].get("kind", "motion") if key in LISTED_VIEWS else "motion"
             assert next(e for e in library.index() if e["id"] == key)["kind"] == kind
         assert [e["id"] for e in library.index() if e["kind"] == "galaxies"] == ["nearest-galaxies"]
+        assert [e["id"] for e in library.index() if e["kind"] == "bursts"] == ["nearest-bursts"]
 
     def test_everything_else_is_planetary(self, library):
         rest = [e for e in library.index() if e["id"] != "castor" and e["id"] not in FEATURED_VIEWS
