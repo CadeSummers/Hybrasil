@@ -3218,7 +3218,9 @@ def test_app_nearest_bursts_arrows_jets_hosts_and_sizes_each_wait_for_their_swit
     assert app.evaluate(count, "andromeda-distance")["lines"] == 0
     app.evaluate("() => window.__SA3.setOptional('andromeda-distance', true)")
     assert app.evaluate(count, "andromeda-distance")["lines"] == 1
-    assert "Andromeda Galaxy: 2.532 Mly" in app.locator("body").inner_text()
+    # Its label is drawn by the next frame, not by the switch itself.
+    app.wait_for_function("t => document.body.innerText.includes(t)",
+                          arg="Andromeda Galaxy: 2.532 Mly", timeout=10_000)
     app.evaluate("() => window.__SA3.setOptional('andromeda-distance', false)")
     assert app.evaluate(count, "andromeda-distance")["lines"] == 0
     # Size by brightness: the brightest burst recorded grows, and goes back.
