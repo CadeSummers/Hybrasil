@@ -175,6 +175,17 @@ def display(g: dict) -> str:
     return DISPLAY.get(g["key"], g["name"]).replace("Bootes", "Boötes")
 
 
+def published_velocities() -> dict:
+    """Galaxy name -> a space velocity adopted from a paper that prints the vector and not the proper
+    motion behind it (research/still_galaxies_motion.json, the entries marked `adopted`)."""
+    f = HERE / "research" / "still_galaxies_motion.json"
+    if not f.exists():
+        return {}
+    doc = json.loads(f.read_text(encoding="utf-8"))
+    return {g["name"]: dict(g["velocity_gc_kms"], cite=g["adopted"]["cite"], note=g["adopted"]["note"])
+            for g in doc["galaxies"] if g.get("adopted")}
+
+
 def load():
     lst = json.loads((HERE / "list.json").read_text(encoding="utf-8"))
     res = {}
@@ -270,6 +281,7 @@ def main():
     rulings = {c["key"]: c for c in check if isinstance(c, dict) and c.get("key")}
 
     rows, inferred, wiki, notes, missing, report = [], {}, [], {}, [], []
+    published = published_velocities()
     names = {g["key"]: display(g) for g in everyone}
     staged = []
     for g in everyone:
@@ -418,6 +430,16 @@ def main():
                 r[h] = round(g["gc_velocity"][i], 1)
                 infer(h, f"the galactocentric velocity's component {axis}, in {lst['frame']}." + tail)
         kin = [f"RV: {src('vlos')}" if src("vlos") else "", f"PM: {src('pmra')}" if src("pmra") else ""]
+        pub = published.get(name)
+        if pub and g.get("gc_speed") is None:
+            # A published vector with no published proper motion: looked up, so not orange, and each
+            # cell says what it is.  The proper-motion and heliocentric tangential cells stay empty.
+            for h, k in ((HEADERS[38], "vx"), (HEADERS[39], "vy"), (HEADERS[40], "vz"),
+                         ("Galactocentric speed (km/s)", "v_tot"), ("Galactocentric radial velocity (km/s)", "v_rad"),
+                         ("Galactocentric tangential velocity (km/s)", "v_tan")):
+                r[h] = pub[k]
+                notes[f"{name}|{h}"] = f"CHECK: {pub[k]:g} +/- {pub[k + '_err']:g} km/s. {pub['note']}"
+            kin.append(f"Space velocity: {pub['cite']}")
 
         # the research agents' columns
         for key, (h, label, scale) in RESEARCH.items():
@@ -649,6 +671,9 @@ def validation(lst, staged, names, pasted, report, comp, notes, n_tab):
     if checks:
         lines += ["", "## Cells carrying a CHECK note", ""]
         lines += [f"- **{name}**, {h}: {n.removeprefix('CHECK: ')}" for name, h, n in checks]
+    lines += ["", "## The galaxies with no full velocity", "",
+              "A search for their motion (2 Dec 2026), what it found and every source: `motion_search.md` and "
+              "`research/still_galaxies_motion.json`."]
     (HERE / "validation.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

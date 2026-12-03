@@ -722,10 +722,17 @@ function driftFrame(f) {
   const s = driftMoment(anim.frame);
   const squashed = compressOn();
   for (const b of bodies) {
-    const p = b.data.pos, d = b.data.drift && b.data.drift[motionFrame];
+    const p = b.data.pos, d = b.data.drift && b.data.drift[motionFrame], path = b.data.path;
     // `at` is where the star is; the marker is drawn there unless distances are compressed.
     const at = b.at || (b.at = new THREE.Vector3());
-    if (d) at.set(p[0] + d[0] * s, p[1] + d[1] * s, p[2] + d[2] * s);
+    if (path) {
+      // A sampled path (a galaxy's modelled orbit) runs from -1 to +1 of `drift.years`, whatever
+      // the chosen range: straight between two samples, so the marker stays on the drawn line.
+      const last = path.length / 3 - 1, x = Math.min(Math.max((s + 1) * last / 2, 0), last);
+      const i = Math.min(Math.floor(x), last - 1), t = x - i, k = 3 * i;
+      at.set(path[k] + (path[k + 3] - path[k]) * t, path[k + 1] + (path[k + 4] - path[k + 1]) * t,
+             path[k + 2] + (path[k + 5] - path[k + 2]) * t);
+    } else if (d) at.set(p[0] + d[0] * s, p[1] + d[1] * s, p[2] + d[2] * s);
     else at.set(p[0], p[1], p[2]);
     if (squashed) squash(at.x, at.y, at.z, b.obj.position); else b.obj.position.copy(at);
   }
@@ -735,8 +742,40 @@ function driftFrame(f) {
     for (let i = 0; i < a.length; i++) a[i] = P[i] + (D ? D[i] * s : 0);
     attr.needsUpdate = true;
   }
-  const yr = Math.round(s * sys.drift.years);
-  ui.date(yr ? `${yr > 0 ? '+' : '\u2212'}${Math.abs(yr).toLocaleString('en-US')} yr` : 'Now');
+  if (sys.drift.paths) {
+    placeShapes();
+    // An arrow is today's velocity from today's place: away from today it is not drawn.
+    const away = s !== 0;
+    if (away !== !!sys.awayFromNow) { sys.awayFromNow = away; refreshOwnedLines(); }
+  }
+  const myr = sys.drift.unit === 'Myr';
+  const yr = Math.round(s * sys.drift.years / (myr ? 1e6 : 1));
+  ui.date(yr ? `${yr > 0 ? '+' : '\u2212'}${Math.abs(yr).toLocaleString('en-US')} ${myr ? 'Myr' : 'yr'}` : 'Now');
+}
+// A body's own mesh (a galaxy's outline) goes where Play has carried the body.  Drawn true, the
+// mesh is moved as it is; with distances compressed it is redrawn through the map from where its
+// points now are, since the map shrinks a shape more the further out it sits.
+function placeShapes() {
+  const squashed = compressOn();
+  for (const m of bandMeshes) {
+    const u = m.userData;
+    if (!u.owner || !u.shape) continue;
+    if (u.ownerBody === undefined) u.ownerBody = bodies.find((b) => b.data.name === u.owner) || null;
+    const b = u.ownerBody;
+    if (!b || !b.data.path || !b.at) continue;
+    const p = b.data.pos, dx = b.at.x - p[0], dy = b.at.y - p[1], dz = b.at.z - p[2];
+    if (squashed) {
+      const src = u.shape.pos, moved = new Array(src.length);
+      for (let i = 0; i < src.length; i += 3) {
+        moved[i] = src[i] + dx; moved[i + 1] = src[i + 1] + dy; moved[i + 2] = src[i + 2] + dz;
+      }
+      setRing(m, squashPts(moved, true), u.shape.index);
+      applyBand(m);
+    } else {
+      placeBand(m);
+      m.position.x += dx; m.position.y += dy; m.position.z += dz;
+    }
+  }
 }
 
 // ── Compressed distances, and rank labels ───────────────────────────────────
@@ -1035,7 +1074,7 @@ function refreshOwnedLines() {
     const u = o.userData;
     if (!u || !u.owner) continue;
     setShown(o, !lineGroupsOff.has(u.group) && visible.get(u.owner) !== false
-      && (!u.frame || u.frame === motionFrame)
+      && (!u.frame || (u.frame === motionFrame && !sys.awayFromNow))
       && (!u.optional || optionalOn(u.optional))
       && (!u.trail || past));
   }
@@ -2936,7 +2975,10 @@ const ui = (() => {
     hover(b, x, y) {
       if (!b) { tip.style.display = 'none'; renderer.domElement.style.cursor = ''; return; }
       const p = b.at || b.obj.position;       // where it is, not where compressed distances draw it
-      const far = p.length();
+      // Where Play moves the Sun too (modelled orbits), the distance is to where the Sun then is.
+      const sun = sys.drift && sys.drift.paths
+        && bodies.find((o) => o.data.path && !o.data.pos[0] && !o.data.pos[1] && !o.data.pos[2]);
+      const far = sun && sun.at ? p.distanceTo(sun.at) : p.length();
       tip.innerHTML = sys.units && sys.units !== 'AU'
         // A view in light years (or thousands of them) is centred on the Sun: say how far away.
         ? `<b>${b.data.name}</b><br>${sys.units === 'ly' ? far.toFixed(2)

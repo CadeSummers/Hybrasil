@@ -63,6 +63,14 @@ reason it is one in Plotly: it is the same mesh.
    - Plotly does not interpolate (its transitions are 0 ms), so its markers jump from frame to frame but always land
      on their rings.
 
+0b. **A view's body can follow a sampled path** (2 Dec 2026, Nearest Galaxies). A scene whose
+    `drift` has `paths: true` gives each moving body a flat `path` of `2 * steps + 1` samples
+    over `-years..+years`. `driftFrame()` puts it on the straight line between two samples and
+    sets `b.at`, so compressed distances, hover and search work as they do for the stars.
+    `placeShapes()` then moves each body's own mesh with it. `drift.unit: "Myr"` sets the
+    readout. A body with neither `path` nor `drift` stays put. See `galaxies.md`, "Motion
+    over time".
+
 0a. **The arrow beside Play chooses how long one run covers** (since 25 Nov 2026).
    - `animation.time_spans()` declares the options on the kepler meta (`kepler.spans`, `spansHeading`): the figure's
      own window (the default), one cycle of the shortest planet orbit, 365 days, one cycle of the longest planet

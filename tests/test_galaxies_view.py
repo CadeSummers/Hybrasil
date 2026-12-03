@@ -138,7 +138,7 @@ def test_an_arrow_is_a_hundred_million_years_of_travel(built, galaxies):
 def test_each_frame_has_a_space_arrow_or_a_radial_one_per_galaxy_with_a_velocity(built, galaxies):
     _, _, scene = built
     assert [o["key"] for o in scene["motionFrames"]["options"]] == [gx.FRAME_MW, gx.FRAME_SUN]
-    assert scene["motionFrames"]["default"] == gx.FRAME_MW and scene["drift"] is None
+    assert scene["motionFrames"]["default"] == gx.FRAME_MW
     space = sum(1 for g in galaxies if g.velocity_gc_kms is not None)
     radial = sum(1 for g in galaxies if g.velocity_gc_kms is None and g.radial_velocity_kms is not None)
     assert space >= 70 and radial >= 20
@@ -147,6 +147,97 @@ def test_each_frame_has_a_space_arrow_or_a_radial_one_per_galaxy_with_a_velocity
         assert sum(1 for l in mine if l["group"] == gx.MOTION_GROUP) == space + extra
         assert sum(1 for l in mine if l["group"] == gx.RADIAL_GROUP) == radial
     assert f"{space} with a measured space velocity, {radial} with a radial velocity only" in scene["title"]
+
+
+# ── motion over time ────────────────────────────────────────────────────────
+
+def test_play_runs_five_hundred_million_years_either_side_of_today(built):
+    _, _, scene = built
+    d = scene["drift"]
+    assert d["years"] == 500_000_000 and d["steps"] == 200 and d["unit"] == "Myr" and d["paths"] is True
+    assert [(r["key"], r["from"], r["to"]) for r in d["ranges"]] == [
+        ("future", 0, 1), ("past", -1, 0), ("both", -1, 1)]
+    assert d["default"] == "future" and d["ranges"][2]["label"] == "\u2212500 Myr \u2192 +500 Myr"
+    assert "Play: modelled orbits over ±500 Myr" in scene["title"]
+
+
+def test_every_galaxy_with_a_space_velocity_has_a_path_and_no_other_does(built, galaxies):
+    _, info, scene = built
+    moving = {g.name for g in galaxies if gx.has_orbit(g)}
+    still = {g.name for g in galaxies} - moving
+    # The Milky Way has no velocity on the tab and moves all the same: the other hosts pull on it.
+    assert "Milky Way" in moving and len(moving) == 1 + sum(g.velocity_gc_kms is not None for g in galaxies)
+    assert len(moving) >= 70 and len(still) >= 30
+    for g in galaxies:
+        b = _body(scene, g.name)
+        row = next(r for r in info[g.name]["rows"] if r[0] == "Motion over ±500 Myr")
+        if g.name in moving:
+            pts = _xyz(b["path"])
+            assert len(pts) == 401 and pts[200] == pytest.approx(tuple(b["pos"]), abs=1e-9), g.name
+            assert row[1].startswith("a modelled") and "not a measurement" in row[2], g.name
+        else:
+            assert "path" not in b and row[1] == "drawn still", g.name
+    # A radial velocity alone gives no orbit, and the row says that is why.
+    radial = next(g for g in galaxies if g.velocity_gc_kms is None and g.radial_velocity_kms is not None)
+    assert "no proper motion" in next(r for r in info[radial.name]["rows"] if r[0].startswith("Motion over"))[2]
+    sun = _body(scene, gx.SUN_NAME)
+    assert len(sun["path"]) == 401 * 3 and sun["path"][600:603] == [0.0, 0.0, 0.0]
+    assert any(r[0].startswith("Motion over") for r in info[gx.SUN_NAME]["rows"])
+
+
+def test_the_orbit_line_is_the_path_its_galaxy_follows(built, galaxies):
+    _, _, scene = built
+    lines = {l["owner"]: l for l in scene["lines"] if l.get("group") == gx.ORBIT_GROUP}
+    assert set(lines) == {g.name for g in galaxies if gx.has_orbit(g)}
+    for name, line in lines.items():
+        assert line["pts"] == pytest.approx(_body(scene, name)["path"], abs=1e-9), name
+        assert "frame" not in line                       # the same line in both velocity frames
+    by = {g.name: g for g in galaxies}
+    weak = {n for n in lines if gx.weak_motion(by[n])}
+    assert weak and {n for n, l in lines.items() if l["dash"] == "dash"} == weak
+
+
+def test_a_velocity_taken_whole_from_a_paper_is_weak_and_says_so(built, galaxies):
+    """Andromeda XVI: a published vector whose proper motion is unpublished (motion_search.md)."""
+    _, info, scene = built
+    g = next(g for g in galaxies if g.name == "Andromeda XVI")
+    assert g.velocity_gc_kms == (108.0, -36.0, 247.0) and g.speed_gc_kms == 272.0 and g.pm_ra_mas_yr is None
+    assert "Patel et al. 2026, ApJ 999, 174" in g.sources["kinematics source"]
+    assert gx.weak_motion(g) and gx.has_orbit(g)
+    # No other row has a velocity and no proper motion: the rest were computed on the tab.
+    assert [x.name for x in galaxies if x.velocity_gc_kms is not None and x.pm_ra_mas_yr is None] == [g.name]
+    rows = {r[0]: r for r in info[g.name]["rows"]}
+    assert "not yet published" in rows["Speed"][2] and "WEAK" in rows["Motion over ±500 Myr"][2]
+    assert next(l for l in scene["lines"] if l.get("group") == gx.ORBIT_GROUP and l["owner"] == g.name)["dash"] == "dash"
+    # Cetus II's radial velocity is one star's and was not adopted: it stays still.
+    cetus = next(x for x in galaxies if x.name == "Cetus II")
+    assert cetus.radial_velocity_kms is None and not gx.has_orbit(cetus)
+
+
+def test_the_modelled_orbits_do_what_is_known_of_these_galaxies(galaxies):
+    paths = gx.orbit_paths(galaxies)
+    dist = lambda a, b, i: math.dist(paths[a][i], paths[b][i])
+    # Andromeda and the Milky Way are closing, by roughly its radial velocity times the time.
+    apart = [dist(M31, "Milky Way", i) for i in (0, 200, 400)]
+    assert apart[0] > apart[1] > apart[2] and 100 < apart[1] - apart[2] < 250
+    # The Large Magellanic Cloud is just past its closest approach, some 50 kpc out.
+    lmc = [dist("Large Magellanic Cloud", "Milky Way", i) for i in range(401)]
+    nearest = min(range(401), key=lmc.__getitem__)
+    assert 160 <= nearest < 200 and 130 < lmc[nearest] < 180            # within 100 Myr ago; kly
+    # The Sun stays near its circle round the galactic centre, and the Milky Way moves a little.
+    sun = [dist(gx.SUN_NAME, "Milky Way", i) / gx.KLY_PER_KPC for i in range(401)]
+    assert 7.5 < min(sun) and max(sun) < 10.5
+    assert 5 < math.dist(paths["Milky Way"][0], paths["Milky Way"][200]) < 120
+
+
+def test_without_the_milky_ways_masses_there_is_no_play(galaxies):
+    import dataclasses
+    rows = [dataclasses.replace(g, halo_mass_sun=None) if gx.is_home(g) else g for g in galaxies]
+    assert gx.orbit_paths(rows) == {}
+    fig, info = gx.build_galaxies_figure(rows)
+    scene = figure_to_scene(fig)
+    assert scene["drift"] is None and not any(l.get("group") == gx.ORBIT_GROUP for l in scene["lines"])
+    assert not any(r[0].startswith("Motion over") for r in info[M31]["rows"])
 
 
 def test_the_solar_frame_gives_back_the_radial_velocity_the_tab_measures(galaxies):

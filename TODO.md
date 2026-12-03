@@ -468,8 +468,23 @@ follow below.
     columns are unchanged). See `docs/architecture/galaxies.md`, "One galaxy" and "Not done".
 - [ ] **Plane membership on the galaxies**: mark the members of the VPOS and of M31's plane (the Association
   column names them) when a plane is switched on.
-- [ ] **Play along an orbit**, not a straight line: the tab has pericentre, apocentre and eccentricity for
-  many satellites, but no orbital plane or phase.
+- [x] **Play along an orbit**, not a straight line (2 Dec 2026): 500 Myr either side of today, each galaxy with
+  a space velocity integrated in the pull of the Milky Way, the LMC and M31 (`mechanics/galactic_orbits.py`,
+  `docs/architecture/galaxies.md`, "Motion over time").
+- [x] **Look for motions of the 33 galaxies Play leaves still** (2 Dec 2026): searched, with the journal
+  references confirmed, the Sohn et al. 2023 proceedings read and an ADS search run. Summary in
+  `data/nearest_galaxies/motion_search.md`, sources in `research/still_galaxies_motion.json`. No galaxy gains a
+  published proper motion.
+  - Andromeda XVI's published velocity vector (Patel et al. 2026, ApJ 999, 174, Table 1) is on the tab, by the
+    owner's decision; it now moves, its orbit dashed. 32 rows stay still.
+  - Cetus II's one-star radial velocity (Webber et al. 2023) is not adopted, by the owner's decision.
+- [ ] **Replace Andromeda XVI's vector** with one computed on the tab once its proper motion is published.
+- [ ] **Look again when these are published**: HST GO-16273 (Sohn, Patel et al., in prep.: Andromeda II, XV, XVI,
+  XXVIII), Fardal et al. (Messier 32), GO-18029 (Perseus I, epoch taken Oct 2026; Lacerta I, July 2027).
+- [ ] **M31's still satellites**: M31 moves about 120 kly in 500 Myr and leaves 22 of them behind. Either find
+  their motions (above) or let them ride with M31, marked as assumed.
+- [ ] **Orbit model, left out**: dynamical friction (matters for the LMC and Sagittarius), M33 (not on the tab),
+  and an error cone from the proper-motion uncertainties in place of one path per galaxy.
 - [ ] **Past 100**: the whole Local Group (M33 and the far M31 satellites fall outside the nearest 100), then
   the Local Volume.
 - [ ] Whatever `data/nearest_galaxies/validation.md` and the tab's `CHECK:` notes leave unsettled.
