@@ -232,3 +232,38 @@ Against twice the circularised half-light radius, r x sqrt(1 - ellipticity): med
 - **NGC 6822 (Barnard's Galaxy)**, Distance (kly): replaces the database's 570.16 kpc = 1,860 kly (Higgs 2021 (2021MNRAS.503..176H)); the row's Notes say why.
 - **IC 1613**, Proper motion in Dec, μδ (mas/yr): Bennet et al. 2024 (arXiv:2312.09276, ApJ 971, 98) gives 0.001, a later measurement.
 - **IC 1613**, Proper motion in RA, μα·cos δ (mas/yr): Bennet et al. 2024 (arXiv:2312.09276, ApJ 971, 98) (HST first epoch + Gaia second epoch, GaiaHub) gives 0.03, a later measurement.
+
+## The 33 galaxies with no full velocity: a search for their motion (2 Dec 2026)
+
+The Nearest Galaxies view's Play leaves 33 rows still, because the tab has no proper motion for
+them (23), no radial velocity (5), or neither (5). The literature was searched for the missing
+half of each. Every finding, every source with its address, and how far each source was read
+are in `research/still_galaxies_motion.json`. **Nothing was written to the workbook.**
+
+- **No galaxy gains a published proper motion.** The Local Volume Database (main branch, 2 Dec
+  2026) has one for 8 of its 43 M31 satellites, none of them these. Gaia cannot measure one at
+  M31's distance, and Battaglia et al. 2022 holds no M31 satellite.
+- **Cetus II gains a radial velocity, from one star**: -81.4 and -81.9 km/s at two epochs
+  (Webber et al. 2023). The Local Volume Database lists -81.64 +/- 10.01, the 10 km/s being its
+  own allowance for a single star. With the proper motion the tab has, that is a whole velocity,
+  for an object whose standing as a galaxy is disputed.
+- **Andromeda XVI has a published velocity vector and no published proper motion**: Patel et
+  al. 2026, Table 1, (108 +/- 85, -36 +/- 74, 247 +/- 99) km/s Galactocentric, tangential
+  180 +/- 98. The proper motion behind it is "Sohn et al., in prep.". Its axes and solar motion
+  have not been checked against the tab's.
+- **Measured and not yet published** (HST GO-16273, PI Sohn; GO-15658; GO-18029, PI Bennet):
+  Andromeda II, XV, XXVIII, Messier 32 (direction only so far: southward relative to M31), and
+  Perseus I (second epoch taken Oct 2026). Lacerta I's second epoch is planned for July 2027.
+- **Nothing at all**: Carina IV, Pictor I, Virgo III and Bootes IV have no spectroscopy; Virgo I,
+  Virgo II, Sextans II, Leo K, Leo M, Pegasus V and Pegasus VII have neither half; the other
+  fourteen M31 satellites are in no proper-motion programme found.
+- **Confirmed on the way**: all five proper motions the tab holds for the Milky Way candidates
+  match their source to the digit, and all 21 M31-satellite radial velocities match the Local
+  Volume Database.
+- **Two traps met**: Battaglia et al. 2022 prints a proper-motion row for Virgo I that its own
+  text calls no determination; and a search summary gave Bootes IV a velocity that belongs to
+  Aquarius III.
+- **Not measurements**: Merrow, Oman & Fattahi 2025 predict transverse speeds for most of these
+  M31 satellites from simulated orbits. They have no direction and must not be entered.
+- **Even when the pending ones are published they will be marginal**: at 780 kpc 0.01 mas/yr is
+  37 km/s, and the best M31-satellite proper motions have errors of 40 to 135 km/s.

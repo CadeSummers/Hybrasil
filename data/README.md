@@ -240,3 +240,7 @@ owner's sheet of the hundred nearest of each with a usable distance, checked and
 | `build.py` | Made the tabs. Its dry run rewrites `plan.json`, so do not run it once the tabs exist. |
 | `revise.py [write]` | Rewrites the tabs in place from `list.json`, guarded cell for cell against `plan.json` (the tabs as last written), re-marks the orange cells, records the change on Sources & Provenance and renames the workbook. Re-export the snapshot afterwards. |
 | `validation.md` | What was checked against what, what changed, what disagrees and what is still open. |
+
+`nearest_galaxies/research/still_galaxies_motion.json` (2 Dec 2026) is a literature search for the
+motion of the 33 galaxies with no full velocity on the tab: what was found, each source with its
+address, and how far each was read. It changed no cell.

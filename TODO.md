@@ -471,13 +471,14 @@ follow below.
 - [x] **Play along an orbit**, not a straight line (2 Dec 2026): 500 Myr either side of today, each galaxy with
   a space velocity integrated in the pull of the Milky Way, the LMC and M31 (`mechanics/galactic_orbits.py`,
   `docs/architecture/galaxies.md`, "Motion over time").
-- [ ] **Look for motions of the 33 galaxies Play leaves still** (no proper motion on the tab, so no orbit):
-  - Milky Way satellites, proper motion but no radial velocity: Cetus II, Carina IV, Pictor I, Virgo III,
-    Boötes IV. Neither: Virgo I, Virgo II, Sextans II. All candidates or disputed, with no spectroscopy.
-  - Isolated, neither: Leo K, Leo M.
-  - M31 satellites, radial velocity only: Andromeda II, IX, X, XI, XII, XIV, XV, XVI, XVII, XX, XXI, XXII,
-    XXIII, XXIV, XXV, XXVIII, XXIX, Cassiopeia II, Perseus I, Lacerta I, Messier 32. Neither: Pegasus V,
-    Pegasus VII. HST proper motions exist for a few M31 satellites; check whether any of these have one.
+- [x] **Look for motions of the 33 galaxies Play leaves still** (2 Dec 2026): searched, sources in
+  `data/nearest_galaxies/research/still_galaxies_motion.json`, summary in `validation.md`. No galaxy gains a
+  published proper motion. Nothing written to the workbook.
+- [ ] **Decide two rows the search turned up**: Cetus II now has a radial velocity, from one star (Webber et al.
+  2023; -81.64 +/- 10.01 in the Local Volume Database); Andromeda XVI has a published 3-D velocity (Patel et al.
+  2026, Table 1) whose proper motion is still "in prep." and whose axes are unchecked against the tab's.
+- [ ] **Look again when these are published**: HST GO-16273 (Sohn, Patel et al., in prep.: Andromeda II, XV, XVI,
+  XXVIII), Fardal et al. (Messier 32), GO-18029 (Perseus I, epoch taken Oct 2026; Lacerta I, July 2027).
 - [ ] **M31's still satellites**: M31 moves about 120 kly in 500 Myr and leaves 23 of them behind. Either find
   their motions (above) or let them ride with M31, marked as assumed.
 - [ ] **Orbit model, left out**: dynamical friction (matters for the LMC and Sagittarius), M33 (not on the tab),
