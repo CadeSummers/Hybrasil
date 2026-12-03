@@ -7,7 +7,9 @@ A listed *view* under its own System Type (Galaxies), built like the views of st
 the origin on galactic axes: +x toward the galactic centre, +y along the Milky Way's rotation, +z to
 its north pole.  Each galaxy is a marker, an outline at its true size (an ellipse on the plane of
 the sky, or a tilted disc where an inclination is on file), and an arrow for 100 million years of
-travel at today's velocity.  See docs/architecture/galaxies.md.
+travel at today's velocity.  Play carries each galaxy with a measured space velocity along a
+modelled orbit, 500 million years either side of today (`mechanics/galactic_orbits.py`).  See
+docs/architecture/galaxies.md.
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ import plotly.graph_objects as go
 
 from ..data import star_sources
 from ..data.builtin_systems import system_id_for_host
+from ..mechanics import galactic_orbits
 from ..mechanics.orientation import galactic_unit
 from ..mechanics.units import LY_PER_YEAR_PER_KMS
 from ..models.galaxy import Galaxy
@@ -51,7 +54,7 @@ MOTION_FRAME_TITLE = "Velocity Frame"
 # The Sun's velocity in that frame, km/s on galactic axes: astropy's Galactocentric defaults, which
 # the tab's velocities were computed with (data/nearest_galaxies/research.py, FRAME_NOTE; Drimmel &
 # Poggio 2018, Reid & Brunthaler 2004).  Subtracting it gives a velocity as measured from the Sun.
-SUN_GC_KMS = (12.9, 245.6, 7.78)
+SUN_GC_KMS = galactic_orbits.SUN_GC_KMS
 MOTION_GROUP = "motion"
 MOTION_TITLE = f"Space velocity ({ARROW_LABEL} of travel)"
 RADIAL_GROUP = "radial"
@@ -80,6 +83,21 @@ TYPE_HEADING = "Galaxies by type"
 TYPE_NAMES = {"SA": "spiral", "SB": "barred spiral", "Irr": "irregular", "dIrr": "dwarf irregular",
               "dSph": "dwarf spheroidal", "UFD": "ultra-faint dwarf", "dE": "dwarf elliptical",
               "cE": "compact elliptical", "dTrans": "transition dwarf"}
+
+# Play: each galaxy with a measured space velocity, and the Sun, along an orbit integrated in the
+# pull of the hosts, ORBIT_MYR either side of today.  ORBIT_STEPS frames cover ORBIT_MYR, one per
+# sample of the path, so a marker on a whole frame is on a sample.
+ORBIT_MYR = 500
+ORBIT_STEPS = 200
+ORBIT_LABEL = f"{ORBIT_MYR} Myr"
+ORBIT_GROUP = "orbit"
+ORBIT_TITLE = f"Modelled orbit (±{ORBIT_LABEL})"
+ORBIT_OPACITY = 0.4
+# The galaxies whose gravity the model counts, beside the Milky Way: each needs a halo mass and a
+# space velocity on the tab.
+HOST_NAMES = ("Large Magellanic Cloud", "Andromeda Galaxy (M31)")
+ORBIT_NOTE = ("one orbit in an assumed field (the Milky Way, the Large Magellanic Cloud and Andromeda, at "
+              "the tab's masses), not a measurement: no dynamical friction, no tides, no velocity errors")
 
 # Outlines: one translucent mesh per galaxy, at its true size.
 OUTLINE_GROUP = "Galaxy outlines (true size)"
@@ -222,6 +240,55 @@ def weak_motion(g: Galaxy) -> bool:
     return math.hypot(pm[2], pm[3]) > 0.5 * math.hypot(pm[0], pm[1])
 
 
+def orbit_ranges() -> list[dict]:
+    """What Play can run over, as `star_motion.drift_ranges()` gives it for the stars."""
+    span = ORBIT_LABEL
+    return [{"key": "future", "label": f"Now \u2192 +{span}", "from": 0, "to": 1},
+            {"key": "past", "label": f"\u2212{span} \u2192 Now", "from": -1, "to": 0},
+            {"key": "both", "label": f"\u2212{span} \u2192 +{span}", "from": -1, "to": 1}]
+
+
+def has_orbit(g: Galaxy) -> bool:
+    """Whether Play moves it: the Milky Way, and any galaxy with a whole measured velocity."""
+    return is_home(g) or (g.velocity_gc_kms is not None and g.has_position)
+
+
+def orbit_paths(galaxies: list[Galaxy]) -> dict:
+    """Name -> the points of its path in the scene (kly, today's Sun at the origin, the Milky Way's
+    rest frame of today), 2 * ORBIT_STEPS + 1 of them from ORBIT_MYR ago to ORBIT_MYR ahead, the
+    middle one being where it is drawn today.  The Sun's is under SUN_NAME.
+
+    {} where the Milky Way's row or its masses are missing: there is then no field to move in.
+    """
+    home = next((g for g in galaxies if is_home(g)), None)
+    if home is None or not home.halo_mass_sun or not home.stellar_mass_sun:
+        return {}
+    centre = position_kly(home)
+
+    def kpc(p):
+        return tuple(c / KLY_PER_KPC for c in _sub(p, centre))
+    hosts = [galactic_orbits.Host(home.name, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0),
+                                  galactic_orbits.milky_way_parts(home.halo_mass_sun, home.stellar_mass_sun))]
+    hosts += [galactic_orbits.Host(g.name, kpc(position_kly(g)), g.velocity_gc_kms,
+                                   galactic_orbits.halo_parts(g.halo_mass_sun))
+              for g in galaxies if g.name in HOST_NAMES and g.halo_mass_sun and has_orbit(g)]
+    host_names = [h.name for h in hosts]
+    tracers = [g for g in galaxies if has_orbit(g) and g.name not in host_names]
+    orbits = galactic_orbits.integrate(
+        hosts, [kpc(position_kly(g)) for g in tracers] + [kpc((0.0, 0.0, 0.0))],
+        [g.velocity_gc_kms for g in tracers] + [SUN_GC_KMS],
+        span_myr=ORBIT_MYR, sample_myr=ORBIT_MYR / ORBIT_STEPS)
+    today = {g.name: position_kly(g) for g in galaxies}
+    today[SUN_NAME] = (0.0, 0.0, 0.0)
+    out = {}
+    for names, block in ((host_names, orbits.hosts), ([g.name for g in tracers] + [SUN_NAME], orbits.tracers)):
+        for i, name in enumerate(names):
+            pts = [tuple(round(float(c) * KLY_PER_KPC + o, 3) for c, o in zip(p, centre)) for p in block[:, i]]
+            pts[orbits.now] = tuple(today[name])
+            out[name] = pts
+    return out
+
+
 # ── outlines ───────────────────────────────────────────────────────────────
 
 def sky_axes(direction) -> tuple[tuple, tuple, tuple]:
@@ -340,9 +407,14 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "",
     half = RANGE_KLY
     assert far.distance_kly <= RANGE_KLY, f"{far.name} is beyond the view's range"
 
+    paths = orbit_paths(placed)
+
+    def flat(name):
+        return [c for p in paths[name] for c in p]
     traces = [go.Scatter3d(
         x=[0.0], y=[0.0], z=[0.0], mode="markers+text", name=SUN_NAME, text=[SUN_NAME],
         marker=dict(size=SUN_SIZE, color=SUN_COLOUR, line=dict(width=0)), showlegend=True, hoverinfo="name",
+        meta={"path": flat(SUN_NAME)} if SUN_NAME in paths else None,
     )]
     outlines = []
     for g in placed:
@@ -358,7 +430,8 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "",
                         color="rgba(0,0,0,0)" if hollow else colour,
                         line=dict(width=RING_WIDTH, color=colour) if hollow else dict(width=0)),
             showlegend=False, hoverinfo="name", legendgroup=title, legendgrouptitle=dict(text=title),
-            meta={"alt_group": TYPE_GROUPS[tkey][0], "alt_colour": TYPE_GROUPS[tkey][1]},
+            meta={"alt_group": TYPE_GROUPS[tkey][0], "alt_colour": TYPE_GROUPS[tkey][1],
+                  **({"path": flat(g.name)} if g.name in paths else {})},
         ))
         mesh = _outline_trace(g, colour, first=not outlines)
         if mesh is not None:
@@ -387,6 +460,17 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "",
                 meta={"owner": g.name, "frame": frame},
             ))
     traces += arrows
+    # The path Play carries each galaxy along, point for point, so a marker never leaves its line.
+    for g in placed:
+        if g.name not in paths:
+            continue
+        xs, ys, zs = _xyz(paths[g.name])
+        traces.append(go.Scatter3d(
+            x=xs, y=ys, z=zs, mode="lines", name=f"{g.name} orbit",
+            line=dict(color=PARENT_GROUPS[parent_group(g)][1], width=1, dash="dash" if weak_motion(g) else "solid"),
+            opacity=ORBIT_OPACITY, showlegend=False, hoverinfo="skip", legendgroup=ORBIT_GROUP,
+            legendgrouptitle=dict(text=ORBIT_TITLE), meta={"owner": g.name},
+        ))
 
     by_name = {g.name: g for g in placed}
     home = next((g for g in placed if is_home(g)), None)
@@ -411,7 +495,8 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "",
     n = len(placed)
     title = (f"{VIEW_NAME} — {n} galaxies out to {far.distance_kly:,.0f} kly ({far.name}), {counts['space']} with "
              f"a measured space velocity, {counts['radial']} with a radial velocity only · arrow = {ARROW_LABEL} "
-             "of travel, blue approaching, red receding" + (f" · {source}" if source else ""))
+             "of travel, blue approaching, red receding"
+             + (f" · Play: modelled orbits over ±{ORBIT_LABEL}" if paths else "") + (f" · {source}" if source else ""))
     shells = " and ".join(f"{r:,.0f}" for r in SHELLS_KLY)
     sets = [
         {"key": TYPE_SET, "label": "Group by galaxy type",
@@ -436,6 +521,11 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "",
         "compress": {"set": COMPRESS_SET, "r0": COMPRESS_R0_KLY},
         "optional_sets": [dict(o, default=False, menu="features") for o in sets],
     }
+    if paths:
+        # Play moves each body with a `path` along it: 2 * steps + 1 samples over -years..+years, in the
+        # Milky Way's rest frame whichever frame the arrows are drawn in.
+        meta["drift"] = {"years": ORBIT_MYR * 1_000_000, "steps": ORBIT_STEPS, "unit": "Myr", "paths": True,
+                         "default": "future", "ranges": orbit_ranges()}
     fig = go.Figure(data=traces)
     fig.update_layout(
         title=dict(text=title, font=dict(color=themes.FONT_COLOR, size=16)),
@@ -443,7 +533,7 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "",
         meta=meta,
         **themes.LAYOUT_DEFAULTS,
     )
-    return fig, {**burst_info, **galaxies_info(placed)}
+    return fig, {**burst_info, **galaxies_info(placed, moving=set(paths))}
 
 
 # ── the info panel ─────────────────────────────────────────────────────────
@@ -485,8 +575,23 @@ def _outline_text(g: Galaxy) -> tuple[str, str]:
     return "a circle on the plane of the sky", "no position angle or ellipticity on file"
 
 
-def galaxy_rows(g: Galaxy, n: int) -> list[list]:
-    """[label, value, note] rows for one galaxy's info panel."""
+def motion_row(g: Galaxy, moving: bool) -> list:
+    """The panel's row on what Play does with this galaxy."""
+    label = f"Motion over ±{ORBIT_LABEL}"
+    if moving:
+        if is_home(g):
+            return [label, "a modelled path", "it is drawn at rest today, and moves as the Large Magellanic "
+                    "Cloud and Andromeda pull on it · " + ORBIT_NOTE]
+        return [label, "a modelled orbit", ORBIT_NOTE
+                + (" · WEAK: its proper motion is uncertain by over half, and the path with it" if weak_motion(g) else "")]
+    if g.velocity_gc_kms is None and g.radial_velocity_kms is not None:
+        return [label, "drawn still", "no proper motion on file: a radial velocity alone gives no orbit"]
+    return [label, "drawn still", "no measured velocity to model an orbit from"]
+
+
+def galaxy_rows(g: Galaxy, n: int, moving: Optional[bool] = None) -> list[list]:
+    """[label, value, note] rows for one galaxy's info panel.  `moving`: whether Play carries it along
+    a modelled orbit; None where the view has no Play, and the row is left out."""
     src = g.sources or {}
     rows = []
     if g.other_names:
@@ -539,6 +644,8 @@ def galaxy_rows(g: Galaxy, n: int) -> list[list]:
             rows.append(["Orbit", f"{_value(g, 'pericentre_kly', ',.4g', ' kly')} to "
                          f"{_value(g, 'apocentre_kly', ',.4g', ' kly')}",
                          "" if g.eccentricity is None else f"eccentricity {g.eccentricity:.2f}"])
+    if moving is not None:
+        rows.append(motion_row(g, moving))
     rows.append(["Diameter", _value(g, "diameter_ly", ",.4g", " ly"), _short(src.get("diameter definition", ""), 160)])
     if g.half_light_radius_ly is not None:
         rows.append(["Half-light radius", f"{_fmt(g.half_light_radius_ly, ',.4g')} ly",
@@ -567,16 +674,21 @@ def galaxy_rows(g: Galaxy, n: int) -> list[list]:
     return rows
 
 
-def galaxies_info(galaxies: list[Galaxy]) -> dict:
-    """Body name -> info-panel entry, keyed as the figure names the markers."""
+def galaxies_info(galaxies: list[Galaxy], moving: Optional[set] = None) -> dict:
+    """Body name -> info-panel entry, keyed as the figure names the markers.  `moving`: the names
+    Play carries along a modelled orbit (`orbit_paths`); None or empty where there is no Play."""
     n = len(galaxies)
+    sun_rows = [["Position", "the origin", "every distance here is measured from where the Sun is today"],
+                ["Scale", "1 kly = 1,000 light years", f"an arrow is {ARROW_LABEL} of travel"]]
+    if moving and SUN_NAME in moving:
+        sun_rows.append([f"Motion over ±{ORBIT_LABEL}", "its orbit round the galactic centre",
+                         "about two laps each way · " + ORBIT_NOTE])
     out = {SUN_NAME: {
-        "rows": [["Position", "the origin", "every distance here is measured from the Sun"],
-                 ["Scale", "1 kly = 1,000 light years", f"an arrow is {ARROW_LABEL} of travel"]],
+        "rows": sun_rows,
         "zoom_half": SUN_ZOOM_KLY, "sources": [], "goto": system_id_for_host("Sun")}}
     for g in galaxies:
         a = radius_kly(g)
-        entry = {"rows": galaxy_rows(g, n),
+        entry = {"rows": galaxy_rows(g, n, (g.name in moving) if moving else None),
                  # Close enough to see the outline, which is the galaxy at its true size.
                  "zoom_half": max(2.5 * (a or 0.0), 0.3),
                  "sources": ([[f"SIMBAD {g.simbad_id}", star_sources.link("simbad", g.simbad_id)]]

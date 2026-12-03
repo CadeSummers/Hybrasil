@@ -28,8 +28,8 @@ what is different.
   is inside it); `position_kly()` puts its marker at `distance_gc_kly` along +x.
 - **No Milky Way backdrop** (`meta.sky = None`): the panorama is the Milky Way seen from inside.
   The viewer hides its Sky button for a scene with no sky.
-- **No Play.** An arrow is a straight line; a satellite's path over the same time is an orbit.
-  The scene declares no `drift`, so the viewer shows no Play button or slider.
+- **Play runs 500 million years either side of today** (2 Dec 2026, the owner's span), along
+  modelled orbits. See "Motion over time" below.
 
 ## One galaxy
 
@@ -96,8 +96,55 @@ All of it is data-driven; the JavaScript holds no view id.
   `CLAUDE.md` is untouched. `test_app_a_star_system_after_the_galaxies_still_draws_flat_bands`
   pins that.
 - **Compression without Play**: `placeStill()` places the bodies of a scene that declares
-  `compress` and no `drift`.
+  `compress` and no `drift`. (This view has had Play since 2 Dec 2026; the path is kept for a
+  view built without the Milky Way's masses, which has none.)
 - **A line of an optional set** carries `meta.optional` through `figure_to_scene` (the planes).
+
+## Motion over time (2 Dec 2026)
+
+An arrow is a straight line, and a satellite's path over the same time is an orbit, so Play
+does not run the arrows on. It carries each galaxy along an orbit integrated under gravity.
+
+- **The model** (`mechanics/galactic_orbits.py`, pure numpy):
+  - **Three hosts**: the Milky Way, the Large Magellanic Cloud and Andromeda (`HOST_NAMES`).
+    Each is a rigid mass that moves under the pull of the other two. Every other galaxy with a
+    space velocity, and the Sun, is a massless tracer in their summed field.
+  - **Masses are the tab's cells, taken as they are.** A host is an NFW halo of the tab's halo
+    mass out to r200 and a point mass beyond. The Milky Way also has a Miyamoto-Nagai disc and
+    a Hernquist bulge sharing the tab's stellar mass.
+  - **One fitted number**: the Milky Way halo's concentration (14) is the value at which that
+    model turns at the tab's own rotation speed, 229 km/s at the Sun. A test holds it there
+    (`tests/test_galactic_orbits.py`). The other shape constants are assumed and named in the
+    module.
+  - **Leapfrog**, 0.5 Myr steps, run forward and backward from today, sampled every 2.5 Myr:
+    401 points a path.
+- **What it leaves out.** Dynamical friction, tides and mass loss, the growth of haloes, M33
+  (not on the tab), every galaxy's own gravity but the hosts', and the errors on the measured
+  velocities. A path is one orbit in one assumed field, not a measurement. The panel says so
+  on every moving galaxy (`ORBIT_NOTE`), and a path from a WEAK proper motion is dashed.
+- **How far to trust it.** For the six near satellites whose orbit is short enough to reach
+  its closest point inside the window, the model's pericentre is within a quarter of the tab's
+  published one, each of which came from a potential of its own (a test pins this). Further
+  out, and further from today, a path depends more on the assumed masses than on the data.
+- **Who moves** (`has_orbit`): the 72 galaxies with a whole velocity on the tab, the Milky Way
+  (pulled by the other hosts), and the Sun (about two laps of the Galaxy each way).
+- **Who stays** (33 rows, `motion_row` says why in the panel): no proper motion, so no orbit.
+  23 are Andromeda's satellites. Andromeda itself moves about 120 kly nearer in 500 Myr, so
+  it visibly leaves them behind. Letting them ride with it is listed in `TODO.md`.
+- **The frame.** Paths are in the Milky Way's rest frame of today, with today's Sun at the
+  origin, whichever Velocity Frame the arrows are drawn in. The reference axes, the satellite
+  planes and the bursts overlay stay at today's positions.
+- **In the scene**: a moving body carries `path`, its samples flat (`orbit_paths`), and the
+  layout's `drift` is `{years, steps, unit: "Myr", paths: true, ranges}`, the stars' shape
+  (`star-motion.md`). The viewer's `driftFrame()` places a body with a `path` on the straight
+  line between its two nearest samples, which is the line drawn (`ORBIT_GROUP`, one owned line
+  per moving galaxy), so a marker never leaves its orbit.
+  - **Outlines travel with their galaxy** (`placeShapes()`): moved as they are when drawn
+    true, redrawn through the map when distances are compressed.
+  - **A velocity arrow is drawn only at "Now"** (`sys.awayFromNow`): it is today's velocity
+    from today's place.
+  - **Hover distances** are to where the Sun then is.
+- **No orbit maths in the JavaScript.** Python integrates; the viewer only interpolates.
 
 ## Not done
 

@@ -468,8 +468,20 @@ follow below.
     columns are unchanged). See `docs/architecture/galaxies.md`, "One galaxy" and "Not done".
 - [ ] **Plane membership on the galaxies**: mark the members of the VPOS and of M31's plane (the Association
   column names them) when a plane is switched on.
-- [ ] **Play along an orbit**, not a straight line: the tab has pericentre, apocentre and eccentricity for
-  many satellites, but no orbital plane or phase.
+- [x] **Play along an orbit**, not a straight line (2 Dec 2026): 500 Myr either side of today, each galaxy with
+  a space velocity integrated in the pull of the Milky Way, the LMC and M31 (`mechanics/galactic_orbits.py`,
+  `docs/architecture/galaxies.md`, "Motion over time").
+- [ ] **Look for motions of the 33 galaxies Play leaves still** (no proper motion on the tab, so no orbit):
+  - Milky Way satellites, proper motion but no radial velocity: Cetus II, Carina IV, Pictor I, Virgo III,
+    Boötes IV. Neither: Virgo I, Virgo II, Sextans II. All candidates or disputed, with no spectroscopy.
+  - Isolated, neither: Leo K, Leo M.
+  - M31 satellites, radial velocity only: Andromeda II, IX, X, XI, XII, XIV, XV, XVI, XVII, XX, XXI, XXII,
+    XXIII, XXIV, XXV, XXVIII, XXIX, Cassiopeia II, Perseus I, Lacerta I, Messier 32. Neither: Pegasus V,
+    Pegasus VII. HST proper motions exist for a few M31 satellites; check whether any of these have one.
+- [ ] **M31's still satellites**: M31 moves about 120 kly in 500 Myr and leaves 23 of them behind. Either find
+  their motions (above) or let them ride with M31, marked as assumed.
+- [ ] **Orbit model, left out**: dynamical friction (matters for the LMC and Sagittarius), M33 (not on the tab),
+  and an error cone from the proper-motion uncertainties in place of one path per galaxy.
 - [ ] **Past 100**: the whole Local Group (M33 and the far M31 satellites fall outside the nearest 100), then
   the Local Volume.
 - [ ] Whatever `data/nearest_galaxies/validation.md` and the tab's `CHECK:` notes leave unsettled.

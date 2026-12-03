@@ -248,6 +248,10 @@ def figure_to_scene(fig: go.Figure) -> dict:
             if bmeta.get("drift"):
                 # A view's star: where Play carries it, per motion frame (star_motion.drift_ly).
                 bodies[-1]["drift"] = bmeta["drift"]
+            if bmeta.get("path"):
+                # A view's galaxy: the sampled path Play carries it along, flat, from `drift.years`
+                # ago to as far ahead (galaxies.orbit_paths).
+                bodies[-1]["path"] = [float(v) for v in bmeta["path"]]
             if bmeta.get("alt_size") is not None:
                 # Its size while the scene's `altSize` set is on (brightest_stars: by true luminosity).
                 bodies[-1]["altSize"] = float(bmeta["alt_size"])
@@ -389,7 +393,8 @@ def figure_to_scene(fig: go.Figure) -> dict:
         # Many points drawn as one object each, with arrows per motion frame
         # and compact info rows (star_motion.known_cloud); [] for a system.
         "clouds": meta.get("clouds") or [],
-        # A view whose stars Play moves along their arrows ({years, steps}); None for a system.
+        # A view whose stars Play moves along their arrows ({years, steps}), or whose bodies it moves
+        # along their `path` ({..., paths: True, unit: "Myr"}); None for a system.
         "drift": meta.get("drift"),
         # A view's switches, each naming the optional set that turns it ({set, ...}); None for a system.
         # altSize: bodies drawn at their `altSize`.  tags: each body labelled with its `tags[mode]`.

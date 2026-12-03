@@ -2968,11 +2968,12 @@ def test_app_nearest_galaxies_is_picked_from_a_galaxies_system_type(app):
     assert "106 galaxies out to 2,532 kly" in r["title"]
     assert {"Draco II", "Balbinot 1", "Eridanus III"} <= set(r["hollow"]) and len(r["hollow"]) == 15
     assert r["shells"] == [False, False] and len(r["planes"]) == 12 and not any(r["planes"])
-    # No Milky Way behind a view from outside it, so no Sky button; no bands and nothing to play.
+    # No Milky Way behind a view from outside it, so no Sky button, and no bands.  Play opens on today.
     assert r["sky"] is False and not app.get_by_role("button", name="Sky:").is_visible()
     assert r["frame"] == "mw" and app.get_by_role("button", name="Velocity Frame").is_visible()
     assert not app.get_by_role("button", name="Bands").is_visible()
-    assert r["frames"] <= 1 and not app.get_by_role("button", name="Play").is_visible()
+    assert r["frames"] == 201 and app.get_by_role("button", name="▶ Play").is_visible()
+    assert app.get_by_text("Now", exact=True).first.is_visible()
     assert _legend_groups(app) == [t for t, _ in gx.PARENT_GROUPS.values()]
     assert [t.strip() for t in app.locator("label[data-kind=band]").all_inner_texts()] == [
         "Galaxy outlines (true size) (106)"]
@@ -3052,6 +3053,99 @@ def test_app_nearest_galaxies_compress_distances_moves_outlines_with_their_galax
         g = app.evaluate(_GALAXY, name)
         assert g["drawn"] == pytest.approx(was["drawn"]) and g["reach"] == pytest.approx(was["reach"], rel=1e-5)
         assert g["centre"] == pytest.approx(was["centre"], abs=1e-3)
+
+
+# A galaxy's place, its distance from the nearest point of its own orbit line as drawn, and how
+# many of its velocity arrows show.
+_ON_ORBIT = """n => { const S = window.__SA3, b = S.bodies().find(b => b.data.name === n);
+  const line = S.lines().find(l => l.userData.owner === n && l.userData.group === 'orbit');
+  const a = line.geometry.attributes.instanceStart
+    ? line.geometry.attributes.instanceStart.data.array : line.geometry.attributes.position.array;
+  const stride = line.geometry.attributes.instanceStart ? 6 : 3, p = b.obj.position;
+  let best = Infinity;
+  const seg = (ax, ay, az, bx, by, bz) => {
+    const dx = bx - ax, dy = by - ay, dz = bz - az, len = dx * dx + dy * dy + dz * dz;
+    const px = p.x - line.position.x - ax, py = p.y - line.position.y - ay, pz = p.z - line.position.z - az;
+    const t = len ? Math.max(0, Math.min(1, (px * dx + py * dy + pz * dz) / len)) : 0;
+    best = Math.min(best, Math.hypot(px - dx * t, py - dy * t, pz - dz * t)); };
+  if (stride === 6) for (let i = 0; i + 5 < a.length; i += 6) seg(a[i], a[i + 1], a[i + 2], a[i + 3], a[i + 4], a[i + 5]);
+  else for (let i = 0; i + 5 < a.length; i += 3) seg(a[i], a[i + 1], a[i + 2], a[i + 3], a[i + 4], a[i + 5]);
+  return { off: best, at: b.at.toArray(), path: b.data.path, lineShown: line.visible,
+           arrows: S.lines().filter(l => l.userData.owner === n && l.userData.frame && l.visible).length }; }"""
+
+
+def test_app_nearest_galaxies_play_carries_each_galaxy_and_its_outline_along_its_orbit(app):
+    _open_galaxies(app)
+    S = "window.__SA3"
+    still = app.evaluate(_GALAXY, "Andromeda II")                       # a radial velocity only: no orbit
+    assert app.evaluate(f"() => {S}.bodies().find(b => b.data.name === 'Andromeda II').data.path") is None
+    names = (M31, "Large Magellanic Cloud", "Segue 1", "Milky Way")
+    # Today: every galaxy where the tab puts it, on its orbit line, with its arrow.
+    for name in names:
+        g, o = app.evaluate(_GALAXY, name), app.evaluate(_ON_ORBIT, name)
+        assert o["at"] == pytest.approx(o["path"][600:603], abs=1e-6) and o["off"] < 1e-3 and o["lineShown"]
+        assert g["centre"] == pytest.approx(g["at"], abs=1e-3)
+    assert app.evaluate(_ON_ORBIT, M31)["arrows"] == 1
+    # The end of the run: 500 million years on, at the path's last sample, the outline with it.
+    app.evaluate(f"() => {S}.setFrame(200)")
+    assert "+500 Myr" in app.locator("body").inner_text()
+    for name in names:
+        g, o = app.evaluate(_GALAXY, name), app.evaluate(_ON_ORBIT, name)
+        assert o["at"] == pytest.approx(o["path"][-3:], abs=1e-6) and o["off"] < 1e-3, name
+        assert g["centre"] == pytest.approx(g["at"], abs=1e-2) and g["outline"], name
+        assert o["arrows"] == 0, name                # an arrow is today's velocity: not drawn away from today
+    assert app.evaluate(_GALAXY, "Andromeda II")["at"] == pytest.approx(still["at"])
+    # Between two samples it is on the straight line between them, so still on the drawn orbit.
+    app.evaluate(f"() => {S}.setFrame(77.4)")
+    o = app.evaluate(_ON_ORBIT, "Segue 1")
+    a, b = o["path"][3 * 277:3 * 278], o["path"][3 * 278:3 * 279]
+    assert o["at"] == pytest.approx([x + (y - x) * 0.4 for x, y in zip(a, b)], abs=1e-6) and o["off"] < 1e-3
+    # The past, and both: the same paths, read from their other end.
+    app.evaluate(f"() => {S}.setDriftRange('past')")
+    assert app.evaluate(f"() => {S}.nFrames()") == 201
+    app.evaluate(f"() => {S}.setFrame(0)")
+    assert "\u2212500 Myr" in app.locator("body").inner_text()
+    o = app.evaluate(_ON_ORBIT, M31)
+    assert o["at"] == pytest.approx(o["path"][:3], abs=1e-6)
+    app.evaluate(f"() => {S}.setDriftRange('both')")
+    assert app.evaluate(f"() => {S}.nFrames()") == 401
+    app.evaluate(f"() => {S}.setFrame(200)")
+    assert app.evaluate(_ON_ORBIT, M31)["arrows"] == 1 and app.get_by_text("Now", exact=True).first.is_visible()
+    # Play runs the frames on; Pause stops them.
+    app.get_by_role("button", name="▶ Play").click()
+    app.wait_for_function(f"() => {S}.anim().frame > 205", timeout=5_000)
+    app.get_by_role("button", name="❚❚ Pause").click()
+    app.evaluate(f"() => {{ {S}.setDriftRange('future'); {S}.setFrame(0); }}")
+    for name in names:
+        g = app.evaluate(_GALAXY, name)
+        assert g["drawn"] == pytest.approx(g["at"]) and g["centre"] == pytest.approx(g["at"], abs=1e-3)
+
+
+def test_app_nearest_galaxies_play_under_compressed_distances_and_back(app):
+    _open_galaxies(app)
+    S = "window.__SA3"
+    names = (M31, "Large Magellanic Cloud", "Segue 1")
+    before = {n: app.evaluate(_GALAXY, n) for n in names}
+    app.evaluate(f"() => {S}.setOptional('compress-distances', true)")
+    app.evaluate(f"() => {S}.setFrame(200)")
+    half = 2600.0
+    want = lambda r: half * math.log10(1 + r / 50) / math.log10(1 + half / 50)
+    for name in names:
+        g, o = app.evaluate(_GALAXY, name), app.evaluate(_ON_ORBIT, name)
+        assert g["at"] == pytest.approx(o["path"][-3:], abs=1e-6), name
+        assert math.hypot(*g["drawn"]) == pytest.approx(want(math.hypot(*g["at"])), rel=1e-4), name
+        # The marker is on its bent orbit line, and its outline is redrawn about where it now is.
+        assert o["off"] < 0.05 and g["centre"] == pytest.approx(g["drawn"], abs=1e-2), name
+    # Switched off mid-run, everything is true again where Play has carried it; back at today, exact.
+    app.evaluate(f"() => {S}.setOptional('compress-distances', false)")
+    for name in names:
+        g = app.evaluate(_GALAXY, name)
+        assert g["drawn"] == pytest.approx(g["at"]) and g["centre"] == pytest.approx(g["at"], abs=1e-2), name
+        assert g["reach"] == pytest.approx(before[name]["reach"], rel=1e-5), name
+    app.evaluate(f"() => {S}.setFrame(0)")
+    for name in names:
+        g = app.evaluate(_GALAXY, name)
+        assert g["drawn"] == pytest.approx(before[name]["drawn"]) and g["centre"] == pytest.approx(before[name]["centre"], abs=1e-3)
 
 
 def test_app_nearest_galaxies_can_be_grouped_by_type_and_shows_its_satellite_planes(app):

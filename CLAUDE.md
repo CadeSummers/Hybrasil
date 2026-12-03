@@ -195,6 +195,7 @@ Every data source (built-in, custom YAML, NASA Horizons) converts to `KeplerianE
 - `orientation.py`: the plane a system's bodies orbit in, as a unit normal, plus the 2-D basis that spans it. See `docs/architecture/solvent-bands.md`.
 - `solvent_bands.py`: where a solvent is liquid around a star, as a ring of orbital distances. See `docs/architecture/solvent-bands.md`.
 - `combined_flux.py`: the same band under more than one star's light — summed flux `sum(colour*L/d^2)`, and the outline it bends a band to (`band_outline()`). A lone star never reaches the solver. See `docs/architecture/solvent-bands.md`, "More than one star".
+- `galactic_orbits.py`: where the nearby galaxies were and will be. A few massive hosts (NFW halo, with a disc and bulge for the Milky Way) pull on each other and on every other galaxy as a massless tracer; leapfrog, forward and backward from today. It is what the Nearest Galaxies view's Play follows, 500 Myr either way. A model output, never written to the workbook. See `docs/architecture/galaxies.md`, "Motion over time".
 - `photosynthesis.py`: how far from a star its PAR photon flux falls to a photosynthetic threshold, `sqrt(L × k(Teff) / f)`, k being the blackbody PAR photon yield per watt over the Sun's. See `docs/architecture/photosynthesis.md`.
 
 **`hybrasil/data/`** — Data sources, all converge to `StarSystem`.
