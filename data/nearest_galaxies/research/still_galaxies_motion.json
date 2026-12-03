@@ -1,86 +1,502 @@
 {
-  "what": "A literature search, 2 Dec 2026, for the motion of the 33 galaxies on the 100 Nearest Galaxies tab that have no full space velocity, and so stay still when the Nearest Galaxies view plays. Nothing here has been written to the workbook.",
-  "searched": "2026-12-02",
-  "method": "Three searches run in parallel: the Local Volume Database files downloaded and parsed, the arXiv listing API queried by object name, web searches per object, and each paper named below opened as far as its 'read' field says. NASA ADS was not queried directly.",
-  "result": "No galaxy gains a published proper motion. One gains a radial velocity (Cetus II, from one star). One has a published 3-D velocity vector with no published proper motion (Andromeda XVI). Seven have a proper motion measured and not yet published.",
-  "scale_note": "At Andromeda's distance (about 780 kpc) 0.01 mas/yr is about 37 km/s. The best published proper motions of M31 satellites have errors of 0.011 to 0.037 mas/yr per component, 40 to 135 km/s, so a measurement for any of these will be marginal when it comes.",
-  "sources": {
-    "lvdb": {"cite": "Pace 2025, Local Volume Database (OJAp 8, 142), main branch as of 2 Dec 2026: dwarf_all.csv, dwarf_m31.csv, data_input/<key>.yaml", "url": "https://github.com/apace7/local_volume_database", "read": "files downloaded and parsed"},
-    "pace2022": {"cite": "Pace, Erkal & Li 2022, ApJ 940, 136", "url": "https://arxiv.org/abs/2205.05699", "read": "full text, Table 2"},
-    "battaglia2022": {"cite": "Battaglia, Taibi, Thomas & Fritz 2022, A&A 657, A54", "url": "https://arxiv.org/abs/2106.08819", "read": "full text (ar5iv), Section 2 and Table B.2; the fetch cut part of the tables"},
-    "mcconnachie2020": {"cite": "McConnachie & Venn 2020 (Gaia DR2 systemic proper motions)", "url": "https://arxiv.org/abs/2007.05011", "read": "full text, Table 3; journal reference not checked"},
-    "pace2019": {"cite": "Pace & Li 2019", "url": "https://arxiv.org/abs/1806.02345", "read": "full text, Table 3; journal reference not checked"},
-    "webber2023": {"cite": "Webber, Hansen, Marshall, Simon, Pace et al. 2023, ApJ 959, 141", "url": "https://arxiv.org/abs/2310.12090", "read": "full text (ar5iv), Section 2 and Table 1; journal reference from the LVDB bibcode"},
-    "tan2026": {"cite": "Tan, Cerny, Pace, Sharp, Overdeck et al. 2026, ApJ 1000, 46, doi:10.3847/1538-4357/ae43e2", "url": "https://arxiv.org/abs/2510.11684", "read": "full text of arXiv v1, Section V.1"},
-    "pai2026": {"cite": "Pai, Drlica-Wagner, Ferguson, Cerny, Tan et al. 2026, Open Journal of Astrophysics, doi:10.33232/001c.172595", "url": "https://arxiv.org/abs/2607.25044", "read": "full text of arXiv v4, Section 4.2"},
-    "cerny2023": {"cite": "Cerny, Martinez-Vazquez, Drlica-Wagner et al. 2023, ApJ 953, 1", "url": "https://arxiv.org/abs/2209.12422", "read": "full text, Section 5.2.1 and Table 2"},
-    "homma2024": {"cite": "Homma et al. 2024, PASJ 76, 733", "url": "https://arxiv.org/abs/2311.05439", "read": "full text"},
-    "gatto2024": {"cite": "Gatto et al. 2024, A&A 681, L13", "url": "https://arxiv.org/abs/2311.06037", "read": "full text"},
-    "mcquinn2024": {"cite": "McQuinn, Mao, Tollerud, Cohen, Shih, Buckley & Dolphin 2024, ApJ 967, 161", "url": "https://arxiv.org/abs/2307.08738", "read": "full text, Section V and Table 1"},
-    "geha2026": {"cite": "Geha et al. 2026, ApJ 999, 140 (Keck/DEIMOS archive of Milky Way satellites), and Paper II", "url": "https://arxiv.org/abs/2602.10200", "read": "Table A1 as shown on the page; Paper II (arXiv:2602.10202) visible rows only"},
-    "cerny2026": {"cite": "Cerny, Geha, Simon, Li, Pace et al. 2026 (DELVE spectroscopy)", "url": "https://arxiv.org/abs/2610.07182", "read": "abstract only"},
-    "patel2026": {"cite": "Patel, Bennet, Sohn, Fardal & van der Marel 2026, 'Encounters Between M33 and Present-Day M31 Satellites Hint at a Previous Group Accretion', ApJ, doi:10.3847/1538-4357/ae3d98", "url": "https://arxiv.org/abs/2601.20837", "read": "full text (HTML), Table 1"},
-    "patel2025": {"cite": "Patel, Garavito-Camargo & Escala 2025, 'The M31-M33 Interaction', ApJ, doi:10.3847/1538-4357/adc992", "url": "https://arxiv.org/abs/2504.02805", "read": "full text (HTML), Section V.1"},
-    "casetti2025": {"cite": "Casetti-Dinescu et al. 2025, 'HST Proper Motions of Andromeda V and VI' (ApJ 992, 54 per the LVDB)", "url": "https://arxiv.org/abs/2509.06215", "read": "abstract and introduction"},
-    "merrow2025": {"cite": "Merrow, Oman & Fattahi 2025, 'The lives and deaths of faint satellite galaxies around M31'", "url": "https://arxiv.org/abs/2511.01977", "read": "full text (HTML), Section 3.1.2 and Table 1; journal reference not checked"},
-    "wainer2026": {"cite": "Wainer et al. 2026, PHAST II, ApJ 1006, 195", "url": "https://arxiv.org/abs/2605.12721", "read": "full text (HTML)"},
-    "escala2025": {"cite": "Escala et al. 2025 (M32 outskirts kinematics), doi:10.3847/1538-4357/adf63c", "url": "https://arxiv.org/abs/2502.20594", "read": "first part of the HTML, Table 2"},
-    "collins2022": {"cite": "Collins, Charles, Martinez-Delgado, Monelli, Karim, Donatiello, Tollerud & Boschin 2022, MNRAS 515, L72", "url": "https://arxiv.org/abs/2204.09068", "read": "abstract"},
-    "jones2025": {"cite": "Jones et al. 2025, 'Star formation histories and gas content limits of three ultra-faint dwarfs on the periphery of M31'", "url": "https://arxiv.org/abs/2508.00984", "read": "first part of the HTML (v2); journal not seen"},
-    "smith2025": {"cite": "Smith, McConnachie, Gwyn, Hayes, Gatto, Chambers, Cuillandre, Hudson, Magnier, Martin & Navarro 2025, 'Deep in the Fields of the Andromeda Halo: Discovery of the Pegasus VII dwarf galaxy in UNIONS'", "url": "https://arxiv.org/abs/2502.09792", "read": "full text (HTML), Table 1; journal volume and page not checked"},
-    "ho2012": {"cite": "Ho et al. 2012, ApJ 758, 124", "url": "https://arxiv.org/abs/1209.2116", "read": "abstract"},
-    "go16273": {"cite": "HST programme GO-16273, 'Andromeda and the Seven Dwarfs' (PI Sohn): And I, II, III, VII, XV, XVI, XXVIII", "url": "https://www.stsci.edu/hst-program-info/visits/?program=16273", "read": "Phase II file and visit-status page"},
-    "go18029": {"cite": "HST programme GO-18029, Cycle 33, 'Proper Motions of the M31 Satellites: The missing pieces of the 6D puzzle' (PI Bennet)", "url": "https://www.stsci.edu/hst-program-info/visits/?program=18029", "read": "Phase II file and visit-status page"},
-    "m316d": {"cite": "HST Treasury survey of M31 satellites, GO-15902 (PI Weisz), programme page", "url": "https://wetzel.ucdavis.edu/m316d-hst-program/", "read": "page"}
+ "what": "A literature search, 2 Dec 2026, for the motion of the 33 galaxies on the 100 Nearest Galaxies tab that have no full space velocity, and so stay still when the Nearest Galaxies view plays. One row changed on the workbook as a result: Andromeda XVI.",
+ "searched": "2026-12-02",
+ "method": "Three searches run in parallel: the Local Volume Database files downloaded and parsed, the arXiv listing API queried by object name, web searches per object, and each paper named below opened as far as its 'read' field says. NASA ADS was not queried directly.",
+ "result": "No galaxy gains a published proper motion. Andromeda XVI's published 3-D velocity vector is adopted on the tab (2 Dec 2026). Cetus II's one-star radial velocity is not. Six more have a proper motion measured and not yet published.",
+ "scale_note": "At Andromeda's distance (about 780 kpc) 0.01 mas/yr is about 37 km/s. The best published proper motions of M31 satellites have errors of 0.011 to 0.037 mas/yr per component, 40 to 135 km/s, so a measurement for any of these will be marginal when it comes.",
+ "sources": {
+  "lvdb": {
+   "cite": "Pace 2025, Local Volume Database (OJAp 8, 142), main branch as of 2 Dec 2026: dwarf_all.csv, dwarf_m31.csv, data_input/<key>.yaml",
+   "url": "https://github.com/apace7/local_volume_database",
+   "read": "files downloaded and parsed"
   },
-  "not_opened": [
-    "Sohn et al. 2020 (ApJ 901, 43), Warfield et al. 2023, Bennet et al. 2024 (arXiv:2312.09276) and Bennet et al. 2025: their coverage is taken from the LVDB's reference codes and from the lists in casetti2025 and merrow2025.",
-    "Sohn et al. 2023, IAU Symposium 379, 'Proper Motions of M31 Satellite Galaxies' (vol. 19, pp. 101-109): abstract page only, no numbers on it. The full text may hold preliminary GO-16273 values.",
-    "Tollerud et al. 2012 (ApJ 752, 45), Collins et al. 2013 (ApJ 768, 172), Tollerud et al. 2013 (ApJ 768, 50), Martin et al. 2014 (ApJ 793, L14), Collins et al. 2021 (MNRAS 505, 5686), Charles et al. 2023 (MNRAS 521, 3527), Pickett et al. 2025 (MNRAS 540, 1701): the radial-velocity papers, as the LVDB cites them. Only the Collins 2013 abstract was opened.",
-    "Conn et al. 2018 (arXiv:1803.04563), Ngeow & Bhardwaj 2025 (arXiv:2501.02160, abstract only), arXiv:2506.16915, arXiv:2611.16687 (first part), arXiv:2611.36419, HST GO-17029 and GO-15658 (files not readable)."
+  "pace2022": {
+   "cite": "Pace, Erkal & Li 2022, ApJ 940, 136",
+   "url": "https://arxiv.org/abs/2205.05699",
+   "read": "full text, Table 2",
+   "doi": "https://doi.org/10.3847/1538-4357/ac997b",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "battaglia2022": {
+   "cite": "Battaglia, Taibi, Thomas & Fritz 2022, A&A 657, A54",
+   "url": "https://arxiv.org/abs/2106.08819",
+   "read": "full text (ar5iv), Section 2 and Table B.2; the fetch cut part of the tables",
+   "doi": "https://doi.org/10.1051/0004-6361/202141528",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "mcconnachie2020": {
+   "cite": "McConnachie & Venn 2020, AJ 160, 124",
+   "url": "https://arxiv.org/abs/2007.05011",
+   "read": "full text, Table 3",
+   "doi": "https://doi.org/10.3847/1538-3881/aba4ab",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "pace2019": {
+   "cite": "Pace & Li 2019, ApJ 875, 77",
+   "url": "https://arxiv.org/abs/1806.02345",
+   "read": "full text, Table 3",
+   "doi": "https://doi.org/10.3847/1538-4357/ab0aee",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "webber2023": {
+   "cite": "Webber, Hansen, Marshall, Simon, Pace et al. 2023, ApJ 959, 141",
+   "url": "https://arxiv.org/abs/2310.12090",
+   "read": "full text (ar5iv), Section 2 and Table 1",
+   "doi": "https://doi.org/10.3847/1538-4357/ad0385",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "tan2026": {
+   "cite": "Tan, Cerny, Pace, Sharp, Overdeck et al. 2026, ApJ 1000, 46",
+   "url": "https://arxiv.org/abs/2510.11684",
+   "read": "full text of arXiv v1, Section V.1",
+   "doi": "https://doi.org/10.3847/1538-4357/ae43e2",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "pai2026": {
+   "cite": "Pai, Drlica-Wagner, Ferguson, Cerny, Tan et al. 2026, Open Journal of Astrophysics 9, 172595",
+   "url": "https://arxiv.org/abs/2607.25044",
+   "read": "full text of arXiv v4, Section 4.2",
+   "doi": "https://doi.org/10.33232/001c.172595",
+   "reference_checked": "Crossref (journal, volume) and ADS (article number)"
+  },
+  "cerny2023": {
+   "cite": "Cerny, Martinez-Vazquez, Drlica-Wagner et al. 2023, ApJ 953, 1",
+   "url": "https://arxiv.org/abs/2209.12422",
+   "read": "full text, Section 5.2.1 and Table 2",
+   "doi": "https://doi.org/10.3847/1538-4357/acdd78",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "homma2024": {
+   "cite": "Homma et al. 2024, PASJ 76, 733",
+   "url": "https://arxiv.org/abs/2311.05439",
+   "read": "full text",
+   "reference_checked": "ADS record for the arXiv identifier"
+  },
+  "gatto2024": {
+   "cite": "Gatto, Bellazzini, Tortora, Ripepi et al. 2024, A&A 681, L13",
+   "url": "https://arxiv.org/abs/2311.06037",
+   "read": "full text",
+   "reference_checked": "ADS record for the arXiv identifier"
+  },
+  "mcquinn2024": {
+   "cite": "McQuinn, Mao, Tollerud, Cohen, Shih, Buckley & Dolphin 2024, ApJ 967, 161",
+   "url": "https://arxiv.org/abs/2307.08738",
+   "read": "full text, Section V and Table 1",
+   "doi": "https://doi.org/10.3847/1538-4357/ad429b",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "geha2026": {
+   "cite": "Geha et al. 2026, ApJ 999, 140 (Keck/DEIMOS Stellar Archive I); Paper II is arXiv:2602.10202, no journal reference yet",
+   "url": "https://arxiv.org/abs/2602.10200",
+   "read": "Table A1 as shown on the page; Paper II (arXiv:2602.10202) visible rows only",
+   "doi": "https://doi.org/10.3847/1538-4357/ae290d",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "cerny2026": {
+   "cite": "Cerny, Geha, Simon, Li et al. 2026, arXiv:2610.07182 (no journal reference yet)",
+   "url": "https://arxiv.org/abs/2610.07182",
+   "read": "abstract only",
+   "reference_checked": "no journal reference on arXiv or ADS, 2 Dec 2026"
+  },
+  "patel2026": {
+   "cite": "Patel, Bennet, Sohn, Fardal & van der Marel 2026, ApJ 999, 174, 'Encounters between M33 and Present-day M31 Satellites Hint at a Previous Group Accretion'",
+   "url": "https://arxiv.org/abs/2601.20837",
+   "read": "full text (HTML), Table 1",
+   "doi": "https://doi.org/10.3847/1538-4357/ae3d98",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "patel2025": {
+   "cite": "Patel, Garavito-Camargo & Escala 2025, ApJ 985, 121, 'The M31-M33 Interaction: Impact on M31's Center of Mass Motion and Satellite Orbits'",
+   "url": "https://arxiv.org/abs/2504.02805",
+   "read": "full text (HTML), Section V.1",
+   "doi": "https://doi.org/10.3847/1538-4357/adc992",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "casetti2025": {
+   "cite": "Casetti-Dinescu, Pawlowski, Girard, Kanehisa et al. 2025, ApJ 992, 54, 'HST Proper Motions of Andromeda V and Andromeda VI'",
+   "url": "https://arxiv.org/abs/2509.06215",
+   "read": "abstract and introduction",
+   "reference_checked": "ADS record for the arXiv identifier"
+  },
+  "merrow2025": {
+   "cite": "Merrow, Oman & Fattahi 2026, MNRAS 548, stag558, 'The lives and deaths of faint satellite galaxies around M31'",
+   "url": "https://arxiv.org/abs/2511.01977",
+   "read": "full text (HTML), Section 3.1.2 and Table 1",
+   "doi": "https://doi.org/10.1093/mnras/stag558",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "wainer2026": {
+   "cite": "Wainer et al. 2026, ApJ 1006, 195 (PHAST II)",
+   "url": "https://arxiv.org/abs/2605.12721",
+   "read": "full text (HTML)",
+   "doi": "https://doi.org/10.3847/1538-4357/ae6db9",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "escala2025": {
+   "cite": "Escala et al. 2025, ApJ 991, 31",
+   "url": "https://arxiv.org/abs/2502.20594",
+   "read": "first part of the HTML, Table 2",
+   "doi": "https://doi.org/10.3847/1538-4357/adf63c",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "collins2022": {
+   "cite": "Collins, Charles, Martinez-Delgado, Monelli, Karim, Donatiello, Tollerud & Boschin 2022, MNRAS 515, L72",
+   "url": "https://arxiv.org/abs/2204.09068",
+   "read": "abstract",
+   "doi": "https://doi.org/10.1093/mnrasl/slac063",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "jones2025": {
+   "cite": "Jones et al. 2026, ApJ 998, 142, 'Star Formation Histories and Gas Content Limits of Three Ultra-faint Dwarfs on the Periphery of M31'",
+   "url": "https://arxiv.org/abs/2508.00984",
+   "read": "first part of the HTML (v2)",
+   "doi": "https://doi.org/10.3847/1538-4357/ae3172",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "smith2025": {
+   "cite": "Smith, McConnachie, Gwyn, Hayes, Gatto, Chambers, Cuillandre, Hudson, Magnier, Martin & Navarro 2025, ApJ 983, 59",
+   "url": "https://arxiv.org/abs/2502.09792",
+   "read": "full text (HTML), Table 1",
+   "doi": "https://doi.org/10.3847/1538-4357/adb4f3",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "ho2012": {
+   "cite": "Ho et al. 2012, ApJ 758, 124",
+   "url": "https://arxiv.org/abs/1209.2116",
+   "read": "abstract",
+   "doi": "https://doi.org/10.1088/0004-637X/758/2/124",
+   "reference_checked": "Crossref record of the DOI"
+  },
+  "go16273": {
+   "cite": "HST programme GO-16273, 'Andromeda and the Seven Dwarfs' (PI Sohn): And I, II, III, VII, XV, XVI, XXVIII",
+   "url": "https://www.stsci.edu/hst-program-info/visits/?program=16273",
+   "read": "Phase II file and visit-status page"
+  },
+  "go18029": {
+   "cite": "HST programme GO-18029, Cycle 33, 'Proper Motions of the M31 Satellites: The missing pieces of the 6D puzzle' (PI Bennet)",
+   "url": "https://www.stsci.edu/hst-program-info/visits/?program=18029",
+   "read": "Phase II file and visit-status page"
+  },
+  "m316d": {
+   "cite": "HST Treasury survey of M31 satellites, GO-15902 (PI Weisz), programme page",
+   "url": "https://wetzel.ucdavis.edu/m316d-hst-program/",
+   "read": "page"
+  },
+  "sohn2023": {
+   "cite": "Sohn, Fardal, Patel, Besla, Kallivayalil, Pawlowski, Samuel, Tollerud, Watkins, Weisz, Wetzel, del Pino & van der Marel 2023, 'Proper Motions of M31 Satellite Galaxies', Proceedings of the IAU 19 (Symposium S379), 101-109; published online 30 Oct 2025",
+   "url": "https://doi.org/10.1017/S1743921323001515",
+   "doi": "https://doi.org/10.1017/S1743921323001515",
+   "reference_checked": "Crossref record of the DOI, and the publisher's page",
+   "read": "full text (the open-access PDF, text extracted)"
+  },
+  "ads": {
+   "cite": "SAO/NASA Astrophysics Data System, as served at scixplorer.org, searched 2 Dec 2026",
+   "url": "https://scixplorer.org",
+   "read": "search results, newest first, through the site's own search page"
+  },
+  "sohn2020": {
+   "cite": "Sohn, Patel, Fardal, Besla, van der Marel, Geha & Guhathakurta 2020, ApJ 901, 43",
+   "url": "https://arxiv.org/abs/2008.06055",
+   "doi": "https://doi.org/10.3847/1538-4357/abaf49",
+   "reference_checked": "Crossref record of the DOI",
+   "read": "not opened; reference only"
+  },
+  "bennet2024": {
+   "cite": "Bennet, Patel, Sohn, del Pino et al. 2024, ApJ 971, 98",
+   "url": "https://arxiv.org/abs/2312.09276",
+   "doi": "https://doi.org/10.3847/1538-4357/ad5349",
+   "reference_checked": "Crossref record of the DOI",
+   "read": "not opened; reference only"
+  }
+ },
+ "not_opened": [
+  "Sohn et al. 2020 (ApJ 901, 43), Warfield et al. 2023, Bennet et al. 2024 (ApJ 971, 98) and Bennet et al. 2025 (ApJ 993, 228): their coverage is taken from the LVDB's reference codes and from the lists in casetti2025 and merrow2025.",
+  "Tollerud et al. 2012 (ApJ 752, 45), Collins et al. 2013 (ApJ 768, 172), Tollerud et al. 2013 (ApJ 768, 50), Martin et al. 2014 (ApJ 793, L14), Collins et al. 2021 (MNRAS 505, 5686), Charles et al. 2023 (MNRAS 521, 3527), Pickett et al. 2025 (MNRAS 540, 1701): the radial-velocity papers, as the LVDB cites them. Only the Collins 2013 abstract was opened.",
+  "Conn et al. 2018 (arXiv:1803.04563), Ngeow & Bhardwaj 2025 (arXiv:2501.02160, abstract only), arXiv:2506.16915, arXiv:2611.16687 (first part), arXiv:2611.36419, HST GO-17029 and GO-15658 (files not readable)."
+ ],
+ "galaxies": [
+  {
+   "name": "Cetus II",
+   "tab_has": "proper motion",
+   "found": "radial velocity, one star",
+   "verdict": "marginal",
+   "pm_mas_yr": {
+    "ra": 2.844,
+    "ra_err": [
+     -0.059,
+     0.061
+    ],
+    "dec": 0.474,
+    "dec_err": [
+     -0.063,
+     0.064
+    ],
+    "members": 5,
+    "source": "pace2022",
+    "agrees": "battaglia2022 (2.85 +/- 0.05, 0.47 +/- 0.06); mcconnachie2020 gives 2.24 (+0.63/-1.05), 0.37 (+0.16/-0.66); pace2019 found no solution"
+   },
+   "rv_kms": {
+    "value": -81.64,
+    "err": 10.01,
+    "source": "lvdb, from webber2023",
+    "note": "One star, DES J011740.53-173053, Magellan/MIKE: -81.38 +/- 0.52 (Aug 2017) and -81.89 +/- 0.51 km/s (Nov 2017). The LVDB takes their mean and adds 10 km/s in quadrature because it is one star; neither figure is in the paper. Webber also quotes unpublished 2016 IMACS members 'centered at Vhelio = -82 km/s'."
+   },
+   "caveat": "Whether it is a galaxy at all is disputed (the tab says so). A velocity from one star is not a systemic velocity.",
+   "decision": "2026-12-02, the owner: the one-star radial velocity is not adopted. Cetus II stays without a radial velocity on the tab."
+  },
+  {
+   "name": "Carina IV",
+   "tab_has": "proper motion",
+   "found": "nothing new",
+   "verdict": "no",
+   "pm_mas_yr": {
+    "ra": 0.94,
+    "ra_err": [
+     -0.53,
+     0.54
+    ],
+    "dec": 0.23,
+    "dec_err": [
+     -0.4,
+     0.41
+    ],
+    "members": 4,
+    "source": "tan2026"
+   },
+   "caveat": "tan2026: 'the radial velocity of Carina IV is unknown'. The proper motion is under 2 sigma from zero."
+  },
+  {
+   "name": "Pictor I",
+   "tab_has": "proper motion",
+   "found": "nothing new",
+   "verdict": "no",
+   "pm_mas_yr": {
+    "ra": 0.153,
+    "ra_err": [
+     -0.088,
+     0.086
+    ],
+    "dec": 0.096,
+    "dec_err": [
+     -0.114,
+     0.118
+    ],
+    "members": 8,
+    "source": "pace2022",
+    "agrees": "battaglia2022, mcconnachie2020, pace2019 within errors"
+   },
+   "caveat": "No spectroscopy published. The proper motion is under 2 sigma from zero."
+  },
+  {
+   "name": "Virgo III",
+   "tab_has": "proper motion",
+   "found": "nothing new",
+   "verdict": "no",
+   "pm_mas_yr": {
+    "ra": -0.06,
+    "ra_err": [
+     -0.51,
+     0.51
+    ],
+    "dec": -0.14,
+    "dec_err": [
+     -0.3,
+     0.3
+    ],
+    "members": 3,
+    "source": "pai2026"
+   },
+   "caveat": "pai2026: the uncertainties are 'comparable, if not greater, than the escape velocity'. No spectroscopy."
+  },
+  {
+   "name": "Bootes IV",
+   "tab_name": "Boötes IV",
+   "tab_has": "proper motion",
+   "found": "nothing new",
+   "verdict": "no",
+   "pm_mas_yr": {
+    "ra": 0.469,
+    "ra_err": [
+     -0.244,
+     0.18
+    ],
+    "dec": 0.489,
+    "dec_err": [
+     -0.255,
+     0.256
+    ],
+    "members": 4,
+    "source": "pace2022",
+    "disagrees": "battaglia2022 gives 0.03 (+0.41/-0.38), 0.40 (+0.92/-0.76); mcconnachie2020 found no solution"
+   },
+   "caveat": "pace2022 names it among its most uncertain detections. No spectroscopy. A search summary gave it a Keck velocity of -13.1 km/s; that is Aquarius III (arXiv:2410.00981), not this."
+  },
+  {
+   "name": "Virgo I",
+   "tab_has": "neither",
+   "found": "nothing",
+   "verdict": "no",
+   "caveat": "pace2022 could not measure it. battaglia2022 prints a row (2.06 +5.54/-4.75, 2.34 +5.16/-5.03 mas/yr) that its own text calls no determination: do not use it. Not in geha2026."
+  },
+  {
+   "name": "Virgo II",
+   "tab_has": "neither",
+   "found": "nothing",
+   "verdict": "no",
+   "caveat": "cerny2023: 'We do not detect a Gaia proper motion signal for Virgo II'. Not in cerny2026."
+  },
+  {
+   "name": "Sextans II",
+   "tab_has": "neither",
+   "found": "nothing",
+   "verdict": "no",
+   "caveat": "Neither discovery paper (homma2024, gatto2024) has a proper motion or a velocity. The HI source gatto2024 notes at cz = 10,444 km/s is a background galaxy."
+  },
+  {
+   "name": "Leo K",
+   "tab_has": "neither",
+   "found": "nothing",
+   "verdict": "no",
+   "caveat": "mcquinn2024: 'the current lack of any measured galaxy velocities'. Too far (about 434 kpc) for a Gaia proper motion."
+  },
+  {
+   "name": "Leo M",
+   "tab_has": "neither",
+   "found": "nothing",
+   "verdict": "no",
+   "caveat": "As Leo K (about 459 kpc)."
+  },
+  {
+   "name": "Andromeda XVI",
+   "tab_has": "radial velocity",
+   "found": "a 3-D velocity vector, no proper motion printed; adopted",
+   "verdict": "marginal",
+   "velocity_gc_kms": {
+    "vx": 108,
+    "vx_err": 85,
+    "vy": -36,
+    "vy_err": 74,
+    "vz": 247,
+    "vz_err": 99,
+    "v_rad": -204,
+    "v_rad_err": 5,
+    "v_tan": 180,
+    "v_tan_err": 98,
+    "v_tot": 272,
+    "v_tot_err": 71,
+    "source": "patel2026, Table 1",
+    "axes": "Galactocentric, Table 1. The paper takes the Sun's distance and the local circular speed from McMillan and the Sun's peculiar motion from Schonrich et al., without printing the numbers; the tab uses astropy's defaults. The paper's position (-264, 366, -262 kpc) is the tab's to 1 kpc, its distance (517.6 kpc, Savino et al.) is the tab's, and its radial part (-204 +/- 5) is the tab's own rest-frame radial velocity (-204.0), so the frames agree to a few km/s against errors of 74 to 99."
+   },
+   "position_gc_kpc": {
+    "x": -264,
+    "y": 366,
+    "z": -262,
+    "source": "patel2026, Table 1; distance about 518 +/- 19 kpc from Savino et al. 2022"
+   },
+   "caveat": "The proper motion behind it is 'Sohn et al., in prep.' (go16273, two HST epochs 8 years apart). The tangential velocity is under 2 sigma. The paper's distance is not the tab's.",
+   "adopted": {
+    "when": "2026-12-02",
+    "by": "the owner's decision, after the journal references, the Sohn et al. 2023 proceedings and an ADS search found nothing more",
+    "cite": "Patel et al. 2026, ApJ 999, 174, Table 1 (Galactocentric vector; the proper motion behind it is Sohn et al., in prep.)",
+    "note": "Published, not computed on this tab: Patel et al. 2026 (ApJ 999, 174), Table 1, from an HST proper motion that is itself unpublished (Sohn et al., in prep.; GO-13028 and GO-16273). Their Galactocentric frame (McMillan; Schonrich et al.) is not this tab's, a difference of a few km/s. The tangential part is under 2 sigma. Replace when the proper motion is published."
+   }
+  },
+  {
+   "name": "Andromeda II",
+   "tab_has": "radial velocity",
+   "found": "measured, unpublished",
+   "verdict": "no, pending",
+   "caveat": "A go16273 target; patel2025 used its preliminary proper motion for an orbit and prints no numbers. Radial velocity -192.4 +/- 0.5 confirmed in ho2012."
+  },
+  {
+   "name": "Andromeda XV",
+   "tab_has": "radial velocity",
+   "found": "measured, unpublished",
+   "verdict": "no, pending",
+   "caveat": "A go16273 target (patel2025, Section V.1)."
+  },
+  {
+   "name": "Andromeda XXVIII",
+   "tab_has": "radial velocity",
+   "found": "measured, unpublished",
+   "verdict": "no, pending",
+   "caveat": "A go16273 target; second epoch taken Jan 2021. patel2025: 'preliminary proper motions ... will be published in upcoming work (Sohn, Patel, et al., in prep.)'."
+  },
+  {
+   "name": "Messier 32",
+   "tab_has": "radial velocity",
+   "found": "direction only, unpublished",
+   "verdict": "no, pending",
+   "caveat": "wainer2026: HST GO-15658 gives a preliminary motion 'southward relative to M31 with significant velocity' (Fardal et al., in prep.), a disc passage about 20 Myr ago. No numbers. escala2025 adopts -197.8 km/s (sd 4.4), consistent with the tab's -199.0."
+  },
+  {
+   "name": "Perseus I",
+   "tab_has": "radial velocity",
+   "found": "second HST epoch taken Oct 2026",
+   "verdict": "no, pending",
+   "caveat": "A go18029 target; visits 9-10 Oct 2026 are archived, so no paper yet."
+  },
+  {
+   "name": "Lacerta I",
+   "tab_has": "radial velocity",
+   "found": "second HST epoch planned Jul 2027",
+   "verdict": "no",
+   "caveat": "A go18029 target; visits not yet taken."
+  },
+  {
+   "name": "Pegasus V",
+   "tab_has": "neither",
+   "found": "nothing",
+   "verdict": "no",
+   "caveat": "jones2025: 'no radial velocity measurements exist for Pegasus V'. HI not detected. Its distance is revised there to 755 +/- 52 kpc from collins2022's 692 (+33/-31)."
+  },
+  {
+   "name": "Pegasus VII",
+   "tab_has": "neither",
+   "found": "nothing",
+   "verdict": "no",
+   "caveat": "smith2025: 'We do not have a line-of-sight velocity, nor do we have proper motions'."
+  },
+  {
+   "names": [
+    "Andromeda IX",
+    "Andromeda X",
+    "Andromeda XI",
+    "Andromeda XII",
+    "Andromeda XIV",
+    "Andromeda XVII",
+    "Andromeda XX",
+    "Andromeda XXI",
+    "Andromeda XXII",
+    "Andromeda XXIII",
+    "Andromeda XXIV",
+    "Andromeda XXV",
+    "Andromeda XXIX",
+    "Cassiopeia II"
+   ],
+   "tab_has": "radial velocity",
+   "found": "nothing",
+   "verdict": "no",
+   "caveat": "No proper motion in the LVDB (blank for 35 of its 43 M31 rows), in casetti2025's or merrow2025's lists of measured satellites, or in any search. In no HST proper-motion programme found. Andromeda IX and X have first-epoch imaging only (m316d). Gaia cannot do it at this distance, and battaglia2022 holds no M31 satellite."
+  }
+ ],
+ "radial_velocities_confirmed": "All 21 radial velocities the tab holds for the M31 satellites here equal the LVDB's vlos_systemic. Cassiopeia II's error is very lopsided there (+36.0 / -6.6).",
+ "model_values_not_measurements": "merrow2025, Table 1, gives transverse velocities for most of these satellites predicted by matching to simulated orbits (for example Andromeda II 133 -63/+87 km/s, with no direction). They are priors, not measurements, and must not be entered as proper motions.",
+ "references_checked": "2 Dec 2026: every journal reference above was looked up, not recalled: arXiv's own record of each paper, then Crossref's record of its DOI; four through the ADS record of the arXiv identifier. Corrected by the check: McConnachie & Venn 2020 is AJ 160, 124; Pace & Li 2019 is ApJ 875, 77; Merrow, Oman & Fattahi appeared in 2026 (MNRAS 548, stag558); Jones et al. appeared in 2026 (ApJ 998, 142); Patel et al. 2026 is ApJ 999, 174; Patel et al. 2025 is ApJ 985, 121; Smith et al. 2025 is ApJ 983, 59; Escala et al. 2025 is ApJ 991, 31.",
+ "ads_search": {
+  "when": "2026-12-02",
+  "how": "the ADS search page (scixplorer.org), results newest first; a scripted lookup was not used",
+  "queries": [
+   "abs:\"Andromeda XVI\" year:2019-2026 -> 2 results: Patel et al. 2026 (ApJ 999, 174) and Fu et al. 2024 (ApJ 975, 2, metallicities)",
+   "full:\"Andromeda XVI\" full:\"proper motion\" year:2024-2026 -> 5 results, none with a new measurement",
+   "title:(\"proper motion\" OR \"proper motions\") abs:(Andromeda OR M31) abs:(satellite OR satellites OR dwarf) year:2022-2026 -> 14 results: the published ones already listed, HST proposal 18029, two 2026 AAS meeting abstracts (Bennet et al. 247, 263.04; Warfield & Kallivayalil 247, 340.06D), nothing new for these rows",
+   "author:\"Sohn, S\" abs:\"proper motion(s)\" abs:(M31 OR Andromeda) year:2021-2026 -> 18 results, the GO-16273 paper not among them",
+   "abs:M32 abs:\"proper motion(s)\" year:2022-2026 -> 0 results",
+   "abs:(the nine Milky Way candidates and Leo K, Leo M by name) year:2024-2026 -> 16 results, no velocity or proper-motion paper not already listed",
+   "abs:(the 21 other M31 satellites by name) year:2024-2026 -> 23 results, no proper-motion paper"
   ],
-  "galaxies": [
-    {"name": "Cetus II", "tab_has": "proper motion", "found": "radial velocity, one star", "verdict": "marginal",
-     "pm_mas_yr": {"ra": 2.844, "ra_err": [-0.059, 0.061], "dec": 0.474, "dec_err": [-0.063, 0.064], "members": 5, "source": "pace2022", "agrees": "battaglia2022 (2.85 +/- 0.05, 0.47 +/- 0.06); mcconnachie2020 gives 2.24 (+0.63/-1.05), 0.37 (+0.16/-0.66); pace2019 found no solution"},
-     "rv_kms": {"value": -81.64, "err": 10.01, "source": "lvdb, from webber2023", "note": "One star, DES J011740.53-173053, Magellan/MIKE: -81.38 +/- 0.52 (Aug 2017) and -81.89 +/- 0.51 km/s (Nov 2017). The LVDB takes their mean and adds 10 km/s in quadrature because it is one star; neither figure is in the paper. Webber also quotes unpublished 2016 IMACS members 'centered at Vhelio = -82 km/s'."},
-     "caveat": "Whether it is a galaxy at all is disputed (the tab says so). A velocity from one star is not a systemic velocity."},
-    {"name": "Carina IV", "tab_has": "proper motion", "found": "nothing new", "verdict": "no",
-     "pm_mas_yr": {"ra": 0.94, "ra_err": [-0.53, 0.54], "dec": 0.23, "dec_err": [-0.40, 0.41], "members": 4, "source": "tan2026"},
-     "caveat": "tan2026: 'the radial velocity of Carina IV is unknown'. The proper motion is under 2 sigma from zero."},
-    {"name": "Pictor I", "tab_has": "proper motion", "found": "nothing new", "verdict": "no",
-     "pm_mas_yr": {"ra": 0.153, "ra_err": [-0.088, 0.086], "dec": 0.096, "dec_err": [-0.114, 0.118], "members": 8, "source": "pace2022", "agrees": "battaglia2022, mcconnachie2020, pace2019 within errors"},
-     "caveat": "No spectroscopy published. The proper motion is under 2 sigma from zero."},
-    {"name": "Virgo III", "tab_has": "proper motion", "found": "nothing new", "verdict": "no",
-     "pm_mas_yr": {"ra": -0.06, "ra_err": [-0.51, 0.51], "dec": -0.14, "dec_err": [-0.30, 0.30], "members": 3, "source": "pai2026"},
-     "caveat": "pai2026: the uncertainties are 'comparable, if not greater, than the escape velocity'. No spectroscopy."},
-    {"name": "Bootes IV", "tab_name": "Boötes IV", "tab_has": "proper motion", "found": "nothing new", "verdict": "no",
-     "pm_mas_yr": {"ra": 0.469, "ra_err": [-0.244, 0.180], "dec": 0.489, "dec_err": [-0.255, 0.256], "members": 4, "source": "pace2022", "disagrees": "battaglia2022 gives 0.03 (+0.41/-0.38), 0.40 (+0.92/-0.76); mcconnachie2020 found no solution"},
-     "caveat": "pace2022 names it among its most uncertain detections. No spectroscopy. A search summary gave it a Keck velocity of -13.1 km/s; that is Aquarius III (arXiv:2410.00981), not this."},
-    {"name": "Virgo I", "tab_has": "neither", "found": "nothing", "verdict": "no",
-     "caveat": "pace2022 could not measure it. battaglia2022 prints a row (2.06 +5.54/-4.75, 2.34 +5.16/-5.03 mas/yr) that its own text calls no determination: do not use it. Not in geha2026."},
-    {"name": "Virgo II", "tab_has": "neither", "found": "nothing", "verdict": "no",
-     "caveat": "cerny2023: 'We do not detect a Gaia proper motion signal for Virgo II'. Not in cerny2026."},
-    {"name": "Sextans II", "tab_has": "neither", "found": "nothing", "verdict": "no",
-     "caveat": "Neither discovery paper (homma2024, gatto2024) has a proper motion or a velocity. The HI source gatto2024 notes at cz = 10,444 km/s is a background galaxy."},
-    {"name": "Leo K", "tab_has": "neither", "found": "nothing", "verdict": "no",
-     "caveat": "mcquinn2024: 'the current lack of any measured galaxy velocities'. Too far (about 434 kpc) for a Gaia proper motion."},
-    {"name": "Leo M", "tab_has": "neither", "found": "nothing", "verdict": "no", "caveat": "As Leo K (about 459 kpc)."},
-    {"name": "Andromeda XVI", "tab_has": "radial velocity", "found": "a 3-D velocity vector, no proper motion printed", "verdict": "marginal",
-     "velocity_gc_kms": {"vx": 108, "vx_err": 85, "vy": -36, "vy_err": 74, "vz": 247, "vz_err": 99, "v_rad": -204, "v_rad_err": 5, "v_tan": 180, "v_tan_err": 98, "v_tot": 272, "v_tot_err": 71, "source": "patel2026, Table 1", "axes": "Galactocentric as the paper defines them; not checked against the tab's axes or solar motion"},
-     "position_gc_kpc": {"x": -264, "y": 366, "z": -262, "source": "patel2026, Table 1; distance about 518 +/- 19 kpc from Savino et al. 2022"},
-     "caveat": "The proper motion behind it is 'Sohn et al., in prep.' (go16273, two HST epochs 8 years apart). The tangential velocity is under 2 sigma. The paper's distance is not the tab's."},
-    {"name": "Andromeda II", "tab_has": "radial velocity", "found": "measured, unpublished", "verdict": "no, pending", "caveat": "A go16273 target; patel2025 used its preliminary proper motion for an orbit and prints no numbers. Radial velocity -192.4 +/- 0.5 confirmed in ho2012."},
-    {"name": "Andromeda XV", "tab_has": "radial velocity", "found": "measured, unpublished", "verdict": "no, pending", "caveat": "A go16273 target (patel2025, Section V.1)."},
-    {"name": "Andromeda XXVIII", "tab_has": "radial velocity", "found": "measured, unpublished", "verdict": "no, pending", "caveat": "A go16273 target; second epoch taken Jan 2021. patel2025: 'preliminary proper motions ... will be published in upcoming work (Sohn, Patel, et al., in prep.)'."},
-    {"name": "Messier 32", "tab_has": "radial velocity", "found": "direction only, unpublished", "verdict": "no, pending", "caveat": "wainer2026: HST GO-15658 gives a preliminary motion 'southward relative to M31 with significant velocity' (Fardal et al., in prep.), a disc passage about 20 Myr ago. No numbers. escala2025 adopts -197.8 km/s (sd 4.4), consistent with the tab's -199.0."},
-    {"name": "Perseus I", "tab_has": "radial velocity", "found": "second HST epoch taken Oct 2026", "verdict": "no, pending", "caveat": "A go18029 target; visits 9-10 Oct 2026 are archived, so no paper yet."},
-    {"name": "Lacerta I", "tab_has": "radial velocity", "found": "second HST epoch planned Jul 2027", "verdict": "no", "caveat": "A go18029 target; visits not yet taken."},
-    {"name": "Pegasus V", "tab_has": "neither", "found": "nothing", "verdict": "no", "caveat": "jones2025: 'no radial velocity measurements exist for Pegasus V'. HI not detected. Its distance is revised there to 755 +/- 52 kpc from collins2022's 692 (+33/-31)."},
-    {"name": "Pegasus VII", "tab_has": "neither", "found": "nothing", "verdict": "no", "caveat": "smith2025: 'We do not have a line-of-sight velocity, nor do we have proper motions'."},
-    {"names": ["Andromeda IX", "Andromeda X", "Andromeda XI", "Andromeda XII", "Andromeda XIV", "Andromeda XVII", "Andromeda XX", "Andromeda XXI", "Andromeda XXII", "Andromeda XXIII", "Andromeda XXIV", "Andromeda XXV", "Andromeda XXIX", "Cassiopeia II"],
-     "tab_has": "radial velocity", "found": "nothing", "verdict": "no",
-     "caveat": "No proper motion in the LVDB (blank for 35 of its 43 M31 rows), in casetti2025's or merrow2025's lists of measured satellites, or in any search. In no HST proper-motion programme found. Andromeda IX and X have first-epoch imaging only (m316d). Gaia cannot do it at this distance, and battaglia2022 holds no M31 satellite."}
-  ],
-  "radial_velocities_confirmed": "All 21 radial velocities the tab holds for the M31 satellites here equal the LVDB's vlos_systemic. Cassiopeia II's error is very lopsided there (+36.0 / -6.6).",
-  "model_values_not_measurements": "merrow2025, Table 1, gives transverse velocities for most of these satellites predicted by matching to simulated orbits (for example Andromeda II 133 -63/+87 km/s, with no direction). They are priors, not measurements, and must not be entered as proper motions."
+  "result": "Nothing the first search missed. No paper gives a proper motion for any of the 33, and none gives more for Andromeda XVI than Patel et al. 2026.",
+  "not_done": "The two AAS meeting abstracts were seen by title only."
+ },
+ "unread_lead": "Sohn et al. 2023 (sohn2023) was read in full on 2 Dec 2026. It gives no number for any satellite. It names the seven GO-16273 targets (And I, II, III, VII, XV, XVI, XXVIII), says preliminary proper motions are done for all seven with uncertainties of 50 to 100 km/s at their distance, shows them only as arrows (its Figure 4) and total speeds (Figure 5), and says And XVI alone of the three plane members observed in the southern half moves along the Great Plane of Andromeda."
 }

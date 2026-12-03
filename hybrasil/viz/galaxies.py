@@ -233,10 +233,16 @@ def approaching(g: Galaxy, frame: str) -> Optional[bool]:
 def weak_motion(g: Galaxy) -> bool:
     """A space velocity good to a factor of two at best: the proper motion's uncertainty is over half
     the proper motion itself.  Drawn dashed.  (The tab's own WEAK cell notes apply a like test to the
-    tangential velocity, data/nearest_galaxies/plan.py, and flag fewer.)"""
+    tangential velocity, data/nearest_galaxies/plan.py, and flag fewer.)
+
+    A velocity with no proper motion on the tab is a vector taken whole from a paper whose proper
+    motion is unpublished (Andromeda XVI, data/nearest_galaxies/motion_search.md): there is nothing
+    to test it with, and it is weak."""
     pm = (g.pm_ra_mas_yr, g.pm_dec_mas_yr, g.pm_ra_err_mas_yr, g.pm_dec_err_mas_yr)
-    if g.velocity_gc_kms is None or None in pm:
+    if g.velocity_gc_kms is None:
         return False
+    if None in pm:
+        return True
     return math.hypot(pm[2], pm[3]) > 0.5 * math.hypot(pm[0], pm[1])
 
 
@@ -632,7 +638,9 @@ def galaxy_rows(g: Galaxy, n: int, moving: Optional[bool] = None) -> list[list]:
             speed = g.speed_gc_kms if g.speed_gc_kms is not None else _norm(g.velocity_gc_kms)
             rows += [
                 ["Speed", f"{speed:,.0f} km/s", "in the Milky Way's rest frame"
-                 + (" · WEAK: the proper motion's uncertainty is over half its size" if weak_motion(g) else "")],
+                 + ("" if not weak_motion(g) else " · WEAK: the proper motion's uncertainty is over half its size"
+                    if g.pm_ra_mas_yr is not None else
+                    " · WEAK: a published vector whose proper motion is not yet published; see the source")],
                 ["Velocity (x, y, z)", f"{vx:+.0f}, {vy:+.0f}, {vz:+.0f} km/s",
                  "toward the galactic centre, along rotation, to the north pole"],
                 [f"Travel in {ARROW_LABEL}", f"{speed * KLY_PER_KMS:,.0f} kly",

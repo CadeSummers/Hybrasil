@@ -197,6 +197,23 @@ def test_the_orbit_line_is_the_path_its_galaxy_follows(built, galaxies):
     assert weak and {n for n, l in lines.items() if l["dash"] == "dash"} == weak
 
 
+def test_a_velocity_taken_whole_from_a_paper_is_weak_and_says_so(built, galaxies):
+    """Andromeda XVI: a published vector whose proper motion is unpublished (motion_search.md)."""
+    _, info, scene = built
+    g = next(g for g in galaxies if g.name == "Andromeda XVI")
+    assert g.velocity_gc_kms == (108.0, -36.0, 247.0) and g.speed_gc_kms == 272.0 and g.pm_ra_mas_yr is None
+    assert "Patel et al. 2026, ApJ 999, 174" in g.sources["kinematics source"]
+    assert gx.weak_motion(g) and gx.has_orbit(g)
+    # No other row has a velocity and no proper motion: the rest were computed on the tab.
+    assert [x.name for x in galaxies if x.velocity_gc_kms is not None and x.pm_ra_mas_yr is None] == [g.name]
+    rows = {r[0]: r for r in info[g.name]["rows"]}
+    assert "not yet published" in rows["Speed"][2] and "WEAK" in rows["Motion over ±500 Myr"][2]
+    assert next(l for l in scene["lines"] if l.get("group") == gx.ORBIT_GROUP and l["owner"] == g.name)["dash"] == "dash"
+    # Cetus II's radial velocity is one star's and was not adopted: it stays still.
+    cetus = next(x for x in galaxies if x.name == "Cetus II")
+    assert cetus.radial_velocity_kms is None and not gx.has_orbit(cetus)
+
+
 def test_the_modelled_orbits_do_what_is_known_of_these_galaxies(galaxies):
     paths = gx.orbit_paths(galaxies)
     dist = lambda a, b, i: math.dist(paths[a][i], paths[b][i])

@@ -11,7 +11,7 @@ sheet wins.
 
 | File | Workbook name when exported | Drive file ID | Exported | How |
 | --- | --- | --- | --- | --- |
-| `hybrasil-20261202-1242.xlsx` | `hybrasil-20261202-1242` | private (`sheet_id.txt`) | 2026-12-02 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
+| `hybrasil-20261202-1909.xlsx` | `hybrasil-20261202-1909` | private (`sheet_id.txt`) | 2026-12-03 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
 
 The middle column is the name the workbook carried **at export time**, not its
 name now. Every edit renames the live sheet to a fresh timestamp
@@ -243,4 +243,6 @@ owner's sheet of the hundred nearest of each with a usable distance, checked and
 
 `nearest_galaxies/research/still_galaxies_motion.json` (2 Dec 2026) is a literature search for the
 motion of the 33 galaxies with no full velocity on the tab: what was found, each source with its
-address, and how far each was read. It changed no cell.
+address, and how far each was read; `nearest_galaxies/motion_search.md` is its summary. One row
+changed as a result: Andromeda XVI's space velocity, a published vector (`plan.py`,
+`published_velocities()`).

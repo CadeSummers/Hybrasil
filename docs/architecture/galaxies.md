@@ -126,10 +126,12 @@ does not run the arrows on. It carries each galaxy along an orbit integrated und
   its closest point inside the window, the model's pericentre is within a quarter of the tab's
   published one, each of which came from a potential of its own (a test pins this). Further
   out, and further from today, a path depends more on the assumed masses than on the data.
-- **Who moves** (`has_orbit`): the 72 galaxies with a whole velocity on the tab, the Milky Way
+- **Who moves** (`has_orbit`): the 73 galaxies with a whole velocity on the tab, the Milky Way
   (pulled by the other hosts), and the Sun (about two laps of the Galaxy each way).
-- **Who stays** (33 rows, `motion_row` says why in the panel): no proper motion, so no orbit.
-  23 are Andromeda's satellites. Andromeda itself moves about 120 kly nearer in 500 Myr, so
+- **Who stays** (32 rows, `motion_row` says why in the panel): no proper motion, so no orbit.
+  22 are Andromeda's satellites. A literature search for their motions (2 Dec 2026) is in
+  `data/nearest_galaxies/motion_search.md`; it gave Andromeda XVI a published velocity vector,
+  drawn dashed because the proper motion behind it is unpublished (`weak_motion`). Andromeda itself moves about 120 kly nearer in 500 Myr, so
   it visibly leaves them behind. Letting them ride with it is listed in `TODO.md`.
 - **The frame.** Paths are in the Milky Way's rest frame of today, with today's Sun at the
   origin, whichever Velocity Frame the arrows are drawn in. The reference axes, the satellite
