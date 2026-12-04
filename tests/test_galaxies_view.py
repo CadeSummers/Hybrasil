@@ -168,6 +168,8 @@ def test_every_galaxy_with_a_space_velocity_has_a_path_and_no_other_does(built, 
     # The Milky Way has no velocity on the tab and moves all the same: the other hosts pull on it.
     assert "Milky Way" in moving and len(moving) == 1 + sum(g.velocity_gc_kms is not None for g in galaxies)
     assert len(moving) >= 70 and len(still) >= 30
+    carried = {g.name for g in galaxies if gx.rides_with(g)}
+    assert carried <= still
     for g in galaxies:
         b = _body(scene, g.name)
         row = next(r for r in info[g.name]["rows"] if r[0] == "Motion over ±500 Myr")
@@ -175,7 +177,7 @@ def test_every_galaxy_with_a_space_velocity_has_a_path_and_no_other_does(built, 
             pts = _xyz(b["path"])
             assert len(pts) == 401 and pts[200] == pytest.approx(tuple(b["pos"]), abs=1e-9), g.name
             assert row[1].startswith("a modelled") and "not a measurement" in row[2], g.name
-        else:
+        elif g.name not in carried:
             assert "path" not in b and row[1] == "drawn still", g.name
     # A radial velocity alone gives no orbit, and the row says that is why.
     radial = next(g for g in galaxies if g.velocity_gc_kms is None and g.radial_velocity_kms is not None)
@@ -195,6 +197,35 @@ def test_the_orbit_line_is_the_path_its_galaxy_follows(built, galaxies):
     by = {g.name: g for g in galaxies}
     weak = {n for n in lines if gx.weak_motion(by[n])}
     assert weak and {n for n, l in lines.items() if l["dash"] == "dash"} == weak
+
+
+def test_andromedas_still_satellites_are_carried_with_it_and_say_it_is_assumed(built, galaxies):
+    """A satellite with no proper motion is not left behind as Andromeda goes: it keeps today's place
+    beside it.  That is an assumption, so the panel says so and there is no orbit line to read as one."""
+    _, info, scene = built
+    by = {g.name: g for g in galaxies}
+    carried = {g.name for g in galaxies if gx.rides_with(g)}
+    assert len(carried) == 22 and {"Messier 32", "Andromeda II", "Perseus I", "Lacerta I"} <= carried
+    assert all(by[n].parent == M31 and not gx.has_orbit(by[n]) for n in carried)
+    # Andromeda XVI has a velocity of its own and keeps its own orbit; the Milky Way's still ones stay.
+    assert gx.rides_with(by["Andromeda XVI"]) is None and gx.rides_with(by["Cetus II"]) is None
+    assert gx.rides_with(by[M31]) is None and "path" not in _body(scene, "Cetus II")
+    host = _xyz(_body(scene, M31)["path"])
+    assert math.dist(host[200], host[400]) > 80              # kly: what they would be left behind by
+    lines = {l["owner"] for l in scene["lines"] if l.get("group") == gx.ORBIT_GROUP}
+    for name in carried:
+        b = _body(scene, name)
+        pts = _xyz(b["path"])
+        assert len(pts) == 401 and pts[200] == pytest.approx(tuple(b["pos"]), abs=1e-9), name
+        offset = [a - c for a, c in zip(pts[200], host[200])]
+        for i in (0, 57, 200, 311, 400):
+            assert [a - c for a, c in zip(pts[i], host[i])] == pytest.approx(offset, abs=2e-3), (name, i)
+        row = next(r for r in info[name]["rows"] if r[0] == "Motion over ±500 Myr")
+        assert row[1] == f"carried with {M31}" and "ASSUMED" in row[2] and "not an orbit" in row[2], name
+        assert "not a measurement" not in row[2] and name not in lines, name
+    assert "no proper motion on file" in next(r for r in info["Messier 32"]["rows"] if r[0].startswith("Motion over"))[2]
+    # The paths are the figure's own: `orbit_paths` holds measured motions only.
+    assert not carried & set(gx.orbit_paths(galaxies))
 
 
 def test_a_velocity_taken_whole_from_a_paper_is_weak_and_says_so(built, galaxies):

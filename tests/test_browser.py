@@ -3077,8 +3077,13 @@ _ON_ORBIT = """n => { const S = window.__SA3, b = S.bodies().find(b => b.data.na
 def test_app_nearest_galaxies_play_carries_each_galaxy_and_its_outline_along_its_orbit(app):
     _open_galaxies(app)
     S = "window.__SA3"
-    still = app.evaluate(_GALAXY, "Andromeda II")                       # a radial velocity only: no orbit
-    assert app.evaluate(f"() => {S}.bodies().find(b => b.data.name === 'Andromeda II').data.path") is None
+    still = app.evaluate(_GALAXY, "Cetus II")                           # no velocity, and its parent is at rest
+    assert app.evaluate(f"() => {S}.bodies().find(b => b.data.name === 'Cetus II').data.path") is None
+    # Andromeda II has a radial velocity only: no orbit, so no orbit line, and it is carried with Andromeda.
+    rider, host = app.evaluate(_GALAXY, "Andromeda II"), app.evaluate(_GALAXY, M31)
+    beside = [a - b for a, b in zip(rider["at"], host["at"])]
+    assert app.evaluate(f"() => {S}.lines().filter(l => l.userData.owner === 'Andromeda II' "
+                        "&& l.userData.group === 'orbit').length") == 0
     names = (M31, "Large Magellanic Cloud", "Segue 1", "Milky Way")
     # Today: every galaxy where the tab puts it, on its orbit line, with its arrow.
     for name in names:
@@ -3094,7 +3099,11 @@ def test_app_nearest_galaxies_play_carries_each_galaxy_and_its_outline_along_its
         assert o["at"] == pytest.approx(o["path"][-3:], abs=1e-6) and o["off"] < 1e-3, name
         assert g["centre"] == pytest.approx(g["at"], abs=1e-2) and g["outline"], name
         assert o["arrows"] == 0, name                # an arrow is today's velocity: not drawn away from today
-    assert app.evaluate(_GALAXY, "Andromeda II")["at"] == pytest.approx(still["at"])
+    assert app.evaluate(_GALAXY, "Cetus II")["at"] == pytest.approx(still["at"])
+    moved, host_then = app.evaluate(_GALAXY, "Andromeda II"), app.evaluate(_GALAXY, M31)
+    assert math.dist(moved["at"], rider["at"]) > 80                     # kly: it has gone with its parent
+    assert [a - b for a, b in zip(moved["at"], host_then["at"])] == pytest.approx(beside, abs=2e-3)
+    assert moved["centre"] == pytest.approx(moved["at"], abs=1e-2) and moved["outline"]
     # Between two samples it is on the straight line between them, so still on the drawn orbit.
     app.evaluate(f"() => {S}.setFrame(77.4)")
     o = app.evaluate(_ON_ORBIT, "Segue 1")
