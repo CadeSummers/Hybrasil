@@ -570,6 +570,9 @@ view (`hybrasil/viz/black_holes.py`, `docs/architecture/black-holes.md`).
 - [x] **The two tabs**: 100 Nearest Black Holes (110 ranked rows) and Nearest Black Hole Candidates (111: the owner's 99 and 12 disputed).
 - [x] **A loader, a view and a Black Holes System Type** (5 Dec 2026): confirmed filled, candidates hollow,
   shape by mass class, distances compressed to begin with.
+- [x] **The owner's changes to the view** (5 Dec 2026): it opens at true distances, as the other views do;
+  Andromeda's distance is a sphere under Even more features; Galaxies, Bursts and Black Holes share one
+  System Type, Other.
 - [x] **The confirmed tab stays at 110 rows** (the owner, 5 Dec 2026).
 - [x] **G1 in M31 and the globular clusters** (the owner, 5 Dec 2026): a cluster with a published, unconfirmed
   claim is a Disputed candidate on the candidates tab, out to the farthest black hole on either tab. Thirteen

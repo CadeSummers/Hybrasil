@@ -143,12 +143,20 @@ def test_the_legend_groups_are_standing_then_mass_class(built, holes):
         "Candidates: single studies"
 
 
-def test_the_map_opens_compressed_and_the_other_switches_wait(built):
+def test_the_map_opens_at_true_distances_with_andromedas_distance_drawn(built):
     _, _, scene = built
     sets = {o["key"]: o for o in scene["optionalSets"]}
-    assert list(sets) == [bh.COMPRESS_SET, bh.LINES_SET, bh.SIZE_SET]
+    assert list(sets) == [bh.COMPRESS_SET, bh.LINES_SET, bh.ANDROMEDA_SET, bh.SIZE_SET]
     assert all(o["menu"] == "features" for o in sets.values())
-    assert [o["default"] for o in sets.values()] == [True, False, False]
+    assert [o["default"] for o in sets.values()] == [False, False, True, False]
+    # Andromeda's distance: one sphere round the Sun, at the distance of the galaxy's own black hole.
+    (ring,) = [ln for ln in scene["lines"] if ln.get("optional") == bh.ANDROMEDA_SET]
+    m31 = next(b for b in scene["bodies"] if b["name"] == bh.ANDROMEDA_NUCLEUS)
+    # A reference of its own: it belongs to the Sun, not to Andromeda's black hole.
+    assert ring["owner"] == bh.SUN_NAME and "2.45 million light years" in ring["label"]
+    pts = ring["pts"]
+    pts = [pts[i:i + 3] for i in range(0, len(pts), 3)] if isinstance(pts[0], (int, float)) else pts
+    assert all(math.hypot(*q) == pytest.approx(math.hypot(*m31["pos"]), rel=1e-4) for q in pts)
     assert scene["compress"] == {"set": bh.COMPRESS_SET, "r0": bh.COMPRESS_R0_MLY}
     shells = [ln for ln in scene["lines"] if ln.get("compressOnly")]
     assert len(shells) == len(bh.SHELLS)

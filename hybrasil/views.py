@@ -75,8 +75,8 @@ FEATURED_VIEWS: dict[str, tuple[str, Callable]] = {
 }
 
 # Views with no featured button: the web app lists them under Stellar Motion, after the featured
-# views -- or under the System Type their index fields name as `kind` (Nearest Galaxies: "galaxies")
-# -- and nothing else shows them.  key -> (name, builder, index fields).
+# views -- or, where their index fields name a `kind` of their own (Nearest Galaxies: "galaxies"),
+# under the Other System Type -- and nothing else shows them.  key -> (name, builder, index fields).
 LISTED_VIEWS: dict[str, tuple[str, Callable, dict]] = {
     "brightest-star-motion": ("Brightest Stars in the Night Sky", _brightest_star_motion,
                               {"n_stars": 100,
@@ -110,7 +110,8 @@ def build_view(key: str, catalog: Optional[object] = None, planetless: Optional[
 def system_kind(key: str) -> str:
     """The System Type the viewer's dropdown lists `key` under.
 
-    "motion" for a view, unless a listed view names a kind of its own ("galaxies");
+    "motion" for a view, unless a listed view names a kind of its own ("galaxies"), which the
+    dropdown lists under Other, having no button for it;
     the `FEATURED_KINDS` entry for a built-in that has one, else "planetary" --
     every catalog system included.
     """

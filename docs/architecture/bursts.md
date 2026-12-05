@@ -2,7 +2,7 @@
 
 The view of three workbook tabs, **100 Nearest FRBs**, **100 Nearest GRBs** and **Magnetar
 Giant Flares**: where fast radio bursts and gamma-ray bursts come from, seen from the Sun. It
-is the only entry of the **Bursts** System Type, and the Nearest Galaxies view borrows its
+is listed under the **Other** System Type (kind `"bursts"`), and the Nearest Galaxies view borrows its
 nearest rows.
 
 | Where | What |
@@ -180,7 +180,7 @@ the bursts and hands them to `build_galaxies_figure`.
 
 All data-driven; the JavaScript holds no view id.
 
-- **A fifth System Type**: `KIND_OPTIONS` / `KIND_NAMES`.
+- **A kind of its own**, `"bursts"`, listed under Other (`web-app.md`); `KIND_NAMES` names it in a search hit.
 - **Marker shape** (`body.shape`, from Plotly's `marker.symbol`): `markerTexture()` draws a
   diamond or a square; anything else is the disc every body has been. The legend's swatch
   follows.

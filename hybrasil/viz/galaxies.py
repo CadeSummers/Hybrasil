@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Nearest Galaxies: the 100 Nearest Galaxies tab as a view of the Local Group.
 
-A listed *view* under its own System Type (Galaxies), built like the views of stars in motion
+A listed *view* of its own kind ("galaxies", listed under the Other System Type), built like the views of stars in motion
 (`star_motion.py`) but from `models.Galaxy` rows, in thousands of light years (kly) with the Sun at
 the origin on galactic axes: +x toward the galactic centre, +y along the Milky Way's rotation, +z to
 its north pole.  Each galaxy is a marker, an outline at its true size (an ellipse on the plane of

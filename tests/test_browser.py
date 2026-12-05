@@ -2147,10 +2147,13 @@ def test_app_the_dropdown_asks_for_a_system_type_planetary_first(app):
     more.click()
     app.locator("[role=listbox]").wait_for(state="visible")
     assert app.get_by_text("System Type:", exact=True).is_visible()
-    planetary, planetless, motion = (_system_type(app, t) for t in
-                                     ("Planetary", "High Star Count (Planetless)", "Stellar Motion"))
-    for b in (planetary, planetless, motion):
+    planetary, planetless, motion, other = (_system_type(app, t) for t in
+                                            ("Planetary", "High Star Count (Planetless)", "Stellar Motion", "Other"))
+    for b in (planetary, planetless, motion, other):
         assert b.is_visible()
+    # Galaxies, Bursts and Black Holes share Other, having one view each (the owner, 5 Dec 2026).
+    for gone in ("Galaxies", "Bursts", "Black Holes"):
+        assert _system_type(app, gone).count() == 0
     # The Sgr A* Cluster is listed under Stellar Motion, not a type of its own (10 Oct 2026).
     assert _system_type(app, "Galactic Center").count() == 0
     assert planetary.get_attribute("aria-pressed") == "true"
@@ -2923,7 +2926,7 @@ def test_app_a_long_panel_scrolls_inside_the_window(app):
                         " return e.scrollHeight > e.clientHeight; }")
 
 
-# ── Nearest Galaxies: the Galaxies System Type ──────────────────────────────
+# ── Nearest Galaxies, under the Other System Type ──────────────────────────────
 
 GALAXIES = "nearest-galaxies"
 M31 = "Andromeda Galaxy (M31)"
@@ -2947,12 +2950,13 @@ def _legend_groups(page):
     return [t.strip().rsplit(" (", 1)[0] for t in page.locator("label[data-kind=bgroup]").all_inner_texts()]
 
 
-def test_app_nearest_galaxies_is_picked_from_a_galaxies_system_type(app):
+def test_app_nearest_galaxies_is_picked_from_the_other_system_type(app):
     from hybrasil.viz import galaxies as gx
     assert app.get_by_role("button", name="Nearest Galaxies").count() == 0
     app.get_by_role("button", name="More Modeled Systems").click()
-    _system_type(app, "Galaxies").click()
-    assert app.get_by_role("option").count() == 1
+    _system_type(app, "Other").click()
+    # Other lists every view with no System Type of its own, by name.
+    assert app.evaluate(_OPTION_IDS) == ["nearest-black-holes", "nearest-bursts", "nearest-galaxies"]
     app.get_by_role("option", name="Nearest Galaxies").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=GALAXIES, timeout=60_000)
     r = app.evaluate("""() => { const S = window.__SA3;
@@ -3206,7 +3210,7 @@ def test_app_a_star_system_after_the_galaxies_still_draws_flat_bands(app):
                  " window.__SA3.setOptional('group-by-type', false); }")
 
 
-# ── Nearest Bursts: the Bursts System Type, and the Galaxies view's overlay ──
+# ── Nearest Bursts, under the Other System Type, and the Galaxies view's overlay ──
 
 BURSTS = "nearest-bursts"
 
@@ -3224,12 +3228,12 @@ def _open_bursts(page):
     page.wait_for_function("k => window.__SA3.key === k", arg=BURSTS, timeout=60_000)
 
 
-def test_app_nearest_bursts_is_picked_from_a_bursts_system_type(app):
+def test_app_nearest_bursts_is_picked_from_the_other_system_type(app):
     from hybrasil.viz import bursts as bx
     app.get_by_role("button", name="More Modeled Systems").click()
-    _system_type(app, "Bursts").click()
-    assert app.get_by_role("option").count() == 1
-    assert "1 view" in app.locator("body").inner_text()
+    _system_type(app, "Other").click()
+    assert app.get_by_role("option").count() == 3
+    assert "3 views" in app.locator("body").inner_text()
     app.get_by_role("option", name="Nearest Bursts").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=BURSTS, timeout=60_000)
     r = app.evaluate("""() => { const S = window.__SA3;
@@ -3483,7 +3487,7 @@ def test_app_a_star_system_after_the_bursts_still_draws_flat_bands(app):
                  shapes: S.bodies().filter(b => b.data.shape).length }; }""")
     assert r["units"] == "AU" and r["shapes"] == 0 and r["n"] >= 8 and max(r["flat"]) < 1e-5
 
-# ── Nearest Black Holes: the Black Holes System Type ─────────────────────────
+# ── Nearest Black Holes, under the Other System Type ─────────────────────────
 
 BLACK_HOLES = "nearest-black-holes"
 
@@ -3493,24 +3497,38 @@ def _open_black_holes(page):
     page.wait_for_function("k => window.__SA3.key === k", arg=BLACK_HOLES, timeout=60_000)
 
 
-def test_app_nearest_black_holes_is_picked_from_a_black_holes_system_type(app):
+def test_app_nearest_black_holes_is_picked_from_the_other_system_type(app):
     from hybrasil.viz import black_holes as bh
     app.get_by_role("button", name="More Modeled Systems").click()
-    _system_type(app, "Black Holes").click()
-    assert app.get_by_role("option").count() == 1
-    assert "1 view" in app.locator("body").inner_text()
+    _system_type(app, "Other").click()
+    assert app.get_by_role("option").count() == 3
+    assert "3 views" in app.locator("body").inner_text()
     app.get_by_role("option", name="Nearest Black Holes").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=BLACK_HOLES, timeout=60_000)
     r = app.evaluate("""() => { const S = window.__SA3;
         return { units: S.units(), n: S.bodies().length, sky: S.sky().have, frames: S.nFrames(),
                  hollow: S.bodies().filter(b => !b.data.fill).length, compressed: S.compressed(),
                  sight: S.lines().filter(l => l.userData.optional === 'sun-lines').map(l => l.visible),
+                 andromeda: S.lines().filter(l => l.userData.optional === 'andromeda-distance').map(l => l.visible),
                  shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }""")
     # 110 confirmed, 111 candidates and the Sun; every candidate hollow and nothing else.
     assert r["units"] == "Mly" and r["n"] == 222 and r["hollow"] == 111
-    # The map opens with its distances compressed, shells drawn; the lines wait for their switch.
-    assert r["compressed"] is True and r["shells"] == [True] * len(bh.SHELLS)
+    # The map opens at true distances, as the other views do, no shell drawn; the lines wait for
+    # their switch.  The sphere at Andromeda's distance is drawn, and goes with its switch.
+    assert r["compressed"] is False and r["shells"] == [False] * len(bh.SHELLS)
     assert len(r["sight"]) == 221 and not any(r["sight"])
+    assert r["andromeda"] == [True]
+    shown = ("() => window.__SA3.lines().filter(l => l.userData.optional === 'andromeda-distance')"
+             ".map(l => l.visible)")
+    app.evaluate("() => window.__SA3.setOptional('andromeda-distance', false)")
+    assert app.evaluate(shown) == [False]
+    app.evaluate("() => window.__SA3.setOptional('andromeda-distance', true)")
+    assert app.evaluate(shown) == [True]
+    # It is a reference of its own: hiding Andromeda's black hole with its group leaves it drawn.
+    box = app.locator("label[data-kind=bgroup]", has_text="Confirmed: supermassive").locator("input")
+    box.uncheck()
+    assert app.evaluate(shown) == [True]
+    box.check()
     # No sky, no solvent bands and nothing to play on a map of black holes.
     assert r["sky"] is False and not app.get_by_role("button", name="Sky:").is_visible()
     assert not app.get_by_role("button", name="Bands").is_visible()
@@ -3538,6 +3556,7 @@ def test_app_nearest_black_holes_panel_and_true_distances(app):
     assert "Confirmed" in panel and "1,556 light years" in panel and "9.62 Suns" in panel
     # Compressed, a black hole 1,556 light years away is drawn well clear of the Sun, in its true
     # direction; switched off, it goes back to where it is.
+    app.evaluate("() => window.__SA3.setOptional('compress-distances', true)")
     was = app.evaluate(_MARKER, "Gaia BH1")
     assert math.hypot(*was["drawn"]) > 1000 * math.hypot(*was["at"])
     unit = lambda v: [x / math.hypot(*v) for x in v]
@@ -3558,7 +3577,7 @@ def test_app_nearest_black_holes_panel_and_true_distances(app):
     app.evaluate("() => window.__SA3.setOptional('size-by-mass', true)")
     assert app.evaluate(size, "NGC 4486B nucleus") > small
     app.evaluate("() => { window.__SA3.setOptional('size-by-mass', false);"
-                 " window.__SA3.setOptional('sun-lines', false); window.__SA3.setOptional('compress-distances', true); }")
+                 " window.__SA3.setOptional('sun-lines', false); }")
     assert app.evaluate(size, "NGC 4486B nucleus") == small
 
 

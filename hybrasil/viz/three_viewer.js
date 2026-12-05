@@ -2145,8 +2145,9 @@ const ui = (() => {
     + 'z-index:20;background:rgba(10,10,30,0.97);border:1px solid #333366;border-radius:4px;'
     + 'padding:6px;box-shadow:0 6px 18px rgba(0,0,0,0.5)';
   // The System Type row: which kind of system the list below holds.
+  // Other holds every kind with no button of its own: the Galaxies, Bursts and Black Holes views.
   const KIND_OPTIONS = [['planetary', 'Planetary'], ['planetless', 'High Star Count (Planetless)'],
-    ['motion', 'Stellar Motion'], ['galaxies', 'Galaxies'], ['bursts', 'Bursts'], ['black-holes', 'Black Holes']];
+    ['motion', 'Stellar Motion'], ['other', 'Other']];
   const kindRow = mk('div');
   kindRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px';
   const kindLabel = mk('span', 'System Type:');
@@ -2178,8 +2179,9 @@ const ui = (() => {
   const sysBtns = {};
   let moreOpen = false, hits = [], hi = 0;
 
-  const kindOf = (e) => e.kind || 'planetary';
-  // A search hit of another System Type than the chosen one says which it is.
+  // An entry's System Type: its kind where that has a button, Other where it has none.
+  const kindOf = (e) => (kindBtns[e.kind || 'planetary'] ? e.kind || 'planetary' : 'other');
+  // A search hit of another System Type than the chosen one says which it is, by its own kind.
   const KIND_NAMES = { planetary: 'Planetary', planetless: 'High Star Count', motion: 'Stellar Motion',
                        galaxies: 'Galaxies', bursts: 'Bursts', 'black-holes': 'Black Holes' };
   const pool = () => INDEX.filter((e) => kindOf(e) === moreKind);
@@ -2312,7 +2314,8 @@ const ui = (() => {
       row.style.cssText = 'padding:5px 10px;cursor:pointer;border-bottom:1px solid #1a1a3a';
       const name = mk('div', hit.entry.name);
       name.style.cssText = 'color:#ddeeff';
-      const other = !browsing && kindOf(hit.entry) !== moreKind ? KIND_NAMES[kindOf(hit.entry)] : '';
+      const other = !browsing && kindOf(hit.entry) !== moreKind
+        ? KIND_NAMES[hit.entry.kind || 'planetary'] || 'Other' : '';
       const meta = mk('div', [other, describe(hit.entry)].filter(Boolean).join(' · ')
         + (hit.via ? ` · matched “${hit.via}”` : ''));
       meta.style.cssText = 'color:#778899;font-size:10px';
