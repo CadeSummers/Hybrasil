@@ -6,6 +6,8 @@
     python data/nearest_black_holes/build.py write    add the tabs, fill them, mark them, record them, rename the workbook
     python data/nearest_black_holes/build.py revise   rewrite the confirmed tab in place from the plan, and record it
     python data/nearest_black_holes/build.py revise-candidates   the same for the candidates tab
+    python data/nearest_black_holes/build.py revise-rulings      the candidates tab again, after a ruling of the
+                                                                 owner's on a disputed candidate (`REFUTED`)
 
 The rows are the owner's (`Nearest_Black_Holes.xlsx`: Confirmed, Including candidates). What
 the check of 4 Dec 2026 changed is `CHANGES` below and nothing else; what it found and left
@@ -16,7 +18,8 @@ tabs, every cell expected blank, orange boxes and notes keyed by the row's name.
 The inclusive list's one confirmed row (Gaia BH1) is on the first tab only, so the second
 tab holds the owner's 99 candidates; `Owner's sheet rank` keeps each row's place on the owner's
 list. Since 5 Dec 2026 it also holds the disputed candidates (`DISPUTED`): clusters with a
-published, unconfirmed claim of a central black hole.
+published, unconfirmed claim of a central black hole. A claim the owner rules refuted (`REFUTED`)
+comes off the tab; its entry stays in `DISPUTED`, as the record of what was read.
 """
 from __future__ import annotations
 
@@ -382,6 +385,15 @@ DISPUTED = [
      "other two in full.",
      [_ax("Ibata et al. 2009", "0906.4894", "ApJ 699, L169"), S_B17, S_T18, S_DB]),
 ]
+# Claims the owner ruled refuted (5 Dec 2026): off the tab. A refuted claim is not a candidate.
+REFUTED = {
+    "NGC 6397": "Kamann et al. 2016 found that a 600 ± 200 Msun black hole fits their data and that 'a compact dark "
+                "stellar component can also explain' them. Vitral & Mamon 2021 find 'robust evidence disfavoring a "
+                "central IMBH' and prefer a diffuse dark subcluster of 1,000 to 2,000 Msun; Vitral et al. 2022 again "
+                "prefer an extended mass, hundreds of white dwarfs; Tremou et al. 2018's radio limit is under 610 "
+                "Msun. Kamann et al. read in full, the two later papers as abstracts (arXiv:1602.01643, 2010.05532, "
+                "2202.01599).",
+}
 G1_BASIS = ("0.780 Mpc, M31's distance as Greene, Strader & Ho 2020 list the mass, the most recent; not the cluster's "
             "own. Gebhardt et al. 2005 state none. Others: 0.73 Mpc (van den Bosch 2016), 0.75 (Miller-Jones et al. "
             "2012), 0.77 (Baumgardt et al. 2003); Federici et al. 2012 (arXiv:1207.4731) give G1 its own distance "
@@ -392,6 +404,8 @@ def disputed_rows():
     db = json.loads((RES / "baumgardt_distances.json").read_text(encoding="utf-8"))["rows"]
     out = []
     for name, key, mass, detail, system, method, notes, checked, sources in DISPUTED:
+        if name in REFUTED:
+            continue
         if key:
             _, ra, dec, lon, lat, kpc, err, _ = db[key]
             ra, dec, pc, where = float(ra), float(dec), float(kpc) * 1000.0, P_BAUMGARDT
@@ -741,6 +755,35 @@ def candidate_lines(tab, rows, added, orange):
     ]
 
 
+def ruling_lines(tab, rows, added, orange):
+    """What the owner's further rulings of 5 Dec 2026 changed, and what they left as it was."""
+    n = sum(1 for r in rows if r[HEADERS.index("Status")] == "Disputed candidate")
+    return [
+        "",
+        f"BLACK HOLE CANDIDATES TAB, THE OWNER'S FURTHER RULINGS, {DATE} (data/nearest_black_holes/build.py "
+        f"revise-rulings): '{tab}' now {len(rows)} rows, {n} of them Disputed candidates. This entry replaces the "
+        "row count, the count of rows added and the list of them in the entry before it.",
+        *(f"Removed as refuted, on the owner's ruling: {name}. {why} A refuted claim is not a candidate, so the row "
+          "is off the tab and every row beyond it moves up one rank. Its text is kept in build.py (DISPUTED)."
+          for name, why in REFUTED.items()),
+        "Kept as a Disputed candidate, on the owner's ruling: Omega Centauri. Häberle et al. 2024's fast stars give a "
+        "lower limit of about 8,200 Msun and Bañares-Hernández et al. 2025 a 3-sigma upper limit of 6,000; no "
+        "published model reconciling the two was found. The confirmed tab stays at 110 rows.",
+        "Left out, on the owner's ruling, with this note: M80 (NGC 6093). Göttgens et al. 2021 (arXiv:2108.11393; "
+        "only the abstract was read) find 'two similarly probable solutions around different dynamical cluster "
+        "centres'. The first, close to the photometric centre, 'does not need an IMBH to fit the observed "
+        "kinematics'; the second, offset by about 2.4 arcsec, needs one of 4600 (+1700 -1400) Msun. Their N-body "
+        "models allow a black hole of up to 6000 Msun, 'although models without an IMBH provide a better fit to the "
+        "observed surface brightness profile'. Lützgendorf et al. 2013 (arXiv:1212.3475) put an upper limit of under "
+        "800 Msun. So the paper is about evenly split between no black hole and one, and its own models without one "
+        "fit the brightness profile better: not a claim of a black hole.",
+        "Left out, on the owner's ruling: the clusters with a published upper limit only and no claim of a black hole "
+        "(NGC 1851, M3, NGC 5694, NGC 5824, M13, M92 and NGC 2808; M80 is above). An upper limit is not a candidate, "
+        "and the tab takes no status for one.",
+        "Orange (inferred) cells on the tab: " + str(orange) + ". No Wikipedia-derived cell.",
+    ]
+
+
 LEGEND_DISPUTED = (
     f"BLACK HOLES, DISPUTED CANDIDATES ({DATE}): on '{CANDIDATE_TAB}' the Status 'Disputed candidate' is a star "
     "cluster with a published claim of a central black hole that later work contests or has not confirmed. These are "
@@ -750,8 +793,11 @@ LEGEND_DISPUTED = (
     f"'BLACK HOLE CANDIDATES TAB REVISED, {DATE}'.")
 
 
-def revise(plan, lst, lines_of, legend=None):
-    """Rewrite a tab where it stands: new values, row count, rules, orange boxes and notes."""
+def revise(plan, lst, lines_of, legend=None, removed=()):
+    """Rewrite a tab where it stands: new values, row count, rules, orange boxes and notes.
+
+    A row of the tab the plan lacks stops the write, unless its name is in `removed`.
+    """
     kin = _module("kinematics_common", ROOT / "data" / "known_within_100ly" / "kinematics" / "common.py")
     gal = _module("galaxies_build", ROOT / "data" / "nearest_galaxies" / "build.py")
     bursts = _module("bursts_build", ROOT / "data" / "bursts" / "build.py")
@@ -764,8 +810,9 @@ def revise(plan, lst, lines_of, legend=None):
     was = gs.read_cells(sid, [f"{q(tab)}!A1:A{old}"])[f"{q(tab)}!A1:A{old}"]
     was = [r[0] for r in was]
     names = {r[0] for r in rows}
-    gone = [n for n in was[1:] if n not in names]
+    gone = [n for n in was[1:] if n not in names and n not in removed]
     assert was[0] == headers[0] and not gone, f"the tab holds rows the plan lacks: {gone}"
+    assert len(was) - 1 - len(rows) == len([n for n in was[1:] if n in removed]), "row count is not the plan's"
     nrows, ncols = len(rows) + 1, len(headers)
     last = f"{letter(ncols - 1)}{nrows}"
     grey = {"style": "SOLID", "color": gs._hex_to_color(GREY_RULE)}
@@ -783,6 +830,10 @@ def revise(plan, lst, lines_of, legend=None):
     gs.invalidate_cache(sid)
     gs.update_cells(sid, {f"{q(tab)}!A1:{last}": [headers] + rows},
                     expect={f"{q(tab)}!A1": was[0], f"{q(tab)}!A2": was[1], f"{q(tab)}!A{old}": was[-1]})
+    if nrows < old:                                   # the rows a removal leaves over, now below the plan's last
+        api.batchUpdate(spreadsheetId=sid, body={"requests": [{"deleteDimension": {"range": {
+            "sheetId": tid, "dimension": "ROWS", "startIndex": nrows, "endIndex": old}}}]}).execute()
+        gs.invalidate_cache(sid)
     api.batchUpdate(spreadsheetId=sid, body={"requests": [
         {"setBasicFilter": {"filter": {"range": gal.rng(tid, 0, nrows, 0, ncols)}}}]}).execute()
     orange, notes = bursts.mark_and_check(gs, api, sid, plan)
@@ -796,7 +847,7 @@ def revise(plan, lst, lines_of, legend=None):
     log = json.loads(LOG.read_text(encoding="utf-8"))
     log.setdefault("revisions", []).append({
         "at": kin.now(), "tab": tab, "rows": len(rows), "orange": orange, "notes": notes, "added": added,
-        "changed": lst["changed"], "legend_row": legend_row,
+        "changed": lst["changed"], "legend_row": legend_row, "removed": [n for n in was[1:] if n in removed],
         "sp_block": gal.append_rows(gs, api, sid, SP, lines),
         "title": gs.rename_workbook(None, gs.versioned_title())})
     gs.invalidate_cache(sid)
@@ -820,6 +871,8 @@ def main():
         return revise(plans[0], lst, confirmed_lines)
     if "revise-candidates" in sys.argv[1:]:
         return revise(plans[1], lst, candidate_lines, LEGEND_DISPUTED)
+    if "revise-rulings" in sys.argv[1:]:
+        return revise(plans[1], lst, ruling_lines, removed=set(REFUTED))
     if not write:
         return
     kin = _module("kinematics_common", ROOT / "data" / "known_within_100ly" / "kinematics" / "common.py")

@@ -20,7 +20,7 @@ Read `bursts.md` first: this view is built the same way and this file says what 
   (`data/nearest_black_holes/validation.md`): what passed, what changed, the owner's rulings and
   what is still open.
 - **Two tabs, two standings.** The confirmed tab holds 110 ranked rows (the hundred nearest and
-  ten nuclei added on the owner's ruling); the candidates tab holds 112: the owner's 99 and, since 5 Dec 2026, 13 disputed candidates
+  ten nuclei added on the owner's ruling); the candidates tab holds 111: the owner's 99 and, since 5 Dec 2026, 12 disputed candidates
   (below). A name is on one tab only:
   Gaia BH1 is confirmed, so the candidates tab does not list it.
 - **A `BlackHole` is in light years**, the tabs' own unit, with (x, y, z) on galactic axes.
@@ -56,7 +56,7 @@ Read `bursts.md` first: this view is built the same way and this file says what 
     `RING_SIZE`);
   - colour and legend group by standing (`GROUPS`): the three mass classes of the confirmed,
     then the candidates by how they were put forward: the Gaia survey's 92, the two single
-    studies, the five their own paper calls likely spurious, and the 13 disputed claims in
+    studies, the five their own paper calls likely spurious, and the 12 disputed claims in
     star clusters (hollow diamonds, being intermediate-mass).
 - **The map opens with its distances compressed** (`COMPRESS_SET`, `default: True`, `r0` 10
   light years). Drawn true, all 132 stellar-mass rows and every candidate are under the Sun's
@@ -76,8 +76,8 @@ Read `bursts.md` first: this view is built the same way and this file says what 
 
 ## Not done
 
-- Calls the owner may overrule (`validation.md`): Omega Centauri as disputed and not confirmed,
-  NGC 6397 as disputed and not refuted, M80 left out.
+- The owner has ruled on four calls (5 Dec 2026, `validation.md`): Omega Centauri stays disputed,
+  NGC 6397 is refuted and off the tab, M80 and the clusters with an upper limit only stay out.
 - A hover distance reads in Mly ("0.0016 Mly from the Sun"); the panel has it in light years.
 - The nearest rows are not drawn in the Nearest Galaxies view, as the bursts are.
 - A black-hole binary with a full orbit could be drawn as a `StarSystem`; none is.

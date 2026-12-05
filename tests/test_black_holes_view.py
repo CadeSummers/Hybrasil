@@ -43,7 +43,7 @@ def _all(holes):
 # ── the tabs ────────────────────────────────────────────────────────────────
 
 def test_the_two_tabs_load_ranked_nearest_first(holes):
-    assert {k: len(v) for k, v in holes.items()} == {"confirmed": 110, "candidate": 112}
+    assert {k: len(v) for k, v in holes.items()} == {"confirmed": 110, "candidate": 111}
     for tab, rows in holes.items():
         assert [h.rank for h in rows] == list(range(1, len(rows) + 1)), tab
         d = [h.distance_ly for h in rows]
@@ -111,7 +111,7 @@ def test_the_scene_is_in_mly_about_the_sun(built, holes):
     assert scene["half"] == pytest.approx(far * bh.MLY_PER_LY * bh.MARGIN)
     assert scene["half"] * 60 < 1e6                      # inside the camera's fixed depth range
     assert _body(scene, "Solar System")["pos"] == [0.0, 0.0, 0.0]
-    assert len(scene["bodies"]) == 223
+    assert len(scene["bodies"]) == 222
     # Nothing here moves: no Play.
     assert not scene.get("drift") and not scene.get("pulses") and not scene.get("motionFrames")
 
@@ -130,7 +130,7 @@ def test_a_candidate_is_hollow_and_a_confirmed_black_hole_is_filled(built, holes
             assert body["edge"] == bh.group_of(h)[1] and body["size"] >= bh.RING_SIZE and body["border"] > 0
         else:
             assert body["fill"] == bh.group_of(h)[1] and body["edge"] is None
-    assert sum(1 for b in scene["bodies"] if b["fill"] is None) == 112
+    assert sum(1 for b in scene["bodies"] if b["fill"] is None) == 111
 
 
 def test_the_legend_groups_are_standing_then_mass_class(built, holes):
@@ -138,7 +138,7 @@ def test_the_legend_groups_are_standing_then_mass_class(built, holes):
     seen = list(dict.fromkeys(b["groupTitle"] for b in scene["bodies"] if b.get("groupTitle")))
     assert seen == [t for t, _ in bh.GROUPS.values()]
     count = lambda title: sum(1 for b in scene["bodies"] if b.get("groupTitle") == title)
-    assert [count(t) for t in seen] == [33, 7, 70, 92, 2, 5, 13]
+    assert [count(t) for t in seen] == [33, 7, 70, 92, 2, 5, 12]
     assert bh.group_of(next(h for h in holes["candidate"] if h.name == "V Puppis tertiary"))[0] == \
         "Candidates: single studies"
 
@@ -153,7 +153,7 @@ def test_the_map_opens_compressed_and_the_other_switches_wait(built):
     shells = [ln for ln in scene["lines"] if ln.get("compressOnly")]
     assert len(shells) == len(bh.SHELLS)
     sight = [ln for ln in scene["lines"] if ln.get("optional") == bh.LINES_SET]
-    assert len(sight) == 222 and all(ln["owner"] for ln in sight)
+    assert len(sight) == 221 and all(ln["owner"] for ln in sight)
 
 
 def test_size_by_mass_grows_with_the_mass_and_skips_a_row_without_one(built, holes):
@@ -181,7 +181,7 @@ def test_the_panel_says_what_a_black_hole_is(built):
     assert info["Gaia BH1"]["sources"] and all(u.startswith("http") for _, u in info["Gaia BH1"]["sources"])
     hollow = {r[0]: r for r in info["Gaia DR3 4318384355378007424"]["rows"]}
     assert hollow["Status"][1] == "Likely spurious" and "hollow" in hollow["Status"][2]
-    assert hollow["Distance rank"][1] == "1 of 112" and hollow["Mass"][1] == "Unmeasured"
+    assert hollow["Distance rank"][1] == "1 of 111" and hollow["Mass"][1] == "Unmeasured"
     assert "likely spurious" in hollow["Checked"][2]
     far = {r[0]: r for r in info["NGC 4486B nucleus"]["rows"]}
     assert far["Distance"][1] == "53.8 million light years" and far["Mass"][1] == "398 million Suns"
@@ -191,7 +191,7 @@ def test_the_panel_says_what_a_black_hole_is(built):
 def test_a_disputed_claim_in_a_cluster_is_a_hollow_diamond_with_the_case_against_it(built, holes):
     _, info, scene = built
     disputed = [h for h in holes["candidate"] if h.status == "Disputed candidate"]
-    assert len(disputed) == 13 and all(h.mass_class == bh.INTERMEDIATE and not h.confirmed for h in disputed)
+    assert len(disputed) == 12 and all(h.mass_class == bh.INTERMEDIATE and not h.confirmed for h in disputed)
     assert all(h.sheet_rank is None and "DISPUTED" in h.checked and h.mass_msun for h in disputed)
     # No farther than the farthest black hole on either tab; G1 in Andromeda is the farthest of them.
     far = max(h.distance_ly for h in holes["confirmed"])

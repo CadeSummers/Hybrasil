@@ -3506,11 +3506,11 @@ def test_app_nearest_black_holes_is_picked_from_a_black_holes_system_type(app):
                  hollow: S.bodies().filter(b => !b.data.fill).length, compressed: S.compressed(),
                  sight: S.lines().filter(l => l.userData.optional === 'sun-lines').map(l => l.visible),
                  shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }""")
-    # 110 confirmed, 112 candidates and the Sun; every candidate hollow and nothing else.
-    assert r["units"] == "Mly" and r["n"] == 223 and r["hollow"] == 112
+    # 110 confirmed, 111 candidates and the Sun; every candidate hollow and nothing else.
+    assert r["units"] == "Mly" and r["n"] == 222 and r["hollow"] == 111
     # The map opens with its distances compressed, shells drawn; the lines wait for their switch.
     assert r["compressed"] is True and r["shells"] == [True] * len(bh.SHELLS)
-    assert len(r["sight"]) == 222 and not any(r["sight"])
+    assert len(r["sight"]) == 221 and not any(r["sight"])
     # No sky, no solvent bands and nothing to play on a map of black holes.
     assert r["sky"] is False and not app.get_by_role("button", name="Sky:").is_visible()
     assert not app.get_by_role("button", name="Bands").is_visible()
@@ -3548,9 +3548,9 @@ def test_app_nearest_black_holes_panel_and_true_distances(app):
     # A group switched off takes its lines from the Sun with it.
     sight = "() => window.__SA3.lines().filter(l => l.userData.optional === 'sun-lines' && l.visible).length"
     app.evaluate("() => window.__SA3.setOptional('sun-lines', true)")
-    assert app.evaluate(sight) == 222
+    assert app.evaluate(sight) == 221
     app.locator("label[data-kind=bgroup]", has_text="Candidates: Gaia survey").locator("input").uncheck()
-    assert app.evaluate(sight) == 222 - 92
+    assert app.evaluate(sight) == 221 - 92
     app.locator("label[data-kind=bgroup]", has_text="Candidates: Gaia survey").locator("input").check()
     # Size by mass: a galaxy's nucleus grows, and goes back.
     size = "n => { const S = window.__SA3; return S.markerSize(S.bodies().find(b => b.data.name === n)); }"
