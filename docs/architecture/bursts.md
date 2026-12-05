@@ -9,7 +9,8 @@ nearest rows.
 |---|---|
 | `data/bursts/` | the research, `build.py` (made the tabs), `revise.py` (rewrites them), `validation.md` |
 | `hybrasil/data/bursts_loader.py`, `models/burst.py` | the tabs as `Burst` rows |
-| `hybrasil/viz/bursts.py` | the figure, the info panels, the Galaxies overlay |
+| `hybrasil/viz/bursts.py` | the figure, the info panels, the Galaxies overlay, Play's timeline |
+| `hybrasil/mechanics/light_travel.py` | the Sun's past light cone, which Play places each burst's light with |
 | `hybrasil/views.py` | `LISTED_VIEWS["nearest-bursts"]`, kind `"bursts"` |
 | `tests/test_bursts_view.py`, `tests/test_browser.py` ("Nearest Bursts") | what is pinned |
 
@@ -44,16 +45,23 @@ Read `galaxies.md` first: this view is built the same way and this file says wha
   journal, volume and page match. It fetches every address; one that does not answer is left off.
   Rebuild order: `research.py`, `links.py`, `research.py`, then `revise.py write`.
 - **A distance from a redshift is comoving**: where the source is now. The light-travel time is
-  beside it. Both use the sheet's cosmology (flat, H0 70, Omega_m 0.3), written once in
-  `data/bursts/research.py`.
+  beside it. Both use the sheet's cosmology (flat, H0 70, Omega_m 0.3), written in
+  `data/bursts/research.py` and again in `mechanics/light_travel.py` for Play;
+  `tests/test_light_travel.py` holds the two together.
+- **Every row has a light-travel time** (4 Dec 2026). Where the distance is a host's or a
+  magnetar's measured distance and there is no redshift (seven FRB sources, all seven flares),
+  it is that distance's: the lookback time to the redshift whose comoving distance it is
+  (`research.py`, `travel_myr`), which nearer than 100 Mly is the distance in light years to
+  under 1%. Those fourteen cells are INFERRED and orange. The flares tab holds it in kyr and the
+  loader converts, as it does the distances.
 - **Magnetar giant flares are a kind of their own** (`kind == "flare"`), never GRBs.
 
 ## The scene
 
 - **Units are Mly** (`meta.units = "Mly"`). The half-width is about 7,300, inside the camera's
   fixed depth range.
-- **The Sun is the origin**, on galactic axes. No backdrop (`sky = None`) and no Play: a burst
-  has no measured motion.
+- **The Sun is the origin**, on galactic axes. No backdrop (`sky = None`). No burst has a
+  measured motion, and none moves: Play sends its light (below).
 - **One marker per burst** (`marker()`):
   - shape by kind: a disc for an FRB source, a diamond for a GRB, a square for a giant flare;
   - colour and legend group by class (`CLASS_GROUPS`);
@@ -65,7 +73,62 @@ Read `galaxies.md` first: this view is built the same way and this file says wha
   way in to the Milky Way's magnetars; shells at 0.1, 10, 100 and 1,000 Mly) and Lines from the
   Sun (one line per burst, owned by it, so a class switched off takes its lines).
 
-## A yardstick
+## Play: light on its way (4 Dec 2026)
+
+Each burst's light leaves its source, crosses space and lands on the Sun on the date it was
+detected. Emission spans five billion years and the arrivals 48 (5 March 1979 to 10 October
+2026), so one timeline cannot show both: a million years before arrival every burst's light is
+already nearer than Andromeda. Play is **two acts**, `PULSE_STEPS` frames each, and a last frame
+that is today.
+
+- **The journey.** The Sun's past light cone, drawn as a pale sphere, shrinks at a steady rate
+  *on the screen* from just past the farthest source to the light years the arrivals cover. A
+  source sends its light as the sphere passes it, and the light rides the sphere in.
+  - The readout says how long ago ("3.42 billion years ago · 63 on their way").
+  - Steady on the screen means the time per frame depends on the map: with **Compress
+    distances** on, the sphere crosses each decade of distance in the same time and the Milky
+    Way's magnetars get their moment. It is the better way to watch this act.
+- **The arrivals.** Calendar time, linear, from 1 January of the year before the first arrival
+  to 1 January of the year after the last (`pulse_timeline()`), with the camera brought in to
+  that many light years. Each burst's light comes in from its own direction at a light year a
+  year, past shells at 10, 20, 30 and 40 light years, and lands on its date. The readout is the
+  date and the count ("2020-06-19 · 109 of 207 arrived"); its tooltip names the latest.
+- **Today**, the last frame, is the scene as it opens: nothing in flight. Play stops there and
+  starts again from the beginning when pressed. The range menu beside Play offers either act
+  alone.
+
+What makes it honest:
+
+- **The light cone** (`mechanics/light_travel.py`). Light that arrives today was, a time t ago,
+  a comoving distance `chi(t) = c * integral dt / a` from here, whatever sent it. The map draws
+  each source at its comoving distance, where it is now, so in the map's own coordinates every
+  burst's light is on one sphere of radius chi, and a source sends when chi equals its distance.
+  That is the tab's Light-travel time, to the tab's rounding (a test pins it). The sphere
+  shrinks faster than light early on because space was smaller then.
+- **No cosmology in the JavaScript.** Python integrates the cone into a table
+  (`cone_table()`, shipped as `pulses.cone`) and the viewer interpolates it, straight in log-log;
+  `light_travel.remaining_mly()` and `travel_years()` are the same two lookups, and the browser
+  test compares them.
+- **A dotted line is an inferred time** (`travel_inferred()`: the row has no redshift). Fifteen
+  rows: the fourteen above and GRB 170817A, whose time has rested on NGC 4993's measured distance
+  since the tab was made. The panel's Light-travel time row says so.
+- **The dates are detections.** They crowd after 2018 because that is when CHIME began, a
+  repeater is its first burst only, and only the GRBs carry a time of day (not used: a frame of
+  the arrivals is two months). The Sun's panel says the first two.
+
+In the scene:
+
+- `meta.pulses` (`cone`, `far`, `span`, `epoch`, `half`, `size`, `cone_colour`, `total`) and a
+  `drift` with three ranges over the moment s: 0 to 1 the journey, 1 to 2 the arrivals.
+- A body's `pulse.arrive` is its arrival in years before `epoch`. Its distance and direction are
+  its position.
+- A line with `flight` (an act's number) is drawn while its owner's light is in flight in that
+  act: the line of sight in the journey, whatever the Lines from the Sun switch says, and in the
+  arrivals a second line, the last light years of the same one. The whole line is not drawn in
+  the arrivals because it cannot be: built from a source billions of light years out, single
+  precision puts its near end a hundred light years off the Sun.
+- A line with `act` is drawn only during that act (the light-year shells).
+
 
 **Andromeda's distance** (`ANDROMEDA_SET`): a sphere round the Sun at 2.532 Mly, the 100 Nearest
 Galaxies tab's distance for M31, owned by the Sun's marker and off by default. It is to this view
@@ -100,6 +163,8 @@ equally all ways (`energy_erg()`: `4 pi D_L^2 S / (1 + z)`, in the detector's ba
 ## What the map still leaves out
 
 - A measured motion, a host's real outline, a jet's real size.
+- In Play: every burst of a repeater but its first, the time of day, and a source's own motion
+  through space (the cone assumes it rides the expansion).
 - Scattering and rotation measure of an FRB, and every burst of a repeater but its first.
 - Distances inferred from dispersion measure alone.
 
@@ -124,6 +189,11 @@ All data-driven; the JavaScript holds no view id.
 - **A body's own mesh may belong to an optional set** (`band.optional`): `ownerShown()` draws it
   only while its owner is shown and its set is on. It has no legend row.
 - **The list's caption says "view"** when every entry listed is one.
+- **Light on its way** (`sys.pulses`): `buildPulses()`, `pulseFrame()`, `placePulses()`. All the
+  light is one `THREE.Points`, redrawn each frame from the bodies the legend shows; the cone is
+  three unit circles scaled to its radius. `refreshOwnedLines()` reads `flight` and `act`.
+  Entering the arrivals flies the camera in and leaving flies it back to where it was. A scene
+  with `pulses` opens on its last frame and Play does not loop.
 
 ## Not done
 

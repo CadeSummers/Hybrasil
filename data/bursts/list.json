@@ -85,7 +85,8 @@
      "https://arxiv.org/abs/2005.10828"
     ]
    ],
-   "lookback_myr": null
+   "lookback_myr": 0.03,
+   "lookback_from_distance": true
   },
   {
    "name": "FRB 20200120E",
@@ -150,7 +151,8 @@
      "https://arxiv.org/abs/2601.09399"
     ]
    ],
-   "lookback_myr": null
+   "lookback_myr": 11.8,
+   "lookback_from_distance": true
   },
   {
    "name": "FRB 20181030A",
@@ -203,7 +205,8 @@
      "https://arxiv.org/abs/2601.09399"
     ]
    ],
-   "lookback_myr": null
+   "lookback_myr": 64.85,
+   "lookback_from_distance": true
   },
   {
    "name": "FRB 20171020A",
@@ -264,7 +267,8 @@
      "https://doi.org/10.1038/s41586-018-0588-y"
     ]
    ],
-   "lookback_myr": null
+   "lookback_myr": 120.5,
+   "lookback_from_distance": true
   },
   {
    "name": "FRB 20250316A",
@@ -313,7 +317,8 @@
      "https://arxiv.org/abs/2611.31805"
     ]
    ],
-   "lookback_myr": null
+   "lookback_myr": 129.4,
+   "lookback_from_distance": true
   },
   {
    "name": "FRB 20220319D",
@@ -370,7 +375,8 @@
      "https://arxiv.org/abs/2307.03344"
     ]
    ],
-   "lookback_myr": null
+   "lookback_myr": 162.1,
+   "lookback_from_distance": true
   },
   {
    "name": "FRB 20221022A",
@@ -415,7 +421,8 @@
      "https://arxiv.org/abs/2601.09399"
     ]
    ],
-   "lookback_myr": null
+   "lookback_myr": 205.5,
+   "lookback_from_distance": true
   },
   {
    "name": "FRB 20231229A",
@@ -9785,7 +9792,8 @@
      "https://www.physics.mcgill.ca/~pulsar/magnetar/main.html"
     ]
    ],
-   "rank": 1
+   "rank": 1,
+   "lookback_kyr": 28.4
   },
   {
    "name": "27 August 1998 giant flare",
@@ -9826,7 +9834,8 @@
      "https://www.physics.mcgill.ca/~pulsar/magnetar/main.html"
     ]
    ],
-   "rank": 2
+   "rank": 2,
+   "lookback_kyr": 40.8
   },
   {
    "name": "5 March 1979 event",
@@ -9871,7 +9880,8 @@
      "https://www.physics.mcgill.ca/~pulsar/magnetar/main.html"
     ]
    ],
-   "rank": 3
+   "rank": 3,
+   "lookback_kyr": 174.8
   },
   {
    "name": "GRB 070201",
@@ -9911,7 +9921,8 @@
      "https://doi.org/10.1086/587954"
     ]
    ],
-   "rank": 4
+   "rank": 4,
+   "lookback_kyr": 2531.0
   },
   {
    "name": "GRB 200415A",
@@ -9951,7 +9962,8 @@
      "https://doi.org/10.1038/s41586-020-03077-8"
     ]
    ],
-   "rank": 5
+   "rank": 5,
+   "lookback_kyr": 11410.0
   },
   {
    "name": "GRB 231115A",
@@ -9987,7 +9999,8 @@
      "https://doi.org/10.1038/s41586-024-07285-4"
     ]
    ],
-   "rank": 6
+   "rank": 6,
+   "lookback_kyr": 11510.0
   },
   {
    "name": "GRB 051103",
@@ -10031,7 +10044,8 @@
      "https://doi.org/10.1111/j.1365-2966.2009.16118.x"
     ]
    ],
-   "rank": 7
+   "rank": 7,
+   "lookback_kyr": 11830.0
   }
  ],
  "cosmology": "flat LCDM, H0 = 70 km/s/Mpc, Omega_m = 0.3",

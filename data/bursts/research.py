@@ -14,6 +14,10 @@ The owner's sheet (research/sheet.json, from data/Burst_distance_rankings.xlsx) 
 list; this file checks it against the catalogues `extract.py` read, settles the rows that
 disagree, and adds a class and a few measures to each row. What it found is validation.md.
 
+Every row has a light-travel time (4 Dec 2026): the lookback time to its redshift, or, where the
+distance is a host's or a magnetar's own and there is no redshift, that distance's (`travel_myr`).
+The Nearest Bursts view's Play sends each burst's light for that long.
+
 Every row also names what its distance rests on (6 Dec 2026): a GRB's Redshift source, an FRB's
 Distance source, and a Links cell of addresses a reader can open (`links.py`, research/links.json).
 research/grb_redshift_sources.json and research/frb_distance_sources.json are the bursts the
@@ -208,6 +212,14 @@ def redshift_for(mly: float) -> float:
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if comoving_mly(mid) < mly else (lo, mid)
     return lo
+
+
+def travel_myr(mly: float) -> float:
+    """Light-travel time of a distance that is not a redshift's, to four figures: the lookback time to
+    the redshift whose comoving distance it is. Nearer than about 100 Mly that is the distance in light
+    years to under 1%. The source's own motion is ignored."""
+    t = lookback_myr(redshift_for(mly))
+    return round(t, 3 - int(math.floor(math.log10(t))))
 
 
 def galactic(ra: float, dec: float) -> tuple[float, float]:
@@ -557,8 +569,13 @@ def main():
     for r in out["frb"] + out["grb"]:
         z = r["z"] if r["z"] is not None else r.get("z_implied")
         r["lookback_myr"] = round(lookback_myr(z), 1) if z else None
+        if not z:
+            # No redshift, measured or implied: the distance is a host's own, and the time is that distance's.
+            r["lookback_myr"], r["lookback_from_distance"] = travel_myr(r["mly"]), True
         if r["z"] is not None:
             assert abs(comoving_mly(r["z"]) - r["mly"]) <= max(1.0, 0.002 * r["mly"]), r["name"]
+    for r in out["flare"]:
+        r["lookback_kyr"] = round(1000.0 * travel_myr(r["kly"] / 1000.0), 4)
     (HERE / "list.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     for k in ("frb", "grb", "flare"):
         print(k, len(out[k]), {c: sum(1 for r in out[k] if r["cls"] == c) for c in sorted({r["cls"] for r in out[k]})})

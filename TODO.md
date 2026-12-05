@@ -513,6 +513,13 @@ Nearest Galaxies.
   no redshift are each traced to the circular or paper that measured them (`research/grb_redshift_sources.json`,
   `research/frb_distance_sources.json`); every GRB has a Found by and a duration or the reason there is none;
   every row has a Links cell the info panel draws (`data/bursts/links.py`).
+- [x] **Play: each burst's light, from its source to the Sun** (4 Dec 2026). Two acts, the journey and the
+  arrivals by date, from the first emission 5.2 billion years ago to 10 October 2026
+  (`docs/architecture/bursts.md`, "Play"; `mechanics/light_travel.py`). Every row now has a light-travel
+  time; the fourteen with no redshift are inferred from the distance, orange on the sheet and dotted in Play.
+- [ ] **Play, left out**: the later bursts of the 18 repeaters (only the first is on the tab), a time of day
+  for the FRBs and the flares (the GRBs have one, unused), nearby stars as landmarks in the arrivals, and a
+  flash where a source sends or a burst lands.
 - [ ] **Settle GRB 261010A.** Its 0.070 is a galaxy 25 arcsec away; a galaxy 2 arcsec from the afterglow is at
   0.785 (GCN 45928). At 0.785 it leaves the tab. Also undecided: GRB 130822A (0.154 or 0.045) and GRB 061201.
 - [ ] **Trace the other fifty GRB redshifts** to their circulars, as the fifty without a redshift were. They

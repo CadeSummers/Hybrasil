@@ -7,7 +7,8 @@
 
 `build.py` adds the tabs and refuses where they exist. This is the path for a later change
 to their rows or columns (1 Dec 2026: the GRB rulings, the FRB discovery-burst columns;
-6 Dec 2026: what each distance rests on, the cells Greiner's table fills, and Links).
+6 Dec 2026: what each distance rests on, the cells Greiner's table fills, and Links;
+4 Dec 2026: a light-travel time for every row, `revision_lines` being each revision's own text).
 plan.json is the tabs as last written: each live tab must still equal it, cell for cell,
 before anything is touched. Then the tab's notes and orange boxes are cleared, the new rows
 written, and the marks put back by the row's name, as `build.py` does. The two rows of the
@@ -50,56 +51,31 @@ def changes(old, new):
 
 
 def revision_lines(log, lst):
-    rep = lst["report"]
-    book = json.loads((HERE / "research" / "links.json").read_text(encoding="utf-8"))
-    moved = [(n, d[0], d[1]) for n, _, _, d, _ in rep["grb_traced"] if isinstance(d, list)]
-    insecure = [t["name"] for t in json.loads((HERE / "research" / "grb_redshift_sources.json").read_text(
-        encoding="utf-8"))["bursts"] if not t["secure"]]
-    n_links = sum(len(r["links"]) for k in ("frb", "grb", "flare") for r in lst[k])
+    direct = [r for r in lst["frb"] if r.get("lookback_from_distance")]
     return [
         "",
-        f"BURST TABS: WHAT EACH DISTANCE RESTS ON, AND LINKS, {bld.DATE} (data/bursts/revise.py, log write_log.json).",
-        "Why: 57 rows carried a distance from the owner's sheet with no redshift and no citation ('Distance adopted "
-        "from original atlas'), 36 gamma-ray bursts had no Found by, 7 no duration, and no row had an address a "
-        "reader could open.",
-        f"{bld.GRB_TAB}, new column Redshift source: each of the {len(rep['grb_traced'])} bursts with no redshift on "
-        "the owner's sheet was traced to the GCN circular or paper that measured it, every one opened on 2 DEC 2026 "
-        "(data/bursts/research/grb_redshift_sources.json). The published redshift is now in Redshift z and the "
-        "distance is its comoving distance; the owner's distance is kept where the two agree to 1 Mly or 0.2%, and "
-        "recomputed for " + (", ".join(f"{n} ({a:,.0f} to {b:,.0f} Mly)" for n, a, b in moved) or "none") + ". GRB "
-        "170817A keeps a measured distance of its host, NGC 4993 (40.7 Mpc, surface brightness fluctuations, Cantiello "
-        "et al. 2018), with no Redshift z. For the fifty rows that had a redshift, the cell names the owner's "
-        "catalogue and says whether GRBweb and Greiner's table give the same value.",
-        "A redshift that is a galaxy's, where the burst's link to that galaxy is in doubt, says 'Not secure' and why "
-        "in Redshift source: " + ", ".join(insecure) + ". Distance confidence is unchanged from the owner's sheet.",
-        f"{bld.FRB_TAB}, new column Distance source: the paper whose redshift the distance comes from, and for the "
-        "seven sources with no redshift the paper that gives the host's distance and how it was measured "
-        "(data/bursts/research/frb_distance_sources.json): " + "; ".join(
-            f"{n} {a:g} Mly (paper {b:g})" for n, a, b, _, _ in rep["frb_direct"]) + ". Each agrees with the owner's "
-        "value to 5% or lies in the published range, and the owner's value is kept.",
-        f"{bld.GRB_TAB}, Found by: Greiner's table flags a short burst 'S' and an X-ray flash 'X' after its name, "
-        "which hid 34 bursts from the first match; matched without the flag, every row but one has his instrument. "
-        "GRB 261010A, not yet in his table: Swift, from GCN 45889 as GCN 45912 cites it. Duration T90: GRB 030329, GRB "
-        "031203, GRB 050709, XRF 020903 and GRB 250806A from the circular or paper in T90 source; GRB 150518A and GRB "
-        "251129A have no published T90, and T90 source says what was reported (data/bursts/research/grb_t90.json).",
-        f"All three tabs, new column Links: {n_links} 'label: address' lines, built from each row's own source cells "
-        f"by data/bursts/links.py. {len(book['papers'])} journal papers are linked by DOI, looked up at Crossref and "
-        "kept only where one record has the cited journal, volume and first page; "
-        f"{len(book['unresolved'])} citations had no such record and stay unlinked ("
-        + "; ".join(book["unresolved"]) + f"). {book['checked']}.",
-        "RESOURCES USED for the burst tabs, with where to open them:",
-        "GCN circulars, NASA General Coordinates Network: https://gcn.nasa.gov/circulars (a circular is "
-        "https://gcn.nasa.gov/circulars/<number>)",
-        "J. Greiner's table of localized GRBs and his page for each burst: https://www.mpe.mpg.de/~jcg/grbgen.html",
-        "GRBweb summary table (IceCube): https://user-web.icecube.wisc.edu/~grbweb_public/Summary_table.txt",
-        "Wang & Fang 2026, Table A1: https://arxiv.org/abs/2611.31805 ; Zhang et al. 2026, Appendix A: "
-        "https://arxiv.org/abs/2606.29761",
-        "CHIME/FRB Catalog 2: https://arxiv.org/abs/2601.09399 ; CHIME/KKO Outrigger catalogue: "
-        "https://arxiv.org/abs/2502.11217 ; Shannon et al. 2025: https://arxiv.org/abs/2408.02083 ; Law et al. 2024: "
-        "https://arxiv.org/abs/2307.03344",
-        "Transient Name Server (an FRB source is https://www.wis-tns.org/object/FRB<name>): https://www.wis-tns.org",
-        "McGill Online Magnetar Catalog: https://www.physics.mcgill.ca/~pulsar/magnetar/main.html",
-        "Crossref, for each paper's DOI: https://api.crossref.org ; arXiv, for each paper read: https://arxiv.org",
+        f"BURST TABS: A LIGHT-TRAVEL TIME FOR EVERY ROW, {bld.DATE} (data/bursts/revise.py, log write_log.json).",
+        "Why: the Nearest Bursts view now plays each burst's light from its source to the Sun and lands it on the "
+        f"date it was detected, so every row needs the time its light took. {len(direct)} fast radio burst sources "
+        f"and all {len(lst['flare'])} magnetar giant flares had none, because their distance is a host galaxy's or "
+        "a magnetar's measured distance and not from a redshift.",
+        f"{bld.FRB_TAB}, Light-travel time (Myr), filled for " + "; ".join(
+            f"{r['name']} {r['lookback_myr']:g} Myr (Distance {r['mly']:g} Mly)" for r in direct) + ".",
+        f"{bld.FLARE_TAB}, new column Light-travel time (kyr): " + "; ".join(
+            f"{r['name']} {r['lookback_kyr']:g} kyr (Distance {r['kly']:g} kly)" for r in lst["flare"]) + ".",
+        f"INFERRED (orange), all {len(direct) + len(lst['flare'])} cells. Method: the lookback time to the redshift "
+        f"whose comoving distance in {lst['cosmology']} equals the row's Distance (data/bursts/research.py, "
+        "travel_myr; bisection on the redshift, Simpson's rule for both integrals), kept to four figures. It is "
+        "the same relation the other rows' Light-travel time comes from, entered from the distance end. Scatter: "
+        "none of its own; it carries the Distance's uncertainty whole (15 to 20% for the three known magnetars, "
+        "the host's distance error for the rest). It assumes the source moves with the expansion and ignores its "
+        "own motion, which nearer than about 300 Mly can be as large; the effect on the time is under 1% nearer "
+        "than 100 Mly, where the time is the distance in light years to that accuracy. Valid range: any distance "
+        "on these tabs (the relation is exact for the cosmology; the farthest row filled is 207 Mly).",
+        "The view draws the lines of these rows, and of GRB 170817A whose time has rested on a measured distance "
+        "since the tab was made, dotted in Play (hybrasil/viz/bursts.py, travel_inferred).",
+        "No other cell of the three tabs changed. No new external source was read: the inputs are the tabs' own "
+        "Distance cells.",
         "Orange (inferred) cells after the revision: "
         + "; ".join(f"{t}: {v['orange']}" for t, v in log["tabs"].items()) + ". No Wikipedia-derived cell.",
     ]
