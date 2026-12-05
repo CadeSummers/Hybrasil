@@ -103,12 +103,13 @@ was too strong, since the paper its mass comes from was never opened.
 A cluster with a published claim of a central black hole that is not confirmed goes on the
 candidates tab as a `Disputed candidate`, if it is no farther than the farthest black hole on
 either tab (16.5 Mpc). Mass and distance are the most recent published; the others are noted in
-the row. Thirteen rows, all Intermediate mass, ranked 100 to 112 on that tab:
+the row. Thirteen rows were written, all Intermediate mass; the owner then ruled NGC 6397 refuted
+(below), so twelve are on the tab, ranked 100 to 111:
 
 | Object | Distance | Mass on the tab (Msun) | The claim | Against it |
 |---|---|---|---|---|
 | M4 (NGC 6121) | 1.85 kpc | 800 ± 300 of dark mass | Vitral et al. 2023 | black hole or remnants, undecided; radio limit < 390 |
-| NGC 6397 | 2.48 kpc | 600 ± 200 | Kamann et al. 2016 | Vitral & Mamon 2021, Vitral et al. 2022: the dark mass is extended |
+| ~~NGC 6397~~ (off the tab, refuted) | 2.48 kpc | 600 ± 200 | Kamann et al. 2016 | Vitral & Mamon 2021, Vitral et al. 2022: the dark mass is extended |
 | 47 Tucanae | 4.52 kpc | 2,300 (+1,500 / −850) | Kızıltan et al. 2017 | Della Croce et al. 2024: < 578 at 3σ |
 | Omega Centauri | 5.43 kpc | at least 8,200 | Häberle et al. 2024 | Bañares-Hernández et al. 2025: < 6,000 at 3σ |
 | M62 (NGC 6266) | 6.03 kpc | 2,000 ± 1,000 | Lützgendorf et al. 2013 | Baumgardt 2017; radio limit < 1,130 |
@@ -134,13 +135,18 @@ the row. Thirteen rows, all Intermediate mass, ranked 100 to 112 on that tab:
   G1's log M 5.24 is ten times Gebhardt et al. 2005's (log 4.26); Omega Centauri's 8,700 is a
   conditional fit of a paper that concludes with an upper limit, and its distance is 47 Tucanae's;
   M15's log M 2.70 matches nothing read; M62's second citation is not a detection.
-- **Calls made, for the owner to overrule**:
-  - Omega Centauri is `disputed`, not confirmed: the fast stars give a lower limit of 8,200 Msun
+- **Calls made, and the owner's rulings on them (5 Dec 2026)**, written by `build.py revise-rulings`:
+  - Omega Centauri stays `disputed`, not confirmed: the fast stars give a lower limit of 8,200 Msun
     and a later pulsar study an upper limit of 6,000, and nothing found reconciles them.
-  - NGC 6397 is `disputed`, though the later work all but refutes a point mass.
-  - M80 (NGC 6093) is left out: Göttgens et al. 2021 give 4,600 Msun for one of two equally
-    probable centres and none for the other.
-- **Not listed, having an upper limit only**: NGC 1851, M3, NGC 5694, NGC 5824, M13, M92 and M80
+  - NGC 6397 is **refuted and off the tab** (`REFUTED` in `build.py`): the later work finds the dark
+    mass spread out, not a point. It had been listed as `disputed`. A refuted claim is not a candidate.
+  - M80 (NGC 6093) stays out. Göttgens et al. 2021 (abstract only read) find two similarly probable
+    solutions round two cluster centres 2.4 arcsec apart: the one near the photometric centre needs
+    no black hole, the other needs one of 4,600 (+1,700 / −1,400) Msun. So it is not a black hole
+    whose place is unknown: it is about even between none and one. Their N-body models allow up to
+    6,000 Msun, **but their models without a black hole fit the surface brightness profile better**,
+    and Lützgendorf et al. 2013 put an upper limit of under 800 Msun.
+- **Not listed, having an upper limit only** (left out on the owner's ruling, 5 Dec 2026): NGC 1851, M3, NGC 5694, NGC 5824, M13, M92 and M80
   of van den Bosch's fourteen; NGC 2808. **No claim**: NGC 6535 (a simulation match), NGC 6752.
 
 ## Still left out

@@ -11,7 +11,7 @@ sheet wins.
 
 | File | Workbook name when exported | Drive file ID | Exported | How |
 | --- | --- | --- | --- | --- |
-| `hybrasil-20261205-0136.xlsx` | `hybrasil-20261205-0136` | private (`sheet_id.txt`) | 2026-12-05 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
+| `hybrasil-20261205-1227.xlsx` | `hybrasil-20261205-1227` | private (`sheet_id.txt`) | 2026-12-05 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
 
 The middle column is the name the workbook carried **at export time**, not its
 name now. Every edit renames the live sheet to a fresh timestamp
@@ -252,8 +252,9 @@ changed as a result: Andromeda XVI's space velocity, a published vector (`plan.p
 The `100 Nearest Black Holes` and `Nearest Black Hole Candidates` tabs (4 Dec 2026), from the
 owner's sheet of the hundred nearest confirmed black holes and the hundred nearest including
 candidates, checked and sourced (`validation.md`). The first holds 110 rows: the owner's hundred and ten
-nuclei added on the owner's ruling, every row ranked. The second holds 112: the owner's 99 and, since
-5 Dec 2026, 13 disputed candidates (clusters with a published, unconfirmed claim of a central black hole).
+nuclei added on the owner's ruling, every row ranked. The second holds 111: the owner's 99 and, since
+5 Dec 2026, 12 disputed candidates (clusters with a published, unconfirmed claim of a central black hole;
+a thirteenth, NGC 6397, came off the same day, ruled refuted).
 Read by `hybrasil/data/black_holes_loader.py` and drawn by the Nearest Black Holes view.
 
 | File | What it is |
