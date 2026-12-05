@@ -1,8 +1,8 @@
 # Nearest Black Holes
 
 The view of two workbook tabs, **100 Nearest Black Holes** and **Nearest Black Hole Candidates**:
-the black holes nearest the Sun, and the candidates nearer still, on one map. It is the only
-entry of the **Black Holes** System Type (5 Dec 2026).
+the black holes nearest the Sun, and the candidates nearer still, on one map. It is listed
+under the **Other** System Type (kind `"black-holes"`, 5 Dec 2026).
 
 | Where | What |
 |---|---|
@@ -58,21 +58,27 @@ Read `bursts.md` first: this view is built the same way and this file says what 
     then the candidates by how they were put forward: the Gaia survey's 92, the two single
     studies, the five their own paper calls likely spurious, and the 12 disputed claims in
     star clusters (hollow diamonds, being intermediate-mass).
-- **The map opens with its distances compressed** (`COMPRESS_SET`, `default: True`, `r0` 10
-  light years). Drawn true, all 132 stellar-mass rows and every candidate are under the Sun's
-  marker. Shells mark each power of ten from 100 light years to 10 million. It is the first view
-  to start an optional set switched on; the viewer needed no change for it.
+- **The map opens at true distances**, as every other view does (the owner, 5 Dec 2026; it
+  opened compressed until then). Drawn true, all 132 stellar-mass rows and every candidate are
+  under the Sun's marker until the reader zooms in. **Compress distances** (`COMPRESS_SET`,
+  `default: False`, `r0` 10 light years) spreads them out, with shells at each power of ten from
+  100 light years to 10 million.
+- **Andromeda's distance** (`ANDROMEDA_SET`, on to begin with): a sphere round the Sun at the
+  distance of the Andromeda Galaxy, as a yardstick. The radius is the distance of the galaxy's
+  own black hole on the confirmed tab (`ANDROMEDA_NUCLEUS`, 2.45 million light years), so the
+  map agrees with itself. It is a reference of its own, not part of that marker: the line is the
+  Sun's, and hiding the black hole or its group leaves it drawn (the owner, 5 Dec 2026).
 - **Direction aids**: the three galactic axes, a ring in the plane of the Milky Way and a sphere,
   both at 50 Mly, and the edge of the Milky Way's disc as a ring about its own black hole's
   place (the 100 Nearest Galaxies tab's diameter).
 - **Even more features**: Compress distances, Lines from the Sun (one per row, owned by it,
-  dotted to a candidate) and Size by mass (`mass_size()`: the logarithm of the mass; a row with
+  dotted to a candidate), Andromeda's distance and Size by mass (`mass_size()`: the logarithm of the mass; a row with
   no single figure on its tab keeps its size).
 
 ## Viewer: what this view added
 
-- **A sixth System Type**: `KIND_OPTIONS` / `KIND_NAMES`. Nothing else: the JavaScript holds
-  no view id.
+- **A kind of its own**, `"black-holes"`, listed under Other (`web-app.md`); `KIND_NAMES` names
+  it in a search hit. Nothing else: the JavaScript holds no view id.
 
 ## Not done
 

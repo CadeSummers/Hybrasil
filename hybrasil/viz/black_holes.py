@@ -2,14 +2,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Nearest Black Holes: the black holes nearest the Sun, and the candidates nearer still.
 
-A listed *view* under its own System Type (Black Holes), built like Nearest Bursts (`bursts.py`)
+A listed *view* of its own kind ("black-holes", listed under the Other System Type), built like Nearest Bursts (`bursts.py`)
 from `models.BlackHole` rows of two workbook tabs, in million light years (Mly) with the Sun at
 the origin on galactic axes.  A black hole is one marker: a disc for a stellar-mass one, a diamond
 for an intermediate-mass one, a square for a supermassive one, coloured by mass class.  A
 candidate is the same marker hollow, as a candidate planet is, coloured by how it was put forward;
 a disputed claim in a star cluster is a hollow diamond.
-The rows run from 32 light years to 54 million, so the map opens with its distances compressed:
-drawn true, every stellar-mass row is under the Sun's marker.
+The rows run from 32 light years to 54 million.  The map opens at true distances, as every other
+view does, with every stellar-mass row under the Sun's marker; Compress distances (Even more
+features) spreads them out.
 See docs/architecture/black-holes.md.
 """
 
@@ -53,14 +54,22 @@ RING_SIZE, RING_WIDTH = 7.0, 1.5
 SUN_SIZE = 7.0
 SUN_ZOOM_MLY = 0.00006
 
-# Compress distances, on to begin with.  Small against the nearest row (32 ly), so the map is a
-# logarithm all the way in.  The shells are drawn only while it is on.
+# Compress distances, off to begin with (the owner, 5 Dec 2026: as the other views open).  Small
+# against the nearest row (32 ly), so the map is a logarithm all the way in.  The shells are drawn
+# only while it is on.
 COMPRESS_SET = "compress-distances"
 COMPRESS_R0_MLY = 0.00001
 SHELLS = ((0.0001, "100 light years"), (0.001, "1,000 light years"), (0.01, "10,000 light years"),
           (0.1, "100,000 light years"), (1.0, "1 million light years"), (10.0, "10 million light years"))
 SPHERE_MLY = 50.0
 LINES_SET = "sun-lines"
+# Andromeda's distance: a sphere round the Sun at the distance of the Andromeda Galaxy, a yardstick
+# for the reader and on to begin with.  The figure is the one the confirmed tab holds for the
+# galaxy's nucleus, so the map agrees with itself, but the sphere is the Sun's, not that marker's:
+# hiding the black hole leaves it drawn (the owner, 5 Dec 2026).
+ANDROMEDA_SET = "andromeda-distance"
+ANDROMEDA_NUCLEUS = "M31 / Andromeda (NGC 224) nucleus"
+ANDROMEDA_COLOUR = "#B8A6FF"
 PLANE_NAME = "Plane of the Milky Way"
 PLANE_COLOUR = "#88CCFF"
 # The Milky Way's disc, as a ring about its centre: the 100 Nearest Galaxies tab's diameter, about
@@ -151,6 +160,18 @@ def _shell_trace(radius: float, label: str) -> go.Scatter3d:
     return t
 
 
+def _andromeda_trace(h: BlackHole) -> go.Scatter3d:
+    """The sphere round the Sun at the Andromeda Galaxy's distance: the Sun's, as a line of the scene."""
+    t = sphere_trace(h.distance_ly * MLY_PER_LY, False, UNITS)
+    label = f"Andromeda Galaxy's distance · {_length(h.distance_ly)}"
+    t.name = f"{label} from the Sun"
+    t.text = [""] * (len(t.x) - 1) + [label]
+    t.line.color = ANDROMEDA_COLOUR
+    t.showlegend = False
+    t.meta = {"owner": SUN_NAME, "optional": ANDROMEDA_SET}
+    return t
+
+
 def build_black_holes_figure(holes: dict[str, list[BlackHole]], source: str = "") -> tuple[go.Figure, dict]:
     """(figure, body info) for the two tabs' rows, with the Sun at the origin."""
     placed = placed_rows(holes)
@@ -187,6 +208,9 @@ def build_black_holes_figure(holes: dict[str, list[BlackHole]], source: str = ""
         traces.append(_ring_trace(_circle(position(nucleus), MILKY_WAY_RADIUS_MLY), MILKY_WAY_NAME, PLANE_COLOUR))
     traces.append(sphere_trace(SPHERE_MLY, False, UNITS))
     traces += [_shell_trace(r, label) for r, label in SHELLS]
+    andromeda = next((h for h in placed if h.name == ANDROMEDA_NUCLEUS), None)
+    if andromeda is not None:
+        traces.append(_andromeda_trace(andromeda))
 
     confirmed = [h for h in placed if h.confirmed]
     hollow = [h for h in placed if not h.confirmed]
@@ -198,13 +222,16 @@ def build_black_holes_figure(holes: dict[str, list[BlackHole]], source: str = ""
              + (f" · {source}" if source else ""))
     shells = ", ".join(label for _, label in SHELLS)
     sets = [
-        {"key": COMPRESS_SET, "label": "Compress distances", "default": True,
+        {"key": COMPRESS_SET, "label": "Compress distances", "default": False,
          "title": "Draw each black hole at the logarithm of its distance, in its true direction, so the candidates "
                   "a few hundred light years away and the galaxy nuclei tens of millions of light years away "
-                  f"share the screen; shells mark {shells}. Switch it off for true distances: everything inside "
+                  f"share the screen; shells mark {shells}. Off, the distances are true: everything inside "
                   "the Milky Way is then under the Sun's marker until you zoom in"},
         {"key": LINES_SET, "label": "Lines from the Sun", "default": False,
          "title": "A line from the Sun to each black hole, dotted to a candidate"},
+        *([{"key": ANDROMEDA_SET, "label": "Andromeda's distance", "default": True,
+            "title": f"A sphere round the Sun at the distance of the Andromeda Galaxy, "
+                     f"{_length(andromeda.distance_ly)}: the nearest large galaxy, as a yardstick"}] if andromeda is not None else []),
         {"key": SIZE_SET, "label": "Size by mass", "default": False,
          "title": "Size each marker by the logarithm of its mass, from a few Suns to billions. A row with no "
                   "single mass on its tab keeps its size; a candidate's mass is a fit, not a measurement"},

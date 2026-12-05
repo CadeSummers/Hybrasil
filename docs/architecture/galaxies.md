@@ -2,7 +2,7 @@
 
 The view of the workbook's **100 Nearest Galaxies** tab: every row as a galaxy in the Local
 Group, where it is, how big it is and where it is going. It is the first thing the viewer draws
-that is not a star or a star system, and the only entry of the **Galaxies** System Type.
+that is not a star or a star system, and listed under the **Other** System Type (kind `"galaxies"`; it had a Galaxies type to itself until 5 Dec 2026).
 
 | Where | What |
 |---|---|
@@ -81,8 +81,8 @@ Five optional sets, all off to begin with.
 
 All of it is data-driven; the JavaScript holds no view id.
 
-- **A fourth System Type**: `KIND_OPTIONS` / `KIND_NAMES`. `views.system_kind()` returns a listed
-  view's own `kind` field, else `"motion"`.
+- **A kind of its own**: `views.system_kind()` returns a listed view's own `kind` field, else
+  `"motion"`. The dropdown lists a kind with no button under Other (`web-app.md`).
 - **Any unit but AU reads "N <units> from the Sun"** in the hover tooltip.
 - **Alternate grouping** (`scene.altGroup = {set, heading}`, bodies' `altGroup` / `altColor`):
   `bodyLook()` is the one place that says which group and colour a body has now; the legend,

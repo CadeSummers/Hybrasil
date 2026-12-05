@@ -86,12 +86,15 @@ A planet ranks a little below the star's own name.
 
 ## The More Modeled Systems list
 
-The dropdown opens on a **System Type:** row with six buttons: **Planetary**
-(the default), **High Star Count (Planetless)**, **Stellar Motion**,
-**Galaxies** (1 Dec 2026: the Nearest Galaxies view, `galaxies.md`), **Bursts** (1 Dec 2026: the Nearest
-Bursts view, `bursts.md`) and **Black Holes** (5 Dec 2026: the Nearest Black Holes view, `black-holes.md`). Each
+The dropdown opens on a **System Type:** row with four buttons: **Planetary**
+(the default), **High Star Count (Planetless)**, **Stellar Motion** and **Other**. Other
+(the owner, 5 Dec 2026) holds the views that each had a type to themselves and one entry in it:
+Nearest Galaxies (`galaxies.md`), Nearest Bursts (`bursts.md`) and Nearest Black Holes
+(`black-holes.md`), listed by name. Each
 index entry carries a `kind` (`planetary`, `planetless`, `motion`, `galaxies`, `bursts`, `black-holes`) and the list
-holds only entries of the chosen one. A typed search looks in every type
+holds only entries of the chosen type. A kind with no button of its own is listed under Other
+(`kindOf()` in `three_viewer.js`), so the index and `views.system_kind()` did not change, and a
+new kind needs no JavaScript to be listed. A typed search looks in every type
 (26 Nov 2026: "Capella" is found from Planetary), and a hit of another type
 says which it is. The kind comes from
 `views.system_kind()`: `motion` for a view, unless a listed view's index fields

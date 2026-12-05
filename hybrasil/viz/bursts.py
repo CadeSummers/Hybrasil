@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Nearest Bursts: where fast radio bursts and gamma-ray bursts come from, seen from the Sun.
 
-A listed *view* under its own System Type (Bursts), built like Nearest Galaxies (`galaxies.py`) from
+A listed *view* of its own kind ("bursts", listed under the Other System Type), built like Nearest Galaxies (`galaxies.py`) from
 `models.Burst` rows of three workbook tabs, in million light years (Mly) with the Sun at the origin
 on galactic axes.  A burst is one marker: a disc for a fast radio burst source, a diamond for a
 gamma-ray burst, a square for a magnetar giant flare, hollow where its distance or origin is in
