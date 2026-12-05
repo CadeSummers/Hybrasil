@@ -5,6 +5,7 @@
     python data/nearest_black_holes/build.py          what it would do; touches nothing (writes list.json, plan.json)
     python data/nearest_black_holes/build.py write    add the tabs, fill them, mark them, record them, rename the workbook
     python data/nearest_black_holes/build.py revise   rewrite the confirmed tab in place from the plan, and record it
+    python data/nearest_black_holes/build.py revise-candidates   the same for the candidates tab
 
 The rows are the owner's (`Nearest_Black_Holes.xlsx`: Confirmed, Including candidates). What
 the check of 4 Dec 2026 changed is `CHANGES` below and nothing else; what it found and left
@@ -13,7 +14,9 @@ read are in `research/`. The pattern is `data/bursts/build.py`'s: a new tab afte
 tabs, every cell expected blank, orange boxes and notes keyed by the row's name.
 
 The inclusive list's one confirmed row (Gaia BH1) is on the first tab only, so the second
-tab holds the 99 candidates; `Owner's sheet rank` keeps each row's place on the owner's list.
+tab holds the owner's 99 candidates; `Owner's sheet rank` keeps each row's place on the owner's
+list. Since 5 Dec 2026 it also holds the disputed candidates (`DISPUTED`): clusters with a
+published, unconfirmed claim of a central black hole.
 """
 from __future__ import annotations
 
@@ -238,6 +241,174 @@ ADDED = [
                              (3953, 15.4, 1.5, 7.33, 0.29), (4698, 16.4, 1.6, 7.76, 0.16))]
 
 
+# ── Disputed candidates (the owner's ruling of 5 Dec 2026) ──────────────────────────────────────────────────────────
+# A cluster with a published claim of a central black hole that is not confirmed goes on the candidates tab as a
+# Disputed candidate, if it is no farther than the farthest row of either tab. Mass and distance are the most recent
+# published; the others are in Mass detail, Distance basis and Checked. Read on 5 Dec 2026: research/g1.json,
+# research/globular_clusters.json (what each paper says, and which were read in full and which as abstracts),
+# research/baumgardt_distances.json (distance and position) and research/arxiv_titles.json (each arXiv number's paper).
+def _ax(label, arxiv, journal=""):
+    return (label, f"{label}, " + (journal + ", " if journal else "") + f"arXiv:{arxiv}", f"https://arxiv.org/abs/{arxiv}")
+
+
+BAUMGARDT_DB = "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/"
+P_BAUMGARDT = "Baumgardt globular cluster database, 4th version (orbits_table.txt), read 5 Dec 2026: the cluster's centre"
+S_DB = ("Baumgardt database", "Baumgardt globular cluster database, 4th version (distances of Baumgardt & Vasiliev "
+        "2021, MNRAS 505, 5957)", BAUMGARDT_DB)
+S_B17 = _ax("Baumgardt 2017", "1609.08794", "MNRAS 464, 2174")
+S_T18 = _ax("Tremou et al. 2018", "1806.00259")
+S_L13 = _ax("Lützgendorf et al. 2013", "1212.3475", "A&A 552, A49")
+S_GSH = _ax("Greene, Strader & Ho 2020", "1911.09678")
+C_DISPUTED = "ADDED on the owner's decision, 5 Dec 2026; not on the owner's sheet. DISPUTED: "
+N_DISPUTED = "A claimed central black hole that later work contests or has not confirmed; not a confirmed black hole."
+# (name, database key or None, mass, mass detail, system, method, notes, checked, sources)
+DISPUTED = [
+    ("G1 (Mayall II, M31 cluster)", None, 18000, "18,000 ± 5,000 (1σ); earlier 20,000 (+14,000 / −8,000)",
+     "Globular cluster in M31", "Stellar dynamics",
+     "Andromeda's most massive globular cluster, perhaps the stripped core of a dwarf galaxy. " + N_DISPUTED,
+     C_DISPUTED + "Gebhardt, Rich & Ho 2005 fit (1.8 ± 0.5) x 10^4 Msun and put the no-black-hole model at under 3%; "
+     "their 2002 paper had 2.0 (+1.4/-0.8) x 10^4. Baumgardt et al. 2003 fit the cluster with no black hole ('no need "
+     "to invoke' one). Ulvestad, Greene & Ho 2007 reported radio emission; Miller-Jones et al. 2012 did not find it "
+     "again and limit the X-ray source, if a black hole, to under 9,700 Msun at 95%, leaving the dynamical evidence "
+     "'unaffected'. Greene, Strader & Ho 2020 list all three and call the evidence 'debated'. Nothing observational "
+     "found since. van den Bosch 2016 prints log M = 5.24 for this measurement, ten times too high: it is log 4.26. "
+     "All read in full (arXiv sources).",
+     [_ax("Gebhardt, Rich & Ho 2005", "astro-ph/0508251", "ApJ 634, 1093"), S_GSH,
+      _ax("Baumgardt et al. 2003", "astro-ph/0301469", "ApJ 589, L25"), _ax("Miller-Jones et al. 2012", "1206.5729"),
+      _ax("Gebhardt, Rich & Ho 2002", "astro-ph/0209313", "ApJ 578, L41")]),
+    ("M4 (NGC 6121)", "NGC_6121", 800, "800 ± 300 of dark mass; a black hole or a compact group of remnants",
+     "Globular cluster centre", "Stellar proper motions",
+     "The nearest globular cluster. " + N_DISPUTED,
+     C_DISPUTED + "Vitral et al. 2023 'robustly measure a dark central mass of roughly 800 ± 300 Msun' and cannot tell "
+     "a black hole from a group of stellar remnants about 0.016 pc across. No later test found. Tremou et al. 2018's "
+     "earlier radio limit is under 390 Msun (3 sigma, model-dependent). Vitral et al. read as an abstract.",
+     [_ax("Vitral et al. 2023", "2305.12702"), S_T18, S_DB]),
+    ("NGC 6397", "NGC_6397", 600, "600 ± 200, if the dark mass is one object",
+     "Globular cluster centre", "Stellar dynamics",
+     "The second-nearest globular cluster. Later studies find its dark mass spread out, not a point. " + N_DISPUTED,
+     C_DISPUTED + "Kamann et al. 2016 find that a 600 ± 200 Msun black hole fits their data, and that 'a compact dark "
+     "stellar component can also explain' them. Vitral & Mamon 2021 find 'robust evidence disfavoring a central IMBH' "
+     "and prefer a diffuse dark subcluster of 1,000 to 2,000 Msun; Vitral et al. 2022 again prefer an extended mass, "
+     "hundreds of white dwarfs. Radio limit under 610 Msun (Tremou et al. 2018). The claim is close to refuted. Kamann "
+     "et al. read in full, the two later papers as abstracts.",
+     [_ax("Kamann et al. 2016", "1602.01643", "A&A 588, A149"), _ax("Vitral & Mamon 2021", "2010.05532", "A&A 646, A63"),
+      _ax("Vitral et al. 2022", "2202.01599"), S_T18, S_DB]),
+    ("47 Tucanae (NGC 104)", "NGC_104", 2300, "2,300 (+1,500 / −850); later limit under 578 (3σ)",
+     "Globular cluster centre", "Pulsar accelerations",
+     "Every later dynamical study read finds no need for the black hole. " + N_DISPUTED,
+     C_DISPUTED + "Kızıltan et al. 2017 report 'evidence for a central black hole in 47 Tuc with a mass of M ~ 2300 "
+     "Msun (+1500 -850)' from pulsars. Della Croce et al. 2024 find the inner kinematics 'incompatible with a central "
+     "BH more massive than 578 Msun (at 3 sigma)', the most stringent dynamical limit. van den Bosch 2016's entry is "
+     "McLaughlin et al. 2006's upper limit, 1,000 to 1,500 Msun. Both read as abstracts.",
+     [_ax("Kızıltan et al. 2017", "1702.02149"), _ax("Della Croce et al. 2024", "2310.15221"), S_DB]),
+    ("Omega Centauri (NGC 5139) centre", "NGC_5139", 8200,
+     "At least 8,200; at least 21,100 at 99%; models prefer 39,000 to 47,000. Against: under 6,000 (3σ)",
+     "Globular cluster centre", "Fast-moving stars (Hubble proper motions)",
+     "The strongest case for an intermediate-mass black hole in any Milky Way cluster, and the row oMEGACat BH-2's "
+     "note refers to. " + N_DISPUTED,
+     C_DISPUTED + "Häberle et al. 2024 find seven fast stars in the central 3 arcsec and 'a firm lower limit of the "
+     "black hole mass of ~8,200 Msun'; with accelerations 21,100 at 99%, and their models prefer 39,000 to 47,000. "
+     "Bañares-Hernández et al. 2025, from stellar kinematics and pulsar accelerations, 'strongly favor an extended "
+     "central mass' over a black hole, 'with a 3-sigma upper limit of 6 x 10^3 Msun': below Häberle's lower limit, and "
+     "no published model reconciling the two was found. No radio, X-ray or infrared counterpart. van den Bosch 2016's "
+     "8,700 is van der Marel & Anderson 2010's conditional fit; that paper concludes with an upper limit, and its "
+     "distance there (4.0 kpc) is 47 Tucanae's row. Häberle et al. read in full, Bañares-Hernández et al. as an abstract.",
+     [_ax("Häberle et al. 2024", "2405.06015", "Nature 631, 285"),
+      _ax("Bañares-Hernández et al. 2025", "2408.00939", "A&A 693, A104"), S_DB]),
+    ("M62 (NGC 6266)", "NGC_6266", 2000, "2,000 ± 1,000 (about 2σ)",
+     "Globular cluster centre", "Stellar dynamics (integrated light)",
+     N_DISPUTED,
+     C_DISPUTED + "Lützgendorf et al. 2013 'predict a central black hole of ... (2 ± 1) x 10^3 Msun for NGC 6266'. "
+     "Abbate et al. 2019 find from pulsars a central excess of 1,200 to 6,000 Msun and 'can not unambiguously "
+     "discriminate between an IMBH or a system of stellar mass dark remnants'. Baumgardt 2017 finds the black-hole "
+     "models fit worse; radio limit under 1,130 Msun (Tremou et al. 2018). Lützgendorf, Baumgardt and Tremou read in "
+     "full, Abbate as an abstract.",
+     [S_L13, _ax("Abbate et al. 2019", "1909.11091"), S_B17, S_T18, S_DB]),
+    ("NGC 6624", "NGC_6624", 950, "At least 950 (+550 / −350); the first claim was over 7,500",
+     "Globular cluster centre", "Pulsar timing",
+     N_DISPUTED,
+     C_DISPUTED + "Perera et al. 2017 argue from the timing of pulsar B1820-30A for a black hole 'of mass > 7,500 "
+     "Msun'. Gieles et al. 2018: 'no need for an IMBH to explain the timing observations'. Baumgardt et al. 2019 rule "
+     "out more than 1,000 Msun. Wang & Xie 2022 argue that one of 950 (+550/-350) Msun or more 'may reside in the "
+     "cluster center'; the mass here is theirs, the most recent. All read as abstracts.",
+     [_ax("Wang & Xie 2022", "2209.06714"), _ax("Perera et al. 2017", "1705.01612", "MNRAS 468, 2114"),
+      _ax("Gieles et al. 2018", "1709.06874", "MNRAS 473, 4832"), _ax("Baumgardt et al. 2019", "1907.10845"), S_DB]),
+    ("NGC 6517", "NGC_6517", 9000, "At least 9,000 (+4,000 / −3,000), or remnants of the same total mass",
+     "Globular cluster centre", "Pulsar accelerations",
+     "One group's claim, with no follow-up found. " + N_DISPUTED,
+     C_DISPUTED + "Xie et al. find 'a central excess of dark mass is required' and are 'currently unable to "
+     "differentiate' a black hole of 9,000 (+4,000/-3,000) Msun or more from 'a central concentration of stellar mass "
+     "dark remnants'. Nothing later found, for or against. Read as an abstract.",
+     [_ax("Xie et al. 2023", "2311.11478"), S_DB]),
+    ("M15 (NGC 7078)", "NGC_7078", 100, "At least 100 (98% credibility); the 2002 claim was 3,900 ± 2,200",
+     "Globular cluster centre", "A star ejected from the cluster",
+     N_DISPUTED,
+     C_DISPUTED + "Huang et al. 2025 trace the fast star J0731+3717 back to M15 and read it as 'confirming an IMBH "
+     "(>= 100 Msun with a credibility of 98%)'; no confirmation or rebuttal found. Gerssen et al. 2002 claimed "
+     "(3.9 ± 2.2) x 10^3 Msun and then found models with no black hole acceptable. den Brok et al. 2014 find about "
+     "2,000 ± 1,000 Msun of dark mass and explain it by stellar remnants; radio limit about 500 Msun (Kirsten & "
+     "Vlemmings 2012). van den Bosch 2016's log M = 2.70 matches none of these. All read as abstracts.",
+     [_ax("Huang et al. 2025", "2406.00923"), _ax("den Brok et al. 2014", "1311.3303", "MNRAS 438, 487"),
+      _ax("Gerssen et al. 2002", "astro-ph/0209315"), _ax("Kirsten & Vlemmings 2012", "1204.4457"), S_DB]),
+    ("NGC 5286", "NGC_5286", 1500, "1,500 ± 1,000 (Jeans models, 1 to 1.5σ); 3,900 ± 2,000 (N-body)",
+     "Globular cluster centre", "Stellar dynamics (integrated light)",
+     "Its own authors put the detection at 1 to 1.5 sigma. " + N_DISPUTED,
+     C_DISPUTED + "Feldmeier et al. 2013: 'our detection is at the 1- to 1.5-sigma level', (1.5 ± 1.0) x 10^3 Msun "
+     "from Jeans models and (3.9 ± 2.0) x 10^3 from N-body models. Baumgardt 2017: 'the IMBH detection is not "
+     "significant'. Nothing later found. Feldmeier read as an abstract, Baumgardt in full.",
+     [_ax("Feldmeier et al. 2013", "1304.4176"), S_B17, S_DB]),
+    ("NGC 6388", "NGC_6388", 28000, "28,000 ± 4,000; first 17,000 ± 9,000. Against: under 2,000",
+     "Globular cluster centre", "Stellar dynamics (integrated light)",
+     "Two groups measure two central velocity dispersions, and the difference decides it. " + N_DISPUTED,
+     C_DISPUTED + "Lützgendorf et al. 2011 derive (17 ± 9) x 10^3 Msun, and in 2015 (2.8 ± 0.4) x 10^4. Lanzoni et al. "
+     "2013, from single stars, find the profiles 'inconsistent with the presence of a central black hole more massive "
+     "than ~2000 Msol'. Radio limit under 1,770 Msun (Tremou et al. 2018). Unresolved. The three dynamical papers "
+     "read as abstracts.",
+     [_ax("Lützgendorf et al. 2015", "1507.02813", "A&A 581, A1"), _ax("Lützgendorf et al. 2011", "1107.4243", "A&A 533, A36"),
+      _ax("Lanzoni et al. 2013", "1304.2953"), S_T18, S_DB]),
+    ("M79 (NGC 1904)", "NGC_1904", 3000, "3,000 ± 1,000",
+     "Globular cluster centre", "Stellar dynamics (integrated light)",
+     N_DISPUTED,
+     C_DISPUTED + "Lützgendorf et al. 2013: 'we conclude a black-hole mass of (3 ± 1) x 10^3 Msun for NGC 1904'. "
+     "Baumgardt 2017: 'We conclude that NGC 1904 does not contain an IMBH.' Nothing later found. Both read in full.",
+     [S_L13, S_B17, S_DB]),
+    ("M54 (NGC 6715)", "NGC_6715", 9400, "About 9,400, or stars on radial orbits; 11,000 in a later model",
+     "Nucleus of the Sagittarius dwarf galaxy", "Stellar dynamics",
+     "The cluster at the heart of the Sagittarius dwarf galaxy. " + N_DISPUTED,
+     C_DISPUTED + "Ibata et al. 2009: a point mass 'yields a black hole (BH) mass of ~ 9400 Msun. However, the "
+     "observations can alternatively be explained if the cusp stars possess moderate radial anisotropy.' Baumgardt "
+     "2017 finds 11,000 Msun a slightly better fit to the velocities and a worse one to the density, the evidence "
+     "'weaker than in omega Cen'. Radio limit under 3,000 Msun (Tremou et al. 2018). Ibata read as an abstract, the "
+     "other two in full.",
+     [_ax("Ibata et al. 2009", "0906.4894", "ApJ 699, L169"), S_B17, S_T18, S_DB]),
+]
+G1_BASIS = ("0.780 Mpc, M31's distance as Greene, Strader & Ho 2020 list the mass, the most recent; not the cluster's "
+            "own. Gebhardt et al. 2005 state none. Others: 0.73 Mpc (van den Bosch 2016), 0.75 (Miller-Jones et al. "
+            "2012), 0.77 (Baumgardt et al. 2003); Federici et al. 2012 (arXiv:1207.4731) give G1 its own distance "
+            "modulus, 24.56, about 0.82 Mpc.")
+
+
+def disputed_rows():
+    db = json.loads((RES / "baumgardt_distances.json").read_text(encoding="utf-8"))["rows"]
+    out = []
+    for name, key, mass, detail, system, method, notes, checked, sources in DISPUTED:
+        if key:
+            _, ra, dec, lon, lat, kpc, err, _ = db[key]
+            ra, dec, pc, where = float(ra), float(dec), float(kpc) * 1000.0, P_BAUMGARDT
+            basis = f"Cluster distance {kpc} ± {err} kpc (Baumgardt & Vasiliev 2021, the most recent)."
+            got = galactic(ra, dec)
+            assert abs(got[0] - float(lon)) < 0.01 and abs(got[1] - float(lat)) < 0.01, name
+        else:
+            ra, dec, pc, basis = 8.19388492, 39.577918, 780000.0, G1_BASIS
+            where = "SIMBAD (NAME Mayall II), through the Sesame resolver, 5 Dec 2026"
+        out.append(dict(
+            sheet_rank=None, name=name, status="Disputed candidate", mass_class="Intermediate mass", mass=mass,
+            mass_detail=detail, system=system, method=method, companion="", period=None, pc=sig(pc, 7), basis=basis,
+            notes=notes, ra=ra, dec=dec, urls=[], position_source=where, checked=checked,
+            source="; ".join(s[1] for s in sources), links="\n".join(f"{s[0]}: {s[2]}" for s in sources), added=True))
+    return out
+
+
 def added_rows():
     vdb = json.loads((RES / "vdb.json").read_text(encoding="utf-8"))["rows"]
     out = []
@@ -330,7 +501,7 @@ def research():
     for title, key in (("Confirmed", "confirmed"), ("Including candidates", "candidates")):
         rows = read_sheet(title)
         if key == "candidates":
-            rows = [r for r in rows if r["status"] != "Confirmed"]
+            rows = [r for r in rows if r["status"] != "Confirmed"] + disputed_rows()
         else:
             rows += added_rows()
         for r in rows:
@@ -338,7 +509,8 @@ def research():
             if r.get("added"):
                 r["l"], r["b"] = galactic(r["ra"], r["dec"])
                 r["ly"] = sig(r["pc"] * LY_PER_PC)
-                r["inferred"] = {"Distance rank": N_RANK, "Distance (ly)": N_LY, "Mass (Msun)": N_LOGM,
+                r["inferred"] = {"Distance rank": N_RANK, "Distance (ly)": N_LY,
+                                 **({"Mass (Msun)": N_LOGM} if r["mass_detail"].startswith("log") else {}),
                                  **{h: N_LB for h in HEADERS[12:14]}, **{h: N_XYZ for h in XYZ}}
                 continue
             r["basis"] += N_BASIS.get(name, "")
@@ -516,8 +688,70 @@ def sp_lines(plans, lst, n_orange):
     ]
 
 
-def revise(plan, lst):
-    """Rewrite the confirmed tab where it stands: new values, row count, rules, orange boxes and notes."""
+def confirmed_lines(tab, rows, added, orange):
+    """What the revision of 4 Dec 2026 recorded on Sources & Provenance."""
+    return [
+        "",
+        f"BLACK HOLE TAB REVISED, {DATE} (data/nearest_black_holes/build.py revise): '{tab}' now {len(rows)} rows.",
+        "The owner's rulings of 4 Dec 2026 on what the check found. GX 339-4: 10 kpc, the distance its cited paper "
+        "adopts, in place of the 8.4 it only quotes. NGC 300 X-1: 2.0 Mpc, the distance its mass was derived at, in "
+        "place of 1.87, whose origin was not found. LMC X-3: period 1.700 d (the cited table's 40.8 h) in place of "
+        "1.705. GS 2000+25 and XTE J1859+226: left as they were, each marked DISTANCE IN QUESTION with BlackCAT's "
+        "value in Distance basis. The eleven active nuclei: marked CONFIRMED BY ACTIVITY ALONE.",
+        f"Added, {len(added)} rows not on the owner's sheet: " + ", ".join(n.replace(" nucleus", "") for n in added) +
+        ". NGC 4486B (stellar dynamics, Saglia et al. 2016) and eight gas-kinematic masses of Beifiori et al. 2012 "
+        "are van den Bosch 2016's Table 2 values, distance and log M together (VizieR J/ApJ/831/134, read 4 Dec "
+        "2026); the eight are marked ROUGH. NGC 4565 is Annuar et al. 2025's Table 1 (arXiv:2506.08527), which takes "
+        "the mass from McKernan et al. 2010; neither that paper, Saglia et al. nor Beifiori et al. was opened. "
+        "Positions: SIMBAD. Confidence: medium for NGC 4486B, low for the gas masses, and unknown for NGC 4565, "
+        "whose method was not checked.",
+        f"The tab keeps every row and ranks them all, so it holds the hundred nearest and the {len(rows) - 100} "
+        "beyond them out to 16.5 Mpc. Orange (inferred) cells on the tab: " + str(orange) + ".",
+    ]
+
+
+def candidate_lines(tab, rows, added, orange):
+    """What the revision of 5 Dec 2026 records: the disputed candidates."""
+    return [
+        "",
+        f"BLACK HOLE CANDIDATES TAB REVISED, {DATE} (data/nearest_black_holes/build.py revise-candidates): '{tab}' "
+        f"now {len(rows)} rows.",
+        "The owner's rulings of 5 Dec 2026. The confirmed tab stays at 110 rows. A cluster with a published claim of "
+        "a central black hole that is not confirmed is listed here as a Disputed candidate, if it is no farther than "
+        "the farthest black hole on either tab (16.5 Mpc). Mass and distance are the most recent published; earlier "
+        "and rival values are in Mass detail, Distance basis and Checked.",
+        f"Added, {len(added)} rows not on the owner's sheet: " + ", ".join(added) + ". All are Intermediate mass. "
+        "G1 in M31 is the claim van den Bosch 2016 lists and the check of 4 Dec left out; its log M = 5.24 there is "
+        "ten times too high (Gebhardt, Rich & Ho 2005 have 1.8 x 10^4 Msun, log 4.26). Twelve are globular clusters "
+        "of the Milky Way (M54 is the Sagittarius dwarf's nucleus): the seven of van den Bosch 2016's fourteen with a claim (47 Tucanae, Omega Centauri, M62, "
+        "NGC 6388, NGC 6397, M15, M79) and five more found in the search (M4, NGC 6624, NGC 6517, NGC 5286, M54). "
+        "Left out: the seven with an upper limit only (NGC 1851, M3, NGC 5694, NGC 5824, M80, M13, M92; M80 has a "
+        "mass for one of two possible centres, Göttgens et al. 2021), and NGC 2808, NGC 6535 and NGC 6752, which "
+        "have no claim.",
+        "Sources read 5 Dec 2026: the papers each row names, as arXiv full text or abstract (the row's Checked says "
+        "which); the Baumgardt globular cluster database, 4th version, for each cluster's distance (Baumgardt & "
+        "Vasiliev 2021) and position; SIMBAD for G1's position. Kept in data/nearest_black_holes/research/: g1.json, "
+        "globular_clusters.json, baumgardt_distances.json, arxiv_titles.json.",
+        "Confidence: high that each value is its paper's; none that any of these is a black hole. Omega Centauri is "
+        "the strongest (fast stars, Häberle et al. 2024) and a later pulsar study puts an upper limit below its lower "
+        "limit; NGC 6397's claim is close to refuted. A mass given as 'at least' is a lower limit. The search for "
+        "later work was by arXiv and web search, not a full citation trawl. Before this, the tab was the published "
+        "candidates nearer than about 1,800 light years; it now also holds these, out to 2.5 million.",
+        "Orange (inferred) cells on the tab: " + str(orange) + ". No Wikipedia-derived cell.",
+    ]
+
+
+LEGEND_DISPUTED = (
+    f"BLACK HOLES, DISPUTED CANDIDATES ({DATE}): on '{CANDIDATE_TAB}' the Status 'Disputed candidate' is a star "
+    "cluster with a published claim of a central black hole that later work contests or has not confirmed. These are "
+    "not confirmed black holes. They are listed out to the farthest black hole on either tab, so the tab is no longer "
+    "only the candidates nearer than about 1,800 light years. Mass is the most recent published claim, and 'at "
+    "least' in Mass detail marks a lower limit; Checked gives the case against. Sources on Sources & Provenance under "
+    f"'BLACK HOLE CANDIDATES TAB REVISED, {DATE}'.")
+
+
+def revise(plan, lst, lines_of, legend=None):
+    """Rewrite a tab where it stands: new values, row count, rules, orange boxes and notes."""
     kin = _module("kinematics_common", ROOT / "data" / "known_within_100ly" / "kinematics" / "common.py")
     gal = _module("galaxies_build", ROOT / "data" / "nearest_galaxies" / "build.py")
     bursts = _module("bursts_build", ROOT / "data" / "bursts" / "build.py")
@@ -553,28 +787,17 @@ def revise(plan, lst):
         {"setBasicFilter": {"filter": {"range": gal.rng(tid, 0, nrows, 0, ncols)}}}]}).execute()
     orange, notes = bursts.mark_and_check(gs, api, sid, plan)
     added = [r[0] for r in rows if r[headers.index("Owner's sheet rank")] == ""]
-    lines = [
-        "",
-        f"BLACK HOLE TAB REVISED, {DATE} (data/nearest_black_holes/build.py revise): '{tab}' now {len(rows)} rows.",
-        "The owner's rulings of 4 Dec 2026 on what the check found. GX 339-4: 10 kpc, the distance its cited paper "
-        "adopts, in place of the 8.4 it only quotes. NGC 300 X-1: 2.0 Mpc, the distance its mass was derived at, in "
-        "place of 1.87, whose origin was not found. LMC X-3: period 1.700 d (the cited table's 40.8 h) in place of "
-        "1.705. GS 2000+25 and XTE J1859+226: left as they were, each marked DISTANCE IN QUESTION with BlackCAT's "
-        "value in Distance basis. The eleven active nuclei: marked CONFIRMED BY ACTIVITY ALONE.",
-        f"Added, {len(added)} rows not on the owner's sheet: " + ", ".join(n.replace(" nucleus", "") for n in added) +
-        ". NGC 4486B (stellar dynamics, Saglia et al. 2016) and eight gas-kinematic masses of Beifiori et al. 2012 "
-        "are van den Bosch 2016's Table 2 values, distance and log M together (VizieR J/ApJ/831/134, read 4 Dec "
-        "2026); the eight are marked ROUGH. NGC 4565 is Annuar et al. 2025's Table 1 (arXiv:2506.08527), which takes "
-        "the mass from McKernan et al. 2010; neither that paper, Saglia et al. nor Beifiori et al. was opened. "
-        "Positions: SIMBAD. Confidence: medium for NGC 4486B, low for the gas masses, and unknown for NGC 4565, "
-        "whose method was not checked.",
-        f"The tab keeps every row and ranks them all, so it holds the hundred nearest and the {len(rows) - 100} "
-        "beyond them out to 16.5 Mpc. Orange (inferred) cells on the tab: " + str(orange) + ".",
-    ]
+    lines = lines_of(tab, rows, added, orange)
+    legend_row = None
+    if legend:
+        lv = api.values().get(spreadsheetId=sid, range=f"{q(LG)}!A1:A3000").execute().get("values", [])
+        legend_row = len(lv) + 2
+        gs.update_cells(sid, {f"{q(LG)}!A{legend_row}": [[legend]]}, expect={f"{q(LG)}!A{legend_row}": ""})
     log = json.loads(LOG.read_text(encoding="utf-8"))
     log.setdefault("revisions", []).append({
         "at": kin.now(), "tab": tab, "rows": len(rows), "orange": orange, "notes": notes, "added": added,
-        "changed": lst["changed"], "sp_block": gal.append_rows(gs, api, sid, SP, lines),
+        "changed": lst["changed"], "legend_row": legend_row,
+        "sp_block": gal.append_rows(gs, api, sid, SP, lines),
         "title": gs.rename_workbook(None, gs.versioned_title())})
     gs.invalidate_cache(sid)
     LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -594,7 +817,9 @@ def main():
     for c in lst["changed"]:
         print("changed:", c)
     if "revise" in sys.argv[1:]:
-        return revise(plans[0], lst)
+        return revise(plans[0], lst, confirmed_lines)
+    if "revise-candidates" in sys.argv[1:]:
+        return revise(plans[1], lst, candidate_lines, LEGEND_DISPUTED)
     if not write:
         return
     kin = _module("kinematics_common", ROOT / "data" / "known_within_100ly" / "kinematics" / "common.py")

@@ -1,0 +1,84 @@
+# Nearest Black Holes
+
+The view of two workbook tabs, **100 Nearest Black Holes** and **Nearest Black Hole Candidates**:
+the black holes nearest the Sun, and the candidates nearer still, on one map. It is the only
+entry of the **Black Holes** System Type (5 Dec 2026).
+
+| Where | What |
+|---|---|
+| `data/nearest_black_holes/` | the owner's sheet, the research, `build.py` (wrote and revises the tabs), `validation.md` |
+| `hybrasil/data/black_holes_loader.py`, `models/black_hole.py` | the tabs as `BlackHole` rows |
+| `hybrasil/viz/black_holes.py` | the figure and the info panels |
+| `hybrasil/views.py` | `LISTED_VIEWS["nearest-black-holes"]`, kind `"black-holes"` |
+| `tests/test_black_holes_view.py`, `tests/test_browser.py` ("Nearest Black Holes") | what is pinned |
+
+Read `bursts.md` first: this view is built the same way and this file says what differs.
+
+## The data
+
+- **The lists are the owner's sheet**, checked against its sources on 4 Dec 2026
+  (`data/nearest_black_holes/validation.md`): what passed, what changed, the owner's rulings and
+  what is still open.
+- **Two tabs, two standings.** The confirmed tab holds 110 ranked rows (the hundred nearest and
+  ten nuclei added on the owner's ruling); the candidates tab holds 112: the owner's 99 and, since 5 Dec 2026, 13 disputed candidates
+  (below). A name is on one tab only:
+  Gaia BH1 is confirmed, so the candidates tab does not list it.
+- **A `BlackHole` is in light years**, the tabs' own unit, with (x, y, z) on galactic axes.
+  `tab` is `"confirmed"` or `"candidate"`; `confirmed` is true for a row of the confirmed tab
+  whose Status reads Confirmed, and for nothing else.
+- **They are the nearest known**, not the nearest there are. A black hole is found by what it
+  does to a companion, to infalling gas or to the light of a star behind it. The title and the
+  Sun's panel say so.
+- **A disputed candidate is a cluster with a published, unconfirmed claim of a central black
+  hole** (the owner's rule, 5 Dec 2026): Status `Disputed candidate`, Intermediate mass, listed
+  out to the farthest black hole on either tab. G1 in Andromeda and twelve globular clusters of
+  the Milky Way qualify. Mass and distance are the most recent published; the rival values and
+  the case against are in Mass detail, Distance basis and Checked. A cluster with an upper limit
+  only is not listed. `validation.md` has the list and what was read.
+- **Every row has a `Links` cell**, read by `bursts_loader.parse_links()` and drawn as the
+  panel's Sources list, and a `Checked` cell: what the check found for that row.
+- **Eleven active nuclei are confirmed by activity alone**, and eight gas-dynamical masses are
+  marked ROUGH. Both are confirmed rows and drawn filled; the panel's Notes and Checked rows carry the
+  caveat as the tab words it.
+
+## The scene
+
+- **Units are Mly** (`meta.units = "Mly"`). The rows run from 32 light years to 53.8 million,
+  and in kly the half-width (59,200) would put the camera's reach past its fixed depth range
+  (`three-renderer.md`, rule 1). The panel writes every distance in light years.
+- **The Sun is the origin**, on galactic axes. No backdrop (`sky = None`), no Play: nothing
+  here has a motion on its tab.
+- **One marker per row** (`marker()`):
+  - shape by mass class: a disc for stellar mass, a diamond for intermediate mass, a square for
+    supermassive;
+  - **filled where confirmed, a ring where not**: a candidate is drawn hollow, the way a
+    candidate planet is (transparent fill, an edge in its group's colour, never smaller than
+    `RING_SIZE`);
+  - colour and legend group by standing (`GROUPS`): the three mass classes of the confirmed,
+    then the candidates by how they were put forward: the Gaia survey's 92, the two single
+    studies, the five their own paper calls likely spurious, and the 13 disputed claims in
+    star clusters (hollow diamonds, being intermediate-mass).
+- **The map opens with its distances compressed** (`COMPRESS_SET`, `default: True`, `r0` 10
+  light years). Drawn true, all 132 stellar-mass rows and every candidate are under the Sun's
+  marker. Shells mark each power of ten from 100 light years to 10 million. It is the first view
+  to start an optional set switched on; the viewer needed no change for it.
+- **Direction aids**: the three galactic axes, a ring in the plane of the Milky Way and a sphere,
+  both at 50 Mly, and the edge of the Milky Way's disc as a ring about its own black hole's
+  place (the 100 Nearest Galaxies tab's diameter).
+- **Even more features**: Compress distances, Lines from the Sun (one per row, owned by it,
+  dotted to a candidate) and Size by mass (`mass_size()`: the logarithm of the mass; a row with
+  no single figure on its tab keeps its size).
+
+## Viewer: what this view added
+
+- **A sixth System Type**: `KIND_OPTIONS` / `KIND_NAMES`. Nothing else: the JavaScript holds
+  no view id.
+
+## Not done
+
+- Calls the owner may overrule (`validation.md`): Omega Centauri as disputed and not confirmed,
+  NGC 6397 as disputed and not refuted, M80 left out.
+- A hover distance reads in Mly ("0.0016 Mly from the Sun"); the panel has it in light years.
+- The nearest rows are not drawn in the Nearest Galaxies view, as the bursts are.
+- A black-hole binary with a full orbit could be drawn as a `StarSystem`; none is.
+- No link from a nucleus to its galaxy's row on the 100 Nearest Galaxies tab.

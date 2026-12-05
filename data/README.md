@@ -11,7 +11,7 @@ sheet wins.
 
 | File | Workbook name when exported | Drive file ID | Exported | How |
 | --- | --- | --- | --- | --- |
-| `hybrasil-20261204-2117.xlsx` | `hybrasil-20261204-2117` | private (`sheet_id.txt`) | 2026-12-05 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
+| `hybrasil-20261205-0136.xlsx` | `hybrasil-20261205-0136` | private (`sheet_id.txt`) | 2026-12-05 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
 
 The middle column is the name the workbook carried **at export time**, not its
 name now. Every edit renames the live sheet to a fresh timestamp
@@ -252,14 +252,18 @@ changed as a result: Andromeda XVI's space velocity, a published vector (`plan.p
 The `100 Nearest Black Holes` and `Nearest Black Hole Candidates` tabs (4 Dec 2026), from the
 owner's sheet of the hundred nearest confirmed black holes and the hundred nearest including
 candidates, checked and sourced (`validation.md`). The first holds 110 rows: the owner's hundred and ten
-nuclei added on the owner's ruling, every row ranked. No loader or view reads them yet.
+nuclei added on the owner's ruling, every row ranked. The second holds 112: the owner's 99 and, since
+5 Dec 2026, 13 disputed candidates (clusters with a published, unconfirmed claim of a central black hole).
+Read by `hybrasil/data/black_holes_loader.py` and drawn by the Nearest Black Holes view.
 
 | File | What it is |
 | --- | --- |
 | `Nearest_Black_Holes.xlsx` | The owner's sheet: Confirmed, Including candidates, Field guide. |
 | `Black_hole_atlas.html`, `Black_holes_confirmed.png`, `Black_holes_including_candidates.png` | The owner's renderings of it. Git ignores `*.html` and `*.png`, so these stay local. |
-| `build.py` | Rebuilds `list.json` and `plan.json` from the sheet, `research/*.json` and its own `CHANGES`; `build.py write` made the tabs and `build.py revise` rewrites the first in place (`write_log.json`). |
+| `build.py` | Rebuilds `list.json` and `plan.json` from the sheet, `research/*.json` and its own `CHANGES`; `build.py write` made the tabs, `build.py revise` rewrites the first in place and `build.py revise-candidates` the second (`write_log.json`). |
 | `research/blackcat.json`, `graham.json`, `vdb.json` | BlackCAT's 73 entries, Graham 2026's three tables, van den Bosch 2016's VizieR tables, as fetched. |
 | `research/sesame_positions.json` | SIMBAD positions for the rows the sheet leaves without one. |
 | `research/check_galactic.json`, `check_extragalactic.json` | Each remaining claim, the source opened for it, what that source prints, and the verdict. |
+| `research/g1.json`, `globular_clusters.json` | The disputed candidates (5 Dec 2026): what each paper on G1 and on 22 globular clusters says, which were read in full and which as abstracts, and a verdict. |
+| `research/baumgardt_distances.json`, `arxiv_titles.json` | The clusters' distances and positions from the Baumgardt database, and the paper behind each arXiv number cited. |
 | `validation.md` | What passed, what changed, what was found and left, and which objects the list leaves out. |

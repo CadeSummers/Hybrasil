@@ -71,6 +71,8 @@ MNRAS 530, 3240 (NGC 3593's second source), and the BHCAT page behind the Gaia B
   and NGC 1792's a lower limit.
 - **Ten nuclei added** (below). The tab keeps every row and ranks them all: 110 rows, the hundred
   nearest and the ten beyond them out to 16.5 Mpc.
+- **The tab stays at 110 rows** (5 Dec 2026). It is not cut back to a hundred; the tab's name is
+  left as it is.
 
 ## Added: ten nuclei the owner's sheet lacks
 
@@ -96,9 +98,53 @@ was too strong, since the paper its mass comes from was never opened.
   and Ahn et al. at 14.9. M31 is 0.75 Mpc for its nucleus and B023-G078 (whose paper uses 0.77),
   while M32 and NGC 205 beside it are 0.805 and 0.82.
 
+## Disputed candidates (the owner's ruling, 5 Dec 2026)
+
+A cluster with a published claim of a central black hole that is not confirmed goes on the
+candidates tab as a `Disputed candidate`, if it is no farther than the farthest black hole on
+either tab (16.5 Mpc). Mass and distance are the most recent published; the others are noted in
+the row. Thirteen rows, all Intermediate mass, ranked 100 to 112 on that tab:
+
+| Object | Distance | Mass on the tab (Msun) | The claim | Against it |
+|---|---|---|---|---|
+| M4 (NGC 6121) | 1.85 kpc | 800 ± 300 of dark mass | Vitral et al. 2023 | black hole or remnants, undecided; radio limit < 390 |
+| NGC 6397 | 2.48 kpc | 600 ± 200 | Kamann et al. 2016 | Vitral & Mamon 2021, Vitral et al. 2022: the dark mass is extended |
+| 47 Tucanae | 4.52 kpc | 2,300 (+1,500 / −850) | Kızıltan et al. 2017 | Della Croce et al. 2024: < 578 at 3σ |
+| Omega Centauri | 5.43 kpc | at least 8,200 | Häberle et al. 2024 | Bañares-Hernández et al. 2025: < 6,000 at 3σ |
+| M62 (NGC 6266) | 6.03 kpc | 2,000 ± 1,000 | Lützgendorf et al. 2013 | Baumgardt 2017; radio limit < 1,130 |
+| NGC 6624 | 8.02 kpc | at least 950 | Wang & Xie 2022 (Perera et al. 2017: > 7,500) | Gieles et al. 2018, Baumgardt et al. 2019 |
+| NGC 6517 | 9.23 kpc | at least 9,000 | Xie et al. (arXiv:2311.11478) | none found, and no confirmation |
+| M15 (NGC 7078) | 10.71 kpc | at least 100 | Huang et al. 2025 (Gerssen et al. 2002: 3,900) | den Brok et al. 2014: remnants; none found against Huang |
+| NGC 5286 | 11.10 kpc | 1,500 ± 1,000 | Feldmeier et al. 2013, at 1 to 1.5σ | Baumgardt 2017: not significant |
+| NGC 6388 | 11.17 kpc | 28,000 ± 4,000 | Lützgendorf et al. 2011, 2015 | Lanzoni et al. 2013: < 2,000 |
+| M79 (NGC 1904) | 13.08 kpc | 3,000 ± 1,000 | Lützgendorf et al. 2013 | Baumgardt 2017: no black hole |
+| M54 (NGC 6715) | 26.28 kpc | about 9,400 | Ibata et al. 2009 | radial orbits fit as well; radio limit < 3,000 |
+| G1 (Mayall II) in M31 | 0.780 Mpc | 18,000 ± 5,000 | Gebhardt, Rich & Ho 2002, 2005 | Baumgardt et al. 2003; Miller-Jones et al. 2012 |
+
+- **Read**: `research/g1.json` and `research/globular_clusters.json` hold what each paper says, the
+  address it was read at, and whether in full or as an abstract. Most of the cluster follow-ups
+  were abstracts. Each arXiv number cited was checked against arXiv's own record
+  (`research/arxiv_titles.json`). The search for later work was by arXiv and web search, not a
+  full citation trawl.
+- **Distances and positions** of the twelve clusters are the Baumgardt globular cluster
+  database's, 4th version (Baumgardt & Vasiliev 2021; `research/baumgardt_distances.json`). G1's
+  0.780 Mpc is M31's, as Greene, Strader & Ho 2020 list the mass; Gebhardt et al. 2005 state no
+  distance, and Federici et al. 2012 give G1 its own, about 0.82 Mpc.
+- **van den Bosch 2016's globular-cluster table has four entries that are not their source's**:
+  G1's log M 5.24 is ten times Gebhardt et al. 2005's (log 4.26); Omega Centauri's 8,700 is a
+  conditional fit of a paper that concludes with an upper limit, and its distance is 47 Tucanae's;
+  M15's log M 2.70 matches nothing read; M62's second citation is not a detection.
+- **Calls made, for the owner to overrule**:
+  - Omega Centauri is `disputed`, not confirmed: the fast stars give a lower limit of 8,200 Msun
+    and a later pulsar study an upper limit of 6,000, and nothing found reconciles them.
+  - NGC 6397 is `disputed`, though the later work all but refutes a point mass.
+  - M80 (NGC 6093) is left out: Göttgens et al. 2021 give 4,600 Msun for one of two equally
+    probable centres and none for the other.
+- **Not listed, having an upper limit only**: NGC 1851, M3, NGC 5694, NGC 5824, M13, M92 and M80
+  of van den Bosch's fourteen; NGC 2808. **No claim**: NGC 6535 (a simulation match), NGC 6752.
+
 ## Still left out
 
-- **G1 in M31** (0.73 Mpc, log M 5.24, Gebhardt et al. 2005): disputed, and not ruled on.
 - **Excluded consistently**, because Graham 2026 puts them past 16.5 Mpc although van den Bosch has
   them nearer: NGC 1097, NGC 613, NGC 4388, NGC 4501, NGC 4596. M87 is at 16.8 Mpc in Graham.
 - **NGC 3201's third candidate** (ACS 5132, minimum mass 4.40 +/- 2.82 Msun, "needs more

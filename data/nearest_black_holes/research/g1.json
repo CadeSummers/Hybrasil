@@ -1,0 +1,164 @@
+[
+  {
+    "item": "0-vdb2016-table-entry",
+    "object": "G1 (Mayall II), M31",
+    "claim": "van den Bosch 2016 (ApJ 831, 134) lists G1 at 0.73 Mpc with log(M_BH/Msun) = 5.24 +/- 0.12, citing Gebhardt, Rich & Ho 2005.",
+    "source_opened": "https://export.arxiv.org/e-print/1606.01246 (TeX source of arXiv:1606.01246v2, file msigma.tex, appendix table 'BH mass measurements in Globular Clusters'; abstract page https://arxiv.org/abs/1606.01246, DOI 10.3847/0004-637X/831/2/134). Journal version not opened.",
+    "found": "Table row: 'G1 & 0.7300 & 5.24$\\pm$0.12 & 1.39$\\pm$0.09 & - & - & - & - & - & GC & \\cite{gebhardt05}'. Columns per caption: '(1) name. (2) Distance (3) BH mass (4) stellar velocity dispersion inside the half-light radius ... (10) method used for BH mass measurement. (11) Literature reference.' Table caption: 'BH mass measurements in Globular Clusters. The columns are the same as table~\\ref{tab:sample}.' Text: 'it is not clear whether M31's G1 \\citep{gebhardt05} and $\\omega$ Centauri ... are stripped galaxies, like the UCDs, or like the highest mass globular clusters (without a black hole).'",
+    "verdict": "The table really does print 5.24 +/- 0.12, and it is wrong: the cited source (Gebhardt, Rich & Ho 2005) gives 1.8(+-0.5)e4 Msun, i.e. log = 4.26 +/- 0.12. The error bar matches (0.5/1.8 = 0.12 dex) but the value is about 1 dex too high (10^5.24 = 1.7e5 Msun). It is a black-hole mass column, not a cluster mass; the entry is a transcription error in the compilation.",
+    "note": "log10(1.8e4) = 4.255; 0.4343*0.5/1.8 = 0.121. No paper I opened gives ~1.7e5 Msun for G1. The neighbouring rows in the same table are plausible logs (omega Cen 3.94, NGC 6388 4.23), so only the G1 row is off. Whether the printed ApJ table has the same number was not checked (arXiv v2 only)."
+  },
+  {
+    "item": "1-gebhardt-rich-ho-2002",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Gebhardt, Rich & Ho 2002 (ApJ 578, L41): black hole mass and error, distance adopted.",
+    "source_opened": "https://export.arxiv.org/e-print/astro-ph/0209313 (TeX source, gebhardt.tex; abstract https://arxiv.org/abs/astro-ph/0209313, journal_ref 'Astrophys.J. 578 (2002) L41-L46')",
+    "found": "Abstract: 'We present the detection of a 2.0(+1.4,-0.8)x10^4 solar mass black hole (BH) in the stellar cluster G1 (Mayall II), based on data taken with the Space Telescope Imaging Spectrograph onboard the Hubble Space Telescope.' Body: 'The best-fit BH mass is $2.0(+1.4,-0.8)\\times10^4\\,\\Msun$ with $M/L_V$ = 2.6. ... The difference in $\\chi^2$ between the zero BH mass model and the best fit is 3.0, implying a significance above 90\\% for the BH detection.' Errors are the 68% band (Fig. 3 caption: 'The vertical dashed lines denote the 68\\% confidence band quoted for the BH mass uncertainties.'). Only distance statement: 'The cluster G1 lies 40 kpc from the nucleus of M31, projected'.",
+    "verdict": "M_BH = 2.0 (+1.4, -0.8) x 10^4 Msun (68%), delta chi^2 = 3.0, significance 'above 90%'. No distance to G1/M31 is stated anywhere in the paper.",
+    "note": "Searched the whole TeX for kpc, Mpc, pc, modulus, distance: the only hit is the 40 kpc projected separation from M31's nucleus. The adopted distance is therefore 'not stated', not a value I can quote."
+  },
+  {
+    "item": "2-baumgardt-2003",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Baumgardt, Makino, Hut, McMillan & Portegies Zwart 2003 (ApJ 589, L25): no black hole needed?",
+    "source_opened": "https://export.arxiv.org/e-print/astro-ph/0301469 (TeX source, ms.tex; abstract https://arxiv.org/abs/astro-ph/0301469, journal_ref 'Astrophys.J. 589 (2003) L25-L28')",
+    "found": "Abstract: 'We obtain a mass-to-light ratio of $M/L = 4.0 \\pm 0.4$ and a total cluster mass of $M=(8\\pm 1)\\times 10^6 M_\\odot$. Given that our dynamical model can fit all available observational data very well, there seems to be no need to invoke the presence of an intermediate-mass black hole in the center of G1.' Distance: 'For comparison of our models with the observations of G1, we assume a distance of 770 kpc to M31, so one arcsecond corresponds to 3.7 pc.'",
+    "verdict": "No black hole needed: N-body models (best with a two-cluster merger remnant) fit the luminosity, dispersion, rotation and ellipticity profiles without one. Distance adopted 770 kpc.",
+    "note": "The author list on the API shows Baumgardt, Makino, Hut, McMillan as the first four; the fifth author was not printed by my query."
+  },
+  {
+    "item": "3-gebhardt-rich-ho-2005",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Gebhardt, Rich & Ho 2005 (ApJ 634, 1093): black hole mass and error, significance, distance adopted.",
+    "source_opened": "https://export.arxiv.org/e-print/astro-ph/0508251 (TeX source, gebhardt.tex; abstract https://arxiv.org/abs/astro-ph/0508251, journal_ref 'Astrophys.J.634:1093-1102,2005')",
+    "found": "Abstract: 'By fitting non-parametric, spherical, isotropic models we find a best-fit black hole mass of 1.7(+-0.3)e4 Msun. Fully general axisymmetric orbit-based models give similar results, with a black hole mass of 1.8(+-0.5)e4 Msun. The no-black hole model has Delta_chi^2=5 (marginalized over mass-to-light ratio), implying less than 3% significance. ... These results are consistent with our previous estimate in Gebhardt, Rich & Ho (2002), and inconsistent with the analysis of Baumgardt et al. (2003) who claim that G1 does not show evidence for a black hole. These new results make G1 the best example of a cluster that contains an intermediate-mass black hole.' Body: 'The best-fit black hole mass is $1.8(\\pm0.5)\\times10^4\\Msun$. The uncertainty represents the span of $\\Delta\\chi^2=1$ from the minimum value, which is the 1 $\\sigma$ band for one degree of freedom (since we marginalize over $M/L$).' Fig. 7 caption: 'The difference in $\\chi^2$ between the no-black hole mass and the best fit is 5 for a constant $M/L$, which implies a significance of over 97\\%.' On the spherical value: 'Uncertainties ... are around $0.3\\times10^4~\\Msun$, but these only represent measurement uncertainties and do not take into account potential assumption biases.'",
+    "verdict": "M_BH = (1.8 +/- 0.5) x 10^4 Msun (1 sigma, axisymmetric orbit models; 1.7 +/- 0.3 x 10^4 from spherical isotropic models). No-black-hole model disfavoured at delta chi^2 = 5, 'over 97%' (roughly 2.2 sigma for one degree of freedom, my arithmetic). log10 = 4.26 +/- 0.12. No distance to G1/M31 is stated in the paper.",
+    "note": "Searched the whole TeX for kpc, Mpc, pc, modulus, distance: no adopted distance appears. A dynamical mass scales linearly with the assumed distance, so the distance this mass was derived at is 'not stated in the paper'. Later papers attach their own: Greene, Strader & Ho 2020 tabulate it at 0.780 Mpc; Baumgardt 2003 used 770 kpc; Ulvestad 2007 used (m-M) = 24.42 from Meylan et al. 2001."
+  },
+  {
+    "item": "4a-pooley-rappaport-2006",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Pooley & Rappaport 2006 (ApJ 644, L45): X-ray detection.",
+    "source_opened": "https://export.arxiv.org/e-print/astro-ph/0605049 (TeX source, g1xray.tex; abstract https://arxiv.org/abs/astro-ph/0605049, journal_ref 'Astrophys.J. 644 (2006) L45-L48')",
+    "found": "Abstract: 'It has been claimed to host a central ~20,000 M_sun black hole, but these claims have been controversial. We report here the XMM-Newton detection of X-ray emission from G1 at a level of Lx ~ 2x10^{36} erg/s. This emission could be the result of Bondi-Hoyle accretion of ionized cluster gas by a central black hole, or it could be produced by a conventional low-mass X-ray binary. A precise localization of the X-ray emission, which is not possible with the current XMM data, could distinguish between these possibilities.' Table 1: 'Distance ($d$) & 750 kpc & [2]' with [2] = 2001ApJ...553...47F (Freedman et al. 2001).",
+    "verdict": "XMM-Newton X-ray source at Lx ~ 2e36 erg/s; IMBH accretion or an ordinary LMXB, not distinguishable. Distance 750 kpc.",
+    "note": ""
+  },
+  {
+    "item": "4b-kong-2007",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Kong 2007 (ApJ 661, 875): X-ray localisation with XMM-Newton.",
+    "source_opened": "https://export.arxiv.org/e-print/astro-ph/0703662 (TeX source, msxxx.tex; abstract https://arxiv.org/abs/astro-ph/0703662, journal_ref 'Astrophys.J.661:875-878,2007')",
+    "found": "Abstract: 'By refining the astrometry of the XMM-Newton and HST data, we reduced the XMM-Newton error circle to 1.5\". Despite the smaller error circle, the precision is not sufficient to distinguish an intermediate-mass black hole and luminous low-mass X-ray binaries. This result, however, suggests that future Chandra observations may reveal the origin of the X-ray emission.'",
+    "verdict": "Error circle 1.5 arcsec (1 sigma), consistent with the cluster centre but not precise enough to tell IMBH from LMXB.",
+    "note": "No kpc/Mpc figure found in the TeX."
+  },
+  {
+    "item": "4c-ulvestad-greene-ho-2007",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Ulvestad, Greene & Ho 2007 (ApJ 661, L151): VLA radio detection.",
+    "source_opened": "https://export.arxiv.org/e-print/0704.1458 (TeX source, julvesta.tex; abstract https://arxiv.org/abs/0704.1458, DOI 10.1086/518784)",
+    "found": "Abstract: 'G1 has been reported by Gebhardt et al. to contain an intermediate-mass black hole (IMBH) with a mass of ~2 x 10^4 solar masses. Radio emission was detected within an arcsecond of the cluster center with an 8.4 GHz power of 2 x 10^{15} W/Hz. The radio/X-ray ratio of G1 is a few hundred times higher than that expected for a high-mass X-ray binary in the cluster center, but is consistent with the expected value for accretion onto an IMBH with the reported mass. A pulsar wind nebula is also a possible candidate for the radio and X-ray emission from G1'. Body: 'an apparent source with a flux density of $28\\pm 6$~$\\mu$Jy [corresponding to $2\\times 10^{15}$~W~Hz$^{-1}$ for distance modulus of $(m-M)=24.42$~mag (Meylan et al. 2001)] was found approximately one arcsecond from the G1 optical position'; 'The {\\it a priori} probability of finding a $4.5~\\sigma$ noise spike ...'.",
+    "verdict": "28 +/- 6 microJy at 8.4 GHz (4.5 sigma), about 1 arcsec from the centre; consistent with an accreting IMBH of the Gebhardt mass, pulsar wind nebula not excluded. Distance modulus 24.42 (about 767 kpc, my conversion).",
+    "note": "The journal reference (ApJ 661, L151) is from memory, not read; the arXiv API returned only the DOI 10.1086/518784."
+  },
+  {
+    "item": "4d-kong-2010",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Kong, Heinke, Di Stefano, Cohn et al. 2010 (MNRAS 407, L84): Chandra localisation.",
+    "source_opened": "https://export.arxiv.org/e-print/0910.3944 (TeX source, g1-astroph.tex; abstract https://arxiv.org/abs/0910.3944, DOI 10.1111/j.1745-3933.2010.00910.x)",
+    "found": "Abstract: 'we derive a 1-sigma error radius of 0.15 arcsec ... We conclude that the X-ray emission of G1 is likely to come from within the core radius of the cluster. We have considered a number of possibilities for the origin of the X-ray emission but can rule all but two scenarios out: it could be due to either accretion onto a central intermediate-mass black hole (IMBH), or an ordinary low-mass X-ray binary (LMXB). Based on the X-ray luminosity and the Bondi accretion rate, an IMBH accreting from the cluster gas seems unlikely and we suggest that the X-rays are due to accretion from a companion. ... Therefore we cannot rule out a single LMXB as the origin of the X-ray emission.' Body: 'The 0.3--7 keV unabsorbed luminosity is $(2.3^{+0.8}_{-0.5})\\times10^{36}$ erg/s assuming a distance of 780 kpc (Macri et al. 2001).'",
+    "verdict": "X-ray source localised to 0.15 arcsec, inside the core; IMBH or ordinary LMXB, undecided. Distance 780 kpc.",
+    "note": "Volume and page (MNRAS 407, L84) are from memory, not read; only the DOI was returned."
+  },
+  {
+    "item": "4e-miller-jones-2012",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Miller-Jones, Wrobel et al. 2012 (ApJ 755, L1), 'The absence of radio emission from the globular cluster G1'.",
+    "source_opened": "https://export.arxiv.org/e-print/1206.5729 (TeX source, miller-jones_g1.tex; abstract https://arxiv.org/abs/1206.5729, DOI 10.1088/2041-8205/755/1/L1). Note: the arXiv number is 1206.5729, not 1206.0752.",
+    "found": "Abstract: 'While the X-ray emission ($L_X=1.74^{+0.53}_{-0.44} \\times 10^{36} \\, (d/750 {\\rm \\, kpc})^2 {\\rm \\, erg \\, s}^{-1}$ in the 0.5--10 keV band) remained fully consistent with previous observations, we detected no radio emission from the cluster center down to a $3\\sigma$ upper limit of 4.7\\,$\\mu$Jy\\perbeam. Our favored explanation for the previous radio detection is flaring activity from a black hole low mass X-ray binary (LMXB). ... This constrains the mass of the X-ray source in G1, if a black hole, to be $<9.7\\times10^3 M_{\\odot}$ at 95\\% confidence, suggesting that it is a persistent LMXB. This annuls what was previously the most convincing evidence from radiation for an IMBH in the Local Group, though the evidence for an IMBH in G1 from velocity dispersion measurements remains unaffected by these results.' Conclusions: 'despite our radio non-detection, we cannot definitively exclude the X-ray source in G1 being an IMBH. Thus, the $4\\sigma$ dynamical detection \\citep{Geb05} still makes it a viable globular cluster IMBH candidate.' Distance: 'for a distance of 750\\,kpc \\citep{Vil10,Rie12}'. Also: 'Our simultaneous measurements then predict a black hole mass of $<1.7\\times10^3M_{\\odot}$ in G1 ... the $1\\sigma$ uncertainty on the mass estimates is 0.44\\,dex'.",
+    "verdict": "No radio source to 4.7 microJy/beam (3 sigma), six times deeper than the 2007 detection. Fundamental-plane limit on the X-ray source, if a black hole: < 9.7e3 Msun at 95% confidence, at 750 kpc. The accretion evidence for an IMBH is annulled; the dynamical evidence is untouched, and G1 stays a 'viable ... IMBH candidate'.",
+    "note": "The limit is on the mass of the X-ray source via the fundamental plane (0.44 dex scatter), not a dynamical limit on a central dark mass. Miller-Jones call Gebhardt 2005 a '4 sigma dynamical detection'; Gebhardt's own text says delta chi^2 = 5, 'over 97%', and Pechetti et al. 2022 call it '<3 sigma'."
+  },
+  {
+    "item": "5a-baumgardt-2017",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Baumgardt 2017 (MNRAS 464, 2174), N-body modelling of globular clusters: does it give a G1 black-hole mass or limit?",
+    "source_opened": "https://export.arxiv.org/e-print/1609.08794 (TeX source, paper.tex; abstract https://arxiv.org/abs/1609.08794, DOI 10.1093/mnras/stw2488)",
+    "found": "Abstract: 'We have determined the masses and mass-to-light ratios of 50 Galactic globular clusters ... The only clear exception is $\\omega$ Cen'. The only mention of G1 in the paper: 'Our scaling procedure is the same as that used by \\citet{baumgardtetal2003a} who fitted the massive globular cluster G1 in M31 by a set of $N$-body simulations'.",
+    "verdict": "No. The paper covers 50 Galactic clusters and gives no mass, limit or verdict for G1.",
+    "note": "Volume and page (MNRAS 464, 2174) from memory, not read; DOI read."
+  },
+  {
+    "item": "5b-greene-strader-ho-2020",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Greene, Strader & Ho 2020 (ARA&A 58, 257), 'Intermediate-Mass Black Holes': table entries and wording on G1.",
+    "source_opened": "https://export.arxiv.org/e-print/1911.09678 (TeX source of arXiv:1911.09678v2, ARAA.tex; abstract https://arxiv.org/abs/1911.09678, DOI 10.1146/annurev-astro-032620-021835)",
+    "found": "Table rows (columns Object, Dist [Mpc], Method, M_BH [Msun], M_cluster [Msun], sigma* [km/s], Ref): 'M31/G1 & 0.780 & Dynamics & $(1.8\\pm0.5) \\times 10^4$ & $3.1 \\times 10^6$ & 25.8 & 16'; 'M31/G1 & 0.780 & Dynamics & $\\sim 0$ & $3.1 \\times 10^6$ & 25.8 & 11'; 'M31/G1 & 0.780 & FP & $<9700$ & $3.1 \\times 10^6$ & 25.8 & 17', with (11) Baumgardt et al. 2003, (16) Gebhardt et al. 2005, (17) Miller-Jones et al. 2012. Text: 'The best-studied globular cluster in M31 is G1. At this distance ($D=0.8$~Mpc), the observational complication is that the putative sphere of influence of an $\\sim 2\\times10^4 M_{\\odot}$ IMBH is barely resolved with HST spectroscopy and imaging. ... Unfortunately, this radio emission was not confirmed in deeper observations, and the multi-wavelength data are consistent with a standard low-mass X-ray binary \\citep{millerjonesetal2012}. Hence G1 belongs to a similar category as $\\omega$ Cen and M54, with debated dynamical evidence for an IMBH.' Abstract: 'In contrast, there are no solid detections of black holes in globular clusters.' Figure caption: 'The similarly contested measurement in G1 is shown in yellow'.",
+    "verdict": "The review adds no new measurement. It lists three values at 0.780 Mpc (1.8+-0.5e4 dynamical; ~0 dynamical; <9700 fundamental plane) and calls the dynamical evidence 'debated' and 'contested'. Not confirmed.",
+    "note": "Volume and page (ARA&A 58, 257) from memory, not read; DOI read. The 3.1e6 Msun cluster mass and 25.8 km/s are the review's own columns."
+  },
+  {
+    "item": "5c-pechetti-2022",
+    "object": "G1 (Mayall II), M31 (mentioned in a paper on B023-G078)",
+    "claim": "Pechetti, Seth, Kamann, Caldwell et al. 2022 (ApJ 924, 48): what it says about G1.",
+    "source_opened": "https://export.arxiv.org/e-print/2111.08720 (TeX source, main.tex; abstract https://arxiv.org/abs/2111.08720, DOI 10.3847/1538-4357/ac339f)",
+    "found": "'In M31, one of the brightest clusters, G1, has been suggested to contain an IMBH of $\\sim$2$\\times$10$^4$~M$_\\odot$ \\citep{gebhardt02,gebhardt05}; however this detection is also controversial \\citep{baumgardt03}, and a lack of accretion evidence was shown in \\citet{miller_jones12}.' and 'It is also more significant than the $<$3$\\sigma$ detection of a 2$\\times$10$^4$~M$_\\odot$ BH in G1 \\citep{gebhardt05} derived from data with similar physical resolution.'",
+    "verdict": "No new G1 measurement. G1's claim is described as 'controversial' and as a '<3 sigma detection'. The paper's own black hole (9.1 +2.6/-2.8 e4 Msun) is in B023-G078, a different M31 cluster, which it calls 'M31's most massive globular cluster'.",
+    "note": "Do not confuse the ~1e5 Msun B023-G078 black hole with G1. Volume and page (ApJ 924, 48) from memory, not read; DOI read."
+  },
+  {
+    "item": "5d-kritos-wadekar-berti-2026",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Most recent paper found that says anything quantitative about a G1 black hole: Kritos, Wadekar & Berti, 'Predicting intermediate-mass black hole formation in star clusters with machine learning', arXiv:2605.21593 (submitted 20 May 2026).",
+    "source_opened": "https://export.arxiv.org/e-print/2605.21593 (TeX source, IMBH_ML.tex; abstract https://arxiv.org/abs/2605.21593)",
+    "found": "'Ref. [Gebhardt 2005] suggested that Mayall II (G1) ... hosts an IMBH with mass $(1.8\\pm0.5)\\times10^4\\,M_\\odot$. In contrast, Ref. [Baumgardt 2003] conducted N-body simulations and concluded that the existence of an IMBH in the core of Mayall II (G1) is not required. The previously detected non-ultraluminous X-ray source in the core of Mayall II (G1) could be a low-mass X-ray binary. Our RFR results indicate that Mayall II (G1) could contain an IMBH with mass $\\sim10^4\\,M_\\odot$ with a model-based probability of $\\approx20\\%$, while the most likely outcomes are a heaviest BH of $\\sim100\\,M_\\odot$ within the upper mass gap or a few hundred solar masses.' and 'Even in systems often cited as strong IMBH candidates, such as $\\omega$ Centauri and M31/G1 (Mayall II), both IMBH and extended-mass interpretations remain viable'. Table row: 'Mayall II (G1) & $1.50 \\times 10^{7}$ & $1.40 \\times 10^{1}$ & $4.80^{+18.10}_{-3.79} \\times 10^{2}$ & $2.43^{+11.18}_{-1.99} \\times 10^{2}$ & $6.83 \\times 10^{2}$ & 0.880 & 0.182 & 0.000'.",
+    "verdict": "A theoretical forecast, not a measurement: about 20% model probability of a ~1e4 Msun IMBH, most likely a heaviest black hole of ~1e2 to a few 1e2 Msun. It still quotes Gebhardt 2005's (1.8+-0.5)e4 as the observational claim. Preprint: no journal reference on arXiv when read (5 Dec 2026).",
+    "note": "The table's column headings were not read, so the row is quoted without interpretation. Not peer-reviewed as far as the arXiv record shows."
+  },
+  {
+    "item": "5e-search-for-anything-later",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Is there any new observational black-hole mass or limit for G1 after Miller-Jones et al. 2012?",
+    "source_opened": "arXiv API metadata searches at https://export.arxiv.org/api/query (abs:\"Mayall II\"; all:G1 AND \"intermediate-mass black hole\" AND (M31 OR Mayall); abs:G1 AND M31 AND \"black hole\"; abs:G1 AND globular AND intermediate-mass), sorted by date, plus three general web searches. NASA ADS was not opened (its pages need JavaScript or an API token), so the citation list of Gebhardt 2005 was not walked.",
+    "found": "arXiv hits from 2012 on: 1206.5729 (Miller-Jones 2012), 1211.5182 (Pepe & Pellizza 2012, accretion-rate modelling), 1903.00488 (Nardiello et al. 2019, HST stellar populations: 'G1 exhibits kinematic hints for a central intermediate mass black hole (Gebhardt 2005)', no new mass), 2012.03971 (Sakari et al. 2021, chemical abundances: 'potential host of an intermediate-mass black hole', no new mass), 2605.21593 (Kritos et al. 2026, forecast). No new dynamical measurement, JWST or integral-field result for G1 was found.",
+    "verdict": "None found. The most recent published dynamical mass is still Gebhardt, Rich & Ho 2005; the most recent published observational constraint of any kind is Miller-Jones et al. 2012's fundamental-plane limit.",
+    "note": "Absence of evidence from a metadata search: a G1 limit buried in the body of a paper whose abstract does not name G1 would be missed. An ADS full-text or citation search would close this."
+  },
+  {
+    "item": "5f-distance-to-g1-itself",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Most recent published distance to G1 itself, apart from M31's.",
+    "source_opened": "https://export.arxiv.org/e-print/1207.4731 (TeX source of Federici et al. 2012, 'The horizontal branch luminosity vs metallicity in M31 globular clusters', federici_aa201219317_astroph_v1.tex, Table 1; abstract https://arxiv.org/abs/1207.4731). Also https://export.arxiv.org/e-print/astro-ph/0105013 (Meylan et al. 2001, AJ 122, 830).",
+    "found": "Federici et al. 2012, Table 1 (columns GC ID, Ref., V, X, Y, R [arcmin], E(B-V), [Fe/H], V(HB), (m-M)_0): 'G001-MII & R05 & 13.81 & -149.69 & 29.32 & 152.54 & 0.04 & -0.90 & 25.23 & 24.56'. Caption: 'The values of reddening, metallicity, V(HB) magnitude and distance modulus in columns 7-10 are the results of the present analysis'. Abstract: 'Reddening, metallicity, Horizontal Branch (HB) luminosity and distance were determined self-consistently for each cluster ... the distance modulus to M31 of (m-M)_0=24.42+/-0.06 mag'. Meylan et al. 2001 table: 'Distance $D$ to M31 & 770 kpc' and 'True distance modulus $(m-M)$ & 24.42 mag' (M31's distance adopted for G1, not measured).",
+    "verdict": "Federici et al. 2012 give G1 its own CMD-fitting distance modulus, (m-M)_0 = 24.56, which is about 817 kpc (my conversion, 10^((24.56+5)/5) pc). No per-cluster uncertainty is printed in the table. Every black-hole paper instead adopts M31's distance: 750, 770 or 780 kpc.",
+    "note": "The journal reference A&A 544, A155 (2012) is taken from the bibcode 2012A&A...544A.155F as cited in Nardiello et al. 2019's source, not from the arXiv record. Nardiello et al. 2019 (arXiv:1903.00488, MNRAS, DOI 10.1093/mnras/stz629) and Sakari et al. 2021 (arXiv:2012.03971, DOI 10.1093/mnras/stab141) were opened and state no distance modulus of their own for G1 in the text I searched. No later G1-specific distance was found; the individual modulus has scatter typical of single-cluster HB fitting and should be treated as inferior to M31's distance for placing G1."
+  },
+  {
+    "item": "6-position",
+    "object": "G1 (Mayall II), M31",
+    "claim": "ICRS position from SIMBAD.",
+    "source_opened": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oI/A?Mayall%20II (read 2026-12-05; the response header says it was answered by 'Simbad (CfA, via client/server)')",
+    "found": "'%J 8.19388492 +39.57791800 = 00 32 46.532  +39 34 40.50' ; '%J.E [3.7999 2.8257 90] C 2020yCat.1350....0G' ; '%C.0 GlC' ; '%V v -332.0 C [4.2] 2012ApJS..199...37K' ; identifiers include 'NAME Mayall II', 'SKHB 1', '[BHB2000] 000-001', 'Gaia DR3 380653266294961024'. NED in the same reply: '%J 8.193770 +39.577944'.",
+    "verdict": "RA = 8.19388492 deg, Dec = +39.57791800 deg (ICRS, SIMBAD, position from Gaia EDR3, error ellipse 3.8 x 2.8 mas). Object type GlC.",
+    "note": "Radial velocity -332.0 +/- 4.2 km/s is also in the reply."
+  },
+  {
+    "item": "7-is-it-confirmed",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Does any source call the black hole confirmed?",
+    "source_opened": "All sources above.",
+    "found": "Strongest wording in favour: Gebhardt 2005, 'These new results make G1 the best example of a cluster that contains an intermediate-mass black hole.' Against: Baumgardt 2003, 'there seems to be no need to invoke the presence of an intermediate-mass black hole in the center of G1'; Miller-Jones 2012, 'still ... a viable globular cluster IMBH candidate'; Greene, Strader & Ho 2020, 'there are no solid detections of black holes in globular clusters' and 'debated dynamical evidence for an IMBH'; Pechetti 2022, 'controversial', '<3 sigma detection'; Kritos 2026, 'both IMBH and extended-mass interpretations remain viable'.",
+    "verdict": "No source opened calls it confirmed. G1 is a candidate: one roughly 2-sigma dynamical claim (Gebhardt 2002, 2005) that an N-body study fits without a black hole (Baumgardt 2003), with the supporting radio detection withdrawn by a deeper non-detection (Miller-Jones 2012) and nothing observational since.",
+    "note": "Catalogue status should be 'candidate' or 'disputed', never 'confirmed'."
+  },
+  {
+    "item": "summary",
+    "object": "G1 (Mayall II), M31",
+    "claim": "Most recent published black-hole mass (or limit) for G1.",
+    "source_opened": "https://arxiv.org/abs/astro-ph/0508251 (mass); https://arxiv.org/abs/1206.5729 (limit); https://arxiv.org/abs/1911.09678 (review table)",
+    "found": "Most recent dynamical mass: (1.8 +/- 0.5) x 10^4 Msun, 1 sigma, log10 = 4.26 +/- 0.12 (Gebhardt, Rich & Ho 2005, ApJ 634, 1093, arXiv:astro-ph/0508251). Most recent observational constraint: < 9.7 x 10^3 Msun at 95% confidence on the X-ray source if it is a black hole, from the fundamental plane of black hole activity, at d = 750 kpc (Miller-Jones et al. 2012, ApJ 755, L1, arXiv:1206.5729). Latest review (Greene, Strader & Ho 2020, arXiv:1911.09678) tabulates G1 at 0.780 Mpc with all three: (1.8+-0.5)e4, ~0, <9700.",
+    "verdict": "Use log(M_BH/Msun) = 4.26 +/- 0.12, i.e. (1.8 +/- 0.5) x 10^4 Msun, from Gebhardt, Rich & Ho 2005, as a disputed candidate. van den Bosch 2016's 5.24 +/- 0.12 is a transcription error for this same measurement (right error, value 1 dex too high) and should not be used. The distance the 2005 mass was derived at is not stated in that paper; Greene, Strader & Ho 2020 list it at 0.780 Mpc, van den Bosch 2016 at 0.73 Mpc.",
+    "note": "Earlier and competing values, all read: 2.0 (+1.4, -0.8) x 10^4 Msun, 68%, 'above 90%' significance, no distance stated (Gebhardt, Rich & Ho 2002, ApJ 578, L41); no black hole needed, at 770 kpc (Baumgardt et al. 2003, ApJ 589, L25); 1.7 (+-0.3) x 10^4 spherical isotropic and 1.8 (+-0.5) x 10^4 axisymmetric, 'over 97%' (Gebhardt, Rich & Ho 2005); < 9.7 x 10^3 at 95%, fundamental plane, 750 kpc (Miller-Jones et al. 2012); model forecast only, ~20% chance of ~1e4 Msun (Kritos, Wadekar & Berti 2026 preprint, arXiv:2605.21593). G1's own distance: (m-M)_0 = 24.56, about 817 kpc, no error given (Federici et al. 2012, arXiv:1207.4731); M31's distance as adopted by the black-hole papers: 750 to 780 kpc. Position: RA 8.19388492, Dec +39.57791800 (SIMBAD). Not opened: NASA ADS, any publisher page, the printed ApJ version of van den Bosch's table. From memory, not read: journal volume/page for Ulvestad 2007, Kong 2010, Baumgardt 2017, Greene 2020 and Pechetti 2022 (their DOIs were read)."
+  }
+]

@@ -3482,3 +3482,93 @@ def test_app_a_star_system_after_the_bursts_still_draws_flat_bands(app):
         return { flat: on.map(m => window.__t3.planarity(m)), units: S.units(), n: on.length,
                  shapes: S.bodies().filter(b => b.data.shape).length }; }""")
     assert r["units"] == "AU" and r["shapes"] == 0 and r["n"] >= 8 and max(r["flat"]) < 1e-5
+
+# ── Nearest Black Holes: the Black Holes System Type ─────────────────────────
+
+BLACK_HOLES = "nearest-black-holes"
+
+
+def _open_black_holes(page):
+    page.evaluate("k => window.__SA3.openSystem(k)", BLACK_HOLES)
+    page.wait_for_function("k => window.__SA3.key === k", arg=BLACK_HOLES, timeout=60_000)
+
+
+def test_app_nearest_black_holes_is_picked_from_a_black_holes_system_type(app):
+    from hybrasil.viz import black_holes as bh
+    app.get_by_role("button", name="More Modeled Systems").click()
+    _system_type(app, "Black Holes").click()
+    assert app.get_by_role("option").count() == 1
+    assert "1 view" in app.locator("body").inner_text()
+    app.get_by_role("option", name="Nearest Black Holes").click()
+    app.wait_for_function("k => window.__SA3.key === k", arg=BLACK_HOLES, timeout=60_000)
+    r = app.evaluate("""() => { const S = window.__SA3;
+        return { units: S.units(), n: S.bodies().length, sky: S.sky().have, frames: S.nFrames(),
+                 hollow: S.bodies().filter(b => !b.data.fill).length, compressed: S.compressed(),
+                 sight: S.lines().filter(l => l.userData.optional === 'sun-lines').map(l => l.visible),
+                 shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }""")
+    # 110 confirmed, 112 candidates and the Sun; every candidate hollow and nothing else.
+    assert r["units"] == "Mly" and r["n"] == 223 and r["hollow"] == 112
+    # The map opens with its distances compressed, shells drawn; the lines wait for their switch.
+    assert r["compressed"] is True and r["shells"] == [True] * len(bh.SHELLS)
+    assert len(r["sight"]) == 222 and not any(r["sight"])
+    # No sky, no solvent bands and nothing to play on a map of black holes.
+    assert r["sky"] is False and not app.get_by_role("button", name="Sky:").is_visible()
+    assert not app.get_by_role("button", name="Bands").is_visible()
+    assert r["frames"] == 0 and not app.get_by_role("button", name="▶ Play").is_visible()
+    assert _legend_groups(app) == [t for t, _ in bh.GROUPS.values()]
+    # A disc, a diamond and a square, filled; a candidate is the same disc as a ring.
+    star, mid, big, ring, claim = (app.evaluate(_MARKER, n) for n in (
+        "Cygnus X-1", "M59-UCD3", "NGC 4486B nucleus", "V Puppis tertiary", "G1 (Mayall II, M31 cluster)"))
+    # A disputed claim in a cluster is a hollow diamond.
+    assert claim["shape"] == "diamond" and not claim["centre"] and claim["edge"]
+    assert (star["shape"], big["shape"], ring["shape"]) == ("disc", "square", "disc")
+    assert star["centre"] and big["centre"] and big["corner"] and not star["corner"]
+    assert not ring["centre"] and ring["edge"]
+    assert mid["shape"] in ("diamond", "square")         # whichever class the tab gives it
+    app.get_by_role("button", name="Solar System", exact=True).click()
+    app.wait_for_function("() => window.__SA3.key === 'solar'", timeout=30_000)
+    assert app.get_by_role("button", name="Bands").is_visible()
+
+
+def test_app_nearest_black_holes_panel_and_true_distances(app):
+    _open_black_holes(app)
+    app.evaluate("n => window.__SA3.search(n)", "Gaia BH1")
+    app.wait_for_function("() => !window.__SA3.flying()", timeout=20_000)
+    panel = app.locator("#_sa_info_panel").inner_text()
+    assert "Confirmed" in panel and "1,556 light years" in panel and "9.62 Suns" in panel
+    # Compressed, a black hole 1,556 light years away is drawn well clear of the Sun, in its true
+    # direction; switched off, it goes back to where it is.
+    was = app.evaluate(_MARKER, "Gaia BH1")
+    assert math.hypot(*was["drawn"]) > 1000 * math.hypot(*was["at"])
+    unit = lambda v: [x / math.hypot(*v) for x in v]
+    assert unit(was["drawn"]) == pytest.approx(unit(was["at"]), abs=1e-4)
+    app.evaluate("() => window.__SA3.setOptional('compress-distances', false)")
+    now = app.evaluate(_MARKER, "Gaia BH1")
+    assert now["drawn"] == pytest.approx(now["at"]) and now["at"] == pytest.approx(was["at"])
+    # A group switched off takes its lines from the Sun with it.
+    sight = "() => window.__SA3.lines().filter(l => l.userData.optional === 'sun-lines' && l.visible).length"
+    app.evaluate("() => window.__SA3.setOptional('sun-lines', true)")
+    assert app.evaluate(sight) == 222
+    app.locator("label[data-kind=bgroup]", has_text="Candidates: Gaia survey").locator("input").uncheck()
+    assert app.evaluate(sight) == 222 - 92
+    app.locator("label[data-kind=bgroup]", has_text="Candidates: Gaia survey").locator("input").check()
+    # Size by mass: a galaxy's nucleus grows, and goes back.
+    size = "n => { const S = window.__SA3; return S.markerSize(S.bodies().find(b => b.data.name === n)); }"
+    small = app.evaluate(size, "NGC 4486B nucleus")
+    app.evaluate("() => window.__SA3.setOptional('size-by-mass', true)")
+    assert app.evaluate(size, "NGC 4486B nucleus") > small
+    app.evaluate("() => { window.__SA3.setOptional('size-by-mass', false);"
+                 " window.__SA3.setOptional('sun-lines', false); window.__SA3.setOptional('compress-distances', true); }")
+    assert app.evaluate(size, "NGC 4486B nucleus") == small
+
+
+def test_app_a_star_system_after_the_black_holes_still_draws_flat_bands(app):
+    _open_black_holes(app)
+    app.get_by_role("button", name="Alpha Centauri", exact=True).click()
+    app.wait_for_function("() => window.__SA3.key === 'alpha-centauri'", timeout=30_000)
+    app.evaluate("() => window.__SA3.setBands(true)")
+    r = app.evaluate("""() => { const S = window.__SA3; const on = S.bands().filter(m => m.visible);
+        return { flat: on.map(m => window.__t3.planarity(m)), units: S.units(), n: on.length,
+                 compressed: S.compressed(), shapes: S.bodies().filter(b => b.data.shape).length }; }""")
+    assert r["units"] == "AU" and r["shapes"] == 0 and r["n"] >= 8 and max(r["flat"]) < 1e-5
+    assert r["compressed"] is False
