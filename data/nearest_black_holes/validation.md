@@ -110,14 +110,14 @@ the row. Thirteen rows were written, all Intermediate mass; the owner then ruled
 |---|---|---|---|---|
 | M4 (NGC 6121) | 1.85 kpc | 800 ± 300 of dark mass | Vitral et al. 2023 | black hole or remnants, undecided; radio limit < 390 |
 | ~~NGC 6397~~ (off the tab, refuted) | 2.48 kpc | 600 ± 200 | Kamann et al. 2016 | Vitral & Mamon 2021, Vitral et al. 2022: the dark mass is extended |
-| 47 Tucanae | 4.52 kpc | 2,300 (+1,500 / −850) | Kızıltan et al. 2017 | Della Croce et al. 2024: < 578 at 3σ |
-| Omega Centauri | 5.43 kpc | at least 8,200 | Häberle et al. 2024 | Bañares-Hernández et al. 2025: < 6,000 at 3σ |
+| 47 Tucanae | 4.52 kpc | 2,300 (+1,500 / −850) | Kızıltan et al. 2017 (Mann et al. 2020: 808 to 4,710, not opened) | Della Croce et al. 2024: < 578 at 3σ |
+| Omega Centauri | 5.43 kpc | at least 8,200 | Häberle et al. 2024 | Bañares-Hernández et al. 2025: < 6,000 at 3σ, an "apparent tension" |
 | M62 (NGC 6266) | 6.03 kpc | 2,000 ± 1,000 | Lützgendorf et al. 2013 | Baumgardt 2017; radio limit < 1,130 |
-| NGC 6624 | 8.02 kpc | at least 950 | Wang & Xie 2022 (Perera et al. 2017: > 7,500) | Gieles et al. 2018, Baumgardt et al. 2019 |
-| NGC 6517 | 9.23 kpc | at least 9,000 | Xie et al. (arXiv:2311.11478) | none found, and no confirmation |
+| NGC 6624 | 8.02 kpc | at least 950 | Wang & Xie 2022 (Perera et al. 2017: > 7,500) | Gieles et al. 2018; Baumgardt et al. 2019: < about 1,000 |
+| NGC 6517 | 9.23 kpc | at least 9,000 | Xie et al. (arXiv:2311.11478) | its authors lean to remnants; none found, and no confirmation |
 | M15 (NGC 7078) | 10.71 kpc | at least 100 | Huang et al. 2025 (Gerssen et al. 2002: 3,900) | den Brok et al. 2014: remnants; none found against Huang |
 | NGC 5286 | 11.10 kpc | 1,500 ± 1,000 | Feldmeier et al. 2013, at 1 to 1.5σ | Baumgardt 2017: not significant |
-| NGC 6388 | 11.17 kpc | 28,000 ± 4,000 | Lützgendorf et al. 2011, 2015 | Lanzoni et al. 2013: < 2,000 |
+| NGC 6388 | 11.17 kpc | 28,000 ± 4,000 | Lützgendorf et al. 2011, 2015 | Lanzoni et al. 2013: none, or no more than 2,000 |
 | M79 (NGC 1904) | 13.08 kpc | 3,000 ± 1,000 | Lützgendorf et al. 2013 | Baumgardt 2017: no black hole |
 | M54 (NGC 6715) | 26.28 kpc | about 9,400 | Ibata et al. 2009 | radial orbits fit as well; radio limit < 3,000 |
 | G1 (Mayall II) in M31 | 0.780 Mpc | 18,000 ± 5,000 | Gebhardt, Rich & Ho 2002, 2005 | Baumgardt et al. 2003; Miller-Jones et al. 2012 |
@@ -127,6 +127,31 @@ the row. Thirteen rows were written, all Intermediate mass; the owner then ruled
   were abstracts. Each arXiv number cited was checked against arXiv's own record
   (`research/arxiv_titles.json`). The search for later work was by arXiv and web search, not a
   full citation trawl.
+- **Read in full since** (5 Dec 2026, `build.py revise-full-read`): the 21 cluster papers first
+  read as abstracts, as arXiv PDFs, each statement checked against the line of the PDF text it
+  came from. Every phrase quoted and every mass on the tab is its paper's; no value, status or
+  rank changed. Ten Checked cells and two Notes were rewritten, and each row's Checked now says
+  what the body adds. What the abstracts had hidden:
+  - 47 Tucanae: not every later dynamical study is against. Della Croce et al. 2024 name Mann et
+    al. 2020 (ApJ 893, 86) as favouring a black hole of 808 to 4,710 Msun. **Not opened**; the
+    json's quote of Mann et al. 2019 ("make an IMBH unnecessary") is the paper it corrects.
+  - Omega Centauri: Bañares-Hernández et al. 2025 call their limit's conflict with the fast stars
+    an "apparent tension" and suggest a way out (a 10% higher escape velocity) they do not test.
+    The fast stars are not in their fit. No model that fits both was found.
+  - NGC 6388: Lützgendorf et al. 2015 say their mass rests on the outer bins, not the disputed
+    central one; the two groups also adopt 11.6 and 13.2 kpc.
+  - NGC 6624: Baumgardt et al. 2019's limit is about 3,000 Msun from kinematics and about 1,000
+    with the brightness profile. Wang & Xie 2022's 950 is a minimum and they do not answer it.
+  - M4: 0.016 pc is a half-mass radius and rests on one star; without it, 0.034 pc.
+  - M15: Huang et al. 2025's 98% holds if the star was thrown out by a black hole's break-up of a
+    binary. Gerssen et al.'s models without a black hole are in their addendum
+    (astro-ph/0210158), still read as an abstract only.
+  - M62, NGC 6517, NGC 5286, M54: each paper's own text allows no black hole.
+  - **NGC 6397 (ruled refuted)**: read in full, Vitral & Mamon 2021 and Vitral et al. 2022 say a
+    black hole is disfavoured and never that it is excluded; the 2022 paper halves the dark mass
+    to about 800 Msun and finds by likelihood that "it is difficult to tell whether it is
+    extended or not". The paper that excludes one is Baumgardt 2017. The ruling is the owner's
+    and stands; this is put to the owner.
 - **Distances and positions** of the twelve clusters are the Baumgardt globular cluster
   database's, 4th version (Baumgardt & Vasiliev 2021; `research/baumgardt_distances.json`). G1's
   0.780 Mpc is M31's, as Greene, Strader & Ho 2020 list the mass; Gebhardt et al. 2005 state no

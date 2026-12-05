@@ -592,12 +592,42 @@ view (`hybrasil/viz/black_holes.py`, `docs/architecture/black-holes.md`).
     brightness profile better. Noted on Sources & Provenance and in `validation.md`.
   - [x] **Upper limits only: left out.** They stay out (the owner, 5 Dec 2026). Seven clusters have a
     published limit and no claim, so there is nothing to dispute, and the tab takes no status for one.
-  - [ ] **Read the cluster papers in full.** Most of the follow-ups to the twelve Milky Way clusters were read
-    as abstracts only; each row's Checked cell says which. G1's were read in full.
-  - [ ] **A citation trawl.** "Nothing later found" rests on arXiv and web searches. Check each claim's citing
-    papers (ADS) for a later confirmation or refutation.
-  - [ ] **The van den Bosch 2016 table.** Three entries are not their sources': G1's log M 5.24 (the paper
-    cited gives 4.26), Omega Centauri's distance and mass, M15's mass. Check its other rows the tabs lean on.
+  - [x] **Read the cluster papers in full.** Done 5 Dec 2026 (`build.py revise-full-read`): the 21 papers
+    read as abstracts, read as arXiv PDFs. Every quote and mass held; ten Checked cells and two Notes were
+    rewritten. Still an abstract only: Gerssen et al.'s addendum (astro-ph/0210158).
+  - [ ] **NGC 6397: refuted, or disputed after all?** For the owner. Read in full, the two Vitral papers say
+    disfavoured, not excluded (`validation.md`); "refuted" now rests on Baumgardt 2017 and the radio limit.
+  - [ ] **A citation trawl.** Parked 5 Dec 2026, to come back to. "Nothing later found" rests on arXiv and
+    web searches. Check each claim's citing papers (ADS, by the arXiv number in the row's Links cell) for a later
+    confirmation or refutation.
+    - Where it matters most, the rows whose Checked says "nothing later found" or "no confirmation or rebuttal
+      found": M4 (Vitral et al. 2023), NGC 6517 (Xie et al. 2023), NGC 5286 (Feldmeier et al. 2013), M79
+      (Lützgendorf et al. 2013), M15 (Huang et al. 2025), and Omega Centauri ("no published model that fits
+      both" Häberle et al. 2024 and Bañares-Hernández et al. 2025).
+    - Start with Mann et al. 2020 (ApJ 893, 86), **not opened**: Della Croce et al. 2024 say it favours a black
+      hole of 808 to 4,710 Msun in 47 Tucanae, which reverses Mann et al. 2019 ("make an IMBH unnecessary", the
+      quote in `research/globular_clusters.json`). If it does, 47 Tucanae has two claims, not one.
+    - Named by the papers read in full and in no row yet: Peuten et al. 2014 and Perera et al. 2017b (NGC 6624);
+      Strader et al. 2012, an upper limit of 980 Msun, and van den Bosch et al. 2006 (M15); Pechetti et al. 2024,
+      Baumgardt et al. 2019, Dickson et al. 2024 (Omega Centauri, against); Cseh et al. 2010 (NGC 6388, radio);
+      McNamara et al. 2012 (M62); Paduano et al. 2024 (47 Tucanae, a central radio source).
+    - Still an abstract only: Gerssen et al.'s addendum on M15 (astro-ph/0210158).
+    - To apply a finding: edit the row in `DISPUTED` (`data/nearest_black_holes/build.py`), give the run its own
+      lines function beside `full_read_lines()` (that one records the 5 Dec full read and must not be reused),
+      write, then `python -m hybrasil.data.export_snapshot`. A claim moved to `REFUTED` is the owner's ruling.
+  - [ ] **The van den Bosch 2016 table.** Parked 5 Dec 2026, to come back to. The table (arXiv:1606.01246,
+    VizieR J/ApJ/831/134; kept as `research/vdb.json`, 290 rows) has four globular-cluster entries that are not
+    their sources' (`validation.md`, "Disputed candidates"): G1's log M 5.24 (Gebhardt et al. 2005 give 4.26);
+    Omega Centauri's 8,700 Msun, a conditional fit of a paper that concludes with an upper limit, at 47
+    Tucanae's distance; M15's log M 2.70, which matches nothing read; M62's second citation, not a detection.
+    - What to check: the rows the tabs take from it, against the papers it cites. NGC 4486B (16.5 Mpc, log M
+      8.60, Saglia et al. 2016) and the eight gas-kinematic nuclei (NGC 7331, NGC 4203, NGC 5005, NGC 4143,
+      NGC 4278, NGC 3992, NGC 3953, NGC 4698; Beifiori et al. 2012) rest on it alone, and neither paper has been
+      opened (see "Sources never opened" below). Six of the owner's rows take their values from it too, and the
+      others its method and position (`validation.md`, "The 6 van den Bosch rows").
+    - The cluster rows no longer lean on it: each mass is its own paper's, read in full.
+    - `added_rows()` in `build.py` asserts each such row against `vdb.json`, so a corrected value means
+      changing the row's source, not the json.
 - [ ] **Sources never opened**: Saglia et al. 2016, Beifiori et al. 2012, McKernan et al. 2010, Soto et al. 2007,
   Orosz et al. 2007, MNRAS 530, 3240, the BHCAT page.
 - [ ] **In the view, left out**: a hover distance in light years (it reads in Mly), the nearest rows as a
