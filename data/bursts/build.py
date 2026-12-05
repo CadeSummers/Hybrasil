@@ -43,6 +43,7 @@ SP, LG, SYS, AFTER = "Sources & Provenance", "Legend & Notes", "Systems within 1
 GREY_RULE = "FFBFBFBF"
 DATE = datetime.date.today().strftime("%d %b %Y").lstrip("0").upper()
 BUILT = "1 DEC 2026"                   # the day the tabs were made and their first sources read
+LINKS_CHECKED = "2 DEC 2026"           # the day data/bursts/links.py last fetched every address
 POSITION = ["Galactic longitude l (deg)", "Galactic latitude b (deg)", "RA (deg, ICRS)", "Dec (deg, ICRS)"]
 XYZ = "X ({u}, toward galactic centre)", "Y ({u}, toward l = 90)", "Z ({u}, toward north galactic pole)"
 FRB_HEADERS = ["FRB source", "Distance rank", "Class", "Distance confidence", "Distance (Mly)", "Distance low (Mly)",
@@ -57,7 +58,7 @@ GRB_HEADERS = ["GRB event", "Distance rank", "Class", "Distance confidence", "Di
                "Fluence (erg/cm2)", "Found by", "Supernova / kilonova", "Notes", "Position source", "Redshift source",
                "Class source", "T90 source", "Found-by source", "Supernova / kilonova source", "Links"]
 FLARE_HEADERS = ["Flare event", "Distance rank", "Magnetar", "Class", "Confidence", "Host galaxy", "Date",
-                 "Distance (kly)", "Distance low (kly)", "Distance high (kly)", *POSITION,
+                 "Distance (kly)", "Distance low (kly)", "Distance high (kly)", "Light-travel time (kyr)", *POSITION,
                  *(h.format(u="kly") for h in XYZ), "Distance basis", "Notes", "Position source", "Distance source",
                  "Event source", "Links"]
 WIDE = {"Links": 420, "Redshift source": 380, "FRB source": 150, "GRB event": 130, "Flare event": 210, "Notes": 420, "Class source": 380, "Host galaxy": 240,
@@ -94,6 +95,10 @@ def tabs(lst):
     n_dc = f"INFERRED: comoving distance from Redshift z in {cosmo}. It is where the source is now; the light " \
            "travelled for the time in Light-travel time."
     n_lt = f"INFERRED: lookback time to the redshift, in {cosmo}."
+    n_lt_d = "INFERRED: the light-travel time of this row's Distance, which is a measured distance and not from a " \
+             f"redshift: the lookback time to the redshift whose comoving distance in {cosmo} is that Distance. " \
+             "Nearer than about 100 Mly it is the distance in light years to under 1%. As uncertain as the " \
+             "distance; the source's own motion is ignored."
     out = []
     # FRBs
     rows, inferred = [], {}
@@ -113,6 +118,8 @@ def tabs(lst):
         if r["z"] is not None:
             inferred[k + "Distance (Mly)"] = n_dc
             inferred[k + "Light-travel time (Myr)"] = n_lt
+        elif r.get("lookback_from_distance"):
+            inferred[k + "Light-travel time (Myr)"] = n_lt_d
     out.append(dict(tab=FRB_TAB, headers=FRB_HEADERS, rows=rows, inferred=inferred, distance="Distance (Mly)"))
     # GRBs
     rows, inferred = [], {}
@@ -140,13 +147,15 @@ def tabs(lst):
     rows, inferred = [], {}
     for r in lst["flare"]:
         rows.append([r["name"], r["rank"], r["source"], r["cls"], r["confidence"], r["host"], r["date"], r["kly"],
-                     r["kly_low"], r["kly_high"], r["l"], r["b"], r["ra"], r["dec"], *xyz(r["l"], r["b"], r["kly"]),
+                     r["kly_low"], r["kly_high"], r["lookback_kyr"], r["l"], r["b"], r["ra"], r["dec"],
+                     *xyz(r["l"], r["b"], r["kly"]),
                      "The magnetar's own distance" if r.get("magnetar") else "The host galaxy's distance",
                      r["notes"], r["position"], r["distance_source"], r["cite"], links_cell(r["links"])])
         k = r["name"] + "|"
         inferred[k + "Distance rank"] = N_RANK
-        for h in FLARE_HEADERS[14:17]:
+        for h in FLARE_HEADERS[15:18]:
             inferred[k + h] = N_XYZ
+        inferred[k + "Light-travel time (kyr)"] = n_lt_d.replace("Mly", "kly")
         for h in POSITION[:2]:
             inferred[k + h] = N_LB
         for h in FLARE_HEADERS[7:10]:
@@ -181,7 +190,9 @@ def sp_column_rows(lst):
          f"INFERRED (orange). Comoving distance and lookback time from the redshift in {c}. l, b: RA and Dec "
          "through the ICRS-to-galactic rotation. X, Y, Z: distance x the unit vector toward (l, b), Sun at the "
          "origin. Redshift implied: the inverse of the distance relation, for a row whose distance came without "
-         "its redshift.",
+         "its redshift. Light-travel time of an FRB row with no redshift (its Distance is its host's measured "
+         "one): the lookback time to the redshift whose comoving distance is that Distance, which nearer than "
+         "about 100 Mly is the distance in light years to under 1%.",
          "As good as the redshift. A different Hubble constant rescales every comoving distance together (67.4 "
          "in place of 70 makes each about 4% larger). Below about 300 Mly a galaxy's own motion matters and the "
          "nearby FRB rows and GRB 170817A use their host's measured distance",
@@ -198,7 +209,7 @@ def sp_column_rows(lst):
          "paper by its ID, a journal paper by its DOI, looked up at Crossref and kept only where one record has "
          "the cited journal, volume and first page (data/bursts/links.py, research/links.json), J. Greiner's page "
          "for the burst, the Transient Name Server page of an FRB, the GRBweb table, the McGill catalogue.",
-         "High that an address is the cited work: every one was fetched on " + DATE + " and a paper is linked "
+         "High that an address is the cited work: every one was fetched on " + LINKS_CHECKED + " and a paper is linked "
          "only on an exact volume-and-page match. A citation with no such match has no link (links.json, "
          "'unresolved'). A link shows where a value can be checked, not that it was re-read: the research files "
          "say which sources were opened on the day",
@@ -228,7 +239,9 @@ def sp_column_rows(lst):
          "galaxies. Positions and distances of the three magnetars: McGill Online Magnetar Catalog (Olausen & Kaspi "
          "2014). An extragalactic row takes its host galaxy's distance and, where the burst's error box is "
          "arcminutes wide, the host's centre as its position (Position source says which). Distance in kly is "
-         "INFERRED (orange) from kpc.",
+         "INFERRED (orange) from kpc. Light-travel time (kyr) is INFERRED (orange) from the Distance: the lookback "
+         f"time to the redshift whose comoving distance in {c} is that Distance, which here is the distance in "
+         "light years to 0.05% or better.",
          "High for the three known magnetars (distances to 15 to 20%). The four extragalactic rows are 'candidate': "
          "the link to the galaxy is a matter of position and energy. Dates, hosts and papers are as recalled on "
          + BUILT + ", not re-read that day",

@@ -246,7 +246,9 @@ def test_the_scene_is_in_mly_about_the_sun(built, bursts):
     assert scene["half"] * 60 < 1e6                      # inside the camera's fixed depth range
     assert _body(scene, "Solar System")["pos"] == [0.0, 0.0, 0.0]
     assert len(scene["bodies"]) == 208
-    assert not scene.get("drift") and not scene.get("motionFrames")
+    # Play is light on its way (below), not a motion: no burst has a measured one.
+    assert scene["pulses"] and not scene.get("motionFrames")
+    assert not any("drift" in b or "path" in b for b in scene["bodies"])
 
 
 def test_shape_says_the_kind_and_a_ring_says_doubt(built, bursts):
@@ -406,6 +408,90 @@ def test_size_by_brightness_grows_with_the_fluence_received(built, bursts):
 
 
 # ── the Nearest Galaxies overlay ────────────────────────────────────────────
+
+# ── Play: light on its way ──────────────────────────────────────────────────
+
+INFERRED = {"FRB 200428", "FRB 20200120E", "FRB 20181030A", "FRB 20171020A", "FRB 20250316A", "FRB 20220319D",
+            "FRB 20221022A", "GRB 170817A", "27 December 2004 giant flare", "27 August 1998 giant flare",
+            "5 March 1979 event", "GRB 070201", "GRB 200415A", "GRB 231115A", "GRB 051103"}
+
+
+def test_every_burst_has_a_light_travel_time_and_the_inferred_ones_are_those_with_no_redshift(bursts):
+    rows = [b for kind in bursts.values() for b in kind]
+    assert all(b.lookback_myr is not None and b.lookback_myr > 0 for b in rows)
+    assert {b.name for b in rows if bx.travel_inferred(b)} == INFERRED
+    # A flare's is in kyr on its tab and in Myr here: the nearest is 28,400 years.
+    assert next(b for b in bursts["flare"] if b.rank == 1).lookback_myr == pytest.approx(0.0284)
+    # What the sheet was given is what research.py computes from the row's distance.
+    r = _research()
+    for b in rows:
+        if b.name in INFERRED and b.kind != "grb":
+            assert b.lookback_myr == pytest.approx(r.travel_myr(b.distance_mly), rel=1e-3), b.name
+
+
+def test_play_runs_two_acts_from_the_first_emission_to_the_last_arrival(built, bursts):
+    _, info, scene = built
+    rows = [b for kind in bursts.values() for b in kind]
+    t = bx.pulse_timeline(rows)
+    dates = sorted(bx.arrival_date(b) for b in rows)
+    assert len(dates) == 207 and dates[0].isoformat() == "1979-03-05" and dates[-1].isoformat() == "2026-10-10"
+    assert t["start"].isoformat() == "1978-01-01" and t["epoch"].isoformat() == "2027-01-01"
+    assert t["span"] == pytest.approx(49.0, abs=0.01)
+    d, p = scene["drift"], scene["pulses"]
+    assert d["steps"] == bx.PULSE_STEPS and d["default"] == bx.WHOLE
+    assert [(r["key"], r["from"], r["to"]) for r in d["ranges"]] == [
+        (bx.WHOLE, 0, 2), (bx.JOURNEY, 0, 1), (bx.ARRIVALS, 1, 2)]
+    assert p["epoch"] == "2027-01-01" and p["span"] == pytest.approx(t["span"], abs=1e-4) and p["total"] == 207
+    # The journey starts with the light cone past the farthest source, and the arrivals are framed
+    # a little wider than the light years their years cover.
+    far = max(b.distance_mly for b in rows)
+    assert far < p["far"] < 1.05 * far and p["half"] == pytest.approx(bx.ARRIVAL_MARGIN * t["span"] * 1e-6)
+    # The cone is shipped whole, for the viewer to interpolate: no cosmology in the JavaScript.
+    from hybrasil.mechanics import light_travel as lt
+    table = lt.cone_table()
+    assert p["cone"] == pytest.approx([v for row in table for v in row], rel=1e-6)
+    assert "Play: each burst's light" in scene["title"]
+    for b in rows:
+        arrive = _body(scene, b.name)["pulse"]["arrive"]
+        assert 0 < arrive < p["span"], b.name
+        assert arrive == pytest.approx((t["epoch"] - bx.arrival_date(b)).days / 365.25, abs=1e-4), b.name
+    assert "pulse" not in _body(scene, bx.SUN_NAME)
+    labels = [r[0] for r in info[bx.SUN_NAME]["rows"]]
+    assert {"Play: the journey", "Play: the arrivals", "What the dates are", "Dotted lines"} <= set(labels)
+
+
+def test_a_line_of_sight_flies_with_its_burst_and_is_dotted_where_the_time_is_inferred(built, bursts):
+    _, info, scene = built
+    sight = {l["owner"]: l for l in scene["lines"] if l.get("optional") == bx.LINES_SET}
+    near = {l["owner"]: l for l in scene["lines"] if l.get("flight") == 1}
+    assert len(sight) == len(near) == 207
+    assert all(l["flight"] == 0 for l in sight.values()) and not any("optional" in l for l in near.values())
+    for b in (b for kind in bursts.values() for b in kind):
+        want = "dot" if b.name in INFERRED else "solid"
+        assert sight[b.name]["dash"] == near[b.name]["dash"] == want, b.name
+        # The approach is the last light years of the same line, long enough to cross the arrivals' frame.
+        tip, u = near[b.name]["pts"][3:], bx._unit(bx.position(b))
+        length = math.hypot(*tip)
+        assert near[b.name]["pts"][:3] == [0, 0, 0] and length > scene["pulses"]["half"]
+        assert [c / length for c in tip] == pytest.approx(list(u), abs=1e-9), b.name
+        row = next(r for r in info[b.name]["rows"] if r[0] == "Light-travel time")
+        assert ("INFERRED" in row[2]) == (b.name in INFERRED), b.name
+    assert next(r for r in info["FRB 200428"]["rows"] if r[0] == "Light-travel time")[1] == "30,000 years"
+    assert next(r for r in info["GRB 980425"]["rows"] if r[0] == "Light-travel time")[1].endswith("million years")
+    # The arrivals' yardsticks belong to that act alone.
+    rings = [l for l in scene["lines"] if l.get("act") == 1]
+    assert [l["label"].split(":")[0] for l in rings] == [f"{r:g} light years" for r in bx.ARRIVAL_SHELLS_LY]
+
+
+def test_without_a_date_on_any_row_there_is_no_play(bursts):
+    import dataclasses
+    rows = {k: [dataclasses.replace(b, date="") for b in v] for k, v in bursts.items()}
+    fig, _ = bx.build_bursts_figure(rows)
+    scene = figure_to_scene(fig)
+    assert scene["drift"] is None and scene["pulses"] is None
+    assert not any("pulse" in b for b in scene["bodies"])
+    assert not any(l.get("flight") is not None or l.get("act") is not None for l in scene["lines"])
+
 
 def test_the_galaxies_view_takes_the_bursts_inside_its_range():
     fig, info = build_view("nearest-galaxies")

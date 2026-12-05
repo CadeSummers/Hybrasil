@@ -3239,10 +3239,13 @@ def test_app_nearest_bursts_is_picked_from_a_bursts_system_type(app):
                  shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }""")
     assert r["units"] == "Mly" and r["n"] == 208 and r["hollow"] == 28
     assert len(r["sight"]) == 207 and not any(r["sight"]) and r["shells"] == [False] * len(bx.SHELLS_MLY)
-    # Nothing to play, no sky from outside the galaxy, and no solvent bands on a map of bursts.
+    # No sky from outside the galaxy, and no solvent bands on a map of bursts.  Play opens on today,
+    # the last frame of the whole story, with nothing in flight.
     assert r["sky"] is False and not app.get_by_role("button", name="Sky:").is_visible()
     assert not app.get_by_role("button", name="Bands").is_visible()
-    assert r["frames"] <= 1 and not app.get_by_role("button", name="Play").is_visible()
+    assert r["frames"] == 601 and app.get_by_role("button", name="▶ Play").is_visible()
+    assert app.evaluate("() => window.__SA3.anim().frame") == 600
+    assert "Today: all 207 have arrived" in app.locator("body").inner_text()
     assert _legend_groups(app) == [t for t, _ in bx.CLASS_GROUPS.values()]
     # A disc, a diamond and a square; a ring where the distance is in doubt.
     frb, grb, flare, ring = (app.evaluate(_MARKER, n) for n in (
@@ -3356,6 +3359,117 @@ def test_app_nearest_galaxies_shows_the_bursts_inside_it_at_a_switch(app):
     assert "magnetar giant flare" in panel and "SGR 0526-66" in panel and "kly" in panel
     app.evaluate("() => window.__SA3.setOptional('bursts', false)")
     assert not any(app.evaluate(_MARKER, n)["shown"] for n in near)
+
+
+_PULSES = """() => { const S = window.__SA3, p = S.pulses(), L = S.lines();
+  const r = []; for (let i = 0; i < p.at.length; i += 3) r.push(Math.hypot(p.at[i], p.at[i + 1], p.at[i + 2]));
+  return { act: p.act, years: p.years, flying: p.flying, drawn: p.drawn, shell: p.shell, r,
+           sight: L.filter(l => l.userData.optional === 'sun-lines' && l.visible).map(l => l.userData.owner),
+           near: L.filter(l => l.userData.flight === 1 && l.visible).map(l => l.userData.owner),
+           rings: L.filter(l => l.userData.act === 1).map(l => l.visible),
+           eye: S.camera.position.length(), frame: S.anim().frame, playing: S.anim().playing,
+           text: document.body.innerText }; }"""
+
+
+def test_app_nearest_bursts_play_sends_each_bursts_light_to_the_sun_and_lands_it_on_its_date(app):
+    import datetime
+    from hybrasil.data.bursts_loader import load_bursts
+    from hybrasil.mechanics import light_travel as lt
+    from hybrasil.viz import bursts as bx
+    _open_bursts(app)
+    S = "window.__SA3"
+    table = lt.cone_table()
+    rows = [b for kind in load_bursts().values() for b in kind]
+    t = bx.pulse_timeline(rows)
+    span, arrive = t["span"], t["arrive"]
+
+    def state(frame=None):
+        if frame is not None:
+            app.evaluate(f"f => {S}.setFrame(f)", frame)
+            app.wait_for_function(f"() => !{S}.flying()", timeout=20_000)
+        return app.evaluate(_PULSES)
+
+    def in_flight(years):
+        return {b.name for b in rows if years > arrive[b.name]
+                and lt.remaining_mly(years - arrive[b.name], table) < b.distance_mly}
+    # The viewer's lookup of the light cone is the Python's: it holds no cosmology of its own.
+    for years in (10.0, 3.0e4, 2.0e7, 1.3e9, 5.0e9):
+        mly = lt.remaining_mly(years, table)
+        assert app.evaluate(f"y => {S}.coneLookup(y, 0)", years) == pytest.approx(mly, rel=1e-6)
+        assert app.evaluate(f"d => {S}.coneLookup(d, 1)", mly) == pytest.approx(years, rel=1e-6)
+    # It opens on today: nothing in flight, no line of sight, no cone, the whole map in view.
+    now = state()
+    assert now["act"] is None and now["drawn"] == 0 and now["shell"] is None and not now["flying"]
+    assert not now["sight"] and not now["near"] and not any(now["rings"]) and now["frame"] == 600
+    far_eye = now["eye"]
+    # The journey's first frame: the cone is past the farthest source, and nothing has left yet.
+    p = state(0)
+    far = max(b.distance_mly for b in rows)
+    assert p["act"] == 0 and p["shell"] == pytest.approx(far * bx.FAR_MARGIN, rel=1e-5) and not p["flying"]
+    assert "billion years ago \u00b7 0 on their way" in p["text"]
+    # Midway: the cone has shrunk at a steady rate, the sources it has passed have sent their light,
+    # and all of that light is on the cone.  Each line of sight is drawn while its light is in flight.
+    p = state(150)
+    assert p["shell"] == pytest.approx((far * bx.FAR_MARGIN + span * 1e-6) / 2, rel=1e-5)
+    assert p["years"] == pytest.approx(lt.travel_years(p["shell"], table), rel=1e-6)
+    assert set(p["flying"]) == in_flight(p["years"]) and 20 < len(p["flying"]) < 190
+    assert p["drawn"] == len(p["flying"]) and p["r"] == pytest.approx([p["shell"]] * p["drawn"], rel=1e-5)
+    assert set(p["sight"]) == set(p["flying"]) and not p["near"] and not any(p["rings"])
+    assert f"{len(p['flying'])} on their way" in p["text"] and p["eye"] == pytest.approx(far_eye, rel=1e-6)
+    # Compressed, the cone and its light are drawn through the same map, and the same frame is a later time.
+    app.evaluate(f"() => {S}.setOptional('compress-distances', true)")
+    q = state()
+    assert q["years"] < p["years"] / 50 and set(q["flying"]) == in_flight(q["years"])
+    assert q["r"] == pytest.approx([q["shell"]] * q["drawn"], rel=1e-5)
+    app.evaluate(f"() => {S}.setOptional('compress-distances', false)")
+    # The arrivals: calendar time, framed a few dozen light years wide.  Each burst's light is as many
+    # light years out as it has years to go, on the last stretch of its line, and lands on its date.
+    p = state(450)
+    assert p["act"] == 1 and p["shell"] is None and p["years"] == pytest.approx(span / 2)
+    flying = in_flight(p["years"])
+    assert set(p["flying"]) == flying == {n for n, a in arrive.items() if a < p["years"]}
+    assert sorted(p["r"]) == pytest.approx(sorted((p["years"] - arrive[n]) * 1e-6 for n in flying), rel=1e-4, abs=1e-11)
+    assert set(p["near"]) == flying and not p["sight"] and all(p["rings"])
+    arrived = len(rows) - len(flying)
+    import datetime
+    day = (datetime.datetime.combine(t["epoch"], datetime.time())
+           - datetime.timedelta(days=p["years"] * 365.25)).date().isoformat()
+    assert f"{day} \u00b7 {arrived} of 207 arrived" in p["text"] and 0 < arrived < 60
+    assert p["eye"] == pytest.approx(2.4 * bx.ARRIVAL_MARGIN * span * 1e-6, rel=1e-3)
+    # The day before the 1979 flare lands it is a light day out; the day after it has arrived.
+    flare = next(b for b in rows if b.name == "5 March 1979 event")
+    at = lambda years: 300 + 300 * (1 - years / span)
+    p = state(at(arrive[flare.name] + 1 / 365.25))
+    assert flare.name in p["flying"] and min(p["r"]) == pytest.approx(1e-6 / 365.25, rel=1e-3)
+    assert "0 of 207 arrived" in p["text"]
+    p = state(at(arrive[flare.name] - 1 / 365.25))
+    assert flare.name not in p["flying"] and "1 of 207 arrived" in p["text"]
+    # A class switched off in the legend takes its light with it.
+    before = state(450)
+    app.locator("label[data-kind=bgroup]", has_text="Magnetar giant flares").locator("input").click()
+    hidden = {b.name for b in rows if b.kind == "flare"} & set(before["flying"])
+    after = state()
+    assert hidden and after["drawn"] == before["drawn"] - len(hidden) and not hidden & set(after["near"])
+    app.locator("label[data-kind=bgroup]", has_text="Magnetar giant flares").locator("input").click()
+    # Play runs to today and stops there, the camera back out; pressed again it starts from the beginning.
+    state(597)
+    app.get_by_role("button", name="▶ Play").click()
+    app.wait_for_function(f"() => !{S}.anim().playing && !{S}.flying()", timeout=20_000)
+    p = state()
+    assert p["frame"] == 600 and p["act"] is None and p["drawn"] == 0 and not p["near"] and not any(p["rings"])
+    assert p["eye"] == pytest.approx(far_eye, rel=1e-3) and "Today: all 207 have arrived" in p["text"]
+    app.get_by_role("button", name="▶ Play").click()
+    app.wait_for_function(f"() => {S}.anim().playing && {S}.anim().frame > 2 && {S}.anim().frame < 100", timeout=10_000)
+    app.get_by_role("button", name="❚❚ Pause").click()
+    # The journey alone ends on its own last frame: still the journey, not the arrivals' close-up.
+    app.evaluate(f"() => {S}.setDriftRange('journey')")
+    assert app.evaluate(f"() => {S}.nFrames()") == 301
+    p = state(300)
+    assert p["act"] == 0 and p["years"] == pytest.approx(span, rel=1e-6) and len(p["flying"]) == 207
+    assert "49 years ago" in p["text"] and p["eye"] == pytest.approx(far_eye, rel=1e-3)
+    app.evaluate(f"() => {S}.setDriftRange('arrivals')")
+    assert app.evaluate(f"() => {S}.nFrames()") == 301 and state(150)["years"] == pytest.approx(span / 2)
+    app.evaluate(f"() => {S}.setDriftRange('whole')")
 
 
 def test_app_a_star_system_after_the_bursts_still_draws_flat_bands(app):

@@ -252,6 +252,9 @@ def figure_to_scene(fig: go.Figure) -> dict:
                 # A view's galaxy: the sampled path Play carries it along, flat, from `drift.years`
                 # ago to as far ahead (galaxies.orbit_paths).
                 bodies[-1]["path"] = [float(v) for v in bmeta["path"]]
+            if bmeta.get("pulse"):
+                # A burst: when its light reaches the Sun, for a scene with `pulses` (Nearest Bursts).
+                bodies[-1]["pulse"] = bmeta["pulse"]
             if bmeta.get("alt_size") is not None:
                 # Its size while the scene's `altSize` set is on (brightest_stars: by true luminosity).
                 bodies[-1]["altSize"] = float(bmeta["alt_size"])
@@ -290,6 +293,12 @@ def figure_to_scene(fig: go.Figure) -> dict:
             if meta.get("optional"):
                 # One of an optional set (a plane of satellites): drawn only while the set is on.
                 lines[-1]["optional"] = meta["optional"]
+            if meta.get("flight") is not None:
+                # Drawn while its owner's light is on its way, in this act of a scene with `pulses`.
+                lines[-1]["flight"] = int(meta["flight"])
+            if meta.get("act") is not None:
+                # Drawn only during this act of a scene with `pulses` (the arrivals' yardsticks).
+                lines[-1]["act"] = int(meta["act"])
             if meta.get("follows"):
                 # A moon's orbit: moved with this body every frame.
                 lines[-1]["follows"] = meta["follows"]
@@ -396,6 +405,8 @@ def figure_to_scene(fig: go.Figure) -> dict:
         # A view whose stars Play moves along their arrows ({years, steps}), or whose bodies it moves
         # along their `path` ({..., paths: True, unit: "Myr"}); None for a system.
         "drift": meta.get("drift"),
+        # Play as light on its way to the Sun (Nearest Bursts): see viz/bursts.py, pulse_timeline().
+        "pulses": meta.get("pulses"),
         # A view's switches, each naming the optional set that turns it ({set, ...}); None for a system.
         # altSize: bodies drawn at their `altSize`.  tags: each body labelled with its `tags[mode]`.
         # compress: every distance drawn at log10(1 + r / r0), in its true direction.

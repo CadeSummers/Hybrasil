@@ -279,6 +279,7 @@ function placeStill() {
 }
 function resizeMarkers() {
   for (const b of bodies) b.obj.material.size = markerPx(bodySize(b.data));
+  if (pulse) pulse.pts.material.size = markerPx(sys.pulses.size);
   for (const c of clouds) c.pts.material.size = markerPx(c.data.size);
 }
 COMPACT.addEventListener('change', resizeMarkers);
@@ -351,6 +352,9 @@ function build(key) {
       line.add(tag);
     }
     if (L.compressOnly) setShown(line, false);
+    // A scene with `pulses`: see refreshOwnedLines.
+    if (L.flight != null) line.userData.flight = L.flight;
+    if (L.act != null) line.userData.act = L.act;
   }
 
   // Every band gets a mesh, including one with no liquid phase at the
@@ -425,6 +429,7 @@ function build(key) {
     buildTrails();
     if (!sys.drift.ranges.some((r) => r.key === driftRange)) driftRange = sys.drift.default;
   }
+  buildPulses();
   // A moon's ellipse is drawn round its planet where the planet is at frame
   // 0.  Each frame moves it by however far the planet has gone since, or the
   // planet and moon ride off it: CD-35 2722 b travels 0.32 au in the span
@@ -663,6 +668,7 @@ function driftMoment(frame) {
 // The frame that shows today, or the range's first if it does not hold it.
 function nowFrame() {
   if (!sys.drift) return 0;
+  if (sys.pulses) return nFrames() - 1;      // light on its way: today is where the story ends
   const r = driftSpan();
   return r.from <= 0 && r.to >= 0 ? -r.from * sys.drift.steps : 0;
 }
@@ -718,6 +724,8 @@ function trailsOn() { return !!(sys && sys.drift && sys.drift.ranges) && driftSp
 
 function driftFrame(f) {
   const n = nFrames();
+  // Light on its way is a story with an end: Play stops on today instead of running round.
+  if (sys.pulses && anim.playing && f >= n - 1) { f = n - 1; anim.playing = false; }
   anim.frame = ((f % n) + n) % n;
   const s = driftMoment(anim.frame);
   const squashed = compressOn();
@@ -748,10 +756,157 @@ function driftFrame(f) {
     const away = s !== 0;
     if (away !== !!sys.awayFromNow) { sys.awayFromNow = away; refreshOwnedLines(); }
   }
+  if (pulse) { pulseFrame(s); return; }
   const myr = sys.drift.unit === 'Myr';
   const yr = Math.round(s * sys.drift.years / (myr ? 1e6 : 1));
   ui.date(yr ? `${yr > 0 ? '+' : '\u2212'}${Math.abs(yr).toLocaleString('en-US')} ${myr ? 'Myr' : 'yr'}` : 'Now');
 }
+// ── Light on its way (Nearest Bursts) ───────────────────────────────────────
+// A scene with `pulses` plays each body's light from the body to the origin.
+// A body with a `pulse` ({arrive: years before pulses.epoch}) sends one.  The
+// moment s runs over two acts, `drift.steps` frames each:
+//   0..1  the journey: the Sun's past light cone, drawn as a pale sphere,
+//         shrinks at a steady rate on the screen from pulses.far to the
+//         light years that pulses.span years cover.  A source sends its light
+//         as the sphere passes it, and the light rides the sphere in.
+//   1..2  the arrivals: calendar time, linear, over pulses.span years, framed
+//         pulses.half wide; each light lands on its date.
+// The last frame is today: nothing in flight, the scene as it opens.
+// Light that arrives in u years is coneLookup(u) from here: `pulses.cone` is
+// that curve, [years, Mly] pairs integrated in Python
+// (mechanics/light_travel.py).  There is no cosmology here, only its lookup.
+let pulse = null;
+function buildPulses() {
+  pulse = null;
+  const P = sys.pulses;
+  if (!P) return;
+  const list = [];
+  for (const b of bodies) {
+    const p = b.data.pos, D = Math.hypot(p[0], p[1], p[2]);
+    if (!b.data.pulse || !D) continue;
+    list.push({ b, D, dir: [p[0] / D, p[1] / D, p[2] / D], arrive: b.data.pulse.arrive,
+                color: new THREE.Color(b.data.color) });
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3 * list.length), 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(3 * list.length), 3));
+  geo.setDrawRange(0, 0);
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: markerPx(P.size), sizeAttenuation: false,
+    map: markerTexture('#ffffff', null, P.size, 0), alphaTest: 0.3, transparent: true, vertexColors: true }));
+  pts.frustumCulled = false;       // its points move every frame
+  pts.renderOrder = 4;
+  world.add(pts);
+  // The light cone: three great circles of a unit sphere, scaled to its radius.
+  const ring = [], N = 96;
+  for (const [i, j] of [[0, 1], [0, 2], [1, 2]]) {
+    for (let k = 0; k < N; k++) {
+      for (const a of [k, k + 1]) {
+        const v = [0, 0, 0], t = 2 * Math.PI * a / N;
+        v[i] = Math.cos(t); v[j] = Math.sin(t);
+        ring.push(...v);
+      }
+    }
+  }
+  const sg = new THREE.BufferGeometry();
+  sg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ring), 3));
+  const shell = new THREE.LineSegments(sg, new THREE.LineBasicMaterial({ color: P.cone_colour,
+    transparent: true, opacity: 0.45 }));
+  shell.visible = false;
+  world.add(shell);
+  pulse = { list, pts, shell, act: undefined, view: '', home: 0, years: 0, flying: new Set(), cone: P.cone };
+}
+// The light cone's lookup, straight in log-log between samples: years to Mly
+// (col 0) or Mly to years (col 1).  Nearer than the table, light covers a
+// light year a year.  light_travel._lookup is this in Python.
+function coneLookup(x, col) {
+  const T = pulse.cone, n = T.length / 2, o = 1 - col;
+  if (x <= T[col]) return col === 0 ? x / 1e6 : x * 1e6;
+  let lo = 0, hi = n - 1;
+  if (x >= T[2 * hi + col]) lo = hi - 1;
+  else while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[2 * m + col] <= x) lo = m; else hi = m; }
+  const a = Math.log(T[2 * lo + col]), b = Math.log(T[2 * lo + 2 + col]);
+  const c = Math.log(T[2 * lo + o]), d = Math.log(T[2 * lo + 2 + o]);
+  return Math.exp(c + (d - c) * (Math.log(x) - a) / (b - a));
+}
+// Which act the moment s is in: 0 the journey, 1 the arrivals, null today.
+// The journey played alone ends on its own last frame, not on the arrivals' first.
+function pulseAct(s) {
+  if (s < 1 || (s === 1 && driftSpan().to === 1)) return 0;
+  return s < 2 ? 1 : null;
+}
+// Years before pulses.epoch at the moment s.
+function pulseYears(s) {
+  const P = sys.pulses;
+  if (s >= 1) return P.span * (2 - s);
+  const squashed = compressOn();
+  const a = squashed ? squashR(P.far) : P.far, b = squashed ? squashR(P.span / 1e6) : P.span / 1e6;
+  const rho = a + (b - a) * s;
+  return coneLookup(squashed ? unsquashR(rho) : rho, 1);
+}
+function agoText(y) {
+  if (y >= 1e9) return `${(y / 1e9).toFixed(2)} billion years ago`;
+  if (y >= 1e6) return `${(y / 1e6).toFixed(y >= 1e8 ? 0 : 1)} million years ago`;
+  const r = y >= 1e3 ? Math.round(y / 100) * 100 : Math.round(y);
+  return `${r.toLocaleString('en-US')} years ago`;
+}
+function pulseFrame(s) {
+  const P = sys.pulses, act = pulseAct(s), years = pulseYears(s);
+  pulse.years = years;
+  let changed = false, arrived = 0, latest = null;
+  for (const q of pulse.list) {
+    const u = years - q.arrive;
+    let fly = false;
+    if (u <= 0) { arrived++; if (!latest || q.arrive < latest.arrive) latest = q; }
+    else if (act !== null) fly = coneLookup(u, 0) < q.D;
+    if (fly !== pulse.flying.has(q.b.data.name)) {
+      changed = true;
+      if (fly) pulse.flying.add(q.b.data.name); else pulse.flying.delete(q.b.data.name);
+    }
+  }
+  if (act !== pulse.act) { pulse.act = act; changed = true; }
+  // The arrivals are framed close in, and everything else as the scene opens.
+  const view = `${act === 1}|${act === 1 && compressOn()}`;
+  if (view !== pulse.view) {
+    if (pulse.view) {
+      const t = flight ? flight.toT : controls.target, p = flight ? flight.toP : camera.position;
+      const eye = p.clone().sub(t);
+      // Going in, remember how far out the view was; coming out, go back there.
+      if (act === 1 && !pulse.view.startsWith('true')) pulse.home = eye.length();
+      const far = act === 1 ? (compressOn() ? squashR(P.half) : P.half) * 2.4 : (pulse.home || (sys.half || 1) * 2.4);
+      flyTo(new THREE.Vector3(), eye.normalize().multiplyScalar(far));
+    }
+    pulse.view = view;
+  }
+  if (changed) refreshOwnedLines(); else placePulses();
+  if (act === null) { ui.date(`Today: all ${P.total} have arrived`); return; }
+  if (act === 0) { ui.date(`${agoText(years)} \u00b7 ${pulse.flying.size} on their way`); return; }
+  const day = new Date(Date.parse(`${P.epoch}T00:00:00Z`) - years * 365.25 * 864e5).toISOString().slice(0, 10);
+  ui.date(`${day} \u00b7 ${arrived} of ${P.total} arrived`, latest ? `latest: ${latest.b.data.name}` : '');
+}
+// Draw the light that is in flight, of the bodies the legend shows, and the cone.
+function placePulses() {
+  const act = pulse.act, squashed = compressOn();
+  const pos = pulse.pts.geometry.attributes.position, col = pulse.pts.geometry.attributes.color;
+  const v = new THREE.Vector3();
+  let n = 0;
+  for (const q of pulse.list) {
+    if (!pulse.flying.has(q.b.data.name) || !q.b.obj.visible) continue;
+    const R = coneLookup(pulse.years - q.arrive, 0);
+    v.set(q.dir[0] * R, q.dir[1] * R, q.dir[2] * R);
+    if (squashed) squash(v.x, v.y, v.z, v);
+    pos.setXYZ(n, v.x, v.y, v.z);
+    col.setXYZ(n, q.color.r, q.color.g, q.color.b);
+    n++;
+  }
+  pulse.pts.geometry.setDrawRange(0, n);
+  pos.needsUpdate = true; col.needsUpdate = true;
+  pulse.shell.visible = act === 0;
+  if (act === 0) {
+    const R = coneLookup(pulse.years, 0);
+    pulse.shell.scale.setScalar(squashed ? squashR(R) : R);
+  }
+}
+
 // A body's own mesh (a galaxy's outline) goes where Play has carried the body.  Drawn true, the
 // mesh is moved as it is; with distances compressed it is redrawn through the map from where its
 // points now are, since the map shrinks a shape more the further out it sits.
@@ -792,6 +947,10 @@ function compressOn() { return !!(sys && sys.compress && optionalOn(sys.compress
 function squashR(r) {
   const h = sys.half || 1, r0 = sys.compress.r0;
   return h * Math.log10(1 + r / r0) / Math.log10(1 + h / r0);
+}
+function unsquashR(rho) {
+  const h = sys.half || 1, r0 = sys.compress.r0;
+  return r0 * (Math.pow(10, rho * Math.log10(1 + h / r0) / h) - 1);
 }
 function squash(x, y, z, out) {
   const r = Math.hypot(x, y, z);
@@ -1070,14 +1229,26 @@ function refreshOwnedLines() {
   if (!world) return;
   const visible = new Map(bodies.map((b) => [b.data.name, b.obj.visible]));
   const past = trailsOn();
+  // A scene with `pulses`: which act Play is in (null: today), and whose light is in flight.
+  const act = pulse ? pulse.act : null;
   for (const o of world.children) {
     const u = o.userData;
+    // A line of one act (the arrivals' yardsticks) is drawn only during it.
+    if (u && u.act != null) { setShown(o, act === u.act); continue; }
     if (!u || !u.owner) continue;
+    let inSet = !u.optional || optionalOn(u.optional);
+    if (u.flight != null && pulse) {
+      // A line of sight is also drawn while its body's light is on its way, in its own act.
+      // The whole line is not drawn in the arrivals: its last light years are a line of their own.
+      const flying = act === u.flight && pulse.flying.has(u.owner);
+      inSet = u.optional ? (act !== 1 && (flying || inSet)) : flying;
+    }
     setShown(o, !lineGroupsOff.has(u.group) && visible.get(u.owner) !== false
       && (!u.frame || (u.frame === motionFrame && !sys.awayFromNow))
-      && (!u.optional || optionalOn(u.optional))
+      && inSet
       && (!u.trail || past));
   }
+  if (pulse) placePulses();
   for (const m of bandMeshes) if (m.userData.owner) applyBand(m);
   // A cloud shows while its legend row is on and its optional set is; its
   // arrows also follow the motion frame and the Motion legend row.
@@ -1806,7 +1977,11 @@ const ui = (() => {
   bar.appendChild(searchIn);
   const searchBtn = btn('⌕', () => search(searchIn.value));
   searchBtn.title = 'Search';
-  const playBtn = btn('▶ Play', () => { anim.playing = !anim.playing; sync(); });
+  const playBtn = btn('▶ Play', () => {
+    // A story that has ended on today (a scene with `pulses`) starts again from its first frame.
+    if (!anim.playing && sys.pulses && anim.frame >= nFrames() - 1) setFrame(0);
+    anim.playing = !anim.playing; sync();
+  });
   // The arrow beside Play: what a view's Play runs over (`drift.ranges`), in a
   // menu built like Even more features.  Hidden in a scene that declares none.
   const rangeWrap = document.createElement('span');
@@ -3047,6 +3222,11 @@ window.__SA3 = {
   units: () => (sys && sys.units) || 'AU',
   motionFrame: () => motionFrame, setMotionFrame,
   driftRange: () => driftRange, setDriftRange,
+  pulses: () => pulse && { act: pulse.act, years: pulse.years, flying: [...pulse.flying],
+    drawn: pulse.pts.geometry.drawRange.count,
+    at: Array.from(pulse.pts.geometry.attributes.position.array.slice(0, 3 * pulse.pts.geometry.drawRange.count)),
+    shell: pulse.shell.visible ? pulse.shell.scale.x : null },
+  coneLookup: (x, col) => coneLookup(x, col),
   timeSpan: () => timeSpan, setTimeSpan, timeSpans,
   trails: () => (world ? world.children.filter((o) => o.userData && o.userData.trail) : []),
   optional: (key) => optionalOn(key), setOptional,

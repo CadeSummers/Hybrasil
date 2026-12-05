@@ -91,7 +91,10 @@ def parse_bursts(workbook: dict, kind: str) -> list[Burst]:
             confidence=text(row, "distance confidence") or text(row, "confidence"),
             distance_mly=length(row, f"distance ({u})"), distance_low_mly=length(row, f"distance low ({u})"),
             distance_high_mly=length(row, f"distance high ({u})"), redshift=number(row, "redshift z"),
-            lookback_myr=number(row, "light-travel time (myr)"),
+            # In Myr on the FRB and GRB tabs, in kyr on the flares tab: a Burst's is always Myr.
+            lookback_myr=(number(row, "light-travel time (myr)") if table.has("light-travel time (myr)")
+                          else None if number(row, "light-travel time (kyr)") is None
+                          else number(row, "light-travel time (kyr)") / 1000.0),
             l_deg=number(row, "galactic longitude l (deg)"), b_deg=number(row, "galactic latitude b (deg)"),
             ra_deg=number(row, "ra (deg, icrs)"), dec_deg=number(row, "dec (deg, icrs)"),
             x_mly=length(row, f"x ({u}, toward galactic centre)"), y_mly=length(row, f"y ({u}, toward l = 90)"),

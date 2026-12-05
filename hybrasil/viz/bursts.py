@@ -9,17 +9,21 @@ gamma-ray burst, a square for a magnetar giant flare, hollow where its distance 
 doubt.  A burst is a direction and a distance; what else the map can draw is behind a switch each
 and says what it is: the expansion of space (not a measured motion), a jet's direction (not its
 length), a host galaxy's place (not its size), and brightness as it was received here.
+Play sends each burst's light from its source to the Sun, in two acts: the journey, then the
+arrivals by calendar date (`pulse_timeline()`, `mechanics/light_travel.py`).
 `overlay_traces()` gives the same markers in kly for the Nearest Galaxies view.
 See docs/architecture/bursts.md.
 """
 
 from __future__ import annotations
 
+import datetime
 import math
 
 import plotly.graph_objects as go
 
 from ..data.builtin_systems import system_id_for_host
+from ..mechanics import light_travel
 from ..models.burst import Burst
 from . import themes
 from .brightest_stars import _circles, sphere_trace
@@ -105,6 +109,21 @@ ANDROMEDA_SET = "andromeda-distance"
 ANDROMEDA_MLY = 2.532
 ANDROMEDA_COLOUR = "#C9A0FF"
 ANDROMEDA_NAME = "Distance of the Andromeda Galaxy"
+# Play: each burst's light, from its source to the Sun.  Two acts, PULSE_STEPS frames each: the
+# journey (the Sun's past light cone shrinking from past the farthest source to the first arrival),
+# then the arrivals in calendar time, drawn ARRIVAL_MARGIN times the light years that span covers.
+PULSE_STEPS = 300
+JOURNEY, ARRIVALS, WHOLE = "journey", "arrivals", "whole"
+FAR_MARGIN = 1.02
+ARRIVAL_MARGIN = 1.15
+ARRIVAL_SHELLS_LY = (10.0, 20.0, 30.0, 40.0)
+ARRIVAL_SHELL_COLOUR = "#8888BB"
+CONE_COLOUR = "#FFE9A8"
+PULSE_SIZE = 5.0
+MLY_PER_LY = 1.0e-6
+DAYS_PER_YEAR = 365.25
+# A travel time worked out from a distance that is not a redshift's is inferred: its line is dotted.
+INFERRED_DASH = "dot"
 # The set of the Nearest Galaxies view that shows the bursts inside it.
 OVERLAY_SET = "bursts"
 OVERLAY_HEADING = "Bursts and magnetar flares"
@@ -134,6 +153,49 @@ def marker(b: Burst) -> dict:
     seen = b.kind == "grb" and counterpart(b)
     return dict(size=SIZE[b.kind], symbol=SYMBOL[b.kind], color=colour,
                 line=dict(width=SEEN_WIDTH, color=SEEN_EDGE) if seen else dict(width=0))
+
+
+def arrival_date(b: Burst):
+    """The day the burst's light was first detected here, or None where the tab's date is not one."""
+    try:
+        return datetime.date.fromisoformat(b.date.strip())
+    except ValueError:
+        return None
+
+
+def travel_inferred(b: Burst) -> bool:
+    """Whether the light-travel time rests on a distance and not on a redshift: a host's or a
+    magnetar's measured distance, turned into a time.  Dotted in Play, orange on the tab."""
+    return b.redshift is None
+
+
+def travel_years(b: Burst, table=None) -> float:
+    """How long the burst's light took, from where the map draws its source: the time at which the
+    Sun's past light cone was at its distance.  The tab's Light-travel time is this to its rounding."""
+    return light_travel.travel_years(b.distance_mly, table or light_travel.cone_table())
+
+
+def pulse_timeline(bursts: list[Burst]):
+    """What Play runs over, or None where no burst has a date.
+
+    The arrivals act runs from 1 January of the year before the first arrival to 1 January of the
+    year after the last (`start`, `epoch`), `span` years; `arrive` is each burst's arrival, in years
+    before `epoch`.  The journey act ends where the arrivals begin."""
+    dates = {b.name: arrival_date(b) for b in bursts}
+    known = [d for d in dates.values() if d is not None]
+    if not known:
+        return None
+    start = datetime.date(min(known).year - 1, 1, 1)
+    epoch = datetime.date(max(known).year + 1, 1, 1)
+    return {"start": start, "epoch": epoch, "span": (epoch - start).days / DAYS_PER_YEAR,
+            "arrive": {n: (epoch - d).days / DAYS_PER_YEAR for n, d in dates.items() if d is not None}}
+
+
+def pulse_ranges(t: dict) -> list[dict]:
+    first, last = t["start"].year, t["epoch"].year
+    return [{"key": WHOLE, "label": f"The whole story: emission to {last}", "from": 0, "to": 2},
+            {"key": JOURNEY, "label": f"The journey: each burst's light, from its source to {first}", "from": 0, "to": 1},
+            {"key": ARRIVALS, "label": f"The arrivals: {first} to {last}, day by day", "from": 1, "to": 2}]
 
 
 def _unit(p):
@@ -261,11 +323,19 @@ def build_bursts_figure(bursts: dict[str, list[Burst]], source: str = "") -> tup
         x=[0.0], y=[0.0], z=[0.0], mode="markers+text", name=SUN_NAME, text=[SUN_NAME],
         marker=dict(size=SUN_SIZE, color=SUN_COLOUR, line=dict(width=0)), showlegend=True, hoverinfo="name",
     )]
+    timeline = pulse_timeline(placed)
+    arrive = timeline["arrive"] if timeline else {}
     for b in placed:
         size = brightness_size(b)
-        traces.append(_marker_trace(b, 1.0, None if size is None else {"alt_size": size}))
+        meta = {} if size is None else {"alt_size": size}
+        if b.name in arrive:
+            # Play: when its light reaches the Sun, in years before the timeline's epoch.
+            meta["pulse"] = {"arrive": round(arrive[b.name], 6)}
+        traces.append(_marker_trace(b, 1.0, meta or None))
     flowing = jets = 0
     meshes, home_drawn = [], False
+    arrival_half = ARRIVAL_MARGIN * timeline["span"] * MLY_PER_LY if timeline else 0.0
+    approach = 1.5 * arrival_half
     for b in placed:
         _, colour = group_of(b)
         v = recession_kms(b)
@@ -282,10 +352,21 @@ def build_bursts_figure(bursts: dict[str, list[Burst]], source: str = "") -> tup
         if not (in_milky_way(b) and home_drawn):
             home_drawn = home_drawn or in_milky_way(b)
             meshes.append(_mesh_trace(*host_mesh(b), colour, HOST_OPACITY, f"{b.name} host", b.name, HOSTS_SET))
+        flies = b.name in arrive
+        dash = INFERRED_DASH if travel_inferred(b) else "solid"
+        # Play draws it while the burst's light is on its way (`flight`: in which act), whatever the switch.
         traces.append(go.Scatter3d(
             x=[0.0, b.x_mly], y=[0.0, b.y_mly], z=[0.0, b.z_mly], mode="lines", name=f"{b.name} line of sight",
-            line=dict(color=colour, width=1), opacity=0.35, showlegend=False, hoverinfo="skip",
-            meta={"owner": b.name, "optional": LINES_SET}))
+            line=dict(color=colour, width=1, dash=dash), opacity=0.35, showlegend=False, hoverinfo="skip",
+            meta={"owner": b.name, "optional": LINES_SET, **({"flight": 0} if flies else {})}))
+        if flies:
+            # The last light years of the same line, for the arrivals act: a line drawn from the source
+            # is not exact enough, a hundred-millionth of its length from its end.
+            tip = tuple(c * approach for c in _unit(position(b)))
+            traces.append(go.Scatter3d(
+                x=[0.0, tip[0]], y=[0.0, tip[1]], z=[0.0, tip[2]], mode="lines", name=f"{b.name} approach",
+                line=dict(color=colour, width=1, dash=dash), opacity=0.35, showlegend=False, hoverinfo="skip",
+                meta={"owner": b.name, "flight": 1}))
     for name, axis, colour in REFERENCE:
         tip = tuple(a * half * REFERENCE_FRACTION for a in axis)
         traces.append(go.Scatter3d(
@@ -298,6 +379,15 @@ def build_bursts_figure(bursts: dict[str, list[Burst]], source: str = "") -> tup
     traces.append(sphere_trace(SPHERE_MLY, False, UNITS))
     traces += [sphere_trace(r, True, UNITS) for r in SHELLS_MLY]
     traces.append(andromeda_trace())
+    if timeline:
+        # The arrivals act's yardsticks: light a year away arrives in a year.
+        for r in ARRIVAL_SHELLS_LY:
+            pts = _circles(r * MLY_PER_LY)
+            label = f"{r:g} light years: {r:g} years away"
+            traces.append(go.Scatter3d(
+                x=[q[0] for q in pts], y=[q[1] for q in pts], z=[q[2] for q in pts], mode="lines+text",
+                name=label, text=[""] * (len(pts) - 1) + [label], line=dict(color=ARRIVAL_SHELL_COLOUR, width=1),
+                opacity=0.4, showlegend=False, hoverinfo="skip", meta={"act": 1}))
     traces += meshes
 
     n = {k: sum(1 for b in placed if b.kind == k) for k in ("frb", "grb", "flare")}
@@ -305,6 +395,7 @@ def build_bursts_figure(bursts: dict[str, list[Burst]], source: str = "") -> tup
     title = (f"{VIEW_NAME} — {n['frb']} fast radio burst sources, {n['grb']} gamma-ray bursts and {n['flare']} "
              f"magnetar giant flares, out to {far.distance_mly:,.0f} Mly ({far.name}) · the nearest with a known "
              f"distance, not the nearest there are · {doubt} hollow: distance or origin in doubt"
+             + (" · Play: each burst's light, from its source to the Sun" if timeline else "")
              + (f" · {source}" if source else ""))
     shells = ", ".join(f"{r:,.0f}" for r in SHELLS_MLY)
     sets = [
@@ -346,6 +437,15 @@ def build_bursts_figure(bursts: dict[str, list[Burst]], source: str = "") -> tup
         "alt_size": {"set": SIZE_SET},
         "optional_sets": [dict(o, default=False, menu="features") for o in sets],
     }
+    table = light_travel.cone_table()
+    if timeline:
+        # Play: the viewer places each body's `pulse` from this, and only interpolates `cone`.
+        meta["drift"] = {"steps": PULSE_STEPS, "default": WHOLE, "ranges": pulse_ranges(timeline)}
+        meta["pulses"] = {
+            "cone": [round(v, 6 - int(math.floor(math.log10(v)))) for row in table for v in row],
+            "far": round(far.distance_mly * FAR_MARGIN, 3), "span": round(timeline["span"], 6),
+            "epoch": timeline["epoch"].isoformat(), "half": arrival_half, "size": PULSE_SIZE,
+            "cone_colour": CONE_COLOUR, "total": len(arrive)}
     fig = go.Figure(data=traces)
     fig.update_layout(
         title=dict(text=title, font=dict(color=themes.FONT_COLOR, size=16)),
@@ -353,7 +453,7 @@ def build_bursts_figure(bursts: dict[str, list[Burst]], source: str = "") -> tup
         meta=meta,
         **themes.LAYOUT_DEFAULTS,
     )
-    return fig, bursts_info(placed, {k: len(v) for k, v in bursts.items()})
+    return fig, bursts_info(placed, {k: len(v) for k, v in bursts.items()}, table=table, timeline=timeline)
 
 
 # ── the Nearest Galaxies overlay ───────────────────────────────────────────
@@ -379,8 +479,16 @@ def _length(mly: float, unit: str) -> str:
     return f"{v:,.0f} {unit}" if abs(v) >= 1000 else f"{v:,.4g} {unit}"
 
 
-def burst_rows(b: Burst, n: int, unit: str = UNITS) -> list[list]:
-    """[label, value, note] rows for one burst's info panel, lengths in `unit` ("Mly" or "kly")."""
+def _years(y: float) -> str:
+    for size, word in ((1e9, "billion"), (1e6, "million")):
+        if y >= size:
+            return f"{y / size:,.3g} {word} years"
+    return f"{float(f'{y:.3g}'):,.0f} years"
+
+
+def burst_rows(b: Burst, n: int, unit: str = UNITS, table=None) -> list[list]:
+    """[label, value, note] rows for one burst's info panel, lengths in `unit` ("Mly" or "kly").
+    `table`: the light cone (`light_travel.cone_table()`), for a travel time the tab does not hold."""
     m, src = b.measures, b.sources
     rows = [["Kind", KIND_NAMES[b.kind], ""],
             ["Class", b.cls or "no data", src.get("class source", "")],
@@ -406,8 +514,11 @@ def burst_rows(b: Burst, n: int, unit: str = UNITS) -> list[list]:
         head, _, tail = rests.partition(": ")
         short = bool(tail) and len(head) <= 24
         rows.append(["Distance rests on", head if short else "its host's distance", tail if short else rests])
+    inferred = " · INFERRED from its distance, which is not a redshift's: dotted in Play" if travel_inferred(b) else ""
     if b.lookback_myr is not None:
-        rows.append(["Light-travel time", f"{b.lookback_myr:,.0f} million years", "how long ago it happened"])
+        rows.append(["Light-travel time", _years(b.lookback_myr * 1e6), "how long ago it happened" + inferred])
+    elif table is not None and b.distance_mly:
+        rows.append(["Light-travel time", _years(travel_years(b, table)), "how long ago it happened" + inferred])
     v = recession_kms(b)
     if v is not None:
         rows.append(["Receding at", f"{v:,.0f} km/s ({100 * v / C_KMS:.2g}% of light speed)",
@@ -459,15 +570,32 @@ def burst_rows(b: Burst, n: int, unit: str = UNITS) -> list[list]:
     return rows
 
 
-def bursts_info(bursts: list[Burst], totals: dict, unit: str = UNITS) -> dict:
-    """Body name -> info-panel entry, keyed as the figure names the markers."""
+def bursts_info(bursts: list[Burst], totals: dict, unit: str = UNITS, table=None, timeline=None) -> dict:
+    """Body name -> info-panel entry, keyed as the figure names the markers.  `timeline`: what Play
+    runs over (`pulse_timeline()`), for the Sun's rows."""
+    sun = [["Position", "the origin", "every distance here is measured from the Sun"],
+           ["Scale", "1 Mly = 1,000,000 light years", "the Milky Way is 0.1 Mly across"]]
+    if timeline:
+        first, last = timeline["start"].year, timeline["epoch"].year
+        sun += [
+            ["Play: the journey", "each burst's light, from its source to the Sun",
+             "the pale sphere is everything whose light reaches us in our era; a source sends its light as the "
+             "sphere passes it, and the light rides the sphere in. Sources are drawn where they are now, so the "
+             "sphere is in the same expanding space: it shrinks faster than light early on"],
+            ["Play: the arrivals", f"{first} to {last}, day by day",
+             f"the last {timeline['span']:.0f} light years: each burst comes in from its own direction at a light "
+             "year a year and lands on the date it was detected"],
+            ["What the dates are", "when telescopes saw them",
+             "they crowd after 2018 because that is when the radio telescopes that find these bursts began, not "
+             "because bursts became more common; a repeating source is its first burst only"],
+            ["Dotted lines", "a travel time inferred from a distance",
+             "where the distance is a host galaxy's or a magnetar's own and not from a redshift"]]
     out = {SUN_NAME: {
-        "rows": [["Position", "the origin", "every distance here is measured from the Sun"],
-                 ["Scale", "1 Mly = 1,000,000 light years", "the Milky Way is 0.1 Mly across"]],
+        "rows": sun,
         "zoom_half": SUN_ZOOM_MLY, "sources": [], "goto": system_id_for_host("Sun")}}
     scale = KLY_PER_MLY if unit == "kly" else 1.0
     for b in bursts:
-        out[b.name] = {"rows": burst_rows(b, totals.get(b.kind, 0), unit),
+        out[b.name] = {"rows": burst_rows(b, totals.get(b.kind, 0), unit, table),
                        "zoom_half": max(0.08 * (b.distance_mly or 0.0), 0.004) * scale,
                        # The row's Links cell: every address a reader can open to check it.
                        "sources": [[label, url] for label, url in b.links]}
