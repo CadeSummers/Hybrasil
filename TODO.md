@@ -481,8 +481,9 @@ follow below.
 - [ ] **Replace Andromeda XVI's vector** with one computed on the tab once its proper motion is published.
 - [ ] **Look again when these are published**: HST GO-16273 (Sohn, Patel et al., in prep.: Andromeda II, XV, XVI,
   XXVIII), Fardal et al. (Messier 32), GO-18029 (Perseus I, epoch taken Oct 2026; Lacerta I, July 2027).
-- [ ] **M31's still satellites**: M31 moves about 120 kly in 500 Myr and leaves 22 of them behind. Either find
-  their motions (above) or let them ride with M31, marked as assumed.
+- [x] **M31's still satellites**: M31 moves about 120 kly in 500 Myr and left 22 of them behind. Since 4 Dec
+  2026 they ride with M31, marked as assumed and with no orbit line (`rides_with`, `galaxies.md`). Each gets
+  an orbit of its own when its motion is published (above).
 - [ ] **Orbit model, left out**: dynamical friction (matters for the LMC and Sagittarius), M33 (not on the tab),
   and an error cone from the proper-motion uncertainties in place of one path per galaxy.
 - [ ] **Past 100**: the whole Local Group (M33 and the far M31 satellites fall outside the nearest 100), then

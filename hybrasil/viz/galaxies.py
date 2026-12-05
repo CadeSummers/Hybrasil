@@ -295,6 +295,34 @@ def orbit_paths(galaxies: list[Galaxy]) -> dict:
     return out
 
 
+def rides_with(g: Galaxy) -> Optional[str]:
+    """The host a galaxy with no orbit of its own is carried by, or None.
+
+    A satellite of a host that moves (HOST_NAMES) and has no whole velocity would be left behind as
+    its parent goes: Andromeda travels some 120 kly in ORBIT_MYR.  It is held at today's offset from
+    the parent instead.  That is an assumption, not an orbit: the panel says so and no line is drawn.
+    The Milky Way's own still satellites are not carried: it is the frame's rest, and barely moves."""
+    if has_orbit(g) or not g.has_position:
+        return None
+    return g.parent if g.parent in HOST_NAMES else None
+
+
+def carried_paths(galaxies: list[Galaxy], paths: dict) -> dict:
+    """Name -> the points of a carried galaxy's path (`rides_with`): its host's path from `orbit_paths`,
+    moved by where the galaxy is from that host today.  Empty where the host has no path."""
+    today = {g.name: position_kly(g) for g in galaxies if g.has_position}
+    out = {}
+    for g in galaxies:
+        host = rides_with(g)
+        if host is None or host not in paths or host not in today:
+            continue
+        offset = _sub(today[g.name], today[host])
+        pts = [tuple(round(c + o, 3) for c, o in zip(p, offset)) for p in paths[host]]
+        pts[len(pts) // 2] = tuple(today[g.name])
+        out[g.name] = pts
+    return out
+
+
 # ── outlines ───────────────────────────────────────────────────────────────
 
 def sky_axes(direction) -> tuple[tuple, tuple, tuple]:
@@ -414,9 +442,11 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "",
     assert far.distance_kly <= RANGE_KLY, f"{far.name} is beyond the view's range"
 
     paths = orbit_paths(placed)
+    # Satellites with no orbit of their own, moved with their host: a path, and no orbit line.
+    carried = carried_paths(placed, paths)
 
     def flat(name):
-        return [c for p in paths[name] for c in p]
+        return [c for p in (paths.get(name) or carried[name]) for c in p]
     traces = [go.Scatter3d(
         x=[0.0], y=[0.0], z=[0.0], mode="markers+text", name=SUN_NAME, text=[SUN_NAME],
         marker=dict(size=SUN_SIZE, color=SUN_COLOUR, line=dict(width=0)), showlegend=True, hoverinfo="name",
@@ -437,7 +467,7 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "",
                         line=dict(width=RING_WIDTH, color=colour) if hollow else dict(width=0)),
             showlegend=False, hoverinfo="name", legendgroup=title, legendgrouptitle=dict(text=title),
             meta={"alt_group": TYPE_GROUPS[tkey][0], "alt_colour": TYPE_GROUPS[tkey][1],
-                  **({"path": flat(g.name)} if g.name in paths else {})},
+                  **({"path": flat(g.name)} if g.name in paths or g.name in carried else {})},
         ))
         mesh = _outline_trace(g, colour, first=not outlines)
         if mesh is not None:
@@ -539,7 +569,7 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "",
         meta=meta,
         **themes.LAYOUT_DEFAULTS,
     )
-    return fig, {**burst_info, **galaxies_info(placed, moving=set(paths))}
+    return fig, {**burst_info, **galaxies_info(placed, moving=set(paths), carried=set(carried))}
 
 
 # ── the info panel ─────────────────────────────────────────────────────────
@@ -581,9 +611,14 @@ def _outline_text(g: Galaxy) -> tuple[str, str]:
     return "a circle on the plane of the sky", "no position angle or ellipticity on file"
 
 
-def motion_row(g: Galaxy, moving: bool) -> list:
-    """The panel's row on what Play does with this galaxy."""
+def motion_row(g: Galaxy, moving: bool, carried: bool = False) -> list:
+    """The panel's row on what Play does with this galaxy.  `carried`: it has no orbit and is moved
+    with its host (`rides_with`)."""
     label = f"Motion over ±{ORBIT_LABEL}"
+    if carried:
+        why = ("no proper motion on file" if g.radial_velocity_kms is not None else "no measured velocity on file")
+        return [label, f"carried with {g.parent}", f"ASSUMED: {why}, so it is held at today's place beside its "
+                "parent as that moves along its modelled path · not an orbit, and no orbit line is drawn"]
     if moving:
         if is_home(g):
             return [label, "a modelled path", "it is drawn at rest today, and moves as the Large Magellanic "
@@ -595,9 +630,10 @@ def motion_row(g: Galaxy, moving: bool) -> list:
     return [label, "drawn still", "no measured velocity to model an orbit from"]
 
 
-def galaxy_rows(g: Galaxy, n: int, moving: Optional[bool] = None) -> list[list]:
+def galaxy_rows(g: Galaxy, n: int, moving: Optional[bool] = None, carried: bool = False) -> list[list]:
     """[label, value, note] rows for one galaxy's info panel.  `moving`: whether Play carries it along
-    a modelled orbit; None where the view has no Play, and the row is left out."""
+    a modelled orbit; None where the view has no Play, and the row is left out.  `carried`: whether
+    Play moves it with its host instead (`rides_with`)."""
     src = g.sources or {}
     rows = []
     if g.other_names:
@@ -653,7 +689,7 @@ def galaxy_rows(g: Galaxy, n: int, moving: Optional[bool] = None) -> list[list]:
                          f"{_value(g, 'apocentre_kly', ',.4g', ' kly')}",
                          "" if g.eccentricity is None else f"eccentricity {g.eccentricity:.2f}"])
     if moving is not None:
-        rows.append(motion_row(g, moving))
+        rows.append(motion_row(g, moving, carried))
     rows.append(["Diameter", _value(g, "diameter_ly", ",.4g", " ly"), _short(src.get("diameter definition", ""), 160)])
     if g.half_light_radius_ly is not None:
         rows.append(["Half-light radius", f"{_fmt(g.half_light_radius_ly, ',.4g')} ly",
@@ -682,9 +718,10 @@ def galaxy_rows(g: Galaxy, n: int, moving: Optional[bool] = None) -> list[list]:
     return rows
 
 
-def galaxies_info(galaxies: list[Galaxy], moving: Optional[set] = None) -> dict:
+def galaxies_info(galaxies: list[Galaxy], moving: Optional[set] = None, carried: Optional[set] = None) -> dict:
     """Body name -> info-panel entry, keyed as the figure names the markers.  `moving`: the names
-    Play carries along a modelled orbit (`orbit_paths`); None or empty where there is no Play."""
+    Play carries along a modelled orbit (`orbit_paths`); None or empty where there is no Play.
+    `carried`: the names it moves with their host (`carried_paths`)."""
     n = len(galaxies)
     sun_rows = [["Position", "the origin", "every distance here is measured from where the Sun is today"],
                 ["Scale", "1 kly = 1,000 light years", f"an arrow is {ARROW_LABEL} of travel"]]
@@ -696,7 +733,7 @@ def galaxies_info(galaxies: list[Galaxy], moving: Optional[set] = None) -> dict:
         "zoom_half": SUN_ZOOM_KLY, "sources": [], "goto": system_id_for_host("Sun")}}
     for g in galaxies:
         a = radius_kly(g)
-        entry = {"rows": galaxy_rows(g, n, (g.name in moving) if moving else None),
+        entry = {"rows": galaxy_rows(g, n, (g.name in moving) if moving else None, g.name in (carried or ())),
                  # Close enough to see the outline, which is the galaxy at its true size.
                  "zoom_half": max(2.5 * (a or 0.0), 0.3),
                  "sources": ([[f"SIMBAD {g.simbad_id}", star_sources.link("simbad", g.simbad_id)]]
