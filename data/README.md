@@ -251,13 +251,14 @@ changed as a result: Andromeda XVI's space velocity, a published vector (`plan.p
 
 The `100 Nearest Black Holes` and `Nearest Black Hole Candidates` tabs (4 Dec 2026), from the
 owner's sheet of the hundred nearest confirmed black holes and the hundred nearest including
-candidates, checked and sourced (`validation.md`). No loader or view reads them yet.
+candidates, checked and sourced (`validation.md`). The first holds 110 rows: the owner's hundred and ten
+nuclei added on the owner's ruling, every row ranked. No loader or view reads them yet.
 
 | File | What it is |
 | --- | --- |
 | `Nearest_Black_Holes.xlsx` | The owner's sheet: Confirmed, Including candidates, Field guide. |
 | `Black_hole_atlas.html`, `Black_holes_confirmed.png`, `Black_holes_including_candidates.png` | The owner's renderings of it. Git ignores `*.html` and `*.png`, so these stay local. |
-| `build.py` | Rebuilds `list.json` and `plan.json` from the sheet, `research/*.json` and its own `CHANGES`; `build.py write` made the tabs (`write_log.json`). |
+| `build.py` | Rebuilds `list.json` and `plan.json` from the sheet, `research/*.json` and its own `CHANGES`; `build.py write` made the tabs and `build.py revise` rewrites the first in place (`write_log.json`). |
 | `research/blackcat.json`, `graham.json`, `vdb.json` | BlackCAT's 73 entries, Graham 2026's three tables, van den Bosch 2016's VizieR tables, as fetched. |
 | `research/sesame_positions.json` | SIMBAD positions for the rows the sheet leaves without one. |
 | `research/check_galactic.json`, `check_extragalactic.json` | Each remaining claim, the source opened for it, what that source prints, and the verdict. |

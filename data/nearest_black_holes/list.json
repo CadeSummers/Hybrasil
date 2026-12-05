@@ -238,7 +238,7 @@
    "companion": "K3 – 7V",
    "period": 0.34408729,
    "pc": 2000.0,
-   "basis": "2.0 (+0.6 / −0.4) kpc, infrared donor model",
+   "basis": "2.0 (+0.6 / −0.4) kpc, infrared donor model BlackCAT lists 2.7 ± 0.7 kpc; the row would then rank after XTE J1650-500.",
    "notes": "Very faint in quiescence. Optical extinction also admits a distance near 0.7–1 kpc. Orbital inclination 54 – 60°.",
    "ra": 300.706167,
    "dec": 25.236489,
@@ -248,7 +248,7 @@
    ],
    "source": "BlackCAT (Corral-Santana et al. 2016, A&A 587, A61), entry 13; Rodriguez et al. 2020, doi:10.3847/1538-4357/ab5db5",
    "links": "BlackCAT: https://www.astro.puc.cl/BlackCAT/info.php?id=13\nRodriguez et al. 2020: https://doi.org/10.3847/1538-4357/ab5db5",
-   "checked": "Mass, period and donor agree with BlackCAT entry 13. The distance departs from it on purpose: BlackCAT has 2.7 +/- 0.7 kpc; 2.0 (+0.6/-0.4) is what Rodriguez et al. 2020 adopt from Harlaftis et al. At 2.7 kpc the row would rank after XTE J1650-500.",
+   "checked": "DISTANCE IN QUESTION, left as the sheet has it (owner, 4 Dec 2026). Mass, period and donor agree with BlackCAT entry 13. The distance departs from it on purpose: BlackCAT has 2.7 +/- 0.7 kpc; 2.0 (+0.6/-0.4) is what Rodriguez et al. 2020 adopt from Harlaftis et al. At 2.7 kpc the row would rank after XTE J1650-500.",
    "position_source": "BlackCAT entry 13",
    "l": 63.3664,
    "b": -2.99859,
@@ -799,7 +799,7 @@
    "companion": "~K5V",
    "period": 0.27416667,
    "pc": 6300.0,
-   "basis": "Ellipsoidal fit, 6.3 ± 1.7 kpc. BlackCAT also lists 12.5 ± 1.5 kpc.",
+   "basis": "Ellipsoidal fit, 6.3 ± 1.7 kpc. BlackCAT also lists 12.5 ± 1.5 kpc. At BlackCAT's 12.5 kpc the row would rank after GRS 1915+105.",
    "notes": "Transient first seen in 1999. Companion spectrum ~K5V. Orbital inclination <70°.",
    "ra": 284.67325,
    "dec": 22.658167,
@@ -809,7 +809,7 @@
    ],
    "source": "BlackCAT (Corral-Santana et al. 2016, A&A 587, A61), entry 31; Nagarajan & El-Badry, arXiv:2411.16847, Table 1",
    "links": "BlackCAT: https://www.astro.puc.cl/BlackCAT/info.php?id=31\nNagarajan & El-Badry: https://arxiv.org/abs/2411.16847",
-   "checked": "Mass and donor agree with BlackCAT entry 31, which also lists a newer period of 6.624 h. The distance departs from it on purpose: BlackCAT has 12.5 +/- 1.5 kpc; 6.3 +/- 1.7 is Nagarajan & El-Badry's Table 1 (ellipsoidal, from Hynes et al.). At 12.5 kpc the row would rank after GRS 1915+105.",
+   "checked": "DISTANCE IN QUESTION, left as the sheet has it (owner, 4 Dec 2026). Mass and donor agree with BlackCAT entry 31, which also lists a newer period of 6.624 h. The distance departs from it on purpose: BlackCAT has 12.5 +/- 1.5 kpc; 6.3 +/- 1.7 is Nagarajan & El-Badry's Table 1 (ellipsoidal, from Hynes et al.). At 12.5 kpc the row would rank after GRS 1915+105.",
    "position_source": "BlackCAT entry 31",
    "l": 54.04612,
    "b": 8.6075,
@@ -938,44 +938,6 @@
    "rank": 25
   },
   {
-   "sheet_rank": 26,
-   "name": "GX 339−4",
-   "status": "Confirmed",
-   "mass_class": "Stellar mass",
-   "mass": null,
-   "mass_detail": "2.3 – 9.5",
-   "system": "Accreting X-ray binary",
-   "method": "Binary orbital dynamics",
-   "companion": "K1 – 2 probably IV",
-   "period": 1.75875,
-   "pc": 8400.0,
-   "basis": "8.4 ± 0.9 kpc, a NuSTAR and Swift spectral model (Parker et al. 2016), as quoted by the cited paper, which itself adopts 10 kpc (8 to 12). BlackCAT: > 5 kpc.",
-   "notes": "Transient first seen in 1972. Companion spectrum K1 – 2 probably IV. Orbital inclination 37 – 78°.",
-   "ra": 255.705833,
-   "dec": -48.789833,
-   "urls": [
-    "https://www.astro.puc.cl/BlackCAT/info.php?id=5",
-    "https://academic.oup.com/mnras/article/551/2/stag1022/8700975"
-   ],
-   "source": "BlackCAT (Corral-Santana et al. 2016, A&A 587, A61), entry 5; Crook-Mansour et al. 2026, MNRAS 551, stag1022, arXiv:2605.14003",
-   "links": "BlackCAT: https://www.astro.puc.cl/BlackCAT/info.php?id=5\nCrook-Mansour et al. 2026: https://academic.oup.com/mnras/article/551/2/stag1022/8700975",
-   "checked": "CHANGED from the owner's sheet. Mass, period and donor agree with BlackCAT entry 5. The distance is not the cited paper's own: Crook-Mansour et al. 2026 quote 8.4 +/- 0.9 from Parker et al. 2016 and adopt 10 (8 to 12) kpc. At 10 kpc the row would rank after GRS 1915+105.",
-   "position_source": "BlackCAT entry 5",
-   "l": 338.9391,
-   "b": -4.32655,
-   "ly": 27397.1,
-   "inferred": {
-    "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
-    "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
-    "Galactic longitude l (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
-    "Galactic latitude b (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
-    "X (ly, toward galactic centre)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
-    "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
-    "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
-   },
-   "rank": 26
-  },
-  {
    "sheet_rank": 27,
    "name": "H 1705-250",
    "status": "Confirmed",
@@ -1010,7 +972,7 @@
     "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
    },
-   "rank": 27
+   "rank": 26
   },
   {
    "sheet_rank": 28,
@@ -1038,6 +1000,44 @@
    "l": 45.36574,
    "b": -0.21909,
    "ly": 30658.7,
+   "inferred": {
+    "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
+    "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
+    "Galactic longitude l (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "Galactic latitude b (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "X (ly, toward galactic centre)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
+   },
+   "rank": 27
+  },
+  {
+   "sheet_rank": 26,
+   "name": "GX 339−4",
+   "status": "Confirmed",
+   "mass_class": "Stellar mass",
+   "mass": null,
+   "mass_detail": "2.3 – 9.5",
+   "system": "Accreting X-ray binary",
+   "method": "Binary orbital dynamics",
+   "companion": "K1 – 2 probably IV",
+   "period": 1.75875,
+   "pc": 10000.0,
+   "basis": "10 kpc (8 to 12), the distance the cited paper adopts. It quotes 8.4 ± 0.9 kpc, a NuSTAR and Swift spectral model, from Parker et al. 2016. BlackCAT: > 5 kpc.",
+   "notes": "Transient first seen in 1972. Companion spectrum K1 – 2 probably IV. Orbital inclination 37 – 78°.",
+   "ra": 255.705833,
+   "dec": -48.789833,
+   "urls": [
+    "https://www.astro.puc.cl/BlackCAT/info.php?id=5",
+    "https://academic.oup.com/mnras/article/551/2/stag1022/8700975"
+   ],
+   "source": "BlackCAT (Corral-Santana et al. 2016, A&A 587, A61), entry 5; Crook-Mansour et al. 2026, MNRAS 551, stag1022, arXiv:2605.14003",
+   "links": "BlackCAT: https://www.astro.puc.cl/BlackCAT/info.php?id=5\nCrook-Mansour et al. 2026: https://academic.oup.com/mnras/article/551/2/stag1022/8700975",
+   "checked": "CHANGED from the owner's sheet. Mass, period and donor agree with BlackCAT entry 5. The sheet had 8.4 +/- 0.9 kpc, which the cited paper (Crook-Mansour et al. 2026) only quotes from Parker et al. 2016; it adopts 10 kpc with a uniform 8 to 12, and the owner ruled for that on 4 Dec 2026. The row moves from rank 26 to after GRS 1915+105.",
+   "position_source": "BlackCAT entry 5",
+   "l": 338.9391,
+   "b": -4.32655,
+   "ly": 32615.6,
    "inferred": {
     "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
     "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
@@ -1134,7 +1134,7 @@
    "system": "X-ray binary in LMC",
    "method": "Binary orbital dynamics",
    "companion": "B star",
-   "period": 1.705,
+   "period": 1.7,
    "pc": 49590.0,
    "basis": "LMC centre, 49.59 kpc. Individual depth unresolved.",
    "notes": "Bright accretion disk with large luminosity changes.",
@@ -1146,7 +1146,7 @@
    ],
    "source": "Wiktorowicz & Belczynski, table of black hole binaries (stellarcollapse.org, 1 Oct 2014); Pietrzynski et al. 2019, Nature 567, 200 (the LMC's distance); Orosz et al. 2014, arXiv:1402.0085",
    "links": "Wiktorowicz & Belczynski: https://stellarcollapse.org/sites/default/files/table.pdf\nPietrzynski et al. 2019: https://doi.org/10.1038/s41586-019-0999-4\nOrosz et al. 2014: https://arxiv.org/abs/1402.0085",
-   "checked": "Mass detail completed from the source. The cited table prints 7.00 +/- 0.32 Msun and 40.8 h. The sheet's 6.98 is Orosz et al. 2014 (6.98 +/- 0.56), now cited. The 1.705 d period was not found in a source opened.",
+   "checked": "CHANGED from the owner's sheet. The cited table prints 7.00 +/- 0.32 Msun and 40.8 h. The sheet's 6.98 is Orosz et al. 2014 (6.98 +/- 0.56), now cited. The sheet's 1.705 d period was not found in a source opened; the owner ruled on 4 Dec 2026 for the table's 40.8 h, 1.700 d.",
    "position_source": "SIMBAD (X LMC X-3), through the CfA Sesame resolver, 4 Dec 2026",
    "l": 273.57644,
    "b": -32.08143,
@@ -1402,8 +1402,8 @@
    "method": "UV spectroscopy and binary orbit",
    "companion": "Wolf–Rayet star",
    "period": 1.37,
-   "pc": 1870000.0,
-   "basis": "Host distance, 1.87 (+0.115 / −0.108) Mpc.",
+   "pc": 2000000.0,
+   "basis": "Host distance 2.0 Mpc, assumed by the cited paper.",
    "notes": "The mass assumes the C IV line follows the donor. Wind geometry is a major systematic.",
    "ra": 13.791625,
    "dec": -37.70337778,
@@ -1413,11 +1413,11 @@
    ],
    "source": "Binder et al. 2021, doi:10.3847/1538-4357/abe6a9; The Evolution of Massive Binary Stars, ARA&A, doi:10.1146/annurev-astro-052722-105936",
    "links": "Binder et al. 2021: https://doi.org/10.3847/1538-4357/abe6a9\nARA&A review: https://doi.org/10.1146/annurev-astro-052722-105936",
-   "checked": "Mass 17 +/- 4, period 32.7921 h and the Wolf-Rayet donor agree with Binder et al. 2021. The distance does not: that paper assumes 2.0 Mpc, and 1.87 (+0.115/-0.108) Mpc is not in it. Left as the sheet has it; where it comes from was not found.",
+   "checked": "CHANGED from the owner's sheet. Mass 17 +/- 4, period 32.7921 h and the Wolf-Rayet donor agree with Binder et al. 2021. The sheet had 1.87 (+0.115/-0.108) Mpc, which is not in that paper and whose origin was not found; the paper assumes 2.0 Mpc, and the owner ruled for that on 4 Dec 2026, so mass and distance are one study's.",
    "position_source": "SIMBAD (CXOU J005510.0-374212), through the CfA Sesame resolver, 4 Dec 2026",
    "l": 298.92116,
    "b": -79.39582,
-   "ly": 6099120.0,
+   "ly": 6523130.0,
    "inferred": {
     "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
     "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
@@ -1829,7 +1829,7 @@
    "period": null,
    "pc": 6600000.0,
    "basis": "Host distance 6.6 Mpc.",
-   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion.",
+   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion. Confirmed by nuclear activity alone: the black hole's mass is not measured.",
    "ra": 169.56791667,
    "dec": -32.8126,
    "urls": [
@@ -1838,7 +1838,7 @@
    ],
    "source": "Annuar et al. 2025, MNRAS 540, 3827, arXiv:2506.08527, Table 1; Goulding & Alexander 2009, arXiv:0906.0772 (the AGN identification and distance); Goulding et al. 2010, MNRAS 406, 597, arXiv:1003.3015 (the mass)",
    "links": "Annuar et al. 2025: https://doi.org/10.1093/mnras/staf956\nGoulding & Alexander 2009: https://arxiv.org/abs/0906.0772\nGoulding et al. 2010: https://arxiv.org/abs/1003.3015",
-   "checked": "Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation; nothing measures it.",
+   "checked": "CONFIRMED BY ACTIVITY ALONE: an active nucleus was identified; no orbit or gas motion measures the black hole. Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation.",
    "position_source": "SIMBAD (NGC 3621), through the CfA Sesame resolver, 4 Dec 2026",
    "l": 281.21281,
    "b": 26.09981,
@@ -2023,7 +2023,7 @@
    "period": null,
    "pc": 8300000.0,
    "basis": "Host distance 8.3 Mpc.",
-   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion.",
+   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion. Confirmed by nuclear activity alone: the black hole's mass is not measured.",
    "ra": 202.49829167,
    "dec": 47.26612778,
    "urls": [
@@ -2062,7 +2062,7 @@
    "period": null,
    "pc": 8600000.0,
    "basis": "Host distance 8.6 Mpc.",
-   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion.",
+   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion. Confirmed by nuclear activity alone: the black hole's mass is not measured.",
    "ra": 202.469575,
    "dec": 47.19525833,
    "urls": [
@@ -2071,7 +2071,7 @@
    ],
    "source": "Annuar et al. 2025, MNRAS 540, 3827, arXiv:2506.08527, Table 1; Goulding & Alexander 2009, arXiv:0906.0772 (the AGN identification and distance); Goulding et al. 2010, MNRAS 406, 597, arXiv:1003.3015 (the mass)",
    "links": "Annuar et al. 2025: https://doi.org/10.1093/mnras/staf956\nGoulding & Alexander 2009: https://arxiv.org/abs/0906.0772\nGoulding et al. 2010: https://arxiv.org/abs/1003.3015",
-   "checked": "Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation; nothing measures it.",
+   "checked": "CONFIRMED BY ACTIVITY ALONE: an active nucleus was identified; no orbit or gas motion measures the black hole. Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation.",
    "position_source": "SIMBAD (M 51), through the CfA Sesame resolver, 4 Dec 2026",
    "l": 104.85158,
    "b": 68.5607,
@@ -2255,7 +2255,7 @@
    "period": null,
    "pc": 10000000.0,
    "basis": "Host distance 10 Mpc.",
-   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion.",
+   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion. Confirmed by nuclear activity alone: the black hole's mass is not measured.",
    "ra": 170.07090833,
    "dec": 13.58948889,
    "urls": [
@@ -2264,7 +2264,7 @@
    ],
    "source": "Annuar et al. 2025, MNRAS 540, 3827, arXiv:2506.08527, Table 1; Goulding & Alexander 2009, arXiv:0906.0772 (the AGN identification and distance); Goulding et al. 2010, MNRAS 406, 597, arXiv:1003.3015 (the mass)",
    "links": "Annuar et al. 2025: https://doi.org/10.1093/mnras/staf956\nGoulding & Alexander 2009: https://arxiv.org/abs/0906.0772\nGoulding et al. 2010: https://arxiv.org/abs/1003.3015",
-   "checked": "Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation; nothing measures it.",
+   "checked": "CONFIRMED BY ACTIVITY ALONE: an active nucleus was identified; no orbit or gas motion measures the black hole. Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation.",
    "position_source": "SIMBAD (NGC 3628), through the CfA Sesame resolver, 4 Dec 2026",
    "l": 240.8516,
    "b": 64.78084,
@@ -2280,6 +2280,43 @@
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
    "rank": 60
+  },
+  {
+   "sheet_rank": null,
+   "name": "NGC 4565 nucleus",
+   "status": "Confirmed",
+   "mass_class": "Supermassive",
+   "mass": 36300000,
+   "mass_detail": "log₁₀ M = 7.56 (no error given)",
+   "system": "Galaxy nucleus",
+   "method": "Nuclear activity (Seyfert 2)",
+   "companion": "",
+   "period": null,
+   "pc": 10000000.0,
+   "basis": "Host distance 10 Mpc.",
+   "notes": "Active nucleus in an edge-on spiral.",
+   "ra": 189.08668333,
+   "dec": 25.98739167,
+   "urls": [],
+   "position_source": "SIMBAD (NGC 4565), through the CfA Sesame resolver, 4 Dec 2026",
+   "checked": "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. Distance and log M are Annuar et al. 2025, Table 1, which takes the mass from McKernan et al. 2010; that paper was not opened, so how the mass was obtained is NOT CHECKED.",
+   "source": "Annuar et al. 2025, MNRAS 540, 3827, arXiv:2506.08527, Table 1",
+   "links": "Annuar et al. 2025: https://arxiv.org/abs/2506.08527",
+   "added": true,
+   "l": 230.76008,
+   "b": 86.43788,
+   "ly": 32615600.0,
+   "inferred": {
+    "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
+    "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
+    "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures.",
+    "Galactic longitude l (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "Galactic latitude b (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "X (ly, toward galactic centre)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
+   },
+   "rank": 61
   },
   {
    "sheet_rank": 61,
@@ -2317,7 +2354,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 61
+   "rank": 62
   },
   {
    "sheet_rank": 62,
@@ -2356,7 +2393,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 62
+   "rank": 63
   },
   {
    "sheet_rank": 63,
@@ -2395,7 +2432,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 63
+   "rank": 64
   },
   {
    "sheet_rank": 64,
@@ -2434,7 +2471,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 64
+   "rank": 65
   },
   {
    "sheet_rank": 65,
@@ -2473,7 +2510,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 65
+   "rank": 66
   },
   {
    "sheet_rank": 66,
@@ -2512,7 +2549,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 66
+   "rank": 67
   },
   {
    "sheet_rank": 67,
@@ -2551,7 +2588,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 67
+   "rank": 68
   },
   {
    "sheet_rank": 68,
@@ -2590,7 +2627,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 68
+   "rank": 69
   },
   {
    "sheet_rank": 69,
@@ -2629,7 +2666,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 69
+   "rank": 70
   },
   {
    "sheet_rank": 70,
@@ -2644,7 +2681,7 @@
    "period": null,
    "pc": 11500000.0,
    "basis": "Host distance 11.5 Mpc.",
-   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses bulge luminosity. Close to the adopted class boundary.",
+   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses bulge luminosity. Close to the adopted class boundary. Confirmed by nuclear activity alone: the black hole's mass is not measured.",
    "ra": 56.13297917,
    "dec": -44.64482778,
    "urls": [
@@ -2653,7 +2690,7 @@
    ],
    "source": "Annuar et al. 2025, MNRAS 540, 3827, arXiv:2506.08527, Table 1; Goulding & Alexander 2009, arXiv:0906.0772 (the AGN identification and distance); Goulding et al. 2010, MNRAS 406, 597, arXiv:1003.3015 (the mass)",
    "links": "Annuar et al. 2025: https://doi.org/10.1093/mnras/staf956\nGoulding & Alexander 2009: https://arxiv.org/abs/0906.0772\nGoulding et al. 2010: https://arxiv.org/abs/1003.3015",
-   "checked": "Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation; nothing measures it.",
+   "checked": "CONFIRMED BY ACTIVITY ALONE: an active nucleus was identified; no orbit or gas motion measures the black hole. Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation.",
    "position_source": "SIMBAD (NGC 1448), through the CfA Sesame resolver, 4 Dec 2026",
    "l": 251.52232,
    "b": -51.39398,
@@ -2668,7 +2705,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 70
+   "rank": 71
   },
   {
    "sheet_rank": 71,
@@ -2707,7 +2744,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 71
+   "rank": 72
   },
   {
    "sheet_rank": 72,
@@ -2746,7 +2783,44 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 72
+   "rank": 73
+  },
+  {
+   "sheet_rank": null,
+   "name": "NGC 7331 nucleus",
+   "status": "Confirmed",
+   "mass_class": "Supermassive",
+   "mass": 105000000,
+   "mass_detail": "log₁₀ M = 8.02 (0.18 dex)",
+   "system": "Galaxy nucleus",
+   "method": "Gas dynamics",
+   "companion": "",
+   "period": null,
+   "pc": 12200000.0,
+   "basis": "Host distance 12.2 ± 1.2 Mpc.",
+   "notes": "Rough gas-kinematic mass; treat as an estimate.",
+   "ra": 339.26709,
+   "dec": 34.41592,
+   "urls": [],
+   "position_source": "SIMBAD, as VizieR J/ApJ/831/134 gives it",
+   "checked": "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. ROUGH: a gas-kinematic mass from Beifiori et al. 2012 (MNRAS 419, 2497), as van den Bosch 2016's Table 2 gives it with its distance; that paper was not opened. Graham 2026 does not list the galaxy.",
+   "source": "van den Bosch 2016, ApJ 831, 134 (VizieR J/ApJ/831/134)",
+   "links": "van den Bosch 2016: https://doi.org/10.3847/0004-637X/831/2/134",
+   "added": true,
+   "l": 93.72214,
+   "b": -20.72394,
+   "ly": 39791100.0,
+   "inferred": {
+    "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
+    "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
+    "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures.",
+    "Galactic longitude l (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "Galactic latitude b (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "X (ly, toward galactic centre)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
+   },
+   "rank": 74
   },
   {
    "sheet_rank": 73,
@@ -2761,7 +2835,7 @@
    "period": null,
    "pc": 12300000.0,
    "basis": "Host distance 12.3 Mpc.",
-   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion.",
+   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion. Confirmed by nuclear activity alone: the black hole's mass is not measured.",
    "ra": 25.75979167,
    "dec": 13.64568056,
    "urls": [
@@ -2770,7 +2844,7 @@
    ],
    "source": "Annuar et al. 2025, MNRAS 540, 3827, arXiv:2506.08527, Table 1; Goulding & Alexander 2009, arXiv:0906.0772 (the AGN identification and distance); Goulding et al. 2010, MNRAS 406, 597, arXiv:1003.3015 (the mass)",
    "links": "Annuar et al. 2025: https://doi.org/10.1093/mnras/staf956\nGoulding & Alexander 2009: https://arxiv.org/abs/0906.0772\nGoulding et al. 2010: https://arxiv.org/abs/1003.3015",
-   "checked": "Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation; nothing measures it.",
+   "checked": "CONFIRMED BY ACTIVITY ALONE: an active nucleus was identified; no orbit or gas motion measures the black hole. Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation.",
    "position_source": "SIMBAD (NGC 660), through the CfA Sesame resolver, 4 Dec 2026",
    "l": 141.60671,
    "b": -47.34636,
@@ -2785,7 +2859,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 73
+   "rank": 75
   },
   {
    "sheet_rank": 74,
@@ -2800,7 +2874,7 @@
    "period": null,
    "pc": 12500000.0,
    "basis": "Host distance 12.5 Mpc.",
-   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses bulge luminosity.",
+   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses bulge luminosity. Confirmed by nuclear activity alone: the black hole's mass is not measured.",
    "ra": 76.31001539,
    "dec": -37.98057348,
    "urls": [
@@ -2824,7 +2898,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 74
+   "rank": 76
   },
   {
    "sheet_rank": 75,
@@ -2863,7 +2937,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 75
+   "rank": 77
   },
   {
    "sheet_rank": 76,
@@ -2878,7 +2952,7 @@
    "period": null,
    "pc": 13100000.0,
    "basis": "Host distance 13.1 Mpc.",
-   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion.",
+   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion. Confirmed by nuclear activity alone: the black hole's mass is not measured.",
    "ra": 259.24809087,
    "dec": -62.82054072,
    "urls": [
@@ -2887,7 +2961,7 @@
    ],
    "source": "Annuar et al. 2025, MNRAS 540, 3827, arXiv:2506.08527, Table 1; Goulding & Alexander 2009, arXiv:0906.0772 (the AGN identification and distance); Goulding et al. 2010, MNRAS 406, 597, arXiv:1003.3015 (the mass)",
    "links": "Annuar et al. 2025: https://doi.org/10.1093/mnras/staf956\nGoulding & Alexander 2009: https://arxiv.org/abs/0906.0772\nGoulding et al. 2010: https://arxiv.org/abs/1003.3015",
-   "checked": "Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation; nothing measures it.",
+   "checked": "CONFIRMED BY ACTIVITY ALONE: an active nucleus was identified; no orbit or gas motion measures the black hole. Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation.",
    "position_source": "SIMBAD (NGC 6300), through the CfA Sesame resolver, 4 Dec 2026",
    "l": 328.49155,
    "b": -14.05227,
@@ -2902,7 +2976,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 76
+   "rank": 78
   },
   {
    "sheet_rank": 77,
@@ -2941,7 +3015,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 77
+   "rank": 79
   },
   {
    "sheet_rank": 78,
@@ -2980,7 +3054,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 78
+   "rank": 80
   },
   {
    "sheet_rank": 79,
@@ -2995,7 +3069,7 @@
    "period": null,
    "pc": 13800000.0,
    "basis": "Host distance 13.8 Mpc.",
-   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion.",
+   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion. Confirmed by nuclear activity alone: the black hole's mass is not measured.",
    "ra": 198.36472917,
    "dec": 36.59365,
    "urls": [
@@ -3004,7 +3078,7 @@
    ],
    "source": "Annuar et al. 2025, MNRAS 540, 3827, arXiv:2506.08527, Table 1; Goulding & Alexander 2009, arXiv:0906.0772 (the AGN identification and distance); Goulding et al. 2010, MNRAS 406, 597, arXiv:1003.3015 (the mass)",
    "links": "Annuar et al. 2025: https://doi.org/10.1093/mnras/staf956\nGoulding & Alexander 2009: https://arxiv.org/abs/0906.0772\nGoulding et al. 2010: https://arxiv.org/abs/1003.3015",
-   "checked": "Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation; nothing measures it.",
+   "checked": "CONFIRMED BY ACTIVITY ALONE: an active nucleus was identified; no orbit or gas motion measures the black hole. Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation.",
    "position_source": "SIMBAD (NGC 5033), through the CfA Sesame resolver, 4 Dec 2026",
    "l": 98.05852,
    "b": 79.44801,
@@ -3019,7 +3093,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 79
+   "rank": 81
   },
   {
    "sheet_rank": 80,
@@ -3034,7 +3108,7 @@
    "period": null,
    "pc": 13900000.0,
    "basis": "Host distance 13.9 Mpc.",
-   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion.",
+   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses stellar velocity dispersion. Confirmed by nuclear activity alone: the black hole's mass is not measured.",
    "ra": 218.16990833,
    "dec": -44.17461111,
    "urls": [
@@ -3043,7 +3117,7 @@
    ],
    "source": "Annuar et al. 2025, MNRAS 540, 3827, arXiv:2506.08527, Table 1; Goulding & Alexander 2009, arXiv:0906.0772 (the AGN identification and distance); Goulding et al. 2010, MNRAS 406, 597, arXiv:1003.3015 (the mass)",
    "links": "Annuar et al. 2025: https://doi.org/10.1093/mnras/staf956\nGoulding & Alexander 2009: https://arxiv.org/abs/0906.0772\nGoulding et al. 2010: https://arxiv.org/abs/1003.3015",
-   "checked": "Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation; nothing measures it.",
+   "checked": "CONFIRMED BY ACTIVITY ALONE: an active nucleus was identified; no orbit or gas motion measures the black hole. Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation.",
    "position_source": "SIMBAD (NGC 5643), through the CfA Sesame resolver, 4 Dec 2026",
    "l": 321.44285,
    "b": 15.02796,
@@ -3058,7 +3132,44 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 80
+   "rank": 82
+  },
+  {
+   "sheet_rank": null,
+   "name": "NGC 4203 nucleus",
+   "status": "Confirmed",
+   "mass_class": "Supermassive",
+   "mass": 66100000,
+   "mass_detail": "log₁₀ M = 7.82 (0.26 dex)",
+   "system": "Galaxy nucleus",
+   "method": "Gas dynamics",
+   "companion": "",
+   "period": null,
+   "pc": 14100000.0,
+   "basis": "Host distance 14.1 ± 1.4 Mpc.",
+   "notes": "Rough gas-kinematic mass; treat as an estimate.",
+   "ra": 183.771,
+   "dec": 33.1973,
+   "urls": [],
+   "position_source": "SIMBAD, as VizieR J/ApJ/831/134 gives it",
+   "checked": "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. ROUGH: a gas-kinematic mass from Beifiori et al. 2012 (MNRAS 419, 2497), as van den Bosch 2016's Table 2 gives it with its distance; that paper was not opened. Graham 2026 does not list the galaxy.",
+   "source": "van den Bosch 2016, ApJ 831, 134 (VizieR J/ApJ/831/134)",
+   "links": "van den Bosch 2016: https://doi.org/10.3847/0004-637X/831/2/134",
+   "added": true,
+   "l": 173.03231,
+   "b": 80.07876,
+   "ly": 45988000.0,
+   "inferred": {
+    "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
+    "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
+    "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures.",
+    "Galactic longitude l (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "Galactic latitude b (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "X (ly, toward galactic centre)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
+   },
+   "rank": 83
   },
   {
    "sheet_rank": 81,
@@ -3097,7 +3208,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 81
+   "rank": 84
   },
   {
    "sheet_rank": 82,
@@ -3112,7 +3223,7 @@
    "period": null,
    "pc": 14500000.0,
    "basis": "Host distance 14.5 Mpc.",
-   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses bulge luminosity. Close to the adopted class boundary.",
+   "notes": "Nuclear emission identifies the active black hole. The mass estimate uses bulge luminosity. Close to the adopted class boundary. Confirmed by nuclear activity alone: the black hole's mass is not measured.",
    "ra": 91.87439583,
    "dec": -61.80757778,
    "urls": [
@@ -3121,7 +3232,7 @@
    ],
    "source": "Annuar et al. 2025, MNRAS 540, 3827, arXiv:2506.08527, Table 1; Goulding & Alexander 2009, arXiv:0906.0772 (the AGN identification and distance); Goulding et al. 2010, MNRAS 406, 597, arXiv:1003.3015 (the mass)",
    "links": "Annuar et al. 2025: https://doi.org/10.1093/mnras/staf956\nGoulding & Alexander 2009: https://arxiv.org/abs/0906.0772\nGoulding et al. 2010: https://arxiv.org/abs/1003.3015",
-   "checked": "Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation; nothing measures it.",
+   "checked": "CONFIRMED BY ACTIVITY ALONE: an active nucleus was identified; no orbit or gas motion measures the black hole. Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a host scaling relation.",
    "position_source": "SIMBAD (ESO 121-6), through the CfA Sesame resolver, 4 Dec 2026",
    "l": 270.97199,
    "b": -28.81668,
@@ -3136,7 +3247,81 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 82
+   "rank": 85
+  },
+  {
+   "sheet_rank": null,
+   "name": "NGC 5005 nucleus",
+   "status": "Confirmed",
+   "mass_class": "Supermassive",
+   "mass": 186000000,
+   "mass_detail": "log₁₀ M = 8.27 (0.23 dex)",
+   "system": "Galaxy nucleus",
+   "method": "Gas dynamics",
+   "companion": "",
+   "period": null,
+   "pc": 14600000.0,
+   "basis": "Host distance 14.6 ± 1.5 Mpc.",
+   "notes": "Rough gas-kinematic mass; treat as an estimate.",
+   "ra": 197.73463,
+   "dec": 37.05894,
+   "urls": [],
+   "position_source": "SIMBAD, as VizieR J/ApJ/831/134 gives it",
+   "checked": "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. ROUGH: a gas-kinematic mass from Beifiori et al. 2012 (MNRAS 419, 2497), as van den Bosch 2016's Table 2 gives it with its distance; that paper was not opened. Graham 2026 does not list the galaxy.",
+   "source": "van den Bosch 2016, ApJ 831, 134 (VizieR J/ApJ/831/134)",
+   "links": "van den Bosch 2016: https://doi.org/10.3847/0004-637X/831/2/134",
+   "added": true,
+   "l": 101.61249,
+   "b": 79.24916,
+   "ly": 47618800.0,
+   "inferred": {
+    "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
+    "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
+    "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures.",
+    "Galactic longitude l (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "Galactic latitude b (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "X (ly, toward galactic centre)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
+   },
+   "rank": 86
+  },
+  {
+   "sheet_rank": null,
+   "name": "NGC 4143 nucleus",
+   "status": "Confirmed",
+   "mass_class": "Supermassive",
+   "mass": 83200000,
+   "mass_detail": "log₁₀ M = 7.92 (0.36 dex)",
+   "system": "Galaxy nucleus",
+   "method": "Gas dynamics",
+   "companion": "",
+   "period": null,
+   "pc": 14800000.0,
+   "basis": "Host distance 14.8 ± 1.5 Mpc.",
+   "notes": "Rough gas-kinematic mass; treat as an estimate.",
+   "ra": 182.40036,
+   "dec": 42.53422,
+   "urls": [],
+   "position_source": "SIMBAD, as VizieR J/ApJ/831/134 gives it",
+   "checked": "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. ROUGH: a gas-kinematic mass from Beifiori et al. 2012 (MNRAS 419, 2497), as van den Bosch 2016's Table 2 gives it with its distance; that paper was not opened. Graham 2026 does not list the galaxy.",
+   "source": "van den Bosch 2016, ApJ 831, 134 (VizieR J/ApJ/831/134)",
+   "links": "van den Bosch 2016: https://doi.org/10.3847/0004-637X/831/2/134",
+   "added": true,
+   "l": 149.18313,
+   "b": 72.39632,
+   "ly": 48271100.0,
+   "inferred": {
+    "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
+    "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
+    "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures.",
+    "Galactic longitude l (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "Galactic latitude b (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "X (ly, toward galactic centre)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
+   },
+   "rank": 87
   },
   {
    "sheet_rank": 83,
@@ -3175,7 +3360,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 83
+   "rank": 88
   },
   {
    "sheet_rank": 85,
@@ -3214,7 +3399,44 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 84
+   "rank": 89
+  },
+  {
+   "sheet_rank": null,
+   "name": "NGC 4278 nucleus",
+   "status": "Confirmed",
+   "mass_class": "Supermassive",
+   "mass": 91200000,
+   "mass_detail": "log₁₀ M = 7.96 (0.27 dex)",
+   "system": "Galaxy nucleus",
+   "method": "Gas dynamics",
+   "companion": "",
+   "period": null,
+   "pc": 15000000.0,
+   "basis": "Host distance 15 ± 1.5 Mpc.",
+   "notes": "Rough gas-kinematic mass; treat as an estimate.",
+   "ra": 185.02844,
+   "dec": 29.28075,
+   "urls": [],
+   "position_source": "SIMBAD, as VizieR J/ApJ/831/134 gives it",
+   "checked": "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. ROUGH: a gas-kinematic mass from Beifiori et al. 2012 (MNRAS 419, 2497), as van den Bosch 2016's Table 2 gives it with its distance; that paper was not opened. Graham 2026 does not list the galaxy.",
+   "source": "van den Bosch 2016, ApJ 831, 134 (VizieR J/ApJ/831/134)",
+   "links": "van den Bosch 2016: https://doi.org/10.3847/0004-637X/831/2/134",
+   "added": true,
+   "l": 193.78238,
+   "b": 82.77274,
+   "ly": 48923500.0,
+   "inferred": {
+    "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
+    "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
+    "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures.",
+    "Galactic longitude l (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "Galactic latitude b (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "X (ly, toward galactic centre)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
+   },
+   "rank": 90
   },
   {
    "sheet_rank": 86,
@@ -3253,7 +3475,81 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 85
+   "rank": 91
+  },
+  {
+   "sheet_rank": null,
+   "name": "NGC 3992 nucleus",
+   "status": "Confirmed",
+   "mass_class": "Supermassive",
+   "mass": 32400000,
+   "mass_detail": "log₁₀ M = 7.51 (0.28 dex)",
+   "system": "Galaxy nucleus",
+   "method": "Gas dynamics",
+   "companion": "",
+   "period": null,
+   "pc": 15300000.0,
+   "basis": "Host distance 15.3 ± 1.5 Mpc.",
+   "notes": "Rough gas-kinematic mass; treat as an estimate.",
+   "ra": 179.39993,
+   "dec": 53.37452,
+   "urls": [],
+   "position_source": "SIMBAD, as VizieR J/ApJ/831/134 gives it",
+   "checked": "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. ROUGH: a gas-kinematic mass from Beifiori et al. 2012 (MNRAS 419, 2497), as van den Bosch 2016's Table 2 gives it with its distance; that paper was not opened. Graham 2026 does not list the galaxy.",
+   "source": "van den Bosch 2016, ApJ 831, 134 (VizieR J/ApJ/831/134)",
+   "links": "van den Bosch 2016: https://doi.org/10.3847/0004-637X/831/2/134",
+   "added": true,
+   "l": 140.09165,
+   "b": 61.92334,
+   "ly": 49901900.0,
+   "inferred": {
+    "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
+    "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
+    "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures.",
+    "Galactic longitude l (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "Galactic latitude b (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "X (ly, toward galactic centre)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
+   },
+   "rank": 92
+  },
+  {
+   "sheet_rank": null,
+   "name": "NGC 3953 nucleus",
+   "status": "Confirmed",
+   "mass_class": "Supermassive",
+   "mass": 21400000,
+   "mass_detail": "log₁₀ M = 7.33 (0.29 dex)",
+   "system": "Galaxy nucleus",
+   "method": "Gas dynamics",
+   "companion": "",
+   "period": null,
+   "pc": 15400000.0,
+   "basis": "Host distance 15.4 ± 1.5 Mpc.",
+   "notes": "Rough gas-kinematic mass; treat as an estimate.",
+   "ra": 178.45428,
+   "dec": 52.32654,
+   "urls": [],
+   "position_source": "SIMBAD, as VizieR J/ApJ/831/134 gives it",
+   "checked": "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. ROUGH: a gas-kinematic mass from Beifiori et al. 2012 (MNRAS 419, 2497), as van den Bosch 2016's Table 2 gives it with its distance; that paper was not opened. Graham 2026 does not list the galaxy.",
+   "source": "van den Bosch 2016, ApJ 831, 134 (VizieR J/ApJ/831/134)",
+   "links": "van den Bosch 2016: https://doi.org/10.3847/0004-637X/831/2/134",
+   "added": true,
+   "l": 142.21766,
+   "b": 62.5905,
+   "ly": 50228100.0,
+   "inferred": {
+    "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
+    "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
+    "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures.",
+    "Galactic longitude l (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "Galactic latitude b (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "X (ly, toward galactic centre)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
+   },
+   "rank": 93
   },
   {
    "sheet_rank": 87,
@@ -3291,7 +3587,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 86
+   "rank": 94
   },
   {
    "sheet_rank": 88,
@@ -3330,7 +3626,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 87
+   "rank": 95
   },
   {
    "sheet_rank": 89,
@@ -3369,7 +3665,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 88
+   "rank": 96
   },
   {
    "sheet_rank": 90,
@@ -3407,7 +3703,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 89
+   "rank": 97
   },
   {
    "sheet_rank": 91,
@@ -3445,7 +3741,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 90
+   "rank": 98
   },
   {
    "sheet_rank": 92,
@@ -3483,7 +3779,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 91
+   "rank": 99
   },
   {
    "sheet_rank": 93,
@@ -3521,7 +3817,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 92
+   "rank": 100
   },
   {
    "sheet_rank": 94,
@@ -3560,7 +3856,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 93
+   "rank": 101
   },
   {
    "sheet_rank": 95,
@@ -3598,7 +3894,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 94
+   "rank": 102
   },
   {
    "sheet_rank": 96,
@@ -3637,7 +3933,7 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 95
+   "rank": 103
   },
   {
    "sheet_rank": 97,
@@ -3676,7 +3972,44 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 96
+   "rank": 104
+  },
+  {
+   "sheet_rank": null,
+   "name": "NGC 4698 nucleus",
+   "status": "Confirmed",
+   "mass_class": "Supermassive",
+   "mass": 57500000,
+   "mass_detail": "log₁₀ M = 7.76 (0.16 dex)",
+   "system": "Galaxy nucleus",
+   "method": "Gas dynamics",
+   "companion": "",
+   "period": null,
+   "pc": 16400000.0,
+   "basis": "Host distance 16.4 ± 1.6 Mpc.",
+   "notes": "Rough gas-kinematic mass; treat as an estimate.",
+   "ra": 192.09557,
+   "dec": 8.48724,
+   "urls": [],
+   "position_source": "SIMBAD, as VizieR J/ApJ/831/134 gives it",
+   "checked": "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. ROUGH: a gas-kinematic mass from Beifiori et al. 2012 (MNRAS 419, 2497), as van den Bosch 2016's Table 2 gives it with its distance; that paper was not opened. Graham 2026 does not list the galaxy.",
+   "source": "van den Bosch 2016, ApJ 831, 134 (VizieR J/ApJ/831/134)",
+   "links": "van den Bosch 2016: https://doi.org/10.3847/0004-637X/831/2/134",
+   "added": true,
+   "l": 300.56928,
+   "b": 71.34497,
+   "ly": 53489600.0,
+   "inferred": {
+    "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
+    "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
+    "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures.",
+    "Galactic longitude l (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "Galactic latitude b (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "X (ly, toward galactic centre)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
+   },
+   "rank": 105
   },
   {
    "sheet_rank": 84,
@@ -3714,7 +4047,7 @@
     "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
    },
-   "rank": 97
+   "rank": 106
   },
   {
    "sheet_rank": 98,
@@ -3752,7 +4085,7 @@
     "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
    },
-   "rank": 98
+   "rank": 107
   },
   {
    "sheet_rank": 99,
@@ -3789,7 +4122,7 @@
     "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
    },
-   "rank": 99
+   "rank": 108
   },
   {
    "sheet_rank": 100,
@@ -3828,7 +4161,44 @@
     "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
     "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures."
    },
-   "rank": 100
+   "rank": 109
+  },
+  {
+   "sheet_rank": null,
+   "name": "NGC 4486B nucleus",
+   "status": "Confirmed",
+   "mass_class": "Supermassive",
+   "mass": 398000000,
+   "mass_detail": "log₁₀ M = 8.60 (0.02 dex)",
+   "system": "Galaxy nucleus",
+   "method": "Stellar dynamics",
+   "companion": "",
+   "period": null,
+   "pc": 16500000.0,
+   "basis": "Host distance 16.5 ± 0.6 Mpc.",
+   "notes": "Compact elliptical companion of M87.",
+   "ra": 187.63327,
+   "dec": 12.49024,
+   "urls": [],
+   "position_source": "SIMBAD, as VizieR J/ApJ/831/134 gives it",
+   "checked": "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. van den Bosch 2016, Table 2: stellar dynamics, Saglia et al. 2016 (ApJ 818, 47), not opened. Graham 2026 does not list the galaxy.",
+   "source": "van den Bosch 2016, ApJ 831, 134 (VizieR J/ApJ/831/134)",
+   "links": "van den Bosch 2016: https://doi.org/10.3847/0004-637X/831/2/134",
+   "added": true,
+   "l": 283.41204,
+   "b": 74.56424,
+   "ly": 53815800.0,
+   "inferred": {
+    "Distance rank": "INFERRED: this row's place by Distance among the rows of this tab; equal distances by name.",
+    "Distance (ly)": "INFERRED: Distance (pc) x 3.261563777 light years per parsec.",
+    "Mass (Msun)": "INFERRED: 10 to the power of the logarithm in Mass detail or limit, to three figures.",
+    "Galactic longitude l (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "Galactic latitude b (deg)": "INFERRED: RA and Dec through the ICRS-to-galactic rotation.",
+    "X (ly, toward galactic centre)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Y (ly, toward l = 90)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin.",
+    "Z (ly, toward north galactic pole)": "INFERRED: Distance (ly) x the unit vector toward (l, b). X points at the galactic centre, Y at l = 90 deg, Z at the north galactic pole; the Sun is the origin."
+   },
+   "rank": 110
   }
  ],
  "candidates": [
@@ -7689,9 +8059,15 @@
  "changed": [
   [
    "GX 339−4",
+   "pc",
+   8400.0,
+   10000.0
+  ],
+  [
+   "GX 339−4",
    "basis",
    "Spectral model, 8.4 ± 0.9 kpc",
-   "8.4 ± 0.9 kpc, a NuSTAR and Swift spectral model (Parker et al. 2016), as quoted by the cited paper, which itself adopts 10 kpc (8 to 12). BlackCAT: > 5 kpc."
+   "10 kpc (8 to 12), the distance the cited paper adopts. It quotes 8.4 ± 0.9 kpc, a NuSTAR and Swift spectral model, from Parker et al. 2016. BlackCAT: > 5 kpc."
   ],
   [
    "LMC X-1",
@@ -7704,6 +8080,12 @@
    "mass_detail",
    "6.98",
    "6.98 ± 0.56"
+  ],
+  [
+   "LMC X-3",
+   "period",
+   1.705,
+   1.7
   ],
   [
    "VFTS 243",
@@ -7722,6 +8104,18 @@
    "source",
    "https://doi.org/10.1103/PhysRevLett.132.191403",
    "https://arxiv.org/abs/2208.07773"
+  ],
+  [
+   "NGC 300 X-1",
+   "pc",
+   1870000.0,
+   2000000.0
+  ],
+  [
+   "NGC 300 X-1",
+   "basis",
+   "Host distance, 1.87 (+0.115 / −0.108) Mpc.",
+   "Host distance 2.0 Mpc, assumed by the cited paper."
   ],
   [
    "M59-UCD3",

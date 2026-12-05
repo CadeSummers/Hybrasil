@@ -4,6 +4,7 @@
 
     python data/nearest_black_holes/build.py          what it would do; touches nothing (writes list.json, plan.json)
     python data/nearest_black_holes/build.py write    add the tabs, fill them, mark them, record them, rename the workbook
+    python data/nearest_black_holes/build.py revise   rewrite the confirmed tab in place from the plan, and record it
 
 The rows are the owner's (`Nearest_Black_Holes.xlsx`: Confirmed, Including candidates). What
 the check of 4 Dec 2026 changed is `CHANGES` below and nothing else; what it found and left
@@ -123,19 +124,23 @@ CHANGES = {
     "LMC X-3": {
         "mass_detail": "6.98 ± 0.56",
         "extra_sources": [("Orosz et al. 2014", "Orosz et al. 2014, arXiv:1402.0085", "https://arxiv.org/abs/1402.0085")],
+        "period": 1.7,
         "why": "The cited table prints 7.00 +/- 0.32 Msun and 40.8 h. The sheet's 6.98 is Orosz et al. 2014 "
-               "(6.98 +/- 0.56), now cited. The 1.705 d period was not found in a source opened."},
+               "(6.98 +/- 0.56), now cited. The sheet's 1.705 d period was not found in a source opened; the owner "
+               "ruled on 4 Dec 2026 for the table's 40.8 h, 1.700 d."},
     "LMC X-1": {"mass_detail": "10.91 ± 1.55", "why": "Agrees with the cited table (10.91 +/- 1.55 Msun, 93.84 h, O7/O8)."},
     "VFTS 243": {
         "mass_detail": "10.1 (+2.0 / −2.1), assuming a random orientation. Minimum 8.7 ± 0.5",
         "why": "Agrees with Shenar et al. 2022 (read as arXiv:2207.07675): 10.1 is a posterior median, the measured "
                "quantity is the minimum mass 8.7 +/- 0.5. P 10.4031 +/- 0.0004 d, e 0.017, O7 V."},
     "GX 339−4": {
-        "basis": "8.4 ± 0.9 kpc, a NuSTAR and Swift spectral model (Parker et al. 2016), as quoted by the cited paper, "
-                 "which itself adopts 10 kpc (8 to 12). BlackCAT: > 5 kpc.",
-        "why": "Mass, period and donor agree with BlackCAT entry 5. The distance is not the cited paper's own: "
-               "Crook-Mansour et al. 2026 quote 8.4 +/- 0.9 from Parker et al. 2016 and adopt 10 (8 to 12) kpc. "
-               "At 10 kpc the row would rank after GRS 1915+105."},
+        "pc": 10000.0,
+        "basis": "10 kpc (8 to 12), the distance the cited paper adopts. It quotes 8.4 ± 0.9 kpc, a NuSTAR and Swift "
+                 "spectral model, from Parker et al. 2016. BlackCAT: > 5 kpc.",
+        "why": "Mass, period and donor agree with BlackCAT entry 5. The sheet had 8.4 +/- 0.9 kpc, which the cited "
+               "paper (Crook-Mansour et al. 2026) only quotes from Parker et al. 2016; it adopts 10 kpc with a "
+               "uniform 8 to 12, and the owner ruled for that on 4 Dec 2026. The row moves from rank 26 to after "
+               "GRS 1915+105."},
     "M60-UCD1": {
         "mass_detail": "21 million (+14 / −7 million)",
         "extra_sources": [("Seth et al. 2014", "Seth et al. 2014, Nature 513, 398, arXiv:1409.4769", "https://arxiv.org/abs/1409.4769")],
@@ -144,9 +149,10 @@ CHANGES = {
     "M59cO": {"mass_detail": "5.8 million (+2.5 / −2.8 million, 3σ)",
               "why": "Agrees with Ahn et al. 2017 (5.8 +2.5/-2.8 x 10^6 Msun, 3 sigma, at 16.5 Mpc)."},
     "NGC 300 X-1": {
-        "why": "Mass 17 +/- 4, period 32.7921 h and the Wolf-Rayet donor agree with Binder et al. 2021. The distance "
-               "does not: that paper assumes 2.0 Mpc, and 1.87 (+0.115/-0.108) Mpc is not in it. Left as the sheet has "
-               "it; where it comes from was not found."},
+        "pc": 2000000.0, "basis": "Host distance 2.0 Mpc, assumed by the cited paper.",
+        "why": "Mass 17 +/- 4, period 32.7921 h and the Wolf-Rayet donor agree with Binder et al. 2021. The sheet had "
+               "1.87 (+0.115/-0.108) Mpc, which is not in that paper and whose origin was not found; the paper "
+               "assumes 2.0 Mpc, and the owner ruled for that on 4 Dec 2026, so mass and distance are one study's."},
 }
 # What the check found for a row and left as the sheet has it.
 FOUND = {
@@ -158,10 +164,10 @@ FOUND = {
                           "et al. 2022 (arXiv:2201.13296).",
     "Cygnus X-1": "Agrees with Miller-Jones et al. 2021 (21.2 +/- 2.2 Msun, 2.22 +0.18/-0.17 kpc). Prabu et al. 2026 "
                   "reuses both unchanged.",
-    "GS 2000+25 (QZ Vul)": "Mass, period and donor agree with BlackCAT entry 13. The distance departs from it on "
+    "GS 2000+25 (QZ Vul)": "DISTANCE IN QUESTION, left as the sheet has it (owner, 4 Dec 2026). Mass, period and donor agree with BlackCAT entry 13. The distance departs from it on "
                            "purpose: BlackCAT has 2.7 +/- 0.7 kpc; 2.0 (+0.6/-0.4) is what Rodriguez et al. 2020 adopt "
                            "from Harlaftis et al. At 2.7 kpc the row would rank after XTE J1650-500.",
-    "XTE J1859+226": "Mass and donor agree with BlackCAT entry 31, which also lists a newer period of 6.624 h. The "
+    "XTE J1859+226": "DISTANCE IN QUESTION, left as the sheet has it (owner, 4 Dec 2026). Mass and donor agree with BlackCAT entry 31, which also lists a newer period of 6.624 h. The "
                      "distance departs from it on purpose: BlackCAT has 12.5 +/- 1.5 kpc; 6.3 +/- 1.7 is Nagarajan & "
                      "El-Badry's Table 1 (ellipsoidal, from Hynes et al.). At 12.5 kpc the row would rank after "
                      "GRS 1915+105.",
@@ -202,8 +208,54 @@ FOUND = {
 C_BLACKCAT = "Agrees with BlackCAT entry {}, read " + CHECKED.title() + "."
 C_GRAHAM = "Agrees with Graham 2026, Table {} (distance, log M, its error, morphology)."
 C_VDB = "Agrees with van den Bosch 2016, Table 2."
-C_ANNUAR = "Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from a " \
-           "host scaling relation; nothing measures it."
+C_ANNUAR = "CONFIRMED BY ACTIVITY ALONE: an active nucleus was identified; no orbit or gas motion measures the black " \
+           "hole. Agrees with Annuar et al. 2025, Table 1. The mass is Goulding et al. 2010 (arXiv:1003.3015), from " \
+           "a host scaling relation."
+N_ACTIVITY = " Confirmed by nuclear activity alone: the black hole's mass is not measured."
+N_BASIS = {"GS 2000+25 (QZ Vul)": " BlackCAT lists 2.7 ± 0.7 kpc; the row would then rank after XTE J1650-500.",
+           "XTE J1859+226": " At BlackCAT's 12.5 kpc the row would rank after GRS 1915+105."}
+VDB = ("van den Bosch 2016", "van den Bosch 2016, ApJ 831, 134 (VizieR J/ApJ/831/134)", "https://doi.org/10.3847/0004-637X/831/2/134")
+ANNUAR = ("Annuar et al. 2025", "Annuar et al. 2025, MNRAS 540, 3827, arXiv:2506.08527, Table 1", "https://arxiv.org/abs/2506.08527")
+C_GAS = "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. ROUGH: a gas-kinematic mass from " \
+        "Beifiori et al. 2012 (MNRAS 419, 2497), as van den Bosch 2016's Table 2 gives it with its distance; that " \
+        "paper was not opened. Graham 2026 does not list the galaxy."
+# Rows the owner's sheet lacks, added on the owner's decision of 4 Dec 2026 (validation.md, 'Added').
+# (name, van den Bosch key or None, Mpc, distance error, log M, its error, method, notes, checked, sources)
+ADDED = [
+    ("NGC 4565 nucleus", None, 10.0, None, 7.56, None, "Nuclear activity (Seyfert 2)",
+     "Active nucleus in an edge-on spiral.",
+     "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. Distance and log M are Annuar et al. 2025, "
+     "Table 1, which takes the mass from McKernan et al. 2010; that paper was not opened, so how the mass was "
+     "obtained is NOT CHECKED.", [ANNUAR]),
+    ("NGC 4486B nucleus", "NGC4486B", 16.5, 0.6, 8.60, 0.02, "Stellar dynamics",
+     "Compact elliptical companion of M87.",
+     "ADDED on the owner's decision, 4 Dec 2026; not on the owner's sheet. van den Bosch 2016, Table 2: stellar "
+     "dynamics, Saglia et al. 2016 (ApJ 818, 47), not opened. Graham 2026 does not list the galaxy.", [VDB]),
+] + [(f"NGC {n} nucleus", f"NGC{n}", d, e, lm, le, "Gas dynamics",
+      "Rough gas-kinematic mass; treat as an estimate.", C_GAS, [VDB])
+     for n, d, e, lm, le in ((7331, 12.2, 1.2, 8.02, 0.18), (4203, 14.1, 1.4, 7.82, 0.26), (5005, 14.6, 1.5, 8.27, 0.23),
+                             (4143, 14.8, 1.5, 7.92, 0.36), (4278, 15.0, 1.5, 7.96, 0.27), (3992, 15.3, 1.5, 7.51, 0.28),
+                             (3953, 15.4, 1.5, 7.33, 0.29), (4698, 16.4, 1.6, 7.76, 0.16))]
+
+
+def added_rows():
+    vdb = json.loads((RES / "vdb.json").read_text(encoding="utf-8"))["rows"]
+    out = []
+    for name, key, mpc, err, logm, lerr, method, notes, checked, sources in ADDED:
+        if key:
+            v = vdb[key]
+            assert (float(v["Dist"]), float(v["logBHMass"]), float(v["E_logBHMass"])) == (mpc, logm, lerr), name
+            ra, dec, where = float(v["_RA"]), float(v["_DE"]), "SIMBAD, as VizieR J/ApJ/831/134 gives it"
+        else:
+            ra, dec, where = 189.08668333, 25.98739167, P_SIMBAD.format("NGC 4565")
+        out.append(dict(
+            sheet_rank=None, name=name, status="Confirmed", mass_class="Supermassive", mass=int(sig(10 ** logm, 3)),
+            mass_detail=f"log₁₀ M = {logm:.2f}" + (f" ({lerr:.2f} dex)" if lerr else " (no error given)"),
+            system="Galaxy nucleus", method=method, companion="", period=None, pc=sig(mpc * 1e6, 7),
+            basis=f"Host distance {mpc:g}" + (f" ± {err:g}" if err else "") + " Mpc.", notes=notes, ra=ra, dec=dec,
+            urls=[], position_source=where, checked=checked, source="; ".join(s[1] for s in sources),
+            links="\n".join(f"{s[0]}: {s[2]}" for s in sources), added=True))
+    return out
 C_SURVEY = "Agrees with the Zenodo catalogue in every column; the catalogue's 92 flagged, over-3-Msun rows within " \
            "this distance are the 92 here."
 C_NOSIROV = "Agrees with Nosirov et al. 2026 and the Gaia archive. The paper names these five, calls their solutions " \
@@ -279,10 +331,21 @@ def research():
         rows = read_sheet(title)
         if key == "candidates":
             rows = [r for r in rows if r["status"] != "Confirmed"]
+        else:
+            rows += added_rows()
         for r in rows:
-            name, first, inferred = r["name"], r["urls"][0], {}
+            name, first, inferred = r["name"], (r["urls"] or [""])[0], {}
+            if r.get("added"):
+                r["l"], r["b"] = galactic(r["ra"], r["dec"])
+                r["ly"] = sig(r["pc"] * LY_PER_PC)
+                r["inferred"] = {"Distance rank": N_RANK, "Distance (ly)": N_LY, "Mass (Msun)": N_LOGM,
+                                 **{h: N_LB for h in HEADERS[12:14]}, **{h: N_XYZ for h in XYZ}}
+                continue
+            r["basis"] += N_BASIS.get(name, "")
+            if "staf956" in first:
+                r["notes"] += N_ACTIVITY
             ch = CHANGES.get(name, {})
-            for f in ("mass_detail", "pc", "basis"):
+            for f in ("mass_detail", "pc", "basis", "period"):
                 if f in ch and ch[f] != r[f]:
                     changed.append([name, f, r[f], ch[f]])
                     r[f] = ch[f]
@@ -305,7 +368,7 @@ def research():
             r["links"] = "\n".join(f"{s[0]}: {s[2]}" for s in src)
             # checked
             if name in CHANGES:
-                kinds = {c[1] for c in changed if c[0] == name}
+                kinds = {c[1] for c in changed if c[0] == name} - {"period"} | ({"pc"} if "period" in ch else set())
                 r["checked"] = ("CHANGED from the owner's sheet. " if kinds - {"mass_detail"} else
                                 "Mass detail completed from the source. " if kinds else "") + ch["why"]
             elif name in FOUND:
@@ -375,7 +438,7 @@ def tabs(lst):
             rows.append([r["name"], r["rank"], r["status"], r["mass_class"], r["ly"], r["pc"], b(r["mass"]),
                          r["mass_detail"], r["system"], r["method"], r["companion"], b(r["period"]), r["l"], r["b"],
                          r["ra"], r["dec"], *xyz(r["l"], r["b"], r["ly"]), r["basis"], r["notes"],
-                         r["position_source"], r["source"], r["checked"], r["sheet_rank"], r["links"]])
+                         r["position_source"], r["source"], r["checked"], b(r["sheet_rank"]), r["links"]])
             inferred.update({f"{r['name']}|{h}": n for h, n in r["inferred"].items()})
         assert all(len(r) == len(HEADERS) for r in rows), tab
         headers = list(HEADERS)
@@ -453,6 +516,71 @@ def sp_lines(plans, lst, n_orange):
     ]
 
 
+def revise(plan, lst):
+    """Rewrite the confirmed tab where it stands: new values, row count, rules, orange boxes and notes."""
+    kin = _module("kinematics_common", ROOT / "data" / "known_within_100ly" / "kinematics" / "common.py")
+    gal = _module("galaxies_build", ROOT / "data" / "nearest_galaxies" / "build.py")
+    bursts = _module("bursts_build", ROOT / "data" / "bursts" / "build.py")
+    letter, q = kin.letter, kin.q
+    gs, sid, api = kin.sheets()
+    tab, headers, rows = plan["tab"], plan["headers"], plan["rows"]
+    props = {s["properties"]["title"]: s["properties"] for s in
+             api.get(spreadsheetId=sid, fields="sheets.properties").execute()["sheets"]}[tab]
+    tid, old = props["sheetId"], props["gridProperties"]["rowCount"]
+    was = gs.read_cells(sid, [f"{q(tab)}!A1:A{old}"])[f"{q(tab)}!A1:A{old}"]
+    was = [r[0] for r in was]
+    names = {r[0] for r in rows}
+    gone = [n for n in was[1:] if n not in names]
+    assert was[0] == headers[0] and not gone, f"the tab holds rows the plan lacks: {gone}"
+    nrows, ncols = len(rows) + 1, len(headers)
+    last = f"{letter(ncols - 1)}{nrows}"
+    grey = {"style": "SOLID", "color": gs._hex_to_color(GREY_RULE)}
+    reqs = [{"clearBasicFilter": {"sheetId": tid}}]
+    if nrows > old:
+        reqs.append({"appendDimension": {"sheetId": tid, "dimension": "ROWS", "length": nrows - old}})
+    reqs += [
+        {"repeatCell": {"range": gal.rng(tid, 1, nrows, 0, ncols), "cell": {"note": "", "userEnteredFormat": {
+            "verticalAlignment": "TOP", "wrapStrategy": "CLIP"}},
+            "fields": "note,userEnteredFormat.verticalAlignment,userEnteredFormat.wrapStrategy"}},
+        {"updateBorders": {"range": gal.rng(tid, 1, nrows, 0, ncols), "top": grey, "bottom": grey, "left": grey,
+                           "right": grey, "innerHorizontal": grey, "innerVertical": grey}},
+    ]
+    api.batchUpdate(spreadsheetId=sid, body={"requests": reqs}).execute()
+    gs.invalidate_cache(sid)
+    gs.update_cells(sid, {f"{q(tab)}!A1:{last}": [headers] + rows},
+                    expect={f"{q(tab)}!A1": was[0], f"{q(tab)}!A2": was[1], f"{q(tab)}!A{old}": was[-1]})
+    api.batchUpdate(spreadsheetId=sid, body={"requests": [
+        {"setBasicFilter": {"filter": {"range": gal.rng(tid, 0, nrows, 0, ncols)}}}]}).execute()
+    orange, notes = bursts.mark_and_check(gs, api, sid, plan)
+    added = [r[0] for r in rows if r[headers.index("Owner's sheet rank")] == ""]
+    lines = [
+        "",
+        f"BLACK HOLE TAB REVISED, {DATE} (data/nearest_black_holes/build.py revise): '{tab}' now {len(rows)} rows.",
+        "The owner's rulings of 4 Dec 2026 on what the check found. GX 339-4: 10 kpc, the distance its cited paper "
+        "adopts, in place of the 8.4 it only quotes. NGC 300 X-1: 2.0 Mpc, the distance its mass was derived at, in "
+        "place of 1.87, whose origin was not found. LMC X-3: period 1.700 d (the cited table's 40.8 h) in place of "
+        "1.705. GS 2000+25 and XTE J1859+226: left as they were, each marked DISTANCE IN QUESTION with BlackCAT's "
+        "value in Distance basis. The eleven active nuclei: marked CONFIRMED BY ACTIVITY ALONE.",
+        f"Added, {len(added)} rows not on the owner's sheet: " + ", ".join(n.replace(" nucleus", "") for n in added) +
+        ". NGC 4486B (stellar dynamics, Saglia et al. 2016) and eight gas-kinematic masses of Beifiori et al. 2012 "
+        "are van den Bosch 2016's Table 2 values, distance and log M together (VizieR J/ApJ/831/134, read 4 Dec "
+        "2026); the eight are marked ROUGH. NGC 4565 is Annuar et al. 2025's Table 1 (arXiv:2506.08527), which takes "
+        "the mass from McKernan et al. 2010; neither that paper, Saglia et al. nor Beifiori et al. was opened. "
+        "Positions: SIMBAD. Confidence: medium for NGC 4486B, low for the gas masses, and unknown for NGC 4565, "
+        "whose method was not checked.",
+        f"The tab keeps every row and ranks them all, so it holds the hundred nearest and the {len(rows) - 100} "
+        "beyond them out to 16.5 Mpc. Orange (inferred) cells on the tab: " + str(orange) + ".",
+    ]
+    log = json.loads(LOG.read_text(encoding="utf-8"))
+    log.setdefault("revisions", []).append({
+        "at": kin.now(), "tab": tab, "rows": len(rows), "orange": orange, "notes": notes, "added": added,
+        "changed": lst["changed"], "sp_block": gal.append_rows(gs, api, sid, SP, lines),
+        "title": gs.rename_workbook(None, gs.versioned_title())})
+    gs.invalidate_cache(sid)
+    LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
+    print("revised:", json.dumps(log["revisions"][-1], ensure_ascii=False)[:600])
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     write = "write" in sys.argv[1:]
@@ -465,6 +593,8 @@ def main():
               f"farthest {p['rows'][-1][0]}")
     for c in lst["changed"]:
         print("changed:", c)
+    if "revise" in sys.argv[1:]:
+        return revise(plans[0], lst)
     if not write:
         return
     kin = _module("kinematics_common", ROOT / "data" / "known_within_100ly" / "kinematics" / "common.py")
