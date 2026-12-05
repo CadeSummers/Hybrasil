@@ -562,8 +562,44 @@ Not started. To decide before any research:
 
 ## Black Holes (27 November 2026)
 
-Not started. Sgr A* and its S-stars are already drawn (`data/sgr_a_loader.py`,
-`docs/architecture/galactic-centre.md`); this is the wider list.
+Sgr A* and its S-stars are already drawn (`data/sgr_a_loader.py`,
+`docs/architecture/galactic-centre.md`); this is the wider list. The owner's sheet was checked and written as two
+tabs on 4 Dec 2026 (`data/nearest_black_holes/validation.md`), and drawn on 5 Dec 2026 by the Nearest Black Holes
+view (`hybrasil/viz/black_holes.py`, `docs/architecture/black-holes.md`).
+
+- [x] **The two tabs**: 100 Nearest Black Holes (110 ranked rows) and Nearest Black Hole Candidates (112: the owner's 99 and 13 disputed).
+- [x] **A loader, a view and a Black Holes System Type** (5 Dec 2026): confirmed filled, candidates hollow,
+  shape by mass class, distances compressed to begin with.
+- [x] **The confirmed tab stays at 110 rows** (the owner, 5 Dec 2026).
+- [x] **G1 in M31 and the globular clusters** (the owner, 5 Dec 2026): a cluster with a published, unconfirmed
+  claim is a Disputed candidate on the candidates tab, out to the farthest black hole on either tab. Thirteen
+  added, drawn as hollow diamonds.
+- [ ] **Further black hole validation** (opened 5 Dec 2026; detail in `data/nearest_black_holes/validation.md`,
+  "Disputed candidates"). Calls made for the owner, each open to being overruled, and what the check did not
+  cover:
+  - [ ] **Omega Centauri: disputed or confirmed?** Listed as a Disputed candidate. It is the strongest of the
+    thirteen: Häberle et al. 2024's fast stars give a lower limit of 8,200 Suns, but Bañares-Hernández et al.
+    2025's pulsar timing gives an upper limit of 6,000, and nothing found reconciles them. Confirming it moves
+    the row to the confirmed tab, which the owner has ruled stays at 110.
+  - [ ] **NGC 6397: disputed or refuted?** Listed, on "unless confirmed", though later work finds the dark mass
+    spread out (remnants, not one black hole). Refuted would mean taking the row off the tab.
+  - [ ] **M80: left out.** Its one paper gives a mass for one of two equally likely centres and none for the
+    other. Decide whether that is a claim to list.
+  - [ ] **Upper limits only: left out.** Seven clusters have a published limit and no claim, so there is nothing
+    to dispute. Decide whether the tab should carry them under a status of their own.
+  - [ ] **Read the cluster papers in full.** Most of the follow-ups to the twelve Milky Way clusters were read
+    as abstracts only; each row's Checked cell says which. G1's were read in full.
+  - [ ] **A citation trawl.** "Nothing later found" rests on arXiv and web searches. Check each claim's citing
+    papers (ADS) for a later confirmation or refutation.
+  - [ ] **The van den Bosch 2016 table.** Three entries are not their sources': G1's log M 5.24 (the paper
+    cited gives 4.26), Omega Centauri's distance and mass, M15's mass. Check its other rows the tabs lean on.
+- [ ] **Sources never opened**: Saglia et al. 2016, Beifiori et al. 2012, McKernan et al. 2010, Soto et al. 2007,
+  Orosz et al. 2007, MNRAS 530, 3240, the BHCAT page.
+- [ ] **In the view, left out**: a hover distance in light years (it reads in Mly), the nearest rows as a
+  switch in Nearest Galaxies, a mark of their own for the eleven nuclei confirmed by activity
+  alone.
+
+The list as first planned, kept for what the tabs still lack (spin, eccentricity, inclination):
 
 - [ ] **The list.** Stellar-mass: the dynamically confirmed X-ray binaries (Cyg X-1, V404 Cyg, A0620-00) and
   the dormant ones found by astrometry (Gaia BH1, BH2, BH3). Supermassive: the nearest (Sgr A*, M31*, M32) and

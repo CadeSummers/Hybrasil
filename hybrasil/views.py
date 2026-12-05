@@ -60,6 +60,15 @@ def _nearest_bursts(catalog=None, planetless=None):
     return build_bursts_figure(bursts, source)
 
 
+def _nearest_black_holes(catalog=None, planetless=None):
+    from .data.black_holes_loader import load_black_holes_sourced
+    from .viz.black_holes import build_black_holes_figure
+    holes, source = load_black_holes_sourced()
+    if not holes.get("confirmed"):
+        raise LookupError("the workbook has no 100 Nearest Black Holes tab")
+    return build_black_holes_figure(holes, source)
+
+
 # key -> (button label, builder), in button order.
 FEATURED_VIEWS: dict[str, tuple[str, Callable]] = {
     "nearby-star-motion": ("Nearby Stellar Motion", _nearby_star_motion),
@@ -81,6 +90,11 @@ LISTED_VIEWS: dict[str, tuple[str, Callable, dict]] = {
                        {"kind": "bursts",
                         "aliases": ["bursts", "FRB", "FRBs", "fast radio bursts", "GRB", "GRBs", "gamma-ray bursts",
                                     "gamma ray bursts", "magnetar flares", "nearest bursts"]}),
+    "nearest-black-holes": ("Nearest Black Holes", _nearest_black_holes,
+                            {"kind": "black-holes",
+                             "aliases": ["black holes", "black hole", "nearest black holes", "black hole candidates",
+                                         "Gaia BH1", "Cygnus X-1", "Sgr A*", "X-ray binaries",
+                                         "supermassive black holes"]}),
 }
 
 

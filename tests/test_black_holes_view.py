@@ -1,0 +1,207 @@
+# SPDX-FileCopyrightText: 2026 Cade Summers
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Nearest Black Holes: the two tabs read (data/black_holes_loader.py) and drawn (viz/black_holes.py).
+
+What the loader returns, what the figure holds and what the three.js scene carries; what the page
+then draws is tests/test_browser.py's.
+"""
+
+import json
+import math
+from pathlib import Path
+
+import pytest
+
+from hybrasil.data.black_holes_loader import CANDIDATE_TAB, CONFIRMED_TAB, load_black_holes, parse_black_holes
+from hybrasil.views import FEATURED_VIEWS, LISTED_VIEWS, build_view, system_kind
+from hybrasil.viz import black_holes as bh
+from hybrasil.viz.three_viewer import figure_to_scene
+
+KEY = "nearest-black-holes"
+PLAN = Path(__file__).resolve().parents[1] / "data" / "nearest_black_holes" / "plan.json"
+
+
+@pytest.fixture(scope="module")
+def holes():
+    return load_black_holes()
+
+
+@pytest.fixture(scope="module")
+def built():
+    fig, info = build_view(KEY)
+    return fig, info, figure_to_scene(fig)
+
+
+def _body(scene, name):
+    return next(b for b in scene["bodies"] if b["name"] == name)
+
+
+def _all(holes):
+    return [h for rows in holes.values() for h in rows]
+
+
+# ── the tabs ────────────────────────────────────────────────────────────────
+
+def test_the_two_tabs_load_ranked_nearest_first(holes):
+    assert {k: len(v) for k, v in holes.items()} == {"confirmed": 110, "candidate": 112}
+    for tab, rows in holes.items():
+        assert [h.rank for h in rows] == list(range(1, len(rows) + 1)), tab
+        d = [h.distance_ly for h in rows]
+        assert d == sorted(d) and all(h.tab == tab for h in rows), tab
+    names = [h.name for h in _all(holes)]
+    assert len(set(names)) == len(names)                 # Gaia BH1 is on the confirmed tab only
+
+
+def test_the_tabs_are_what_the_writer_wrote(holes):
+    plans = {p["tab"]: p for p in json.loads(PLAN.read_text(encoding="utf-8"))}
+    for key, tab in (("confirmed", CONFIRMED_TAB), ("candidate", CANDIDATE_TAB)):
+        plan = plans[tab]
+        col = {h: i for i, h in enumerate(plan["headers"])}
+        assert [h.name for h in holes[key]] == [r[0] for r in plan["rows"]]
+        for h, r in zip(holes[key], plan["rows"]):
+            assert h.distance_ly == pytest.approx(r[col["Distance (ly)"]]), h.name
+            assert h.status == r[col["Status"]] and h.mass_class == r[col["Mass class"]], h.name
+            assert (h.mass_msun or "") == (r[col["Mass (Msun)"]] and pytest.approx(r[col["Mass (Msun)"]])), h.name
+
+
+def test_every_row_is_where_its_direction_and_distance_put_it(holes):
+    for h in _all(holes):
+        assert bh.has_position(h), h.name
+        l, b = math.radians(h.l_deg), math.radians(h.b_deg)
+        want = [h.distance_ly * math.cos(b) * math.cos(l), h.distance_ly * math.cos(b) * math.sin(l),
+                h.distance_ly * math.sin(b)]
+        assert [h.x_ly, h.y_ly, h.z_ly] == pytest.approx(want, rel=1e-4, abs=1e-3 * h.distance_ly), h.name
+
+
+def test_confirmed_means_the_confirmed_tab_and_nothing_on_the_candidates_tab(holes):
+    assert all(h.confirmed for h in holes["confirmed"])
+    assert not any(h.confirmed for h in holes["candidate"])
+    assert {h.status for h in holes["candidate"]} == {"Survey candidate", "Likely spurious", "Targeted candidate",
+                                                      "Model-dependent candidate", "Disputed candidate"}
+    assert {h.mass_class for h in holes["confirmed"]} == set(bh.SYMBOL)
+    assert all(h.links and h.checked and h.source for h in _all(holes))
+
+
+def test_a_workbook_without_the_tabs_has_no_black_holes():
+    assert parse_black_holes({"tabs": {}, "title": "empty"}, "confirmed") == []
+
+
+# ── the view ────────────────────────────────────────────────────────────────
+
+def test_it_is_a_listed_view_of_a_kind_of_its_own():
+    assert KEY in LISTED_VIEWS and KEY not in FEATURED_VIEWS
+    assert LISTED_VIEWS[KEY][0] == bh.VIEW_NAME
+    assert system_kind(KEY) == "black-holes"
+
+
+def test_the_web_app_lists_it_under_black_holes_and_serves_it():
+    from tests.test_web_app import _library
+    lib = _library()
+    entry = next(e for e in lib.index() if e["id"] == KEY)
+    assert entry["kind"] == "black-holes" and entry["view"] and not entry["featured"] and entry["n_bodies"] == 0
+    assert "Cygnus X-1" in entry["aliases"]
+    payload = lib.scene(KEY)
+    assert payload["scene"]["units"] == "Mly" and "Cygnus X-1" in payload["body_info"]
+
+
+def test_the_scene_is_in_mly_about_the_sun(built, holes):
+    _, _, scene = built
+    far = max(h.distance_ly for h in _all(holes))
+    assert scene["units"] == "Mly" and scene["sky"] is None
+    assert scene["half"] == pytest.approx(far * bh.MLY_PER_LY * bh.MARGIN)
+    assert scene["half"] * 60 < 1e6                      # inside the camera's fixed depth range
+    assert _body(scene, "Solar System")["pos"] == [0.0, 0.0, 0.0]
+    assert len(scene["bodies"]) == 223
+    # Nothing here moves: no Play.
+    assert not scene.get("drift") and not scene.get("pulses") and not scene.get("motionFrames")
+
+
+def test_a_candidate_is_hollow_and_a_confirmed_black_hole_is_filled(built, holes):
+    _, _, scene = built
+    shape = {bh.STELLAR: None, bh.INTERMEDIATE: "diamond", bh.SUPERMASSIVE: "square"}
+    for h in _all(holes):
+        body = _body(scene, h.name)
+        assert (body["fill"] is None) == (h.tab == "candidate"), h.name
+        assert body.get("shape") == shape[h.mass_class], h.name
+        assert body["pos"] == pytest.approx([c * bh.MLY_PER_LY for c in (h.x_ly, h.y_ly, h.z_ly)]), h.name
+        assert body["groupTitle"] == bh.group_of(h)[0]
+        if h.tab == "candidate":
+            # A ring, as a candidate planet is: an edge in the group's colour, never small enough to close up.
+            assert body["edge"] == bh.group_of(h)[1] and body["size"] >= bh.RING_SIZE and body["border"] > 0
+        else:
+            assert body["fill"] == bh.group_of(h)[1] and body["edge"] is None
+    assert sum(1 for b in scene["bodies"] if b["fill"] is None) == 112
+
+
+def test_the_legend_groups_are_standing_then_mass_class(built, holes):
+    _, _, scene = built
+    seen = list(dict.fromkeys(b["groupTitle"] for b in scene["bodies"] if b.get("groupTitle")))
+    assert seen == [t for t, _ in bh.GROUPS.values()]
+    count = lambda title: sum(1 for b in scene["bodies"] if b.get("groupTitle") == title)
+    assert [count(t) for t in seen] == [33, 7, 70, 92, 2, 5, 13]
+    assert bh.group_of(next(h for h in holes["candidate"] if h.name == "V Puppis tertiary"))[0] == \
+        "Candidates: single studies"
+
+
+def test_the_map_opens_compressed_and_the_other_switches_wait(built):
+    _, _, scene = built
+    sets = {o["key"]: o for o in scene["optionalSets"]}
+    assert list(sets) == [bh.COMPRESS_SET, bh.LINES_SET, bh.SIZE_SET]
+    assert all(o["menu"] == "features" for o in sets.values())
+    assert [o["default"] for o in sets.values()] == [True, False, False]
+    assert scene["compress"] == {"set": bh.COMPRESS_SET, "r0": bh.COMPRESS_R0_MLY}
+    shells = [ln for ln in scene["lines"] if ln.get("compressOnly")]
+    assert len(shells) == len(bh.SHELLS)
+    sight = [ln for ln in scene["lines"] if ln.get("optional") == bh.LINES_SET]
+    assert len(sight) == 222 and all(ln["owner"] for ln in sight)
+
+
+def test_size_by_mass_grows_with_the_mass_and_skips_a_row_without_one(built, holes):
+    _, _, scene = built
+    by = {h.name: h for h in _all(holes)}
+    assert scene["altSize"] == {"set": bh.SIZE_SET}
+    heavy = max(holes["confirmed"], key=lambda h: h.mass_msun or 0)
+    assert _body(scene, heavy.name)["altSize"] > _body(scene, "Cygnus X-1")["altSize"] > 0
+    lo, hi = bh.SIZE_RANGE
+    for b in scene["bodies"]:
+        h = by.get(b["name"])
+        if h is None:
+            continue
+        assert ("altSize" in b) == bool(h.mass_msun), h.name
+        if "altSize" in b:
+            assert lo <= b["altSize"] <= hi and (h.confirmed or b["altSize"] >= bh.RING_SIZE)
+
+
+def test_the_panel_says_what_a_black_hole_is(built):
+    _, info, _ = built
+    rows = {r[0]: r for r in info["Gaia BH1"]["rows"]}
+    assert rows["Status"][1] == "Confirmed" and rows["Mass class"][1] == "Stellar mass"
+    assert rows["Distance rank"][1] == "1 of 110" and rows["Distance"][1] == "1,556 light years"
+    assert rows["Mass"][1] == "9.62 Suns" and "Companion" in rows and "Orbital period" in rows
+    assert info["Gaia BH1"]["sources"] and all(u.startswith("http") for _, u in info["Gaia BH1"]["sources"])
+    hollow = {r[0]: r for r in info["Gaia DR3 4318384355378007424"]["rows"]}
+    assert hollow["Status"][1] == "Likely spurious" and "hollow" in hollow["Status"][2]
+    assert hollow["Distance rank"][1] == "1 of 112" and hollow["Mass"][1] == "Unmeasured"
+    assert "likely spurious" in hollow["Checked"][2]
+    far = {r[0]: r for r in info["NGC 4486B nucleus"]["rows"]}
+    assert far["Distance"][1] == "53.8 million light years" and far["Mass"][1] == "398 million Suns"
+    assert info["Solar System"]["goto"]
+
+
+def test_a_disputed_claim_in_a_cluster_is_a_hollow_diamond_with_the_case_against_it(built, holes):
+    _, info, scene = built
+    disputed = [h for h in holes["candidate"] if h.status == "Disputed candidate"]
+    assert len(disputed) == 13 and all(h.mass_class == bh.INTERMEDIATE and not h.confirmed for h in disputed)
+    assert all(h.sheet_rank is None and "DISPUTED" in h.checked and h.mass_msun for h in disputed)
+    # No farther than the farthest black hole on either tab; G1 in Andromeda is the farthest of them.
+    far = max(h.distance_ly for h in holes["confirmed"])
+    assert max(disputed, key=lambda h: h.distance_ly).name.startswith("G1 ") and all(h.distance_ly <= far for h in disputed)
+    for h in disputed:
+        body = _body(scene, h.name)
+        assert body["fill"] is None and body["shape"] == "diamond" and body["groupTitle"] == "Candidates: disputed"
+    g1 = {r[0]: r for r in info["G1 (Mayall II, M31 cluster)"]["rows"]}
+    assert g1["Status"][1] == "Disputed candidate" and "hollow" in g1["Status"][2]
+    assert g1["Mass"][1] == "18,000 Suns" and g1["Distance"][1] == "2.54 million light years"
+    assert "0.73 Mpc" in g1["Distance"][2] and "Baumgardt et al. 2003" in g1["Checked"][2]
+    omega = {r[0]: r for r in info["Omega Centauri (NGC 5139) centre"]["rows"]}
+    assert omega["Mass"][1] == "8,200 Suns" and "At least" in omega["Mass"][2]
