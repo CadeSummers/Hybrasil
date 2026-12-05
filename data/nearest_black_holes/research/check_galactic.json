@@ -1,0 +1,200 @@
+[
+  {
+    "item": 1,
+    "object": "Five Gaia DR3 sources within 15 pc (Nosirov et al.)",
+    "claim": "Ids 4318384355378007424 (101 ± 3 mas, l 51.87, b -2.47), 4269379774976572160 (84.4 ± 2.5, 38.61, -1.67), 4039831777499368960 (81.8 ± 2.9, 352.65, -4.79), 2021981409373336448 (76.2 ± 2.8, 61.57, 1.73), 4114677389434590720 (67.9 ± 2.7, 1.84, 8.4)",
+    "source_opened": "https://arxiv.org/html/2601.14499",
+    "found": "Table 1 prints: 2021981409373336448 (61.57, 1.73) 76.2 ± 2.8, G 20.7, Unknown Source; 4039831777499368960 (352.65, -4.79) 81.8 ± 2.9, G 20.0; 4114677389434590720 (1.84, 8.40) 67.9 ± 2.7, G 20.4; 4269379774976572160 (38.61, -1.67) 84.4 ± 2.5, G 20.0; 4318384355378007424 (51.87, -2.47) 101 ± 3, G 20.6. A sixth row, 3489874340630661248 (292.04, 38.33) 94.2 ± 1.1, is 'Brown Dwarf Candidate'.",
+    "verdict": "agrees",
+    "note": "All five ids, parallaxes and l/b match Table 1 exactly. Table 1 has six rows; the sixth (3489874340630661248) is a SIMBAD brown dwarf candidate that the authors exclude 'as it resides in a binary system (Scholz 2021)'."
+  },
+  {
+    "item": 1,
+    "object": "Five Gaia DR3 sources: exactly these five, and the authors' conclusion",
+    "claim": "The paper names exactly these five as its remaining candidates; 'The authors judge that crowding or binarity probably corrupted the astrometry'; 'Likely spurious'; 'No dynamical BH evidence'",
+    "source_opened": "https://arxiv.org/html/2601.14499",
+    "found": "Abstract: 'identify five sources. All lie close to the Galactic plane, making them likely spurious astrometric solutions. Our failure to detect infrared or radio emission from these sources reinforces the conclusion that they are unlikely to be accreting black holes. However, they cannot be ruled out as genuine black holes without further observations.' Sec. V: 'Of the 1,071 sources within 15 pc with measured parallaxes, only six lack a clear classification: five are absent from SIMBAD, and one is listed as a brown dwarf candidate ... The five SIMBAD-absent sources all lie near the Galactic plane, making them likely spurious astrometric solutions, for instance caused by unmodelled background sources (crowding) and/or unmodelled binarity, though their nature cannot be definitively ascertained from the public catalog alone.' Sec. IV.1: 'Such sources may be removed in Gaia DR4, scheduled for release in December 2026.'",
+    "verdict": "agrees",
+    "note": "Five and only five. 'Likely spurious' is the authors' own phrase. Nuance the sheet could keep: the authors say they 'cannot be ruled out as genuine black holes without further observations', and the crowding/binarity cause is offered 'for instance', inferred from position near the Galactic plane, not demonstrated. The search is for accretion emission, so 'No dynamical BH evidence' is accurate (no orbit, no mass)."
+  },
+  {
+    "item": 1,
+    "object": "Five Gaia DR3 sources: RA/Dec",
+    "claim": "RA and Dec in degrees, if the paper prints them",
+    "source_opened": "https://arxiv.org/html/2601.14499 ; Gaia archive TAP https://gea.esac.esa.int/tap-server/tap/sync (gaiadr3.gaia_source)",
+    "found": "The paper prints no RA/Dec (Table 1 gives Galactic coordinates only, 'truncate[d] ... at the second decimal digit'). Gaia DR3 gaia_source returns (ra, dec, l, b, parallax, parallax_error): 4318384355378007424: 294.005729, 15.598716, 51.868367, -2.470052, 101.0817, 3.4682; 4269379774976572160: 286.950388, 4.287781, 38.614756, -1.674489, 84.3876, 2.4856; 4039831777499368960: 266.753565, -37.698153, 352.648031, -4.788669, 81.7697, 2.8951; 2021981409373336448: 295.177288, 26.114698, 61.572331, 1.732190, 76.2252, 2.7802; 4114677389434590720: 259.662242, -22.832832, 1.838393, 8.404031, 67.9357, 2.7046 (phot_g_mean_mag empty, as the paper notes).",
+    "verdict": "agrees",
+    "note": "RA/Dec are from the Gaia archive, not the paper; epoch J2016.0, ICRS. Gaia's parallax error for 4318384355378007424 is 3.47 mas; the paper (and the sheet) round it to '101 ± 3'. Paper's l/b are truncated, not rounded (e.g. b -1.6745 printed as -1.67, l 51.868 printed as 51.87 is consistent either way)."
+  },
+  {
+    "item": 2,
+    "object": "V Puppis tertiary (V Pup C)",
+    "claim": "Mass 7.73 ± 0.14 Msun (orbit model); outer period 5126.08 d (~14 yr); parallax 2.40 ± 0.23 mas in the joint fit (= 416.7 pc); RA 119.56, Dec -49.2449; inner binary a B-star eclipsing pair",
+    "source_opened": "https://arxiv.org/html/2512.20087v1 (Xiao, Feng, Wang et al., 'Detection of dark companions via the combination of eclipse timing variation, Hipparcos and/or Gaia astrometry: the cases of V Puppis and CY Ari')",
+    "found": "Abstract: 'M_C = 7.73 (-0.14, +0.14) Msun'; body text and conclusions: 'a true mass of M_C = 7.73 (-0.14, +0.15) Msun', 'P_C = 14.0344 (-0.0026, +0.0026) yr', 'e_C = 0.4587', 'I_C = 87.9 (+3.3, -3.3) deg', 'a_C = 17.88 (-0.15, +0.15) au'. Table 3 (V Pup, ETV+HG23 column): 'Orbital period P (days) 5126.08 (-0.94, +0.95)', 'Parallax (mas) 2.40 (-0.23, +0.23)'. Table 1: Gaia DR3 5517171678276669696, alpha 119.5601247625 deg, delta -49.24487132664 deg, Gaia DR3 parallax 2.72 ± 0.19 mas, Gaia DR2 parallax 0.89 ± 0.73 mas, G = 4.4602, RUWE 2.41. Text: 'V Pup (HIP38957) is a bright eclipsing variable (P = 1.45 day) containing two massive B-type components'; 'a semidetached eclipsing binary with two massive B-type components'.",
+    "verdict": "agrees",
+    "note": "Upper mass error is +0.15 in the body/Table and +0.14 in the abstract. 416.7 pc is the sheet's own 1/parallax of 2.40 mas; the paper prints no distance in pc. The catalogue Gaia DR3 parallax in Table 1 is 2.72 ± 0.19 mas (368 pc), RUWE 2.41."
+  },
+  {
+    "item": 2,
+    "object": "V Puppis: earlier photometric distance",
+    "claim": "'earlier photometry gives 320 ± 10 pc'",
+    "source_opened": "https://export.arxiv.org/api/query?search_query=ti:%22V+Puppis%22 (abstract of arXiv:2102.00362, Budding, Love, Blackford et al., 'Absolute Parameters of Young Stars: V Puppis')",
+    "found": "Not in arXiv:2512.20087 (no '320' anywhere in it). Budding et al. abstract: 'M1 = 14.0 ± 0.5, M2 = 7.3 ± 0.3 (Msun) ... age 5 ± 1 (Myr), photometric distance 320 ± 10 (pc).'",
+    "verdict": "agrees",
+    "note": "The number is right but its source is Budding et al. 2021 (arXiv:2102.00362), which Xiao et al. cite as ref. [18] for the stellar parameters; the cited URL does not itself give it."
+  },
+  {
+    "item": 2,
+    "object": "V Puppis: is it called a black hole candidate, and how firmly",
+    "claim": "Does the paper itself call the tertiary a black hole candidate?",
+    "source_opened": "https://arxiv.org/html/2512.20087v1",
+    "found": "Abstract: 'confirming it as a promising stellar-mass black-hole candidate for further follow-up study.' Text: 'The large mass and absence of spectral lines for the third body ... suggest that V Pup C may be a stellar-mass black hole.' Discussion: 'The mass of this candidate is comparable to that of the secondary star (M_B = 7.3 Msun) of the binary. If the candidate is a B-type main-sequence star, it could explain the third-light contribution reported in previous studies (e.g., E. Budding et al.), but would conflict with the absence of any spectroscopic signature. ... Therefore, a definitive conclusion is not yet possible. We recommend collecting additional spectroscopic, photometric, and astrometric data to establish the true nature of this candidate.' Also: 'the observed X-ray emission most likely originates from mass transfer between the two B-type components'.",
+    "verdict": "agrees",
+    "note": "Candidate only, explicitly not confirmed. The paper does not confirm the earlier 5.47-yr, >10.4 Msun signal of Qian et al. 2008 and replaces it with the 14-yr orbit. It also notes unexplained larger O-C scatter before 2010 that 'could bias or even modulate the observed cyclic signal'."
+  },
+  {
+    "item": 3,
+    "object": "OGLE-00-BUL-43",
+    "claim": "'2.9 (+6.1 / -1.9) Msun, disk-source model'; 'Disk-source model about 500 pc. Bulge-source model about 800 pc'; cited to doi:10.3847/1538-4357/ac7965",
+    "source_opened": "https://api.crossref.org/works/10.3847/1538-4357/ac7965 (identity) and https://arxiv.org/html/2206.07480 (text)",
+    "found": "DOI is Mereghetti, Sidoli, Ponti & Treves 2022, ApJ 934, 62, 'X-Ray Observations of the Isolated Black Hole Candidate OGLE-2011-BLG-0462 and Other Collapsed Objects Discovered through Gravitational Microlensing'. Table 1 ('Isolated BH and NS candidates found with microlensing'; mass in Msun, distance in kpc): 'OGLE-00-BUL-43 | 2.9 (-1.9, +6.1) | 0.5 | for disk lensed source | [S07]' and '2 (-1.5, +6) | 0.8 | for bulge lensed source'. Sec. II.8: 'Soto et al. performed spectroscopy of 16 microlensing events ... and estimated lens masses based on a model of the Galaxy. OGLE-00-BUL-43 was found as a possible BH candidate, but no Chandra or XMM-Newton observations are available.'",
+    "verdict": "agrees",
+    "note": "The numbers are in the cited paper but are second-hand: Mereghetti et al. take them from Soto et al. 2007 ([S07]), which I did not open. The bulge-source solution has its own mass, 2 (+6 / -1.5) Msun, which the sheet does not carry. The paper calls it only 'a possible BH candidate' from a Galactic-model mass estimate. No RA/Dec for this event is printed in the paper."
+  },
+  {
+    "item": 4,
+    "object": "oMEGACat BH-2 (Omega Centauri)",
+    "claim": "Mass 4.46 (+1.22 / -1.01) Msun; orbital period 34333.5 d (~94 yr); eccentric orbit; companion a main-sequence turnoff star; found by Hubble and Webb astrometry; distance ~5.5 kpc (18,000 ly)",
+    "source_opened": "https://arxiv.org/html/2606.18350 (arXiv version of doi:10.3847/2041-8213/ae7a5c; Crossref: Whitaker, Kerr, Seth, Haeberle, Strader, Anderson et al., 'A Long Period Stellar-mass Black Hole Binary in omega Centauri', ApJL 1006, L1, 2026) and https://science.nasa.gov/missions/hubble/nasas-hubble-discovers-first-of-star-clusters-missing-black-holes/",
+    "found": "Abstract: 'using Hubble Space Telescope data from the oMEGACat project and additional JWST data that span a total of 23 years. The luminous companion to the black hole is a main-sequence turnoff star, and has a period of 94 (-42, +63) years, a semi-major axis of 31 (-12, +15) AU, and an eccentricity of e = 0.72 (-0.13, +0.08) ... the inferred black hole mass is 4.46 (-1.01, +1.22) Msun. We call this black hole oMEGACat BH-2.' Also '< 7.26 Msun (2 sigma upper limit)'. NASA: 'about 18,000 light-years away'; 'the black hole's mass, which is 4.46 solar masses'; 'orbits oMEGACat BH-2 once every 94 years'.",
+    "verdict": "agrees",
+    "note": "34333.5 d is not printed anywhere: it is 94 yr x 365.25, and the period's real uncertainty is +63 / -42 yr (only part of the orbit is observed), so five significant figures overstate it. No distance in kpc is printed in the paper text I searched ('at the distance of omega Cen'; 20 arcsec = 0.5 pc, which implies about 5.2 kpc); '18,000 light-years' (= 5.52 kpc) is NASA's wording."
+  },
+  {
+    "item": 4,
+    "object": "oMEGACat BH-2: name, BH-1, confirmed or candidate",
+    "claim": "Is 'BH-2' the right name; is there a 'BH-1'; confirmed black hole or candidate?",
+    "source_opened": "https://arxiv.org/html/2606.18350 and the NASA page above",
+    "found": "Name: 'We call this black hole oMEGACat BH-2' (paper); 'Dubbed oMEGACat BH-2, it is the first stellar-mass black hole detected in Omega Centauri' (NASA). Status: title and abstract call it a black hole and a 'discovery'; Sec. IV: 'the invisible companion is almost certain to be a black hole ... Hence there is potentially a tiny sliver of parameter space for which an unusually massive neutron star cannot b[e excluded]'; the earlier Platais et al. neutron-star solution (13 yr) is 'fully exclude[d]'. The star is referred to as 'our black hole binary candidate (ID 285597 in the Haeberle et al. catalog)' only in the data section.",
+    "verdict": "unverified",
+    "note": "Name 'oMEGACat BH-2' agrees, and the paper presents it as a black hole (not merely a candidate), with a small stated caveat for a very massive neutron star. What is unverified is 'BH-1': neither the arXiv text nor the NASA page uses the string 'BH-1' or says what BH-1 is. The paper does mention 'the intermediate-mass black hole [Haeberle et al.]' at the cluster centre, which is the natural reading, but that is my inference, not something either source states."
+  },
+  {
+    "item": 4,
+    "object": "oMEGACat BH-2: RA/Dec",
+    "claim": "RA/Dec if printed",
+    "source_opened": "https://arxiv.org/html/2606.18350",
+    "found": "'the visible star is located at ICRS (R.A., Dec.) of (13h 26m 49.1457528s, -47d 28' 51.231396\") at an Epoch of 2002.5 ... 20\" (0.5 pc) southeast of the cluster center'",
+    "verdict": "agrees",
+    "note": "In degrees: RA 201.704774, Dec -47.480898 (my conversion). Star is ID 285597 in the Haeberle et al. oMEGACat catalogue."
+  },
+  {
+    "item": 5,
+    "object": "OGLE-2011-BLG-0462",
+    "claim": "Mass 7.15 ± 0.83 Msun; distance 1.52 ± 0.15 kpc; RA 267.917, Dec -29.8906; cited to arXiv:2503.07820",
+    "source_opened": "https://arxiv.org/html/2503.07820 ('OGLE-2011-BLG-0462: An Isolated Stellar-Mass Black Hole Confirmed Using New HST Astrometry and Updated Photometry'); for coordinates https://arxiv.org/html/2201.13296 (Sahu et al. 2022)",
+    "found": "2503.07820 abstract: 'Our final solution yields a lens mass of 7.15 ± 0.83 Msun. Combined with the lack of detected light from the lens at late HST epochs, the BH nature of the lens is conclusively verified. The BH lies at a distance of 1.52 ± 0.15 kpc'. Coordinates are not printed in 2503.07820; Sahu et al. 2022 table: 'J2000 right ascension 17:51:40.2082', 'J2000 declination -29:53:26.502'.",
+    "verdict": "agrees",
+    "note": "Mass and distance agree with the cited paper. RA/Dec are not in the cited paper; they agree with Sahu et al. 2022 (arXiv:2201.13296): 267.917534, -29.890695 in degrees (my conversion), i.e. the sheet's -29.8906 is truncated rather than rounded (-29.8907)."
+  },
+  {
+    "item": 6,
+    "object": "Cygnus X-1",
+    "claim": "21.2 ± 2.2 Msun; 2.22 (+0.18 / -0.17) kpc; period 5.6 d; https://pubmed.ncbi.nlm.nih.gov/33602863/ is Miller-Jones et al. 2021, Science",
+    "source_opened": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=33602863 (the pubmed.ncbi page itself returned only a 'Cookies must be enabled' stub) and https://arxiv.org/html/2102.09091",
+    "found": "PubMed record 33602863: 'Cygnus X-1 contains a 21-solar mass black hole-Implications for massive star winds', Miller-Jones JCA, Bahramian A, Orosz JA, Mandel I, ...; Science 2021 Mar 5; 371:1046-1049; doi 10.1126/science.abb3363. arXiv text: 'the distance to the black hole X-ray binary Cygnus X-1, which we find to be 2.22 (-0.17, +0.18) kiloparsecs. When combined with previous optical data, this implies a black hole mass of 21.2 ± 2.2 solar masses'.",
+    "verdict": "agrees",
+    "note": "PubMed id confirmed through the NCBI E-utilities record, not the HTML page. The 5.6 d period is printed as 'a 5.6-day binary orbit' in the Nature Astronomy paper below (citing an earlier reference)."
+  },
+  {
+    "item": 6,
+    "object": "Cygnus X-1: doi:10.1038/s41550-026-02828-3",
+    "claim": "What is it; does it change mass or distance?",
+    "source_opened": "https://api.crossref.org/works/10.1038/s41550-026-02828-3 and https://arxiv.org/html/2512.09645",
+    "found": "Crossref: Prabu, Miller-Jones, Bahramian, Bosch-Ramon, Heinz, Tingay, Wood, Tetarenko et al., 'A jet bent by a stellar wind in the black hole X-ray binary Cygnus X-1', Nature Astronomy 10, 1039-1048 (2026). Text: 'contains a 21.2 ± 2.2 Msun black hole [16] in a 5.6-day binary orbit [11] with a supergiant companion of spectral type O and mass 40.6 (-7.1, +7.7) Msun [16]'; 'rescaled to an updated distance of 2.22 kpc [16]'.",
+    "verdict": "agrees",
+    "note": "It is a jet-power / jet-bending paper. It adopts the Miller-Jones et al. 2021 mass and distance unchanged and measures neither."
+  },
+  {
+    "item": 7,
+    "object": "Gaia BH1",
+    "claim": "9.62 ± 0.18 Msun; P 185.59 d; 477 pc",
+    "source_opened": "https://arxiv.org/html/2209.06833 ; https://www.esa.int/media/gaia-black-holes ; https://arxiv.org/html/2411.16847 (Table 1)",
+    "found": "2209.06833: 'M2 = 9.62 ± 0.18 Msun'; table 'Orbital period 185.59 ± 0.05' (abstract: 'P_orb = 185.6 days'); abstract 'd = 480 pc'; table 'Parallax [mas] 2.09 ± 0.02'; position 'alpha = 17:28:41.1; delta = -00:34:52'. ESA page: 'Gaia Black Hole 1 (BH1) is located just 1560 light-years away'. Nagarajan & El-Badry Table 1: Gaia BH1 17:28:41.09 -00:34:51.93, distance '0.477 ± 0.004' kpc (ref. El-Badry et al.).",
+    "verdict": "differs",
+    "note": "Mass and period agree. Distance: the discovery paper's HTML prints 'd = 480 pc' and parallax 2.09 ± 0.02 mas (1/parallax = 478.5 pc); ESA's 1560 ly = 478.3 pc. '477 pc' does not appear in the discovery paper text I searched; it is printed as 0.477 ± 0.004 kpc in Nagarajan & El-Badry's compilation, attributed to El-Badry et al. A 1-3 pc difference, so cite accordingly rather than change it. RA/Dec in degrees: 262.171208, -0.581092."
+  },
+  {
+    "item": 7,
+    "object": "Gaia BH2",
+    "claim": "8.94 ± 0.34 Msun; P 1276.7 d; 1160 pc",
+    "source_opened": "https://arxiv.org/html/2302.07880 ; https://www.esa.int/media/gaia-black-holes ; https://arxiv.org/html/2411.16847 (Table 1)",
+    "found": "2302.07880 table: '8.94 ± 0.34', '1276.7 ± 0.6', 'Parallax 0.859 ± 0.018'; text: 'The Gaia astrometric solution places Gaia BH2 at a distance d = 1.16 ± 0.02 kpc'; abstract: 'M2 = 8.9 ± 0.3 Msun', 'P_orb = 1277 days'. ESA: 'Gaia BH2 is 3800 light-years away' (= 1165 pc). Nagarajan Table 1: 13:50:16.73 -59:14:20.42, 1.16 ± 0.02 kpc.",
+    "verdict": "agrees",
+    "note": "RA/Dec in degrees: 207.569708, -59.239006."
+  },
+  {
+    "item": 7,
+    "object": "Gaia BH3",
+    "claim": "32.7 ± 0.82 Msun; P 4253.1 d; 590.6 pc",
+    "source_opened": "https://arxiv.org/html/2404.10486 and https://arxiv.org/abs/2404.10486 ; https://www.esa.int/media/gaia-black-holes",
+    "found": "Abstract: 'a 32.70 ± 0.82 Msun BH in a binary system with a period of 11.6 yr'; table '4253.1 ± 98.5'; 'Adopting a distance of 590.6 ± 5.8 pc'; 'at a distance of 590 pc'; parallax '1.6933 ± 0.0164 mas'. ESA: 'Gaia BH3 ... at a distance of 1926 light-years' (= 590.5 pc), 'a mass of about 33 times that of the Sun'.",
+    "verdict": "agrees",
+    "note": "Period uncertainty is ± 98.5 d. RA/Dec (Xiao et al. Table 1, Gaia DR3): 294.8278625082, 14.9309796086."
+  },
+  {
+    "item": 8,
+    "object": "NGC 3201 ACS id 12560 and 21859 (Giesers et al. 2019)",
+    "claim": "12560: minimum mass 4.53 ± 0.21 Msun, P 167.01 d; 21859: minimum mass 7.68 ± 0.50 Msun, P 2.2422 d",
+    "source_opened": "https://arxiv.org/pdf/1909.04050 (text extracted with pdftotext; Table 3 is not in the arXiv HTML) and https://arxiv.org/html/1909.04050",
+    "found": "Table 3 rows (ACS Id, RA, Dec, mag, period d, e, K km/s, visible mass, invisible min. mass, comment): '12560 154.40454 -46.41537 17.57 167.01 ± 0.09 0.61 ± 0.02 72.3 ± 1.7 0.81 ± 0.05 4.53 ± 0.21 BH1'; '21859 154.41347 -46.40691 20.37 2.2422 ± 0.0001 0.07 ± 0.04 305.5 ± 7.7 0.61 ± 0.05 7.68 ± 0.50 BHC, H'. Abstract: 'black hole candidates with minimum masses (M sin i) of (7.68 ± 0.50) Msun, (4.4 ± 2.8) Msun, and refine the minimum mass estimate on the already published black hole to (4.53 ± 0.21) Msun.'",
+    "verdict": "agrees",
+    "note": "RA/Dec (deg) as printed: 12560 = 154.40454, -46.41537; 21859 = 154.41347, -46.40691. The paper labels 12560 'BH1' and 21859 'BHC' (candidate). The arXiv HTML drops the decimal points in uncertainties ('4.53 ± 21'); the PDF is the reliable copy."
+  },
+  {
+    "item": 8,
+    "object": "NGC 3201: third black-hole candidate",
+    "claim": "Is there a third candidate the sheet omits, and how is it graded?",
+    "source_opened": "https://arxiv.org/pdf/1909.04050 and https://arxiv.org/html/1909.04050",
+    "found": "Yes. Table 3: '5132 154.40034 -46.42585 20.17 764 ± 11 0.28 ± 0.16 36.3 ± 8.4 0.64 ± 0.05 4.40 ± 2.82 BHC, bimodal'. Text: 'The other system (#5132) has two solutions with the more probable (82 % probability) minimum companion mass of (4.40 ± 2.82) Msun and the less probable of (1.10 ± 0.20) Msun. This candidate is not well constrained and needs more observations to be confirmed as a BH.' Conclusions: 'we presented three stellar-mass black hole candidates'.",
+    "verdict": "differs",
+    "note": "The sheet omits ACS id 5132: P 764 ± 11 d, minimum mass 4.40 ± 2.82 Msun, graded 'BHC, bimodal' and 'not well constrained'. The paper's own text once misprints the id as '#5139' ('ACS Id #21859 and #5139'); the table and the next sentence say 5132. RA/Dec 154.40034, -46.42585."
+  },
+  {
+    "item": 8,
+    "object": "NGC 3201 cluster distance",
+    "claim": "4.74 ± 0.04 kpc, cited to MNRAS 510, 3658 (2022)",
+    "source_opened": "https://api.openalex.org/works?filter=biblio.volume:510,biblio.first_page:3658,primary_location.source.issn:0035-8711 (identity) and https://arxiv.org/html/2201.01418 (text)",
+    "found": "MNRAS 510, 3658-3673 is Paduano, Bahramian, Miller-Jones, Kawka, Goettgens et al., 'The MAVERIC Survey: The first radio and X-ray limits on the detached black holes in NGC 3201' (doi:10.1093/mnras/stab3743). Text: 'NGC 3201 is a GC with a mass of 1.41 x 10^5 Msun located at a distance of (4.74 ± 0.04) kpc (Baumgardt et al., 2019).'",
+    "verdict": "agrees",
+    "note": "The number is printed there, but Paduano et al. quote it from Baumgardt et al. 2019; they do not measure it. The same paper repeats the three Giesers systems (e.g. 21859: 'orbital period is 2.2422 ± 0.0001 days ... minimum mass of the BH is 7.68 ± 0.5'; 5132: '764 ± 11 days', '4.40 ± 2.82 Msun')."
+  },
+  {
+    "item": 9,
+    "object": "GS 2000+25",
+    "claim": "'2.0 (+0.6 / -0.4) kpc, infrared donor model', cited to doi:10.3847/1538-4357/ab5db5 (BlackCAT: 2.7 ± 0.7)",
+    "source_opened": "https://api.crossref.org/works/10.3847/1538-4357/ab5db5 (identity) and https://arxiv.org/html/1912.01029",
+    "found": "Rodriguez, Urquhart, Plotkin, Panurach, Chomiuk, Strader, Miller-Jones, Gallo et al. 2020, ApJ 889, 58, 'GS 2000+25: The Least Luminous Black Hole X-Ray Binary'. Text: 'we have used the distance of Harlaftis et al., d = 2.0 (-0.4, +0.6) kpc. This measurement comes from a combination of measurements of the GS 2000+25 secondary: its K band apparent magnitude, effective temperature, and projected size (as determined by Roche geometry).' Their own extinction checks give '0.73 ± 0.05 kpc and 1.0 (-0.2, +0.6) kpc' (Na D, two 3-D dust maps) and 'd = 2.0 (-0.6, +0.9) kpc' (from N_H). 'While not conclusive, there is agreement on a distance of ~2 kpc ... a distance meaningfully in excess of 2-3 kpc seems unlikely'.",
+    "verdict": "agrees",
+    "note": "The value and the 'infrared donor' description are in the cited paper, but it is Harlaftis et al. (1996)'s measurement, adopted by Rodriguez et al., not derived by them. Nagarajan & El-Badry's Table 1 lists GS 2000+251 at 2.7 ± 0.7 kpc (ref. Barret et al.), the BlackCAT figure. RA/Dec from that table: 20:02:49.48 +25:14:11.36 = 300.706167, 25.236489."
+  },
+  {
+    "item": 9,
+    "object": "GX 339-4",
+    "claim": "'Spectral model, 8.4 ± 0.9 kpc', cited to MNRAS 551, stag1022 (2026) (BlackCAT: >5)",
+    "source_opened": "https://api.crossref.org/works/10.1093/mnras/stag1022 (identity) and https://arxiv.org/html/2605.14003",
+    "found": "Crook-Mansour, Fender, Hughes, Motta, Woudt, Bahramian et al. 2026, MNRAS 551, stag1022, 'The homogeneous MeerKAT and Swift/XRT X-ray binary radio:X-ray plane'. Appendix entry for GX 339-4: 'Distance estimates for this source are uncertain, due to its companion star being very faint. Using Nuclear Spectroscopic Telescope Array (NuSTAR) and Swift data, a distance of 8.4 ± 0.9 kpc was derived (Parker et al., 2016), while a more recent estimate of ~8-12 kpc was obtained from evolutionary modelling of the donor (Zdziarski et al., 2019). We adopt a nominal distance of 10 kpc, with a uniform probability distribution of 8-12 kpc.'",
+    "verdict": "differs",
+    "note": "8.4 ± 0.9 kpc is printed in the cited paper only as a quotation of Parker et al. 2016 (NuSTAR + Swift spectral fit, so 'Spectral model' is fair). The cited paper itself does not adopt it: it uses 10 kpc (uniform 8-12 kpc). The row should cite Parker et al. 2016 for 8.4 ± 0.9, or carry 10 (8-12) kpc if it means to follow Crook-Mansour et al."
+  },
+  {
+    "item": 9,
+    "object": "XTE J1859+226",
+    "claim": "'Ellipsoidal fit, 6.3 ± 1.7 kpc', cited to 'Mixed Origins: Strong Natal Kicks for Some Black Holes and None for Others' (BlackCAT: 12.5 ± 1.5)",
+    "source_opened": "https://arxiv.org/html/2411.16847 (Nagarajan & El-Badry, 'Mixed origins: strong natal kicks for some black holes and none for others')",
+    "found": "Table 1 row: 'XTE J1859+226 | 18:58:41.58 | +22:39:29.40 | - | - | 6.3 ± 1.7 [10] | Ellipsoidal | 115 ± 42 [11]'; references: '[10] Hynes et al.', '[11] Yanes-Rizo et al.'",
+    "verdict": "agrees",
+    "note": "The number and the 'Ellipsoidal' method label are in the cited paper's Table 1, as a literature value attributed to Hynes et al. (not opened), not a new measurement. RA/Dec in degrees: 284.673250, 22.658167. The same table gives Cyg X-1 at 19:58:21.68 +35:12:05.78 (299.590333, 35.201606)."
+  }
+]

@@ -1,0 +1,308 @@
+[
+  {
+    "item": 1,
+    "object": "stellarcollapse.org table.pdf (what it is)",
+    "claim": "Source of the LMC X-1 and LMC X-3 rows",
+    "source_opened": "https://stellarcollapse.org/sites/default/files/table.pdf ; https://stellarcollapse.org/bhmasses.html",
+    "found": "PDF 'TABLE 1 PROPERTIES OF GALACTIC BLACK HOLE X-RAY BINARIES', 24 systems, footnote a: 'Most of the data taken from Wiktorowicz et al. (2013)' (arXiv:1312.5924). Host page 'Observed Black Hole Masses': 'Grzegorz Wiktorowicz and Chris Belcynski have been so kind to compile the below list of known black hole binaries.' PDF CreationDate 2014-10-01 (pdfTeX); server Last-Modified 27 Feb 2016.",
+    "verdict": "agrees",
+    "note": "A secondary compilation (Wiktorowicz & Belczynski, Oct 2014), not a primary source. It cites Orosz et al. 2009 for LMC X-1 and Orosz et al. 2014 for LMC X-3. The Porb column prints no unit; values are in hours."
+  },
+  {
+    "item": 1,
+    "object": "LMC X-1",
+    "claim": "mass 10.91 Msun, P 3.909 d, O giant companion",
+    "source_opened": "https://stellarcollapse.org/sites/default/files/table.pdf",
+    "found": "Row 20 'LMC X-1  31.79±3.48  O7/O8  10.91±1.55  93.84  [47,47,47,47]' ([47] = Orosz et al. 2009)",
+    "verdict": "agrees",
+    "note": "Mass 10.91 ± 1.55 Msun agrees. Period printed as 93.84 (hours) = 3.910 d; the sheet's 3.909 d is the same to rounding. Spectral type printed as 'O7/O8' with no luminosity class in this row ('O7/O8 III' is printed on the M33 X-7 row), so 'giant' is not stated by the table itself."
+  },
+  {
+    "item": 1,
+    "object": "LMC X-3",
+    "claim": "mass 6.98 Msun, P 1.705 d, B star",
+    "source_opened": "https://stellarcollapse.org/sites/default/files/table.pdf ; https://export.arxiv.org/abs/1402.0085",
+    "found": "Table row 21 'LMC X-3  3.72±0.24  B5III  7.00±0.32  40.8  [48,48,48,48]' ([48] = Orosz et al. 2014). Orosz et al. 2014 abstract (arXiv:1402.0085): 'masses of 3.63 ± 0.57 Msun and 6.98 ± 0.56 Msun for the companion star and the black hole'.",
+    "verdict": "differs",
+    "note": "The cited table prints 7.00 ± 0.32 Msun and 40.8 h (= 1.700 d), not 6.98 and 1.705 d. The sheet's 6.98 is the value in the abstract of Orosz et al. 2014 (6.98 ± 0.56), which is the paper the table itself cites; cite that paper (ApJ 794, 154; arXiv:1402.0085) rather than the table. B5III companion agrees. The 1.705 d period was not located in a source I opened (table gives 40.8 h)."
+  },
+  {
+    "item": 2,
+    "object": "VFTS 243",
+    "claim": "mass 10.1 Msun, P 10.4031 d, O star, nearly circular orbit (Shenar et al. 2022)",
+    "source_opened": "https://www.nature.com/articles/s41550-022-01730-y (abstract only; body paywalled) ; https://arxiv.org/pdf/2207.07675 (full text)",
+    "found": "Nature abstract: 'orbital period of 10.4 d, it comprises an O-type star of 25 solar masses and an unseen companion of at least nine solar masses ... The (near-)circular orbit'. arXiv text: 'P = 10.4031 ± 0.0004 d and an eccentricity of e = 0.017 ± 0.012'; 'O7 V primary'; 'minimum mass of the hidden companion (i.e., at an inclination of i = 90 deg) of Mmin,2 = 8.7 ± 0.5 Msun'; 'The posterior has a median and 68% confidence interval of M2 = 10.1 +2.0/-2.1 Msun with a mode of 9.0 Msun'; Table 1: 'Mmin,2 8.7 ± 0.5', 'M2 10.1 ± 2.0'.",
+    "verdict": "agrees",
+    "note": "10.1 Msun is the paper's black-hole mass, but it is the median of a posterior that assumes a random orbital orientation (P(i) = sin i), 10.1 +2.0/-2.1; it is not a dynamical best fit. The measured quantity is the minimum mass, 8.7 ± 0.5 Msun (abstract: 'at least nine'). Inclination only constrained to 40-90 deg."
+  },
+  {
+    "item": 3,
+    "object": "M33 X-7 (mass)",
+    "claim": "mass ~11.4 Msun, P 3.45 d, O-star companion, eclipsing; cited to doi:10.1103/PhysRevLett.132.191403 and MNRAS 486, 4710",
+    "source_opened": "https://arxiv.org/pdf/2208.07773 (Ramachandran et al. 2022, A&A 667, A77)",
+    "found": "Abstract: 'M33 X-7 is the only known eclipsing black hole high mass X-ray binary ... the masses of the components are considerably reduced to ~38 Msun for the O-star donor and ~11.4 Msun for the black hole.' Table: 'MBH (Msun) 11.4 +3.3/-1.7'; donor 'Spectral type O9 II', '38 +22/-10'; Table 1 Porb 3.45301 d; conclusions: 'the BH mass changes from 15.6 Msun to 11.4 Msun'; 'Throughout the paper, we assume a distance of 840 kpc to M33 (Galleti et al. 2004; Gieren et al. 2013).'",
+    "verdict": "differs",
+    "note": "The numbers are right but both citations are wrong. 11.4 (+3.3/-1.7) Msun, P 3.45 d, O9 II donor, eclipsing and 840 kpc all come from Ramachandran et al. 2022 (arXiv:2208.07773, doi:10.1051/0004-6361/202243683 not opened; arXiv version read)."
+  },
+  {
+    "item": 3,
+    "object": "M33 X-7 (cited PRL DOI)",
+    "claim": "doi:10.1103/PhysRevLett.132.191403 supports the row",
+    "source_opened": "https://api.crossref.org/works/10.1103/PhysRevLett.132.191403",
+    "found": "Title 'Constraints on Neutrino Natal Kicks from Black-Hole Binary VFTS 243', Phys. Rev. Lett. 132 (Vigna-Gomez, Willcox, Tamborra, Mandel, Renzo, Wagg, Janka, Kresse, Bodensteiner, Shenar, Tauris)",
+    "verdict": "differs",
+    "note": "Wrong paper for M33 X-7; it is about VFTS 243 and belongs, if anywhere, on that row."
+  },
+  {
+    "item": 3,
+    "object": "M33 X-7 (cited MNRAS 486, 4710)",
+    "claim": "MNRAS 486, 4710 (2019) supports the row",
+    "source_opened": "https://api.crossref.org/works (MNRAS vol 486 p 4710 -> doi:10.1093/mnras/stz1145) ; https://arxiv.org/pdf/1902.07222",
+    "found": "'The global stability of M33: still a puzzle', J. A. Sellwood, Juntai Shen, Zhi Li, MNRAS 486, 4710-4723; arXiv:1902.07222. Text: 'We adopt the standard estimated distance to M33 of 840 kpc'. No mention of X-7 found.",
+    "verdict": "differs",
+    "note": "A galaxy-dynamics paper about M33's disc. It can only support the 840 kpc host distance, not the binary's mass, period or companion."
+  },
+  {
+    "item": 3,
+    "object": "M33 X-7 (classic value)",
+    "claim": "Orosz et al. 2007: 15.65 ± 1.45 Msun",
+    "source_opened": "https://stellarcollapse.org/sites/default/files/table.pdf ; https://arxiv.org/pdf/2208.07773",
+    "found": "stellarcollapse table row 24: 'M33 X-7  70.0±6.9  O7/O8 III  15.65±1.45  82.87  [51,51,51,52]' ([51] = Orosz et al. 2007, Nature 449, 872). Ramachandran et al.: 'much lower than the previous estimate of ~15.65 Msun'.",
+    "verdict": "agrees",
+    "note": "Orosz et al. 2007 itself was not opened; the value is confirmed at second hand by two documents that cite it. 82.87 h = 3.453 d."
+  },
+  {
+    "item": 4,
+    "object": "NGC 300 X-1",
+    "claim": "mass 17 ± 4 Msun (wind-line model), P 1.37 d, Wolf-Rayet companion, host distance 1.87 (+0.115/-0.108) Mpc; doi:10.3847/1538-4357/abe6a9",
+    "source_opened": "https://arxiv.org/abs/2102.07065 ; https://arxiv.org/pdf/2102.07065 (Binder et al. 2021; arXiv page lists doi 10.3847/1538-4357/abe6a9)",
+    "found": "Title 'The Wolf-Rayet + Black Hole Binary NGC 300 X-1: What is the Mass of the Black Hole?'. 'We measure a binary orbital period of 32.7921±0.0003 hr'; '... and K from the C IV 1550 line. For inclination angles ranging from 60-75 deg, we derive MBH = 17±4 Msun'; 'MBH = 17 ± 4 Msun (assuming a WR mass of 26 ...)'; 'this work, we assume a distance to NGC 300 of 2.0 Mpc' (Dalcanton et al. 2009).",
+    "verdict": "differs",
+    "note": "DOI is Binder et al. 2021 (confirmed). Mass 17 ± 4 Msun and WR companion agree; 32.7921 h = 1.3663 d, so 1.37 d agrees. The distance differs: the paper assumes 2.0 Mpc, not 1.87 (+0.115/-0.108) Mpc. The 1.87 Mpc figure is not in this paper and its origin was not found; it needs its own citation."
+  },
+  {
+    "item": 5,
+    "object": "B023-G078 (M31)",
+    "claim": "91,000 (+26,000/-28,000) Msun; arXiv:2111.08720",
+    "source_opened": "https://arxiv.org/pdf/2111.08720 (Pechetti et al. 2021/2022)",
+    "found": "Abstract: 'suggests a >3 sigma detection of a BH component of 9.1 +2.6/-2.8 x 10^4 Msun (1 sigma uncertainties)'. Text: '... distance of M31 (and also to B023-G078) to be 0.77 Mpc'; '(11 pc at 0.77 Mpc)'.",
+    "verdict": "agrees",
+    "note": "Mass and uncertainties agree (1 sigma). Paper adopts 0.77 Mpc for M31."
+  },
+  {
+    "item": 6,
+    "object": "Nguyen et al. 2019 (citation)",
+    "claim": "ORA uuid:b9be5b40-... is arXiv:1902.03813",
+    "source_opened": "https://ora.ox.ac.uk/objects/uuid:b9be5b40-738c-4362-bb05-a32efc57f4e0 ; https://arxiv.org/abs/1902.03813 ; https://export.arxiv.org/api/query (title search)",
+    "found": "ORA record: 'Improved dynamical constraints on the masses of the central black holes in nearby low-mass early-type galactic nuclei and the first black hole determination for NGC 205', doi 10.3847/1538-4357/aafe7a. arXiv:1902.03813 is a different paper: 'The MBHBM* Project - I: Measurement of the Central Black Hole Mass in Dwarf Galaxy NGC 3504 Using Molecular Gas Kinematics'. The NGC 205 paper is arXiv:1901.05496.",
+    "verdict": "differs",
+    "note": "Wrong arXiv id on the sheet: use arXiv:1901.05496 (ApJ 872, 104)."
+  },
+  {
+    "item": 6,
+    "object": "NGC 205",
+    "claim": "~6,800 Msun at 0.82 Mpc",
+    "source_opened": "https://arxiv.org/pdf/1901.05496 ; https://arxiv.org/pdf/1711.04314 (Nguyen et al. 2018, for distances)",
+    "found": "Abstract: 'for NGC 205, the improved models suggests the presence of a BH for the first time, with a best-fit mass of 6.8 +95.6/-6.7 x 10^3 Msun (3 sigma errors). This is the least massive central BH mass in a galaxy detected using any method.' Table 4: log MBH 3.83, 1 sigma -0.60/+0.43, 3 sigma -1.84/+1.18. Sec 5.2 'Detection of a Massive Black Hole in NGC 205': 'the first detection of a central BH in NGC 205'; 'If correct, the detection ...'; 'An over-estimate of 5 km/s in the central dispersion values of NGC 205 would make our BH detection disappear. This is comparable to our 1 sigma errors on the dispersion'. Nguyen et al. 2018 Table 4: distance NGC 205 = 0.82 Mpc.",
+    "verdict": "agrees",
+    "note": "Mass agrees. The paper calls it a detection ('first detection'), but hedged ('suggests', 'If correct') and the 3 sigma range is 1e2 to 1e5 Msun; the earlier paper (Nguyen et al. 2018) had only an upper limit. The 2019 paper does not print the distances; 0.82 Mpc is from Nguyen et al. 2018 (arXiv:1711.04314) Table 4."
+  },
+  {
+    "item": 6,
+    "object": "NGC 5102",
+    "claim": "~912,000 Msun at 3.2 Mpc",
+    "source_opened": "https://arxiv.org/pdf/1901.05496 ; https://arxiv.org/pdf/1711.04314",
+    "found": "Abstract: '9.12 +1.84/-1.53 x 10^5 Msun ... (3 sigma errors)'. Table 4: log MBH 5.96, 1 sigma -0.03/+0.02, 3 sigma -0.05/+0.04. Nguyen et al. 2018 Table 4: 3.2 Mpc.",
+    "verdict": "agrees",
+    "note": "Distance from Nguyen et al. 2018 Table 4, not printed in the 2019 paper."
+  },
+  {
+    "item": 6,
+    "object": "NGC 5206",
+    "claim": "~631,000 Msun at 3.5 Mpc",
+    "source_opened": "https://arxiv.org/pdf/1901.05496 ; https://arxiv.org/pdf/1711.04314",
+    "found": "Abstract: '6.31 +1.06/-2.74 x 10^5 Msun (3 sigma errors)'. Table 4: log MBH 5.72, 1 sigma -0.13/+0.05, 3 sigma -0.30/+0.06. Nguyen et al. 2018 Table 4: 3.5 Mpc.",
+    "verdict": "agrees",
+    "note": "Distance from Nguyen et al. 2018 Table 4."
+  },
+  {
+    "item": 6,
+    "object": "M32 and NGC 404 in Nguyen et al. 2019",
+    "claim": "What the paper gives for M32 and NGC 404",
+    "source_opened": "https://arxiv.org/pdf/1901.05496 ; https://arxiv.org/pdf/1711.04314",
+    "found": "2019 paper, introduction: 'the mass of the SMBH in M32 consistent with previous measurements (MBH = 2.5 x 10^6 Msun; Verolme et al. 2002; van den Bosch & de Zeeuw 2010)'; NGC 404 quoted only as '(<1.5 x 10^5 Msun)' from Nguyen et al. 2017. Nguyen et al. 2018: 'The best-fit JAM model of M32 gives MBH = 2.5 +0.6/-1.0 x 10^6 Msun'; M32 distance 0.79 Mpc.",
+    "verdict": "agrees",
+    "note": "Neither is measured in the 2019 paper; both appear only as quoted earlier results and as points in the scaling-relation figure. M32's measurement is in Nguyen et al. 2018, NGC 404's limit in Nguyen et al. 2017 (not opened)."
+  },
+  {
+    "item": 7,
+    "object": "M59-UCD3",
+    "claim": "~4.2 million Msun at 14.9 Mpc (arXiv:1804.02399)",
+    "source_opened": "https://arxiv.org/pdf/1804.02399 (Ahn et al. 2018) ; https://arxiv.org/pdf/1911.09678 (Greene, Strader & Ho review, table)",
+    "found": "Abstract: 'we estimate the BH mass to be 4.2 +2.1/-1.7 x 10^6 Msun (estimated 1 sigma uncertainties)'. Text: 'assuming an average distance of 16.5 Mpc to the Virgo Cluster ... (Mei et al. 2007). We note that the individual distance of M59 has been measured to be 14.9 ± 0.4 Mpc (Mei et al. 2007), and this distance has been used in previous luminosity and mass estimates; our assumed 16.5 Mpc will yield a 10% higher dynamical mass estimate'. Review table row: 'M59-UCD3 14.9 7.4 6.6 (+0.18/-0.23)'.",
+    "verdict": "differs",
+    "note": "Mass agrees. Distance differs: the paper that measured 4.2e6 Msun assumed 16.5 Mpc, and says so explicitly while noting M59's own distance is 14.9 ± 0.4 Mpc. The sheet's 14.9 Mpc is what the Greene et al. review table lists. A dynamical mass scales with distance, so 4.2e6 belongs with 16.5 Mpc (about 3.8e6 at 14.9)."
+  },
+  {
+    "item": 7,
+    "object": "M59cO",
+    "claim": "~5.8 million Msun at 16.5 Mpc (arXiv:1703.09221)",
+    "source_opened": "https://arxiv.org/pdf/1703.09221 (Ahn et al. 2017)",
+    "found": "Abstract: 'masses of 4.4 +2.5/-3.0 x 10^6 Msun in VUCD3 and 5.8 +2.5/-2.8 x 10^6 Msun in M59cO (3 sigma uncertainties)'. Text: 'We assume a distance of 16.5 Mpc for both objects.'",
+    "verdict": "agrees",
+    "note": "Uncertainties are 3 sigma. Same host galaxy (M59) as M59-UCD3; both papers adopt 16.5 Mpc."
+  },
+  {
+    "item": 7,
+    "object": "M60-UCD1",
+    "claim": "~21 million Msun at 16.5 Mpc; source given as arXiv:1911.09678",
+    "source_opened": "https://arxiv.org/pdf/1409.4769 (Seth et al. 2014, Nature 513, 398) ; https://arxiv.org/pdf/1911.09678",
+    "found": "Seth et al.: 'reveals the presence of a supermassive black hole with mass of 21 million solar masses. This is 15% of the object's total mass'; 'It lies at a projected distance of 6.6 kpc from the center of the massive elliptical galaxy M60, and 16.5 Mpc from us'; 'We measure a black-hole mass of 2.1 +1.4/-0.7 x 10^7 Msun ... with errors giving 1 sigma confidence intervals'. Review table row: 'M60-UCD1 16.5 7.9 7.3 (+0.22/-0.18)'.",
+    "verdict": "agrees",
+    "note": "Values agree. The primary source is Seth et al. 2014 (arXiv:1409.4769), which should be cited; the review only tabulates it as log M = 7.3."
+  },
+  {
+    "item": 8,
+    "object": "NGC 3593",
+    "claim": "2.4 million Msun, molecular gas dynamics (ALMA CO), distance 7 ± 2 Mpc; arXiv:2110.08476",
+    "source_opened": "https://arxiv.org/pdf/2110.08476 (Nguyen et al. 2022, MBHBM* Project II)",
+    "found": "Abstract: 'using cold molecular gas 12CO(2-1) emission observed ... with ... ALMA ... the molecular gas kinematics allow us to infer a SMBH mass MBH = 2.40 +1.87/-1.05 x 10^6 Msun (only statistical uncertainties at the 3 sigma level)'; 'remains with a lower limit of MBH > 3 x 10^5 Msun'. Text: 'adopt a Tully-Fisher (TF) distance to NGC 3593 of 7 ± 2 Mpc (Wiklind & Henkel 1992)'.",
+    "verdict": "agrees",
+    "note": "Uncertainty is 3 sigma statistical only."
+  },
+  {
+    "item": 9,
+    "object": "Eleven AGN nuclei (which paper holds the numbers)",
+    "claim": "log M_BH and distance cited to doi:10.1093/mnras/staf956 and arXiv:0906.0772",
+    "source_opened": "https://arxiv.org/pdf/0906.0772 (Goulding & Alexander 2009) ; https://arxiv.org/e-print/1003.3015 (Goulding et al. 2010, TeX source) ; https://arxiv.org/pdf/2506.08527 (= MNRAS staf956) ; https://api.crossref.org/works/10.1093/mnras/staf956",
+    "found": "staf956 = 'The Compton-thick AGN population and the N_H distribution of low-mass AGN in our cosmic backyard', A. Annuar, D. M. Alexander, P. Gandhi, G. B. Lansbury, M. N. Rosli, D. Stern et al. (24 authors), MNRAS 540, 3827-3849 (2025), arXiv:2506.08527. Its Table 1 ('Complete list of AGN at D <= 15 Mpc') has D and log M_BH columns; note: 'measured from various techniques (e.g., maser mapping, velocity dispersion and bulge luminosity; see GA09 for more details) ... Most data are taken from GA09 or Goulding et al. (2010)'. Goulding & Alexander 2009 (0906.0772) Table 1 has distance but no black-hole-mass column at all. Goulding et al. 2010 (arXiv:1003.3015, 'Towards a Complete Census of AGNs in Nearby Galaxies: The Incidence of Growing Black Holes') Table 1 has log(M_BH) with 1 sigma errors and a Method column.",
+    "verdict": "differs",
+    "note": "The eleven values match staf956 Table 1 exactly, so the staf956 citation is right. arXiv:0906.0772 supplies only the distances and the AGN identifications; the masses and their methods originate in Goulding et al. 2010 (arXiv:1003.3015, MNRAS 406, 597), which the sheet does not cite and should."
+  },
+  {
+    "item": 9,
+    "object": "NGC 3621",
+    "claim": "log M 6.50, 6.6 Mpc, velocity dispersion",
+    "source_opened": "https://arxiv.org/pdf/2506.08527 ; https://arxiv.org/e-print/1003.3015 ; https://arxiv.org/pdf/0906.0772",
+    "found": "Annuar 2025: 'NGC 3621 6.6 Sd S2 No 6.50'. Goulding 2010: 'NGC 3621 & 6.6 & Sd ... 6.50 +0.13/-0.27 & M-sigma*'. GA09 Table 1: 6.6 Mpc.",
+    "verdict": "agrees",
+    "note": ""
+  },
+  {
+    "item": 9,
+    "object": "NGC 5195 (M51b)",
+    "claim": "log M 7.31, 8.3 Mpc, velocity dispersion",
+    "source_opened": "https://arxiv.org/pdf/2506.08527 ; https://arxiv.org/e-print/1003.3015 ; https://arxiv.org/pdf/0906.0772",
+    "found": "Annuar 2025: 'NGC 5195 8.3 Irr L No 7.31'. Goulding 2010: '8.3 ... 7.31 +0.07/-0.13 & M-sigma*'; text: 'Due to the irregular structure of one of the galaxies in the sample (NGC 5195), M_BH is poorly determined'. GA09: 8.3 Mpc.",
+    "verdict": "agrees",
+    "note": "Goulding et al. 2010 flag this mass as poorly determined."
+  },
+  {
+    "item": 9,
+    "object": "NGC 5194 (M51a)",
+    "claim": "log M 6.88, 8.6 Mpc, velocity dispersion",
+    "source_opened": "https://arxiv.org/pdf/2506.08527 ; https://arxiv.org/e-print/1003.3015 ; https://arxiv.org/pdf/0906.0772",
+    "found": "Annuar 2025: 'NGC 5194 8.6 Sbc S2 Yes 6.88'. Goulding 2010: '8.6 ... 6.88 +0.13/-0.27 & M-sigma*'. GA09: 8.6 Mpc.",
+    "verdict": "agrees",
+    "note": ""
+  },
+  {
+    "item": 9,
+    "object": "NGC 3628",
+    "claim": "log M 6.53, 10 Mpc, velocity dispersion",
+    "source_opened": "https://arxiv.org/pdf/2506.08527 ; https://arxiv.org/e-print/1003.3015 ; https://arxiv.org/pdf/0906.0772",
+    "found": "Annuar 2025: 'NGC 3628 10.0 Sb L No 6.53'. Goulding 2010: '10.0 ... 6.53 +0.07/-0.12 & M-sigma*'. GA09: 10.0 Mpc.",
+    "verdict": "agrees",
+    "note": ""
+  },
+  {
+    "item": 9,
+    "object": "NGC 1448",
+    "claim": "log M 5.99, 11.5 Mpc, bulge luminosity",
+    "source_opened": "https://arxiv.org/pdf/2506.08527 ; https://arxiv.org/e-print/1003.3015 ; https://arxiv.org/pdf/0906.0772",
+    "found": "Annuar 2025: 'NGC 1448 11.5 Scd S2[1]' with log M_BH 5.99. Goulding 2010: '11.5 ... 5.99 +0.11/-0.52 & L_Bul'. GA09: 11.5 Mpc.",
+    "verdict": "agrees",
+    "note": ""
+  },
+  {
+    "item": 9,
+    "object": "NGC 660",
+    "claim": "log M 7.35, 12.3 Mpc, velocity dispersion",
+    "source_opened": "https://arxiv.org/pdf/2506.08527 ; https://arxiv.org/e-print/1003.3015 ; https://arxiv.org/pdf/0906.0772",
+    "found": "Annuar 2025: 'NGC 0660 12.3 Sa L No 7.35'. Goulding 2010: '12.3 ... 7.35 +0.08/-0.16 & M-sigma*'. GA09: 12.3 Mpc.",
+    "verdict": "agrees",
+    "note": ""
+  },
+  {
+    "item": 9,
+    "object": "NGC 1792",
+    "claim": "log M 6.83, 12.5 Mpc, bulge luminosity",
+    "source_opened": "https://arxiv.org/pdf/2506.08527 ; https://arxiv.org/e-print/1003.3015 ; https://arxiv.org/pdf/0906.0772",
+    "found": "Annuar 2025: 'NGC 1792 12.5 Sbc H ii No 6.83'. Goulding 2010: '12.5 ... 6.83 +0.12/-0.53 & L_Bul'; text: the estimate 'for NGC 1792 ... should be considered a lower limit'. GA09: 12.5 Mpc.",
+    "verdict": "agrees",
+    "note": "Goulding et al. 2010 call this mass a lower limit."
+  },
+  {
+    "item": 9,
+    "object": "NGC 6300",
+    "claim": "log M 6.80, 13.1 Mpc, velocity dispersion",
+    "source_opened": "https://arxiv.org/pdf/2506.08527 ; https://arxiv.org/e-print/1003.3015 ; https://arxiv.org/pdf/0906.0772",
+    "found": "Annuar 2025: 'NGC 6300 13.1 Sb S2 Yes 6.80'. Goulding 2010: '13.1 ... 6.80 +0.11/-0.22 & M-sigma*'. GA09: 13.1 Mpc.",
+    "verdict": "agrees",
+    "note": ""
+  },
+  {
+    "item": 9,
+    "object": "NGC 5033",
+    "claim": "log M 7.62, 13.8 Mpc, velocity dispersion",
+    "source_opened": "https://arxiv.org/pdf/2506.08527 ; https://arxiv.org/e-print/1003.3015 ; https://arxiv.org/pdf/0906.0772",
+    "found": "Annuar 2025: 'NGC 5033 13.8 Sc S1 Yes 7.62'. Goulding 2010: '13.8 ... 7.62 +0.09/-0.16 & M-sigma*'. GA09: 13.8 Mpc.",
+    "verdict": "agrees",
+    "note": ""
+  },
+  {
+    "item": 9,
+    "object": "NGC 5643",
+    "claim": "log M 6.44, 13.9 Mpc, velocity dispersion",
+    "source_opened": "https://arxiv.org/pdf/2506.08527 ; https://arxiv.org/e-print/1003.3015 ; https://arxiv.org/pdf/0906.0772",
+    "found": "Annuar 2025: 'NGC 5643 13.9 Sc S2 Yes 6.44'. Goulding 2010: '13.9 ... 6.44 +0.11/-0.21 & M-sigma*'. GA09: 13.9 Mpc.",
+    "verdict": "agrees",
+    "note": ""
+  },
+  {
+    "item": 9,
+    "object": "ESO 121-G006",
+    "claim": "log M 6.10, 14.5 Mpc, bulge luminosity",
+    "source_opened": "https://arxiv.org/pdf/2506.08527 ; https://arxiv.org/e-print/1003.3015 ; https://arxiv.org/pdf/0906.0772",
+    "found": "Annuar 2025: 'ESO121-G6 14.5 Sc H ii No 6.10'. Goulding 2010: 'E121-G006 & 14.5 ... 6.10 +0.11/-0.51 & L_Bul'. GA09: 14.5 Mpc.",
+    "verdict": "agrees",
+    "note": ""
+  },
+  {
+    "item": 9,
+    "object": "Mass method (sigma vs bulge luminosity)",
+    "claim": "velocity dispersion for all but NGC 1448, NGC 1792 and ESO 121-G006, which use bulge luminosity",
+    "source_opened": "https://arxiv.org/e-print/1003.3015 (Goulding et al. 2010, Table 1 Method column and Sec. 3.2)",
+    "found": "Method column: 'M-sigma*' for NGC 0613, 0660, 3621, 3627, 3628, 5033, 5194, 5195, 5643, 6300; 'L_Bul' for E121-G006, NGC 1448, NGC 1792. Text: 'Three of the AGNs within our sample (ESO121-G006, NGC 1448 and NGC 1792) currently lack archival direct or indirect SMBH mass' estimates; K-band GALFIT bulge/disc decompositions with the M_BH-L_K,bul relation (Marconi & Hunt 2003).",
+    "verdict": "agrees",
+    "note": "All eleven are scaling-relation estimates with 1 sigma errors of roughly +0.1/-0.2 dex (sigma) and +0.1/-0.5 dex (bulge luminosity)."
+  },
+  {
+    "item": 9,
+    "object": "AGN in the same sample that the sheet does not list",
+    "claim": "Sheet lists every D < 16.5 Mpc AGN of the Goulding & Alexander sample",
+    "source_opened": "https://arxiv.org/pdf/2506.08527 (Table 1, 19 AGN) ; https://arxiv.org/e-print/1003.3015 (Table 1, 17 AGN) ; https://arxiv.org/pdf/0906.0772 (Table 2)",
+    "found": "Not on the sheet's list: 'NGC 0613 15.0 Sbc H ii No 7.34' (Goulding 2010: 7.34 +0.08/-0.15, M-sigma*); 'NGC 4565 10.0 Sb S2 No 7.56[3]' ([3] = McKernan et al. 2010; in Annuar 2025 Table 1 only, GA09 Table 2 lists it as a Sy2 without Spitzer high-resolution data). GA09 Table 2 also lists NGC 3486 (9.2 Mpc, Sy2) as an optical AGN outside the sample; no black-hole mass is given for it in any of the three papers.",
+    "verdict": "differs",
+    "note": "Two missing: NGC 613 (15.0 Mpc, log M 7.34) and NGC 4565 (10.0 Mpc, log M 7.56). All other members (Circinus, NGC 1068, 3627, 4051, 4945, 5128) are on the user's already-listed set. NGC 3486 is a possible third but has no mass in these sources."
+  },
+  {
+    "item": 10,
+    "object": "Sgr A*",
+    "claim": "mass 4.297 million Msun, distance 8.277 kpc; GRAVITY Collaboration 2022, A&A 657, L12, arXiv:2112.07478",
+    "source_opened": "https://arxiv.org/pdf/2112.07478",
+    "found": "'The best fit further yields R0 = (8277 ± 9) pc and M = (4.297±0.012)x10^6 Msun (statistical errors ...)'; table: '[10^6 Msun] 4.297 0.012', '[pc] 8277 9'; abstract: '4.30 x 10^6 Msun, with a precision of about ±0.25%'; 'see Gravity Coll. 2021 for a discussion of the systematics that are ~30 pc for' R0.",
+    "verdict": "agrees",
+    "note": "Uncertainties are statistical only: ±0.012e6 Msun and ±9 pc; the paper points to a systematic of about 30 pc on R0."
+  }
+]
