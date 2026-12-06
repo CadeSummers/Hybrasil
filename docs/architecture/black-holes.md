@@ -46,7 +46,8 @@ Read `bursts.md` first: this view is built the same way and this file says what 
 - **Units are Mly** (`meta.units = "Mly"`). The rows run from 32 light years to 53.8 million,
   and in kly the half-width (59,200) would put the camera's reach past its fixed depth range
   (`three-renderer.md`, rule 1). The panel writes every distance in light years.
-- **The Sun is the origin**, on galactic axes. No backdrop (`sky = None`), no Play: nothing
+- **The Sun is the origin**, on galactic axes. The backdrop is for looks
+  (`themes.OPTIONAL_GALACTIC_SKY`, as in Nearest Galaxies). No Play: nothing
   here has a motion on its tab.
 - **One marker per row** (`marker()`):
   - shape by mass class: a disc for stellar mass, a diamond for intermediate mass, a square for

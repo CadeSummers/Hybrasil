@@ -1394,10 +1394,17 @@ FEATURED_ALIASES: dict[str, tuple[str, ...]] = {
 }
 # A featured system's label on its button and in the system dropdown, where
 # that differs from its name.  Titles and the Plotly switcher keep the name.
-FEATURED_LABELS: dict[str, str] = {}
+FEATURED_LABELS: dict[str, str] = {
+    "proxima-centauri": "Proxima Centauri, subview of Alpha Centauri",
+}
 # Which System Type the dropdown lists a featured system under; anything not
 # here is "planetary".  Featured views are "motion" (views.system_kind).
-FEATURED_KINDS: dict[str, str] = {}
+# "subview" has no button of its own, so the dropdown lists it under Other.
+FEATURED_KINDS: dict[str, str] = {"proxima-centauri": "subview"}
+# Built-ins with no featured button: listed in the dropdown only, under their kind.  Proxima
+# Centauri is a closer look at one star of the featured Alpha Centauri (the owner, 5 Dec 2026).
+# The Plotly switcher has no dropdown, so it keeps a button for each.
+LISTED_BUILTINS: frozenset = frozenset({"proxima-centauri"})
 
 # A catalog system's id in the viewer and the web app: the prefix + its
 # `System / Host`.

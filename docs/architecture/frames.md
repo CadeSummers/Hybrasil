@@ -83,4 +83,9 @@ the galactic-centre arrow points at the galactic centre in the picture.
   only the main camera's rotation, drawn before the system with depth off. So
   it stays at infinity at every zoom and never touches the logarithmic depth
   buffer.
+- **A view that reaches beyond the Milky Way has it for looks** (the owner, 5 Dec 2026):
+  Nearest Galaxies, Bursts and Black Holes set `sky.optional` (`themes.OPTIONAL_GALACTIC_SKY`,
+  the identity rotation, their axes being galactic). The sky is the one the Sun sees, which is
+  not what is seen from out there, and the Sky button's tooltip says so. It is on by default
+  there as everywhere: one setting (`sa3.sky`) for every scene.
 - **The Plotly viewer has no sky**, and neither does `--output png`.

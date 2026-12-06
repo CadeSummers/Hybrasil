@@ -37,7 +37,7 @@ pytest.importorskip("pytest_playwright")
 pytestmark = pytest.mark.browser
 
 from hybrasil import cli  # noqa: E402
-from hybrasil.data.builtin_systems import BUILTIN_NAMES  # noqa: E402
+from hybrasil.data.builtin_systems import BUILTIN_NAMES, LISTED_BUILTINS  # noqa: E402
 from hybrasil.views import FEATURED_VIEWS  # noqa: E402
 from hybrasil.viz import export  # noqa: E402
 
@@ -1898,6 +1898,38 @@ def test_three_the_galactic_centre_arrow_points_at_the_centre_of_the_sky(three, 
     assert v == pytest.approx(0.5, abs=0.002)
 
 
+def _the_sky_is_behind_it_for_looks(app):
+    """A view that reaches beyond the Milky Way: the sky is on, as everywhere, and marked as for looks."""
+    r = app.evaluate("() => window.__SA3.sky()")
+    assert r["have"] and r["optional"] and r["on"] is True
+    assert app.get_by_role("button", name="Sky: On").is_visible()
+
+
+@pytest.mark.parametrize("view", ["nearest-galaxies", "nearest-bursts", "nearest-black-holes"])
+def test_app_a_far_view_draws_the_sky_and_the_button_turns_it_off(app, view):
+    app.evaluate("k => window.__SA3.openSystem(k)", view)
+    app.wait_for_function("k => window.__SA3.key === k", arg=view, timeout=60_000)
+    _the_sky_is_behind_it_for_looks(app)
+    _sky_ready(app)
+    credit = app.get_by_text("Deep Star Maps 2020", exact=False)
+    assert credit.is_visible()
+    assert "For looks" in app.get_by_role("button", name="Sky: On").get_attribute("title")
+    clip = {"x": 360, "y": 560, "width": 300, "height": 200}
+    app.wait_for_timeout(200)
+    on = app.screenshot(clip=clip)
+    app.get_by_role("button", name="Sky: On").click()
+    assert app.evaluate("() => window.__SA3.sky().on") is False and not credit.is_visible()
+    app.wait_for_timeout(200)
+    assert app.screenshot(clip=clip) != on          # the sky was what was there
+    # One setting for every scene: off here is off in a system, and the button brings it back.
+    app.evaluate("() => window.__SA3.openSystem('solar')")
+    app.wait_for_function("window.__SA3.key === 'solar'", timeout=60_000)
+    r = app.evaluate("() => window.__SA3.sky()")
+    assert r["on"] is False and r["optional"] is False
+    app.get_by_role("button", name="Sky: Off").click()
+    assert app.evaluate("() => window.__SA3.sky().on") is True
+
+
 def test_three_the_sky_is_drawn_and_the_button_turns_it_off(three):
     _sky_ready(three)
     # A patch of canvas clear of the panels, the legend and the credit line.
@@ -2079,10 +2111,32 @@ def test_a_click_lifts_the_map_early(page, app_url):
 def test_app_opens_on_a_featured_system_with_a_button_for_each(app):
     assert app.evaluate("() => window.__SA3.key") == "solar"
     featured = app.evaluate("() => window.__SA3.index().filter(e => e.featured).length")
-    assert featured == len(BUILTIN_NAMES) + len(FEATURED_VIEWS)
+    assert featured == len(BUILTIN_NAMES) - len(LISTED_BUILTINS) + len(FEATURED_VIEWS)
     for name in ("Solar System", "TRAPPIST-1", "55 Cancri", "Castor",
                  "Nearby Stellar Motion"):
         assert app.get_by_role("button", name=name, exact=True).is_visible()
+    # Proxima Centauri has no button: it is a subview of Alpha Centauri, listed under Other.
+    assert app.get_by_role("button", name="Proxima Centauri", exact=False).count() == 0
+
+
+def test_app_proxima_centauri_is_listed_under_other_as_a_subview(app):
+    app.get_by_role("button", name="More Modeled Systems").click()
+    _system_type(app, "Other").click()
+    option = app.get_by_role("option", name="Proxima Centauri, subview of Alpha Centauri")
+    assert option.is_visible()
+    option.click()
+    app.wait_for_function("window.__SA3.key === 'proxima-centauri'", timeout=60_000)
+    # The dropdown names it, lit, like any pick with no button of its own.
+    assert app.get_by_role("button", name="Proxima Centauri, subview of Alpha Centauri", exact=False).is_visible()
+
+
+def test_three_a_file_page_lists_proxima_centauri_under_other(three):
+    assert three.get_by_role("button", name="Alpha Centauri", exact=True).is_visible()
+    assert three.get_by_role("button", name="Proxima Centauri", exact=False).count() == 0
+    three.get_by_role("button", name="More Modeled Systems").click()
+    _system_type(three, "Other").click()
+    three.get_by_role("option", name="Proxima Centauri, subview of Alpha Centauri").click()
+    three.wait_for_function("window.__SA3.key === 'proxima-centauri'", timeout=30_000)
 
 
 def test_app_the_sky_arrives_as_a_file_and_is_drawn(app):
@@ -2577,7 +2631,7 @@ def test_static_site_plays_the_intro_from_its_own_files(page, static_site_url):
 def test_static_site_opens_with_every_featured_system_and_the_sky(static_app):
     assert static_app.evaluate("() => window.__SA3.key") == "solar"
     featured = static_app.evaluate("() => window.__SA3.index().filter(e => e.featured).length")
-    assert featured == len(BUILTIN_NAMES) + len(FEATURED_VIEWS)
+    assert featured == len(BUILTIN_NAMES) - len(LISTED_BUILTINS) + len(FEATURED_VIEWS)
     _sky_ready(static_app)
     assert static_app.evaluate("() => window.__SA3.sky().have")
 
@@ -2956,7 +3010,9 @@ def test_app_nearest_galaxies_is_picked_from_the_other_system_type(app):
     app.get_by_role("button", name="More Modeled Systems").click()
     _system_type(app, "Other").click()
     # Other lists every view with no System Type of its own, by name.
-    assert app.evaluate(_OPTION_IDS) == ["nearest-black-holes", "nearest-bursts", "nearest-galaxies"]
+    # Proxima Centauri first: the one entry with planets.
+    assert app.evaluate(_OPTION_IDS) == ["proxima-centauri", "nearest-black-holes", "nearest-bursts",
+                                         "nearest-galaxies"]
     app.get_by_role("option", name="Nearest Galaxies").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=GALAXIES, timeout=60_000)
     r = app.evaluate("""() => { const S = window.__SA3;
@@ -2972,8 +3028,8 @@ def test_app_nearest_galaxies_is_picked_from_the_other_system_type(app):
     assert "106 galaxies out to 2,532 kly" in r["title"]
     assert {"Draco II", "Balbinot 1", "Eridanus III"} <= set(r["hollow"]) and len(r["hollow"]) == 15
     assert r["shells"] == [False, False] and len(r["planes"]) == 12 and not any(r["planes"])
-    # No Milky Way behind a view from outside it, so no Sky button, and no bands.  Play opens on today.
-    assert r["sky"] is False and not app.get_by_role("button", name="Sky:").is_visible()
+    # No bands.  Play opens on today.  The Milky Way is not seen from outside it: its sky is for looks.
+    _the_sky_is_behind_it_for_looks(app)
     assert r["frame"] == "mw" and app.get_by_role("button", name="Velocity Frame").is_visible()
     assert not app.get_by_role("button", name="Bands").is_visible()
     assert r["frames"] == 201 and app.get_by_role("button", name="▶ Play").is_visible()
@@ -3232,8 +3288,8 @@ def test_app_nearest_bursts_is_picked_from_the_other_system_type(app):
     from hybrasil.viz import bursts as bx
     app.get_by_role("button", name="More Modeled Systems").click()
     _system_type(app, "Other").click()
-    assert app.get_by_role("option").count() == 3
-    assert "3 views" in app.locator("body").inner_text()
+    assert app.get_by_role("option").count() == 4       # the three views and Proxima Centauri
+    assert "4 systems" in app.locator("body").inner_text()
     app.get_by_role("option", name="Nearest Bursts").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=BURSTS, timeout=60_000)
     r = app.evaluate("""() => { const S = window.__SA3;
@@ -3245,7 +3301,7 @@ def test_app_nearest_bursts_is_picked_from_the_other_system_type(app):
     assert len(r["sight"]) == 207 and not any(r["sight"]) and r["shells"] == [False] * len(bx.SHELLS_MLY)
     # No sky from outside the galaxy, and no solvent bands on a map of bursts.  Play opens on today,
     # the last frame of the whole story, with nothing in flight.
-    assert r["sky"] is False and not app.get_by_role("button", name="Sky:").is_visible()
+    _the_sky_is_behind_it_for_looks(app)
     assert not app.get_by_role("button", name="Bands").is_visible()
     assert r["frames"] == 601 and app.get_by_role("button", name="▶ Play").is_visible()
     assert app.evaluate("() => window.__SA3.anim().frame") == 600
@@ -3501,8 +3557,8 @@ def test_app_nearest_black_holes_is_picked_from_the_other_system_type(app):
     from hybrasil.viz import black_holes as bh
     app.get_by_role("button", name="More Modeled Systems").click()
     _system_type(app, "Other").click()
-    assert app.get_by_role("option").count() == 3
-    assert "3 views" in app.locator("body").inner_text()
+    assert app.get_by_role("option").count() == 4       # the three views and Proxima Centauri
+    assert "4 systems" in app.locator("body").inner_text()
     app.get_by_role("option", name="Nearest Black Holes").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=BLACK_HOLES, timeout=60_000)
     r = app.evaluate("""() => { const S = window.__SA3;
@@ -3530,7 +3586,7 @@ def test_app_nearest_black_holes_is_picked_from_the_other_system_type(app):
     assert app.evaluate(shown) == [True]
     box.check()
     # No sky, no solvent bands and nothing to play on a map of black holes.
-    assert r["sky"] is False and not app.get_by_role("button", name="Sky:").is_visible()
+    _the_sky_is_behind_it_for_looks(app)
     assert not app.get_by_role("button", name="Bands").is_visible()
     assert r["frames"] == 0 and not app.get_by_role("button", name="▶ Play").is_visible()
     assert _legend_groups(app) == [t for t, _ in bh.GROUPS.values()]

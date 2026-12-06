@@ -83,8 +83,12 @@ const scene = new THREE.Scene();
 const SKY_URL = window.SA3_SKY || null;
 const SKY_DIM = 0.35;
 const SKY_PREF = 'sa3.sky';
+// A view that reaches beyond the Milky Way (Nearest Galaxies, Bursts, Black Holes) has the sky
+// too, though no such sky is seen from where it looks: for looks only (sys.sky.optional), which
+// the button's tooltip says.  One setting for every scene, on until switched off.
 const sky = {
   on: (() => { try { return localStorage.getItem(SKY_PREF) !== 'off'; } catch (e) { return true; } })(),
+  optional: false,        // this scene's sky is for looks (sys.sky.optional)
   loaded: false,          // the image has arrived
   have: false,            // this system says how to rotate it
   scene: new THREE.Scene(),
@@ -135,6 +139,7 @@ if (SKY_URL) {
     try { ui.sync(); } catch (e) { /* the image beat the UI; its first sync shows it */ }
   }, undefined, () => { console.warn('Hybrasil: the background sky did not load'); });
 }
+const skyOn = () => sky.on;
 function setSky(on) {
   sky.on = !!on;
   try { localStorage.setItem(SKY_PREF, sky.on ? 'on' : 'off'); } catch (e) { /* private mode */ }
@@ -293,6 +298,7 @@ function build(key) {
   renderer.setClearColor(new THREE.Color(sys.background || '#070714'));
   const rot = sys.sky && sys.sky.galactic_to_frame;
   sky.have = !!rot;
+  sky.optional = !!(rot && sys.sky.optional);
   if (rot) sky.galFromWorld.set(...rot[0], ...rot[1], ...rot[2]).transpose();
 
   for (const L of sys.lines) {
@@ -1842,8 +1848,10 @@ const ui = (() => {
   optWrap.style.display = 'contents';
   bar.appendChild(optWrap);
   const optBtns = new Map();
-  const skyBtn = btn('✦  Sky: On', () => setSky(!sky.on));
-  skyBtn.title = 'The Milky Way behind the system, turned so the galactic-centre arrow points at its centre';
+  const SKY_TITLE = 'The Milky Way behind the system, turned so the galactic-centre arrow points at its centre';
+  const SKY_FAR_TITLE = 'The Milky Way as the Sun sees it, behind the map. For looks: this map reaches beyond the Milky Way, where no such sky is seen';
+  const skyBtn = btn('✦  Sky: On', () => setSky(!skyOn()));
+  skyBtn.title = SKY_TITLE;
   if (!SKY_URL) skyBtn.style.display = 'none';
   // A dropdown of tick boxes, one per optional set, built like the More Modeled
   // Systems dropdown and hidden in a scene that gives it no rows.  `sync(sets,
@@ -2145,7 +2153,8 @@ const ui = (() => {
     + 'z-index:20;background:rgba(10,10,30,0.97);border:1px solid #333366;border-radius:4px;'
     + 'padding:6px;box-shadow:0 6px 18px rgba(0,0,0,0.5)';
   // The System Type row: which kind of system the list below holds.
-  // Other holds every kind with no button of its own: the Galaxies, Bursts and Black Holes views.
+  // Other holds every kind with no button of its own: the Galaxies, Bursts and Black Holes views,
+  // and a subview (Proxima Centauri, a closer look at part of a featured system).
   const KIND_OPTIONS = [['planetary', 'Planetary'], ['planetless', 'High Star Count (Planetless)'],
     ['motion', 'Stellar Motion'], ['other', 'Other']];
   const kindRow = mk('div');
@@ -3047,10 +3056,11 @@ const ui = (() => {
       b.setAttribute('aria-pressed', String(on));
       b.style.background = on ? '#2a2a70' : '#111130';
     }
-    skyBtn.textContent = `✦  Sky: ${sky.on ? 'On' : 'Off'}`;
-    // A scene with no sky of its own (the Milky Way seen from outside) has nothing to switch.
+    skyBtn.textContent = `✦  Sky: ${skyOn() ? 'On' : 'Off'}`;
+    skyBtn.title = sky.optional ? SKY_FAR_TITLE : SKY_TITLE;
+    // A scene with no sky rotation has nothing to switch.
     skyBtn.style.display = SKY_URL && sky.have ? '' : 'none';
-    skyCredit.style.display = sky.on && sky.loaded && sky.have ? 'block' : 'none';
+    skyCredit.style.display = skyOn() && sky.loaded && sky.have ? 'block' : 'none';
     if (panel) panel.el.style.display = solventBands().length ? 'block' : 'none';
     playBtn.textContent = anim.playing ? (compact ? '❚❚' : '❚❚ Pause') : (compact ? '▶' : '▶ Play');
     if (compact) playBtn.setAttribute('aria-label', anim.playing ? 'Pause' : 'Play');
@@ -3194,7 +3204,7 @@ function loop(now) {
   stepSpin();
   controls.update();
   renderer.clear();
-  if (sky.on && sky.loaded && sky.have) {
+  if (skyOn() && sky.loaded && sky.have) {
     sky.camera.quaternion.copy(camera.quaternion);
     if (sky.camera.fov !== camera.fov || sky.camera.aspect !== camera.aspect) {
       sky.camera.fov = camera.fov; sky.camera.aspect = camera.aspect;
@@ -3219,7 +3229,7 @@ window.__SA3 = {
   rotateView, spinning: () => !!spin,
   settle: () => { if (spin) { rotateView(spin); spin = null; } },   // the coast, at once
   pick,
-  sky: () => ({ on: sky.on, loaded: sky.loaded, have: sky.have, url: !!SKY_URL }),
+  sky: () => ({ on: skyOn(), loaded: sky.loaded, have: sky.have, optional: sky.optional, url: !!SKY_URL }),
   lines: () => world ? world.children.filter((o) => o.userData && o.userData.name && !o.isPoints
     && !bandMeshes.includes(o)) : [],
   units: () => (sys && sys.units) || 'AU',
@@ -3256,7 +3266,8 @@ async function loadIndex() {
     }
   } else {
     INDEX = Object.keys(SYSTEMS).map((k) => ({
-      id: k, name: LABELS[k] || k, featured: true, aliases: [], kind: KINDS[k] || 'planetary',
+      // A subview (Proxima Centauri) has no button: it is listed under Other, as the web app lists it.
+      id: k, name: LABELS[k] || k, featured: KINDS[k] !== 'subview', aliases: [], kind: KINDS[k] || 'planetary',
       planets: (SYSTEMS[k].bodies || []).map((b) => b.name) }));
   }
   ui.setIndex(INDEX);

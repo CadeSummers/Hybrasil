@@ -14,9 +14,10 @@ star also gets a set of **solvent bands**, the ranges of orbital distance
 where water, ammonia, methane and five other candidate solvents could stay
 liquid.
 
-- **Seven featured systems**, built from the literature: the Solar System,
-  TRAPPIST-1, Alpha Centauri, Proxima Centauri, Upsilon Andromedae, 55 Cancri
-  and Castor.
+- **Six featured systems**, built from the literature: the Solar System,
+  TRAPPIST-1, Alpha Centauri, Upsilon Andromedae, 55 Cancri and Castor. Proxima
+  Centauri has a closer view of its own, listed under Other as a subview of
+  Alpha Centauri.
 - **About 420 planetary systems** within 100 light years, and **68 systems of
   four or more stars** with no known planet, from the Hybrasil Star and
   Exoplanet Dataset.
@@ -128,7 +129,7 @@ The star and planet *data* is stored. Each system's 3-D *scene* is built the
 first time you open it.
 
 - **The data:**
-  - The seven featured systems are written into the code
+  - The six featured systems, and Proxima Centauri, are written into the code
     (`hybrasil/data/builtin_systems.py`), with values taken from
     published papers.
   - Every other system comes from the dataset snapshot committed in `data/`.

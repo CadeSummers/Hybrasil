@@ -549,8 +549,8 @@ def build_galaxies_figure(galaxies: list[Galaxy], source: str = "",
                               "hollow where the origin is in doubt. The Bursts view has the rest"})
     meta = {
         "units": UNITS, "view": VIEW_KEY, "group_heading": PARENT_HEADING, "band_heading": OUTLINE_HEADING,
-        # No Milky Way backdrop: this is the Milky Way seen from outside.
-        "sky": None,
+        # This is the Milky Way seen from outside, so its sky is for looks.
+        "sky": themes.OPTIONAL_GALACTIC_SKY,
         "motion_frames": {"title": MOTION_FRAME_TITLE, "default": FRAME_MW,
                           "options": [{"key": k, "label": lbl} for k, lbl in MOTION_FRAMES]},
         "alt_group": {"set": TYPE_SET, "heading": TYPE_HEADING},

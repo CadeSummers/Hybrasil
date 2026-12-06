@@ -182,3 +182,10 @@ def body_marker_style(body_type: str, color: str | None, status: str) -> dict:
     return base
 
 
+
+
+# The Milky Way behind a view drawn on galactic axes that reaches beyond the Milky Way (Nearest
+# Galaxies, Bursts, Black Holes).  No such sky is seen from where those maps look, so it is for
+# looks only: `optional` has the viewer's Sky button say so.  On by default, as every scene's is.
+OPTIONAL_GALACTIC_SKY = {"galactic_to_frame": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+                         "optional": True}

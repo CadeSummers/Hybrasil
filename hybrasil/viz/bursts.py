@@ -431,8 +431,8 @@ def build_bursts_figure(bursts: dict[str, list[Burst]], source: str = "") -> tup
     ]
     meta = {
         "units": UNITS, "view": VIEW_KEY, "group_heading": GROUP_HEADING,
-        # No Milky Way backdrop: at this scale the whole galaxy is a point at the origin.
-        "sky": None,
+        # At this scale the whole galaxy is a point at the origin, so its sky is for looks.
+        "sky": themes.OPTIONAL_GALACTIC_SKY,
         "compress": {"set": COMPRESS_SET, "r0": COMPRESS_R0_MLY},
         "alt_size": {"set": SIZE_SET},
         "optional_sets": [dict(o, default=False, menu="features") for o in sets],

@@ -241,7 +241,9 @@ def test_the_web_app_lists_it_under_bursts_and_serves_it():
 def test_the_scene_is_in_mly_about_the_sun(built, bursts):
     _, _, scene = built
     far = max(b.distance_mly for rows in bursts.values() for b in rows)
-    assert scene["units"] == "Mly" and scene["sky"] is None
+    assert scene["units"] == "Mly"
+    # The Milky Way is behind it, for looks (themes.OPTIONAL_GALACTIC_SKY).
+    assert scene["sky"]["optional"] and scene["sky"]["galactic_to_frame"] == [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
     assert scene["half"] == pytest.approx(far * bx.MARGIN)
     assert scene["half"] * 60 < 1e6                      # inside the camera's fixed depth range
     assert _body(scene, "Solar System")["pos"] == [0.0, 0.0, 0.0]
