@@ -235,16 +235,17 @@ def sp_column_rows(lst):
          "The paper named in the row's source cell; ui.adsabs.harvard.edu"],
         [f"{FLARE_TAB}: every column",
          "Giant flares of magnetars, which are neither FRBs nor GRBs: the three seen from known magnetars in the "
-         "Milky Way and the Large Magellanic Cloud, and four short bursts taken to be giant flares in nearby "
-         "galaxies. Positions and distances of the three magnetars: McGill Online Magnetar Catalog (Olausen & Kaspi "
+         "Milky Way and the Large Magellanic Cloud, and six short bursts taken to be giant flares in nearby "
+         "galaxies (four from the first build; GRB 070222 and GRB 180128A added 6 Dec 2026). Positions and distances of the three magnetars: McGill Online Magnetar Catalog (Olausen & Kaspi "
          "2014). An extragalactic row takes its host galaxy's distance and, where the burst's error box is "
          "arcminutes wide, the host's centre as its position (Position source says which). Distance in kly is "
          "INFERRED (orange) from kpc. Light-travel time (kyr) is INFERRED (orange) from the Distance: the lookback "
          f"time to the redshift whose comoving distance in {c} is that Distance, which here is the distance in "
          "light years to 0.05% or better.",
-         "High for the three known magnetars (distances to 15 to 20%). The four extragalactic rows are 'candidate': "
+         "High for the three known magnetars (distances to 15 to 20%). The six extragalactic rows are 'candidate': "
          "the link to the galaxy is a matter of position and energy. Dates, hosts and papers are as recalled on "
-         + BUILT + ", not re-read that day",
+         + BUILT + ", not re-read that day, but for GRB 070222 and GRB 180128A, whose papers were read on 6 Dec "
+         "2026",
          "The papers in Event source; www.physics.mcgill.ca/~pulsar/magnetar/main.html"],
     ]
 

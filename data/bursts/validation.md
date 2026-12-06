@@ -50,6 +50,12 @@ Methods tab also names. Rows that rest on those alone were not checked against t
   GRB 081211B (0.216), GRB 041219A (0.31), GRB 210726A (0.37), GRB 200219A (0.48), GRB 070729 (0.52).
   Dropped, as the farthest: GRB 100508A, GRB 260114A, GRB 081007, GRB 060729, GRB 090618, GRB 100621A.
 - Nothing else on the tabs differs from the sheet's own value.
+- **Two candidate giant flares added to the flares tab** (6 Dec 2026, `revise.py`), which now holds
+  nine rows: GRB 070222 in M83 (Burns et al. 2021, ApJL 907, L28; 4.5 ± 0.3 Mpc, Thim et al. 2003)
+  and GRB 180128A in NGC 253 (Trigg et al. 2025, A&A 694, A323; 3.5 ± 0.2 Mpc, Radburn-Smith et al.
+  2011, as GRB 200415A's row). Both are `candidate`, placed at the host's centre. They come from
+  the owner's pulsar and magnetar research of 5 Dec 2026, which lists six extragalactic candidates
+  where the tab held four. Trigg et al.'s A&A page refuses robots: the paper was read as arXiv v1 only.
 
 ## The 33 GRB rulings
 

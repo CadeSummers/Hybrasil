@@ -106,8 +106,8 @@ This opens the three.js viewer from a small local server at
   Sky, the hundred brightest out to Deneb at 2,600 ly, each with its motion
   and its ranks by apparent brightness and by luminosity; and the Sgr A*
   Cluster: the S-stars on their orbits round the Milky Way's supermassive
-  black hole) and **Other** (Nearest Galaxies, Nearest Bursts and Nearest
-  Black Holes). The search box searches the chosen type. Planetary lists every
+  black hole) and **Other** (Nearest Galaxies, Nearest Bursts, Nearest
+  Black Holes, and Nearest Pulsars and Magnetars). The search box searches the chosen type. Planetary lists every
   planetary system in the dataset, about 420 of them. It lists the systems
   with the most planets first, and nearest first among those with the same
   count. The list is twelve systems tall and scrolls for the rest; click one

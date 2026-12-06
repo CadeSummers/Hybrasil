@@ -2119,6 +2119,113 @@ def test_app_opens_on_a_featured_system_with_a_button_for_each(app):
     assert app.get_by_role("button", name="Proxima Centauri", exact=False).count() == 0
 
 
+# ── Nearest Pulsars and Magnetars, under the Other System Type ───────────────
+
+PULSARS = "nearest-pulsars"
+
+
+def _open_pulsars(page):
+    page.evaluate("k => window.__SA3.openSystem(k)", PULSARS)
+    page.wait_for_function("k => window.__SA3.key === k", arg=PULSARS, timeout=60_000)
+
+
+def test_app_nearest_pulsars_is_picked_from_the_other_system_type(app):
+    from hybrasil.viz import pulsars as ps
+    app.get_by_role("button", name="More Modeled Systems").click()
+    _system_type(app, "Other").click()
+    app.get_by_role("option", name="Nearest Pulsars and Magnetars").click()
+    app.wait_for_function("k => window.__SA3.key === k", arg=PULSARS, timeout=60_000)
+    state = """() => { const S = window.__SA3; const opt = k => S.lines().filter(l => l.userData.optional === k);
+        return { units: S.units(), n: S.bodies().length, shown: S.bodies().filter(b => b.obj.visible).length,
+                 hollow: S.bodies().filter(b => b.obj.visible && !b.data.fill).length, frames: S.nFrames(),
+                 compressed: S.compressed(),
+                 sight: opt('sun-lines').filter(l => l.visible).length,
+                 range: opt('model-range').filter(l => l.visible).length,
+                 arrows: opt('sky-motion').filter(l => l.visible).length,
+                 shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }"""
+    r = app.evaluate(state)
+    # 102 pulsars, 35 magnetars and the Sun; the seven magnetars at an assumed distance are not drawn.
+    assert r["units"] == "kly" and r["n"] == 138 and r["shown"] == 131
+    # Hollow: the 77 pulsars at a model distance and the two magnetar candidates.
+    assert r["hollow"] == 79
+    # True distances, and every switch off: no line from the Sun, no model range, no arrow, no far shell.
+    assert r["compressed"] is False and r["shells"] == [False]
+    assert (r["sight"], r["range"], r["arrows"]) == (0, 0, 0)
+    _the_sky_is_behind_it_for_looks(app)
+    assert not app.get_by_role("button", name="Bands").is_visible()
+    assert r["frames"] == 0 and not app.get_by_role("button", name="▶ Play").is_visible()
+    groups = _legend_groups(app)
+    assert groups[0] == "Pulsars: measured distance" and ps.ASSUMED_TITLE not in groups
+    assert "Magnetar candidates (hollow)" in groups
+    # A disc filled and a disc hollow; a magnetar is a diamond, a magnetar-like pulsar a square.
+    solid, ring, magnetar, like, maybe = (app.evaluate(_MARKER, n) for n in (
+        "PSR J0437-4715", "PSR J1015-5359", "SGR 1806-20", "PSR J1846-0258", "AX J1845.0-0258"))
+    assert (solid["shape"], ring["shape"], magnetar["shape"], like["shape"], maybe["shape"]) == \
+        ("disc", "disc", "diamond", "square", "diamond")
+    assert solid["centre"] and not ring["centre"] and ring["edge"]
+    assert magnetar["centre"] and like["centre"] and like["corner"] and not maybe["centre"]
+    # Assumed distances: seven more markers, all hollow, in a group of their own; off, they go.
+    app.evaluate("() => window.__SA3.setOptional('assumed-distances', true)")
+    r = app.evaluate(state)
+    assert r["shown"] == 138 and r["hollow"] == 86 and ps.ASSUMED_TITLE in _legend_groups(app)
+    assert app.evaluate(_MARKER, "SGR 1801-23")["shown"]
+    app.evaluate("() => window.__SA3.setOptional('assumed-distances', false)")
+    assert app.evaluate(state)["shown"] == 131 and not app.evaluate(_MARKER, "SGR 1801-23")["shown"]
+    # The other switches: a line to each drawn star, a range for each model pulsar, an arrow per proper motion.
+    app.evaluate("() => { for (const k of ['sun-lines', 'model-range', 'sky-motion']) window.__SA3.setOptional(k, true); }")
+    r = app.evaluate(state)
+    assert (r["sight"], r["range"], r["arrows"]) == (130, 76, 45)
+    app.evaluate("() => { for (const k of ['sun-lines', 'model-range', 'sky-motion']) window.__SA3.setOptional(k, false); }")
+    r = app.evaluate(state)
+    assert (r["sight"], r["range"], r["arrows"]) == (0, 0, 0)
+
+
+def test_app_nearest_pulsars_panel_compression_and_size_by_field(app):
+    _open_pulsars(app)
+    app.evaluate("n => window.__SA3.search(n)", "PSR J0437-4715")
+    app.wait_for_function("() => !window.__SA3.flying()", timeout=20_000)
+    panel = app.locator("#_sa_info_panel").inner_text()
+    assert "Millisecond pulsar" in panel and "511 light years" in panel and "105 km/s" in panel
+    assert "measured" in panel and "proxy" in panel
+    # Compressed, a pulsar 511 light years away is drawn clear of the Sun in its true direction, and
+    # the 100,000 light year shell appears; switched off, it goes back to where it is.
+    app.evaluate("() => window.__SA3.setOptional('compress-distances', true)")
+    was = app.evaluate(_MARKER, "PSR J0437-4715")
+    assert math.hypot(*was["drawn"]) > 2 * math.hypot(*was["at"])
+    unit = lambda v: [x / math.hypot(*v) for x in v]
+    assert unit(was["drawn"]) == pytest.approx(unit(was["at"]), abs=1e-4)
+    assert app.evaluate("() => window.__SA3.lines().filter(l => l.userData.compressOnly).map(l => l.visible)") == [True]
+    app.evaluate("() => window.__SA3.setOptional('compress-distances', false)")
+    now = app.evaluate(_MARKER, "PSR J0437-4715")
+    assert now["drawn"] == pytest.approx(now["at"]) and now["at"] == pytest.approx(was["at"])
+    # Size by magnetic field: a magnetar grows far more than a millisecond pulsar, and both go back.
+    size = "n => { const S = window.__SA3; return S.markerSize(S.bodies().find(b => b.data.name === n)); }"
+    big, small = app.evaluate(size, "SGR 1806-20"), app.evaluate(size, "PSR J0437-4715")
+    app.evaluate("() => window.__SA3.setOptional('size-by-field', true)")
+    assert app.evaluate(size, "SGR 1806-20") > 2 * big and app.evaluate(size, "PSR J0437-4715") < 1.2 * small
+    app.evaluate("() => window.__SA3.setOptional('size-by-field', false)")
+    assert (app.evaluate(size, "SGR 1806-20"), app.evaluate(size, "PSR J0437-4715")) == (big, small)
+    # A magnetar at an assumed distance is found by name only while its switch is on.
+    app.evaluate("() => window.__SA3.setOptional('assumed-distances', true)")
+    app.evaluate("n => window.__SA3.search(n)", "SGR 1801-23")
+    app.wait_for_function("() => !window.__SA3.flying()", timeout=20_000)
+    panel = app.locator("#_sa_info_panel").inner_text()
+    assert "(assumed)" in panel and "median" in panel
+    app.evaluate("() => window.__SA3.setOptional('assumed-distances', false)")
+
+
+def test_app_a_star_system_after_the_pulsars_still_draws_flat_bands(app):
+    _open_pulsars(app)
+    app.get_by_role("button", name="Alpha Centauri", exact=True).click()
+    app.wait_for_function("() => window.__SA3.key === 'alpha-centauri'", timeout=30_000)
+    app.evaluate("() => window.__SA3.setBands(true)")
+    r = app.evaluate("""() => { const S = window.__SA3; const on = S.bands().filter(m => m.visible);
+        return { flat: on.map(m => window.__t3.planarity(m)), units: S.units(), n: on.length,
+                 compressed: S.compressed(), shapes: S.bodies().filter(b => b.data.shape).length }; }""")
+    assert r["units"] == "AU" and r["shapes"] == 0 and r["n"] >= 8 and max(r["flat"]) < 1e-5
+    assert r["compressed"] is False
+
+
 def test_app_proxima_centauri_is_listed_under_other_as_a_subview(app):
     app.get_by_role("button", name="More Modeled Systems").click()
     _system_type(app, "Other").click()
@@ -3012,7 +3119,7 @@ def test_app_nearest_galaxies_is_picked_from_the_other_system_type(app):
     # Other lists every view with no System Type of its own, by name.
     # Proxima Centauri first: the one entry with planets.
     assert app.evaluate(_OPTION_IDS) == ["proxima-centauri", "nearest-black-holes", "nearest-bursts",
-                                         "nearest-galaxies"]
+                                         "nearest-galaxies", "nearest-pulsars"]
     app.get_by_role("option", name="Nearest Galaxies").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=GALAXIES, timeout=60_000)
     r = app.evaluate("""() => { const S = window.__SA3;
@@ -3288,8 +3395,8 @@ def test_app_nearest_bursts_is_picked_from_the_other_system_type(app):
     from hybrasil.viz import bursts as bx
     app.get_by_role("button", name="More Modeled Systems").click()
     _system_type(app, "Other").click()
-    assert app.get_by_role("option").count() == 4       # the three views and Proxima Centauri
-    assert "4 systems" in app.locator("body").inner_text()
+    assert app.get_by_role("option").count() == 5       # the four views and Proxima Centauri
+    assert "5 systems" in app.locator("body").inner_text()
     app.get_by_role("option", name="Nearest Bursts").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=BURSTS, timeout=60_000)
     r = app.evaluate("""() => { const S = window.__SA3;
@@ -3297,15 +3404,15 @@ def test_app_nearest_bursts_is_picked_from_the_other_system_type(app):
                  hollow: S.bodies().filter(b => !b.data.fill).length,
                  sight: S.lines().filter(l => l.userData.optional === 'sun-lines').map(l => l.visible),
                  shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }""")
-    assert r["units"] == "Mly" and r["n"] == 208 and r["hollow"] == 28
-    assert len(r["sight"]) == 207 and not any(r["sight"]) and r["shells"] == [False] * len(bx.SHELLS_MLY)
+    assert r["units"] == "Mly" and r["n"] == 210 and r["hollow"] == 30
+    assert len(r["sight"]) == 209 and not any(r["sight"]) and r["shells"] == [False] * len(bx.SHELLS_MLY)
     # No sky from outside the galaxy, and no solvent bands on a map of bursts.  Play opens on today,
     # the last frame of the whole story, with nothing in flight.
     _the_sky_is_behind_it_for_looks(app)
     assert not app.get_by_role("button", name="Bands").is_visible()
     assert r["frames"] == 601 and app.get_by_role("button", name="▶ Play").is_visible()
     assert app.evaluate("() => window.__SA3.anim().frame") == 600
-    assert "Today: all 207 have arrived" in app.locator("body").inner_text()
+    assert "Today: all 209 have arrived" in app.locator("body").inner_text()
     assert _legend_groups(app) == [t for t, _ in bx.CLASS_GROUPS.values()]
     # A disc, a diamond and a square; a ring where the distance is in doubt.
     frb, grb, flare, ring = (app.evaluate(_MARKER, n) for n in (
@@ -3333,9 +3440,9 @@ def test_app_nearest_bursts_hover_panel_and_switches(app):
     # Lines from the Sun follow their bursts: a class switched off takes its lines with it.
     sight = "() => window.__SA3.lines().filter(l => l.userData.optional === 'sun-lines' && l.visible).length"
     app.evaluate("() => window.__SA3.setOptional('sun-lines', true)")
-    assert app.evaluate(sight) == 207
+    assert app.evaluate(sight) == 209
     app.locator("label[data-kind=bgroup]", has_text="GRBs: short").locator("input").uncheck()
-    assert app.evaluate(sight) == 207 - 36
+    assert app.evaluate(sight) == 209 - 36
     app.locator("label[data-kind=bgroup]", has_text="GRBs: short").locator("input").check()
     app.evaluate("() => window.__SA3.setOptional('sun-lines', false)")
     # Compressed, the Milky Way's magnetar is drawn well clear of the Sun, in the same direction.
@@ -3356,7 +3463,7 @@ def test_app_nearest_bursts_arrows_jets_hosts_and_sizes_each_wait_for_their_swit
         const of = (xs) => xs.filter(o => o.userData.optional === k);
         return { lines: of(S.lines()).filter(l => l.visible).length, meshes: of(S.bands()).filter(m => m.visible).length,
                  rows: [...document.querySelectorAll('label[data-kind=band]')].length }; }"""
-    want = {"expansion": (198, 0), "jets": (0, 100), "hosts": (0, 205)}
+    want = {"expansion": (198, 0), "jets": (0, 100), "hosts": (0, 207)}
     for key, (lines, meshes) in want.items():
         assert app.evaluate(count, key) == {"lines": 0, "meshes": 0, "rows": 0}, key
         assert app.locator(f"button[data-optional='{key}']").count() == 1
@@ -3366,7 +3473,7 @@ def test_app_nearest_bursts_arrows_jets_hosts_and_sizes_each_wait_for_their_swit
     # A class switched off takes its jets and hosts with it.
     app.locator("label[data-kind=bgroup]", has_text="GRBs: short").locator("input").uncheck()
     assert app.evaluate(count, "jets")["meshes"] == 100 - 36
-    assert app.evaluate(count, "hosts")["meshes"] == 205 - 36
+    assert app.evaluate(count, "hosts")["meshes"] == 207 - 36
     app.locator("label[data-kind=bgroup]", has_text="GRBs: short").locator("input").check()
     # Compressed, a jet still starts at its burst's marker.
     app.evaluate("() => window.__SA3.setOptional('compress-distances', true)")
@@ -3494,16 +3601,16 @@ def test_app_nearest_bursts_play_sends_each_bursts_light_to_the_sun_and_lands_it
     import datetime
     day = (datetime.datetime.combine(t["epoch"], datetime.time())
            - datetime.timedelta(days=p["years"] * 365.25)).date().isoformat()
-    assert f"{day} \u00b7 {arrived} of 207 arrived" in p["text"] and 0 < arrived < 60
+    assert f"{day} \u00b7 {arrived} of 209 arrived" in p["text"] and 0 < arrived < 60
     assert p["eye"] == pytest.approx(2.4 * bx.ARRIVAL_MARGIN * span * 1e-6, rel=1e-3)
     # The day before the 1979 flare lands it is a light day out; the day after it has arrived.
     flare = next(b for b in rows if b.name == "5 March 1979 event")
     at = lambda years: 300 + 300 * (1 - years / span)
     p = state(at(arrive[flare.name] + 1 / 365.25))
     assert flare.name in p["flying"] and min(p["r"]) == pytest.approx(1e-6 / 365.25, rel=1e-3)
-    assert "0 of 207 arrived" in p["text"]
+    assert "0 of 209 arrived" in p["text"]
     p = state(at(arrive[flare.name] - 1 / 365.25))
-    assert flare.name not in p["flying"] and "1 of 207 arrived" in p["text"]
+    assert flare.name not in p["flying"] and "1 of 209 arrived" in p["text"]
     # A class switched off in the legend takes its light with it.
     before = state(450)
     app.locator("label[data-kind=bgroup]", has_text="Magnetar giant flares").locator("input").click()
@@ -3517,7 +3624,7 @@ def test_app_nearest_bursts_play_sends_each_bursts_light_to_the_sun_and_lands_it
     app.wait_for_function(f"() => !{S}.anim().playing && !{S}.flying()", timeout=20_000)
     p = state()
     assert p["frame"] == 600 and p["act"] is None and p["drawn"] == 0 and not p["near"] and not any(p["rings"])
-    assert p["eye"] == pytest.approx(far_eye, rel=1e-3) and "Today: all 207 have arrived" in p["text"]
+    assert p["eye"] == pytest.approx(far_eye, rel=1e-3) and "Today: all 209 have arrived" in p["text"]
     app.get_by_role("button", name="▶ Play").click()
     app.wait_for_function(f"() => {S}.anim().playing && {S}.anim().frame > 2 && {S}.anim().frame < 100", timeout=10_000)
     app.get_by_role("button", name="❚❚ Pause").click()
@@ -3525,7 +3632,7 @@ def test_app_nearest_bursts_play_sends_each_bursts_light_to_the_sun_and_lands_it
     app.evaluate(f"() => {S}.setDriftRange('journey')")
     assert app.evaluate(f"() => {S}.nFrames()") == 301
     p = state(300)
-    assert p["act"] == 0 and p["years"] == pytest.approx(span, rel=1e-6) and len(p["flying"]) == 207
+    assert p["act"] == 0 and p["years"] == pytest.approx(span, rel=1e-6) and len(p["flying"]) == 209
     assert "49 years ago" in p["text"] and p["eye"] == pytest.approx(far_eye, rel=1e-3)
     app.evaluate(f"() => {S}.setDriftRange('arrivals')")
     assert app.evaluate(f"() => {S}.nFrames()") == 301 and state(150)["years"] == pytest.approx(span / 2)
@@ -3557,8 +3664,8 @@ def test_app_nearest_black_holes_is_picked_from_the_other_system_type(app):
     from hybrasil.viz import black_holes as bh
     app.get_by_role("button", name="More Modeled Systems").click()
     _system_type(app, "Other").click()
-    assert app.get_by_role("option").count() == 4       # the three views and Proxima Centauri
-    assert "4 systems" in app.locator("body").inner_text()
+    assert app.get_by_role("option").count() == 5       # the four views and Proxima Centauri
+    assert "5 systems" in app.locator("body").inner_text()
     app.get_by_role("option", name="Nearest Black Holes").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=BLACK_HOLES, timeout=60_000)
     r = app.evaluate("""() => { const S = window.__SA3;

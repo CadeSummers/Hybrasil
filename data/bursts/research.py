@@ -186,7 +186,24 @@ FLARES = [
          distance_source="Freedman et al. 1994, ApJ 427, 628 (M81)",
          notes="A short burst from the direction of the M81 group.",
          cite="Ofek et al. 2006, ApJ 652, 507; Frederiks et al. 2007, Astron. Lett. 33, 19; Hurley et al. 2010, "
-              "MNRAS 403, 342"),
+              "MNRAS 403, 342"),    # Added 6 Dec 2026 (the owner's ruling of 5 Dec): the two candidates of the pulsar and magnetar research
+    # that the tab lacked. Each paper's full text was searched that day (arXiv:2101.05144, arXiv:2311.09362 v1;
+    # the A&A page of the second refuses automated readers), M83's distance read from Thim et al.'s abstract,
+    # and M83's centre from SIMBAD. NGC 253 is taken as GRB 200415A's row takes it.
+    dict(name="GRB 070222", source="unknown magnetar", date="2007-02-22", host="Southern Pinwheel Galaxy (M83)",
+         ra=204.254, dec=-29.866, kpc=4500.0, kpc_err=(300.0, 300.0), confidence="candidate",
+         position="the host galaxy's centre; the IPN's 0.004 square degree error region lies on the galaxy",
+         distance_source="Thim et al. 2003, ApJ 590, 256 (M83)",
+         notes="Two overlapping pulses, which no giant flare in the Milky Way has shown. Its paper puts the chance "
+               "of a stray alignment with M83 at 1 in 100,000.",
+         cite="Burns et al. 2021, ApJL 907, L28"),
+    dict(name="GRB 180128A", source="unknown magnetar", date="2018-01-28", host="Sculptor Galaxy (NGC 253)",
+         ra=11.888, dec=-25.288, kpc=3500.0, kpc_err=(200.0, 200.0), confidence="candidate",
+         position="the host galaxy's centre; the IPN's 9.3 square degree error region is centred on the galaxy",
+         distance_source="Radburn-Smith et al. 2011, ApJS 195, 18 (NGC 253)",
+         notes="Found in a search of archived Fermi bursts, 3.3 sigma above the background: the second candidate "
+               "from this galaxy. Its error region is wide and its paper adopts 3.7 Mpc.",
+         cite="Trigg et al. 2025, A&A 694, A323"),
 ]
 
 

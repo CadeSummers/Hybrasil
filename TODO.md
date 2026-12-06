@@ -542,8 +542,8 @@ Nearest Galaxies.
 - [ ] **The rows that disagree between sources** (GRB 140129B, GRB 061006; `validation.md`).
 - [ ] **A sky-map mode**: every burst at one distance, as the owner's Burst sky map draws them, for reading
   directions without depth.
-- [ ] **More flares**: other candidate giant flares in nearby galaxies (GRB 180128A in NGC 253, GRB 070222 in
-  M83), and the FRB-like bursts of other Galactic magnetars.
+- [ ] **More flares**: the FRB-like bursts of other Galactic magnetars. (GRB 180128A in NGC 253 and GRB 070222
+  in M83 went on the flares tab on 6 Dec 2026.)
 
 ## Supernovas (27 November 2026)
 
@@ -659,3 +659,29 @@ The list as first planned, kept for what the tabs still lack (spin, eccentricity
   its progenitor did): settle the wording before the tab is filled.
 - [ ] Link each galaxy's central black hole to the `Central black hole mass` column of the 100 Nearest
   Galaxies tab.
+
+## Pulsars and magnetars (6 December 2026)
+
+The owner's research was checked and written as two tabs on 5 Dec 2026
+(`data/nearest_pulsars_and_magnetars/validation.md`), revised on 6 Dec (proper motions, assumed distances) and
+drawn that day by the Nearest Pulsars and Magnetars view (`hybrasil/viz/pulsars.py`,
+`docs/architecture/pulsars.md`).
+
+- [x] **The two tabs**: 100 Nearest Pulsars (102 ranked rows) and Magnetars (35, 28 with a published distance).
+- [x] **A loader, a view and a `pulsars` kind under Other**: model and assumed distances and candidates
+  hollow, shape by kind, arrows for proper motion, a line for each model distance's range.
+- [ ] **Magnetosphere panel.** The owner's `user_magnetosphere.svg` and the field-falloff formulas of
+  `CALCULATIONS.md` (`calculations.dipole_equatorial_g`, the light cylinder) as a per-object diagram. The info
+  panel draws no diagrams today, so this is a viewer feature first.
+- [ ] **Low impact: revisit the neutron stars left as they are** (the owner, 6 Dec 2026).
+  - The two thermal X-ray neutron stars, J1856-3754 and J0720-3125, are off the pulsar tab, as the owner's
+    file leaves them. They are nearer than most of the tab; they could go on as a class of their own.
+  - Eight pulsar distances stand at ATNF's best estimate and not at the 1/parallax of the research files
+    (J0437-4715, J2144-3933, Geminga, J0108-1431, Vela, J1741-2054, J1825-0935, J0630-2834; Geminga's 0.19
+    against 0.156 kpc is the largest).
+- [ ] **Unverified inputs** (`validation.md`): RCW 103's 3.3 kpc; SGR J1830-0645's timing and Swift
+  J1555.2-5402's derivative; Chrimes et al. 2026 never opened; the 22 FAST candidates.
+- [ ] **Magnetars confirmed since McGill froze** (Nov 2020): no search was made beyond the owner's three.
+- [ ] **SGR 0755-2933's assumed 3.5 kpc** is the distance of a Be star that its own paper says is likely not
+  the burst's source. The rule (a paper's value, else the median) put it there; the owner may prefer the median.
+- [ ] A marker shape of its own for a rotating radio transient: the viewer draws a disc, a diamond or a square.

@@ -120,6 +120,41 @@ def position(psr: dict) -> tuple[float, float, str | None, str] | None:
     return None
 
 
+def proper_motion(psr: dict) -> dict | None:
+    """Proper motion in the RA and Dec directions, mas/yr (the RA part is mu_alpha x cos Dec).
+
+    `{pmra, pmra_err, pmdec, pmdec_err, refs, ecliptic}`. PMRA and PMDEC where ATNF has both;
+    else PMELONG and PMELAT turned through the J2000 obliquity at the pulsar's position
+    (`ecliptic` True), their errors carried as independent. None where ATNF has neither pair.
+    """
+    if "PMRA" in psr and "PMDEC" in psr:
+        refs = [r for r in dict.fromkeys((psr["PMRA"][2], psr["PMDEC"][2])) if r]
+        return dict(pmra=num(psr, "PMRA"), pmra_err=psr["PMRA"][1], pmdec=num(psr, "PMDEC"),
+                    pmdec_err=psr["PMDEC"][1], refs=refs, ecliptic=False)
+    if not ("PMELONG" in psr and "PMELAT" in psr and "ELONG" in psr and "ELAT" in psr):
+        return None
+    lam, bet = math.radians(float(psr["ELONG"][0])), math.radians(float(psr["ELAT"][0]))
+    eps = math.radians(OBLIQUITY_ARCSEC / 3600.0)
+
+    def turn(v):                                   # ecliptic -> equatorial axes
+        return (v[0], v[1] * math.cos(eps) - v[2] * math.sin(eps), v[1] * math.sin(eps) + v[2] * math.cos(eps))
+    e_lon = turn((-math.sin(lam), math.cos(lam), 0.0))
+    e_lat = turn((-math.sin(bet) * math.cos(lam), -math.sin(bet) * math.sin(lam), math.cos(bet)))
+    ra, dec = (math.radians(v) for v in position(psr)[:2])
+    e_ra = (-math.sin(ra), math.cos(ra), 0.0)
+    e_dec = (-math.sin(dec) * math.cos(ra), -math.sin(dec) * math.sin(ra), math.cos(dec))
+    dot = lambda u, v: sum(x * y for x, y in zip(u, v))
+    pl, pb = num(psr, "PMELONG"), num(psr, "PMELAT")
+    el, eb = psr["PMELONG"][1], psr["PMELAT"][1]
+    out = {}
+    for key, axis in (("pmra", e_ra), ("pmdec", e_dec)):
+        cl, cb = dot(e_lon, axis), dot(e_lat, axis)
+        out[key] = pl * cl + pb * cb
+        out[key + "_err"] = math.hypot(el * cl, eb * cb) if el is not None and eb is not None else None
+    refs = [r for r in dict.fromkeys((psr["PMELONG"][2], psr["PMELAT"][2])) if r]
+    return dict(out, refs=refs, ecliptic=True)
+
+
 def spin(psr: dict) -> tuple[float | None, float | None]:
     """(P seconds, Pdot s/s), from P0/P1 or F0/F1."""
     p, pd = num(psr, "P0"), num(psr, "P1")

@@ -49,7 +49,7 @@ def _body(scene, name):
 # ── the tabs ────────────────────────────────────────────────────────────────
 
 def test_the_three_tabs_load_ranked_nearest_first(bursts):
-    assert {k: len(v) for k, v in bursts.items()} == {"frb": 100, "grb": 100, "flare": 7}
+    assert {k: len(v) for k, v in bursts.items()} == {"frb": 100, "grb": 100, "flare": 9}
     for kind, rows in bursts.items():
         assert [b.rank for b in rows] == list(range(1, len(rows) + 1)), kind
         d = [b.distance_mly for b in rows]
@@ -247,7 +247,7 @@ def test_the_scene_is_in_mly_about_the_sun(built, bursts):
     assert scene["half"] == pytest.approx(far * bx.MARGIN)
     assert scene["half"] * 60 < 1e6                      # inside the camera's fixed depth range
     assert _body(scene, "Solar System")["pos"] == [0.0, 0.0, 0.0]
-    assert len(scene["bodies"]) == 208
+    assert len(scene["bodies"]) == 210
     # Play is light on its way (below), not a motion: no burst has a measured one.
     assert scene["pulses"] and not scene.get("motionFrames")
     assert not any("drift" in b or "path" in b for b in scene["bodies"])
@@ -278,7 +278,7 @@ def test_the_optional_sets(built):
     assert all(o["menu"] == "features" and o["default"] is False for o in sets.values())
     assert scene["compress"] == {"set": bx.COMPRESS_SET, "r0": bx.COMPRESS_R0_MLY}
     sight = [ln for ln in scene["lines"] if ln.get("optional") == bx.LINES_SET]
-    assert len(sight) == 207 and all(ln["owner"] for ln in sight)
+    assert len(sight) == 209 and all(ln["owner"] for ln in sight)
     assert sum(1 for ln in scene["lines"] if ln.get("compressOnly")) == len(bx.SHELLS_MLY)
 
 
@@ -361,7 +361,7 @@ def test_a_host_is_a_stand_in_disc_and_the_milky_way_is_its_own_plane(built, bur
     _, _, scene = built
     hosts = {m["owner"]: m for m in scene["bands"] if m.get("optional") == bx.HOSTS_SET}
     home = [b for b in _placed(bursts) if bx.in_milky_way(b)]
-    assert len(home) == 3 and len(hosts) == 207 - 2             # the Milky Way is drawn once
+    assert len(home) == 3 and len(hosts) == 209 - 2             # the Milky Way is drawn once
     mw = next(hosts[b.name] for b in home if b.name in hosts)
     pts = [mw["pos"][i:i + 3] for i in range(0, len(mw["pos"]), 3)]
     assert pts[0] == pytest.approx(list(bx.GALACTIC_CENTRE_MLY)) and all(abs(p[2]) < 1e-12 for p in pts)
@@ -415,7 +415,8 @@ def test_size_by_brightness_grows_with_the_fluence_received(built, bursts):
 
 INFERRED = {"FRB 200428", "FRB 20200120E", "FRB 20181030A", "FRB 20171020A", "FRB 20250316A", "FRB 20220319D",
             "FRB 20221022A", "GRB 170817A", "27 December 2004 giant flare", "27 August 1998 giant flare",
-            "5 March 1979 event", "GRB 070201", "GRB 200415A", "GRB 231115A", "GRB 051103"}
+            "5 March 1979 event", "GRB 070201", "GRB 200415A", "GRB 231115A", "GRB 051103", "GRB 180128A",
+            "GRB 070222"}
 
 
 def test_every_burst_has_a_light_travel_time_and_the_inferred_ones_are_those_with_no_redshift(bursts):
@@ -436,14 +437,14 @@ def test_play_runs_two_acts_from_the_first_emission_to_the_last_arrival(built, b
     rows = [b for kind in bursts.values() for b in kind]
     t = bx.pulse_timeline(rows)
     dates = sorted(bx.arrival_date(b) for b in rows)
-    assert len(dates) == 207 and dates[0].isoformat() == "1979-03-05" and dates[-1].isoformat() == "2026-10-10"
+    assert len(dates) == 209 and dates[0].isoformat() == "1979-03-05" and dates[-1].isoformat() == "2026-10-10"
     assert t["start"].isoformat() == "1978-01-01" and t["epoch"].isoformat() == "2027-01-01"
     assert t["span"] == pytest.approx(49.0, abs=0.01)
     d, p = scene["drift"], scene["pulses"]
     assert d["steps"] == bx.PULSE_STEPS and d["default"] == bx.WHOLE
     assert [(r["key"], r["from"], r["to"]) for r in d["ranges"]] == [
         (bx.WHOLE, 0, 2), (bx.JOURNEY, 0, 1), (bx.ARRIVALS, 1, 2)]
-    assert p["epoch"] == "2027-01-01" and p["span"] == pytest.approx(t["span"], abs=1e-4) and p["total"] == 207
+    assert p["epoch"] == "2027-01-01" and p["span"] == pytest.approx(t["span"], abs=1e-4) and p["total"] == 209
     # The journey starts with the light cone past the farthest source, and the arrivals are framed
     # a little wider than the light years their years cover.
     far = max(b.distance_mly for b in rows)
@@ -466,7 +467,7 @@ def test_a_line_of_sight_flies_with_its_burst_and_is_dotted_where_the_time_is_in
     _, info, scene = built
     sight = {l["owner"]: l for l in scene["lines"] if l.get("optional") == bx.LINES_SET}
     near = {l["owner"]: l for l in scene["lines"] if l.get("flight") == 1}
-    assert len(sight) == len(near) == 207
+    assert len(sight) == len(near) == 209
     assert all(l["flight"] == 0 for l in sight.values()) and not any("optional" in l for l in near.values())
     for b in (b for kind in bursts.values() for b in kind):
         want = "dot" if b.name in INFERRED else "solid"

@@ -49,10 +49,10 @@ Read `galaxies.md` first: this view is built the same way and this file says wha
   `data/bursts/research.py` and again in `mechanics/light_travel.py` for Play;
   `tests/test_light_travel.py` holds the two together.
 - **Every row has a light-travel time** (4 Dec 2026). Where the distance is a host's or a
-  magnetar's measured distance and there is no redshift (seven FRB sources, all seven flares),
+  magnetar's measured distance and there is no redshift (seven FRB sources, all nine flares),
   it is that distance's: the lookback time to the redshift whose comoving distance it is
   (`research.py`, `travel_myr`), which nearer than 100 Mly is the distance in light years to
-  under 1%. Those fourteen cells are INFERRED and orange. The flares tab holds it in kyr and the
+  under 1%. Those sixteen cells are INFERRED and orange. The flares tab holds it in kyr and the
   loader converts, as it does the distances.
 - **Magnetar giant flares are a kind of their own** (`kind == "flare"`), never GRBs.
 
@@ -93,7 +93,7 @@ that is today.
   to 1 January of the year after the last (`pulse_timeline()`), with the camera brought in to
   that many light years. Each burst's light comes in from its own direction at a light year a
   year, past shells at 10, 20, 30 and 40 light years, and lands on its date. The readout is the
-  date and the count ("2020-06-19 · 109 of 207 arrived"); its tooltip names the latest.
+  date and the count ("2020-06-19 · 109 of 209 arrived"); its tooltip names the latest.
 - **Today**, the last frame, is the scene as it opens: nothing in flight. Play stops there and
   starts again from the beginning when pressed. The range menu beside Play offers either act
   alone.
@@ -110,8 +110,8 @@ What makes it honest:
   (`cone_table()`, shipped as `pulses.cone`) and the viewer interpolates it, straight in log-log;
   `light_travel.remaining_mly()` and `travel_years()` are the same two lookups, and the browser
   test compares them.
-- **A dotted line is an inferred time** (`travel_inferred()`: the row has no redshift). Fifteen
-  rows: the fourteen above and GRB 170817A, whose time has rested on NGC 4993's measured distance
+- **A dotted line is an inferred time** (`travel_inferred()`: the row has no redshift). Seventeen
+  rows: the sixteen above and GRB 170817A, whose time has rested on NGC 4993's measured distance
   since the tab was made. The panel's Light-travel time row says so.
 - **The dates are detections.** They crowd after 2018 because that is when CHIME began, a
   repeater is its first burst only, and only the GRBs carry a time of day (not used: a frame of

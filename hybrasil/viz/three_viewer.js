@@ -2192,7 +2192,8 @@ const ui = (() => {
   const kindOf = (e) => (kindBtns[e.kind || 'planetary'] ? e.kind || 'planetary' : 'other');
   // A search hit of another System Type than the chosen one says which it is, by its own kind.
   const KIND_NAMES = { planetary: 'Planetary', planetless: 'High Star Count', motion: 'Stellar Motion',
-                       galaxies: 'Galaxies', bursts: 'Bursts', 'black-holes': 'Black Holes' };
+                       galaxies: 'Galaxies', bursts: 'Bursts', 'black-holes': 'Black Holes',
+                       pulsars: 'Pulsars' };
   const pool = () => INDEX.filter((e) => kindOf(e) === moreKind);
 
   function paintKinds() {
