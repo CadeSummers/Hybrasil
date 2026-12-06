@@ -11,7 +11,7 @@ sheet wins.
 
 | File | Workbook name when exported | Drive file ID | Exported | How |
 | --- | --- | --- | --- | --- |
-| `hybrasil-20261205-1630.xlsx` | `hybrasil-20261205-1630` | private (`sheet_id.txt`) | 2026-12-05 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
+| `hybrasil-20261205-2248.xlsx` | `hybrasil-20261205-2248` | private (`sheet_id.txt`) | 2026-12-06 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
 
 The middle column is the name the workbook carried **at export time**, not its
 name now. Every edit renames the live sheet to a fresh timestamp
@@ -268,3 +268,23 @@ Read by `hybrasil/data/black_holes_loader.py` and drawn by the Nearest Black Hol
 | `research/g1.json`, `globular_clusters.json` | The disputed candidates (5 Dec 2026): what each paper on G1 and on 22 globular clusters says, which were read in full and which as abstracts, and a verdict. |
 | `research/baumgardt_distances.json`, `arxiv_titles.json` | The clusters' distances and positions from the Baumgardt database, and the paper behind each arXiv number cited. |
 | `validation.md` | What passed, what changed, what was found and left, and which objects the list leaves out. |
+
+## `nearest_pulsars_and_magnetars/`
+
+The `100 Nearest Pulsars` and `Magnetars` tabs (5 Dec 2026), from the owner's research files of
+that day, checked against the ATNF Pulsar Catalogue 2.9.0 and the McGill Online Magnetar Catalog
+(`validation.md`). The first holds 102 rows: every pulsar as near as the hundredth by ATNF's
+best-estimate distance, 25 of them measured and 77 dispersion-measure model values. The second
+holds 35: 27 confirmed magnetars, 2 magnetar-like pulsars and 6 candidates, 28 with a distance.
+No loader or view reads them yet.
+
+| File | What it is |
+| --- | --- |
+| `pulsars_catalogued_partial`, `pulsars_candidates`, `magnetars_confirmed`, `magnetars_candidates`, `magnetar_like_pulsars`, `magnetar_flare_event_candidates` (`.csv` and `.json`) | The owner's research: 57 nearby pulsars from a secondary catalogue, 72 pulsar candidates, 27 magnetars, 13 candidates, 2 magnetar-like pulsars, 6 extragalactic flare events. Renamed to match their contents (`validation.md`, "The files as they arrived"). |
+| `SOURCES.md`, `CALCULATIONS.md`, `Magnetar_Research_Readme.md`, `user_magnetosphere.svg` | The owner's notes: sources, the formulas and field dictionary, an empty readme, a schematic. |
+| `calculations.py`, `test_calculations.py` | The formulas of `CALCULATIONS.md`, rewritten because the owner's module did not arrive, and the owner's test of them. |
+| `atnf.py` | Reads ATNF's `psrcat.db` without psrcat and reproduces its best-distance rule, naming the basis. |
+| `research.py` | Checks the owner's files against the catalogues and writes `list.json`. |
+| `build.py` | `build.py write` made the two tabs from `list.json` (`plan.json`, `write_log.json`). |
+| `research/` | Git ignores it. `research.py` needs ATNF's `psrcat_pkg.tar.gz` (www.atnf.csiro.au/research/pulsar/psrcat/download.html) unpacked as `research/psrcat_tar/`, McGill's `TabO1.csv` as `research/mcgill_TabO1.csv`, and the two small files `validation.md` names. |
+| `validation.md` | What passed, what changed, what is unverified, and what was left off the sheet. |
