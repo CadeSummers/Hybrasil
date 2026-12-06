@@ -577,26 +577,21 @@ view (`hybrasil/viz/black_holes.py`, `docs/architecture/black-holes.md`).
 - [x] **G1 in M31 and the globular clusters** (the owner, 5 Dec 2026): a cluster with a published, unconfirmed
   claim is a Disputed candidate on the candidates tab, out to the farthest black hole on either tab. Thirteen
   added, drawn as hollow diamonds; twelve since NGC 6397 was ruled refuted the same day.
-- [ ] **Further black hole validation** (opened 5 Dec 2026; detail in `data/nearest_black_holes/validation.md`,
-  "Disputed candidates"). Calls made for the owner, each open to being overruled, and what the check did not
-  cover:
-  - [x] **Omega Centauri: disputed or confirmed?** Stays disputed (the owner, 5 Dec 2026). Listed as a Disputed candidate. It is the strongest of the
-    thirteen: Häberle et al. 2024's fast stars give a lower limit of 8,200 Suns, but Bañares-Hernández et al.
-    2025's pulsar timing gives an upper limit of 6,000, and nothing found reconciles them. Confirming it moves
-    the row to the confirmed tab, which the owner has ruled stays at 110.
-  - [x] **NGC 6397: disputed or refuted?** Refuted, and off the tab (the owner, 5 Dec 2026). It was
-    listed, on "unless confirmed", though later work finds the dark mass spread out (remnants, not one black
-    hole).
-  - [x] **M80: left out.** Stays out (the owner, 5 Dec 2026). Its one paper finds two equally likely cluster
-    centres: one needs no black hole, the other one of 4,600 Suns, and its models without a black hole fit the
-    brightness profile better. Noted on Sources & Provenance and in `validation.md`.
-  - [x] **Upper limits only: left out.** They stay out (the owner, 5 Dec 2026). Seven clusters have a
-    published limit and no claim, so there is nothing to dispute, and the tab takes no status for one.
-  - [x] **Read the cluster papers in full.** Done 5 Dec 2026 (`build.py revise-full-read`): the 21 papers
-    read as abstracts, read as arXiv PDFs. Every quote and mass held; ten Checked cells and two Notes were
-    rewritten. Still an abstract only: Gerssen et al.'s addendum (astro-ph/0210158).
-  - [ ] **NGC 6397: refuted, or disputed after all?** For the owner. Read in full, the two Vitral papers say
-    disfavoured, not excluded (`validation.md`); "refuted" now rests on Baumgardt 2017 and the radio limit.
+- [ ] **Black hole validation** (opened 5 Dec 2026; consolidated and parked by the owner the same day, to
+  take on at a future point). Everything still open about what the two tabs say, in one place. Detail:
+  `data/nearest_black_holes/validation.md` ("Disputed candidates", "Read in full since").
+  - [ ] **NGC 6397: refuted, or disputed after all?** The owner's ruling to make; "refuted" stands until then.
+    - Where it stands: ruled refuted and taken off the candidates tab on 5 Dec 2026 (it is in `REFUTED` in
+      `data/nearest_black_holes/build.py`; the tab has 111 rows without it), on later work finding the dark
+      mass spread out (remnants, not one black hole).
+    - What changed: the papers were then read in full. Vitral & Mamon 2021 and Vitral et al. 2022 say a black
+      hole is disfavoured, never excluded (`VITRAL_FULL` in `build.py`; `validation.md`). "Refuted" now rests
+      on Baumgardt 2017 and the radio limit alone.
+    - The case for disputed: it is how the tab treats every other cluster whose claim later work contests
+      without excluding.
+    - To put it back: remove it from `REFUTED`, give the run its own lines function beside
+      `full_read_lines()`, write (the row count grows to 112, so `revise()`'s row-count assert needs the
+      added row allowed), report the sheet link, then `python -m hybrasil.data.export_snapshot`.
   - [ ] **A citation trawl.** Parked 5 Dec 2026, to come back to. "Nothing later found" rests on arXiv and
     web searches. Check each claim's citing papers (ADS, by the arXiv number in the row's Links cell) for a later
     confirmation or refutation.
@@ -628,8 +623,24 @@ view (`hybrasil/viz/black_holes.py`, `docs/architecture/black-holes.md`).
     - The cluster rows no longer lean on it: each mass is its own paper's, read in full.
     - `added_rows()` in `build.py` asserts each such row against `vdb.json`, so a corrected value means
       changing the row's source, not the json.
-- [ ] **Sources never opened**: Saglia et al. 2016, Beifiori et al. 2012, McKernan et al. 2010, Soto et al. 2007,
-  Orosz et al. 2007, MNRAS 530, 3240, the BHCAT page.
+  - [ ] **Sources never opened**: Saglia et al. 2016, Beifiori et al. 2012, McKernan et al. 2010, Soto et al. 2007,
+    Orosz et al. 2007, MNRAS 530, 3240, the BHCAT page.
+  - Settled, kept for the record:
+    - [x] **Omega Centauri: disputed or confirmed?** Stays disputed (the owner, 5 Dec 2026). Listed as a Disputed candidate. It is the strongest of the
+      thirteen: Häberle et al. 2024's fast stars give a lower limit of 8,200 Suns, but Bañares-Hernández et al.
+      2025's pulsar timing gives an upper limit of 6,000, and nothing found reconciles them. Confirming it moves
+      the row to the confirmed tab, which the owner has ruled stays at 110.
+    - [x] **NGC 6397: disputed or refuted?** Refuted, and off the tab (the owner, 5 Dec 2026). It was
+      listed, on "unless confirmed", though later work finds the dark mass spread out (remnants, not one black
+      hole).
+    - [x] **M80: left out.** Stays out (the owner, 5 Dec 2026). Its one paper finds two equally likely cluster
+      centres: one needs no black hole, the other one of 4,600 Suns, and its models without a black hole fit the
+      brightness profile better. Noted on Sources & Provenance and in `validation.md`.
+    - [x] **Upper limits only: left out.** They stay out (the owner, 5 Dec 2026). Seven clusters have a
+      published limit and no claim, so there is nothing to dispute, and the tab takes no status for one.
+    - [x] **Read the cluster papers in full.** Done 5 Dec 2026 (`build.py revise-full-read`): the 21 papers
+      read as abstracts, read as arXiv PDFs. Every quote and mass held; ten Checked cells and two Notes were
+      rewritten. Still an abstract only: Gerssen et al.'s addendum (astro-ph/0210158).
 - [ ] **In the view, left out**: a hover distance in light years (it reads in Mly), the nearest rows as a
   switch in Nearest Galaxies, a mark of their own for the eleven nuclei confirmed by activity
   alone.

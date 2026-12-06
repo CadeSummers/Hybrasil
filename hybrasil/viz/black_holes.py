@@ -238,8 +238,8 @@ def build_black_holes_figure(holes: dict[str, list[BlackHole]], source: str = ""
     ]
     meta = {
         "units": UNITS, "view": VIEW_KEY, "group_heading": GROUP_HEADING,
-        # No Milky Way backdrop: most of the map is far outside the galaxy.
-        "sky": None,
+        # Most of the map is far outside the galaxy, so its sky is for looks.
+        "sky": themes.OPTIONAL_GALACTIC_SKY,
         "compress": {"set": COMPRESS_SET, "r0": COMPRESS_R0_MLY},
         "alt_size": {"set": SIZE_SET},
         "optional_sets": [dict(o, menu="features") for o in sets],

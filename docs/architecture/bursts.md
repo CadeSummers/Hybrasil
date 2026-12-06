@@ -60,7 +60,8 @@ Read `galaxies.md` first: this view is built the same way and this file says wha
 
 - **Units are Mly** (`meta.units = "Mly"`). The half-width is about 7,300, inside the camera's
   fixed depth range.
-- **The Sun is the origin**, on galactic axes. No backdrop (`sky = None`). No burst has a
+- **The Sun is the origin**, on galactic axes. The backdrop is for looks
+  (`themes.OPTIONAL_GALACTIC_SKY`, as in Nearest Galaxies). No burst has a
   measured motion, and none moves: Play sends its light (below).
 - **One marker per burst** (`marker()`):
   - shape by kind: a disc for an FRB source, a diamond for a GRB, a square for a giant flare;

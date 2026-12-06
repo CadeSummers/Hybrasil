@@ -45,6 +45,7 @@ from ..data.builtin_systems import (
     FEATURED_ALIASES,
     FEATURED_CATALOG_HOSTS,
     FEATURED_LABELS,
+    LISTED_BUILTINS,
     get_builtin_system,
 )
 from ..data.planetless_loader import (PREFIX as PLANETLESS_PREFIX, build_planetless_system,
@@ -178,7 +179,7 @@ class SystemLibrary:
             aliases = list(dict.fromkeys(FEATURED_ALIASES.get(key, ()) + hosts))
             entries.append({
                 "id": key, "name": FEATURED_LABELS.get(key, system.name),
-                "featured": True, "kind": system_kind(key),
+                "featured": key not in LISTED_BUILTINS, "kind": system_kind(key),
                 "aliases": aliases, "planets": planets,
                 "n_planets": len(planets),
                 "n_bodies": sum(b.body_type != "barycentre" for b in system.bodies),

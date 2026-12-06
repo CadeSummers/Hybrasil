@@ -64,7 +64,9 @@ def test_the_web_app_lists_it_under_galaxies_and_serves_it():
 def test_the_scene_is_in_kly_about_the_sun_with_no_sky_behind_it(built, galaxies):
     _, _, scene = built
     far = max(g.distance_kly for g in galaxies)
-    assert scene["units"] == "kly" and scene["sky"] is None
+    assert scene["units"] == "kly"
+    # The Milky Way is behind it, for looks (themes.OPTIONAL_GALACTIC_SKY).
+    assert scene["sky"]["optional"] and scene["sky"]["galactic_to_frame"] == [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
     # The owner's range (1 Dec 2026), which every galaxy on the tab is inside.
     assert scene["half"] == gx.RANGE_KLY == 2600.0 and far <= gx.RANGE_KLY
     # Inside the camera's fixed depth range, which a scene in plain light years would not be.

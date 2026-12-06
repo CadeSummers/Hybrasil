@@ -50,7 +50,12 @@ class TestTheIndex:
     def test_featured_systems_come_first_in_their_order(self, library):
         ids = [e["id"] for e in library.index()]
         assert ids[:len(BUILTIN_NAMES)] == list(BUILTIN_NAMES)
-        assert all(e["featured"] for e in library.index()[:len(BUILTIN_NAMES)])
+        # Every built-in has a button but a subview, which is listed under Other by a label that says so.
+        head = library.index()[:len(BUILTIN_NAMES)]
+        assert [e["id"] for e in head if not e["featured"]] == ["proxima-centauri"]
+        proxima = next(e for e in head if e["id"] == "proxima-centauri")
+        assert proxima["kind"] == "subview"
+        assert proxima["name"] == "Proxima Centauri, subview of Alpha Centauri"
 
     def test_catalog_systems_follow(self, library):
         # A Planetless 4+ Stars system with a brown dwarf is planetary too (7 Oct 2026), under its own prefix.
@@ -95,9 +100,11 @@ class TestTheMoreSystemsList:
 class TestSystemTypes:
     """The dropdown's System Type row filters on each entry's `kind`."""
 
-    def test_every_entry_has_one_of_the_six_kinds(self, library):
+    def test_every_entry_has_one_of_the_seven_kinds(self, library):
         assert {e["kind"] for e in library.index()} <= {"planetary", "planetless", "motion", "galaxies", "bursts",
-                                                        "black-holes"}
+                                                        "black-holes", "subview"}
+        # A subview is a built-in with no button: Proxima Centauri, a closer look at Alpha Centauri.
+        assert [e["id"] for e in library.index() if e["kind"] == "subview"] == ["proxima-centauri"]
 
     def test_castor_is_planetary_since_its_brown_dwarf_is_a_planet(self, library):
         # Until 7 Oct 2026 it was 'Castor (Planetless)', under High Star Count (Planetless).
@@ -132,7 +139,7 @@ class TestSystemTypes:
 
     def test_everything_else_is_planetary(self, library):
         rest = [e for e in library.index() if e["id"] != "castor" and e["id"] not in FEATURED_VIEWS
-                and e["id"] not in LISTED_VIEWS
+                and e["id"] not in LISTED_VIEWS and e["kind"] != "subview"
                 and not e["id"].startswith(("planetless:", "galactic:"))]
         assert rest and all(e["kind"] == "planetary" for e in rest)
 

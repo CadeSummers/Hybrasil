@@ -99,9 +99,9 @@ new kind needs no JavaScript to be listed. A typed search looks in every type
 says which it is. The kind comes from
 `views.system_kind()`: `motion` for a view, unless a listed view's index fields
 name a `kind` of its own (`galaxies`); `FEATURED_KINDS` in
-`builtin_systems.py` for a built-in that has an entry there (none since
-7 Oct 2026, when Castor's brown dwarf became a planet and Castor with it a
-planetary system), `planetary` for everything else, every catalog system
+`builtin_systems.py` for a built-in that has an entry there (Proxima Centauri's
+`subview`, which has no button and so is listed under Other), `planetary` for
+everything else, every catalog system
 with a planet included; a catalog system of stars with no planet says
 `planetless` in its own entry. A Planetless 4+ Stars system's own entry says `planetless`, or
 `planetary` once a brown dwarf of it is a planet-tab row
@@ -110,8 +110,17 @@ The file page gets the same kinds as `window.SA3_KINDS`. The chosen type is
 kept between opens while the page is open, and is Planetary again on a reload.
 
 A featured system's label on its button and in the list is
-`FEATURED_LABELS.get(key, system.name)`. None differs today; Castor's read
-"Castor (Planetless)" until 7 Oct 2026.
+`FEATURED_LABELS.get(key, system.name)`. Castor's read "Castor (Planetless)"
+until 7 Oct 2026.
+
+**A built-in with no button** (`LISTED_BUILTINS`, the owner, 5 Dec 2026): Proxima
+Centauri is still built in and still opened by `--system proxima-centauri`, but its
+index entry says `featured: false`, so it has no featured button. Its kind is
+`subview` and its label "Proxima Centauri, subview of Alpha Centauri", so the
+dropdown lists it under Other by a name that says what it is: a closer look at one
+star of the featured Alpha Centauri. The file page does the same from
+`SA3_KINDS` (a `subview` gets no button). The Plotly switcher has no dropdown, so
+it keeps a button for it, under its plain name.
 
 **Stellar Motion** also holds `brightest-star-motion`, **Brightest Stars in the Night Sky**: a *listed*
 view (`views.LISTED_VIEWS`), which is a view with an index entry (`view: true`, `featured: false`,

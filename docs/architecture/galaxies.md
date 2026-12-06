@@ -26,8 +26,10 @@ what is different.
   green Solar System marker sits there and opens the Solar System.
 - **The Milky Way is drawn at its centre**, not at the Sun. The tab gives it distance 0 (the Sun
   is inside it); `position_kly()` puts its marker at `distance_gc_kly` along +x.
-- **No Milky Way backdrop** (`meta.sky = None`): the panorama is the Milky Way seen from inside.
-  The viewer hides its Sky button for a scene with no sky.
+- **The Milky Way backdrop is for looks** (the owner, 5 Dec 2026;
+  `meta.sky = themes.OPTIONAL_GALACTIC_SKY`). The panorama is the Milky Way seen from inside, so it
+  is not what is seen from where this map looks. It is on by default, as in every scene, and the
+  Sky button's tooltip says what it is (`frames.md`).
 - **Play runs 500 million years either side of today** (2 Dec 2026, the owner's span), along
   modelled orbits. See "Motion over time" below.
 
