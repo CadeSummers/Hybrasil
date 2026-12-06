@@ -100,9 +100,9 @@ class TestTheMoreSystemsList:
 class TestSystemTypes:
     """The dropdown's System Type row filters on each entry's `kind`."""
 
-    def test_every_entry_has_one_of_the_seven_kinds(self, library):
+    def test_every_entry_has_one_of_the_eight_kinds(self, library):
         assert {e["kind"] for e in library.index()} <= {"planetary", "planetless", "motion", "galaxies", "bursts",
-                                                        "black-holes", "subview"}
+                                                        "black-holes", "pulsars", "subview"}
         # A subview is a built-in with no button: Proxima Centauri, a closer look at Alpha Centauri.
         assert [e["id"] for e in library.index() if e["kind"] == "subview"] == ["proxima-centauri"]
 
@@ -136,6 +136,7 @@ class TestSystemTypes:
         assert [e["id"] for e in library.index() if e["kind"] == "galaxies"] == ["nearest-galaxies"]
         assert [e["id"] for e in library.index() if e["kind"] == "bursts"] == ["nearest-bursts"]
         assert [e["id"] for e in library.index() if e["kind"] == "black-holes"] == ["nearest-black-holes"]
+        assert [e["id"] for e in library.index() if e["kind"] == "pulsars"] == ["nearest-pulsars"]
 
     def test_everything_else_is_planetary(self, library):
         rest = [e for e in library.index() if e["id"] != "castor" and e["id"] not in FEATURED_VIEWS

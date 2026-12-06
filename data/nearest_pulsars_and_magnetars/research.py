@@ -64,6 +64,21 @@ def cite(refs, code):
     return f"ATNF Pulsar Catalogue 2.9.0, its reference {code}: {refs.get(code, 'not in its reference list')}"
 
 
+def motion(refs, p, ra, dec, kpc):
+    """A row's proper-motion fields, from ATNF pulsar `p` (None: no ATNF entry). Speeds need a distance."""
+    pm = atnf.proper_motion(p) if p else None
+    if not pm:
+        return dict(pmra=None, pmra_err=None, pmdec=None, pmdec_err=None, pm_ecliptic=False, pm_source="",
+                    vt=None, vx=None, vy=None, vz=None)
+    t = calc.transverse(ra, dec, pm["pmra"], pm["pmdec"], kpc) if kpc else {}
+    r = (lambda v: round(v, 4)) if pm["ecliptic"] else (lambda v: v)
+    return dict(pmra=r(pm["pmra"]), pmra_err=pm["pmra_err"] and sig(pm["pmra_err"], 2), pmdec=r(pm["pmdec"]),
+                pmdec_err=pm["pmdec_err"] and sig(pm["pmdec_err"], 2), pm_ecliptic=pm["ecliptic"],
+                pm_source="; ".join(cite(refs, c) for c in pm["refs"]) or cite(refs, None),
+                vt=t and sig(t["speed_km_s"], 4), vx=t and sig(t["vx_km_s"], 4), vy=t and sig(t["vy_km_s"], 4),
+                vz=t and sig(t["vz_km_s"], 4))
+
+
 def pulsars():
     version, psrs = atnf.load()
     assert version == "2.9.0", version
@@ -133,6 +148,7 @@ def pulsars():
             position_source=cite(refs, pos_ref), distance_source=cite(refs, ref),
             timing_source=cite(refs, (p.get("P0") or p.get("F0") or ("", None, None))[2]),
             links=[["ATNF Pulsar Catalogue", ATNF_URL]],
+            **motion(refs, p, ra, dec, kpc),
         ))
     dropped = []
     for n, o in owner.items():
@@ -146,6 +162,8 @@ def pulsars():
                   owner_rows=len(owner), kept=sum(1 for r in rows if r["owner_rank"]),
                   added=[r["name"] for r in rows if not r["owner_rank"]],
                   changed=[r["name"] for r in rows if r["checked"].startswith("DISTANCE CHANGED")],
+                  with_pm=sum(1 for r in rows if r["pmra"] is not None),
+                  pm_ecliptic=sum(1 for r in rows if r["pm_ecliptic"]),
                   dropped=dropped, rows=len(rows), cut_kpc=cut, excluded=EXCLUDED, measured=sum(1 for r in rows if r["confidence"] == "measured"))
     return rows, report
 
@@ -174,6 +192,94 @@ DISTANCES = {
                            source="ATNF Pulsar Catalogue 2.9.0 (DIST_A, its reference cmc04), the owner's file's value.",
                            link=["ATNF Pulsar Catalogue", ATNF_URL]),
 }
+# A distance for the magnetars that have none (the owner's rule, 6 Dec 2026): the distance a paper
+# on that source assumes, the most recent that states one; where no paper states any, the median
+# of the confirmed Milky Way magnetars on the tab (`MEDIAN`). Each paper was opened on 6 Dec 2026
+# and the sentence quoted is its own. An assumed row has no rank and is drawn only behind a switch.
+ASSUMED_READ = "6 Dec 2026"
+MAGELLANIC = {"SGR 0526-66", "CXOU J010043.1-721134"}
+MEDIAN = "median"
+ASSUMED = {
+    "AX J1818.8-1559": dict(
+        kpc=10.0, basis="Assumed: 10 kpc, a reference value its paper adopts",
+        source="Mereghetti et al. 2012, A&A, arXiv:1208.0249 (full text searched " + ASSUMED_READ + "): 'The source "
+               "distance is unknown, but considering its location in the direction of the Galactic center region "
+               "and the large absorption, we assume in the following a reference value of 10 kpc.'",
+        link=["Mereghetti et al. 2012", "https://arxiv.org/abs/1208.0249"]),
+    "SGR 0755-2933": dict(
+        kpc=3.5, basis="Assumed: 3.5 kpc, the distance of a star that may not be the burst's source",
+        source="Doroshenko et al. 2021, A&A 647, A165, arXiv:2101.10834 (full text searched " + ASSUMED_READ + "): "
+               "the Gaia parallax of the Be star CPD-29 2176 (2SXPS J075542.5-293353) 'allows to estimate the "
+               "distance to the source at 3.5(2) kpc', and 'this object is likely not the counterpart to the burst "
+               "detected by BAT'. Sherman et al. 2024 (arXiv:2404.05135) use 3.5 ± 0.2 kpc for the SGR and call the "
+               "association 'tenuous'. Richardson et al. 2023 (arXiv:2302.00027) put the star at 3.36 ± 0.16 kpc. So "
+               "this is a distance to a star in the burst's error circle, not to a magnetar.",
+        link=["Doroshenko et al. 2021", "https://arxiv.org/abs/2101.10834"]),
+    "SGR 1801-23": dict(
+        kpc=MEDIAN,
+        source="No paper states a distance. Cline et al. 2000 (ApJ, arXiv:astro-ph/9909054, full text searched "
+               + ASSUMED_READ + ") localise it to a 3.8 degree long error box 'in the direction of the Galactic "
+               "center' and give no figure in kpc.",
+        link=["Cline et al. 2000", "https://arxiv.org/abs/astro-ph/9909054"]),
+    "SGR 1808-20": dict(
+        kpc=MEDIAN,
+        source="No paper states a distance. GCN Circular 2351 (Lamb et al. 2003, read " + ASSUMED_READ + ") gives "
+               "none; Sherman et al. 2024 (arXiv:2404.05135) say 'a magnetar distance measure and more tightly "
+               "constrained position are necessary'.",
+        link=["GCN Circular 2351", "https://gcn.nasa.gov/circulars/2351"]),
+    "SGR 1833-0832": dict(
+        kpc=10.0, basis="Assumed: 10 kpc, which its paper calls arbitrary",
+        source="Esposito et al. 2011, MNRAS 416, 205, arXiv:1105.1323 (full text searched " + ASSUMED_READ + "): "
+               "'Assuming an arbitrary distance of 10 kpc'. Göğüş et al. 2010 (ApJ 718, 331, arXiv:1005.3029) "
+               "also use 10 kpc, and 6 to 12 kpc in one argument.",
+        link=["Esposito et al. 2011", "https://arxiv.org/abs/1105.1323"]),
+    "SGR J1830-0645": dict(
+        kpc=4.0, basis="Assumed: 4 kpc, the near side of the Scutum-Centaurus arm",
+        source="Younes et al. 2022, ApJ, arXiv:2201.05504 (full text searched " + ASSUMED_READ + "), the most "
+               "recent: 'Due to the lack of any SNR around SGR 1830-0645, we assume a fiducial distance of SGR "
+               "1830-0645 at 4 kpc as the close part of this spiral arm.' Coti Zelati et al. 2021 (ApJL 907, L34, "
+               "arXiv:2011.08653) find the absorption suggests 5 kpc or more and scale to 10 kpc.",
+        link=["Younes et al. 2022", "https://arxiv.org/abs/2201.05504"]),
+    "Swift J1555.2-5402": dict(
+        kpc=10.0, basis="Assumed: 10 kpc, a fiducial value on the Scutum-Centaurus arm",
+        source="Enoto et al. 2021, ApJL, arXiv:2108.02939 (full text searched " + ASSUMED_READ + "): 'no definitive "
+               "information is available about the distance to Swift J1555.2-5402 ... we assume a fiducial "
+               "distance of 10 kpc, which corresponds to the location on the Scutum-Centaurus Arm.' Borghese et "
+               "al. (A&A 706, A28, arXiv:2512.08692) keep 10 kpc.",
+        link=["Enoto et al. 2021", "https://arxiv.org/abs/2108.02939"]),
+}
+
+
+def assume(rows):
+    """Give each row with no distance its assumed one, in place. Returns what the median rests on."""
+    from statistics import median, quantiles
+    base = sorted(r["kpc"] for r in rows if r["status"] == "Confirmed" and r["kpc"] is not None
+                  and r["name"] not in MAGELLANIC)
+    q1, _, q3 = quantiles(base, n=4, method="inclusive")
+    med = dict(kpc=median(base), n=len(base), q1=q1, q3=q3, low=base[0], high=base[-1])
+    for r in rows:
+        r["standing"], r["assumed_note"] = ("published" if r["kpc"] is not None else "assumed"), ""
+        if r["kpc"] is not None:
+            continue
+        a = ASSUMED[r["name"]]
+        if a["kpc"] == MEDIAN:
+            kpc = med["kpc"]
+            basis = f"Assumed: {kpc:g} kpc, the median of the Milky Way's confirmed magnetars; no paper states one"
+            how = (f"the median distance of the {med['n']} Confirmed magnetars of the Milky Way on this tab that "
+                   f"have a published distance ({med['low']:g} to {med['high']:g} kpc; half lie between "
+                   f"{med['q1']:g} and {med['q3']:g}). It says where magnetars tend to be found, and nothing "
+                   "about this one.")
+        else:
+            kpc, basis = a["kpc"], a["basis"]
+            how = "the distance a paper on this source assumes, which no measurement supports."
+        r.update(kpc=kpc, ly=sig(kpc * calc.LY_PER_KPC), basis=basis, distance_source=a["source"],
+                 assumed_note=f"WEAK. ASSUMED, not measured ({ASSUMED_READ}): {how} {a['source']} The row has no "
+                              "Distance rank and the view draws it only while Assumed distances is switched on.")
+        r["links"].append(a["link"])
+    assert not set(ASSUMED) - {r["name"] for r in rows if r["standing"] == "assumed"}
+    return med
+
+
 STATUS = {"confirmed magnetar in literature": "Confirmed",
           "confirmed rotation-powered pulsar with magnetar-like bursts": "Magnetar-like pulsar",
           "historical magnetar candidate": "Candidate", "disputed candidate": "Disputed candidate"}
@@ -185,11 +291,23 @@ TIMING_OTHER = {
 }
 
 
+ATNF_MATCH_DEG = 6.0 / 3600           # a magnetar and its ATNF entry: the widest true pair is 3.3 arcsec
+
+
+def separation(ra1, dec1, ra2, dec2):
+    from math import acos, cos, degrees, radians, sin
+    a1, d1, a2, d2 = (radians(v) for v in (ra1, dec1, ra2, dec2))
+    return degrees(acos(min(1.0, sin(d1) * sin(d2) + cos(d1) * cos(d2) * cos(a1 - a2))))
+
+
 def magnetars():
     mcgill = {re.sub(r"[^0-9a-z+\-]", "", r["Name"].lower()): r
               for r in csv.DictReader(open(HERE / "research" / "mcgill_TabO1.csv", encoding="utf-8"))}
     sesame = json.loads((HERE / "research" / "sesame_positions.json").read_text())
-    j1119 = next(p for p in atnf.load()[1] if p["PSRJ"][0] == "J1119-6127")
+    psrs = atnf.load()[1]
+    j1119 = next(p for p in psrs if p["PSRJ"][0] == "J1119-6127")
+    refs = references()
+    placed = [(p, atnf.position(p)) for p in psrs]
     proposed = []
     rows = []
     for fname in ("magnetars_confirmed", "magnetar_like_pulsars", "magnetars_candidates"):
@@ -258,7 +376,10 @@ def magnetars():
             g = calc.geometry(ra, dec, ly)
             spin_ok = period and not o.get("skip_spin") and name != "1E 161348-5055"
             s = calc.spin(period, pdot, limit) if spin_ok else {}
+            twin = [p for p, at in placed if at and abs(at[1] - dec) < 0.01 and separation(ra, dec, at[0], at[1]) < ATNF_MATCH_DEG]
+            assert len(twin) <= 1, (name, [p["PSRJ"][0] for p in twin])
             rows.append(dict(
+                atnf_name="PSR " + twin[0]["PSRJ"][0] if twin else "", **motion(refs, twin[0] if twin else None, ra, dec, kpc),
                 name=name, status=status, ly=ly, kpc=kpc, kpc_low=low and sig(low, 4), kpc_high=high and sig(high, 4),
                 basis=basis, l=sig(g["galactic_l_deg"], 7), b=sig(g["galactic_b_deg"], 6), ra=sig(ra, 9), dec=sig(dec, 8),
                 period=period, pdot=pdot, pdot_is_limit="upper limit" if limit and pdot else "",
@@ -268,14 +389,19 @@ def magnetars():
                 assoc=assoc, owner_order=o.get("adopted_distance_order"), checked=checked, notes=o.get("notes") or "",
                 position_source=position_source, distance_source=distance_source, timing_source=timing_source,
                 links=links))
-    rows.sort(key=lambda r: (r["kpc"] is None, r["kpc"] or 0, r["name"]))
-    n = 0
     for r in rows:
-        n += 1
-        r["rank"] = n if r["kpc"] is not None else None
+        if r["pm_source"]:
+            r["pm_source"] = f"As {r['atnf_name']}: " + r["pm_source"]
+    with_distance = sum(1 for r in rows if r["kpc"] is not None)
+    med = assume(rows)
+    rows.sort(key=lambda r: (r["standing"] == "assumed", r["kpc"], r["name"]))
+    for n, r in enumerate(rows, 1):
+        r["rank"] = n if r["standing"] == "published" else None
     in_mcgill = {re.sub(r"[^0-9a-z+\-]", "", r["name"].lower()) for r in rows}
     report = dict(rows=len(rows), by_status={s: sum(1 for r in rows if r["status"] == s) for s in STATUS.values()},
-                  with_distance=sum(1 for r in rows if r["kpc"] is not None),
+                  with_pm=sum(1 for r in rows if r["pmra"] is not None),
+                  with_distance=with_distance, assumed=[r["name"] for r in rows if r["standing"] == "assumed"],
+                  assumed_median=med,
                   mcgill_rows=len(mcgill), mcgill_missing=[k for k in mcgill if k not in in_mcgill],
                   proposed_left_out=proposed)
     return rows, report

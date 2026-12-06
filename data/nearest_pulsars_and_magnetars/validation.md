@@ -111,6 +111,6 @@ is a model's output. The 25 measured rows start at rank 14 (PSR J0437-4715, 0.15
 - **The seven proposed sources of arXiv:2609.26897**: no distance, four with no position, and
   none an identified star.
 - **The 72 pulsar candidates**: no distance, so nothing a distance model can place.
-- **The six extragalactic flare events**: events, not stars. Four are already on `Magnetar Giant
-  Flares`; GRB 070222 (M83) and GRB 180128A (NGC 253) are not, and adding them there is a change
-  to the Nearest Bursts view.
+- **The six extragalactic flare events**: events, not stars. Four were already on `Magnetar Giant
+  Flares`; GRB 070222 (M83) and GRB 180128A (NGC 253) were added on 6 Dec 2026
+  (`data/bursts/validation.md`, "What changed").

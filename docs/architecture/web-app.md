@@ -89,9 +89,9 @@ A planet ranks a little below the star's own name.
 The dropdown opens on a **System Type:** row with four buttons: **Planetary**
 (the default), **High Star Count (Planetless)**, **Stellar Motion** and **Other**. Other
 (the owner, 5 Dec 2026) holds the views that each had a type to themselves and one entry in it:
-Nearest Galaxies (`galaxies.md`), Nearest Bursts (`bursts.md`) and Nearest Black Holes
-(`black-holes.md`), listed by name. Each
-index entry carries a `kind` (`planetary`, `planetless`, `motion`, `galaxies`, `bursts`, `black-holes`) and the list
+Nearest Galaxies (`galaxies.md`), Nearest Bursts (`bursts.md`), Nearest Black Holes
+(`black-holes.md`) and, since 6 Dec 2026, Nearest Pulsars and Magnetars (`pulsars.md`), listed by name. Each
+index entry carries a `kind` (`planetary`, `planetless`, `motion`, `galaxies`, `bursts`, `black-holes`, `pulsars`) and the list
 holds only entries of the chosen type. A kind with no button of its own is listed under Other
 (`kindOf()` in `three_viewer.js`), so the index and `views.system_kind()` did not change, and a
 new kind needs no JavaScript to be listed. A typed search looks in every type
@@ -240,7 +240,7 @@ the first thing painted.
 this.
 
 - **The system** is random, chosen from every index entry except the Stellar
-  Motion ones and the views (`kind: "motion"`, or `view`: Nearest Galaxies, Nearest Bursts and Nearest Black Holes too). It is weighted by the entry's
+  Motion ones and the views (`kind: "motion"`, or `view`: Nearest Galaxies, Nearest Bursts, Nearest Black Holes and Nearest Pulsars and Magnetars too). It is weighted by the entry's
   `n_bodies`, so each body has about the same chance as any other:
   - the featured systems count every body except a barycentre;
   - catalog and planetless systems count their stars, planets and moons on file.

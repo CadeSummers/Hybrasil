@@ -8,7 +8,8 @@
 `build.py` adds the tabs and refuses where they exist. This is the path for a later change
 to their rows or columns (1 Dec 2026: the GRB rulings, the FRB discovery-burst columns;
 6 Dec 2026: what each distance rests on, the cells Greiner's table fills, and Links;
-4 Dec 2026: a light-travel time for every row, `revision_lines` being each revision's own text).
+4 Dec 2026: a light-travel time for every row, `revision_lines` being each revision's own text;
+6 Dec 2026: two candidate flares added to the flares tab, the one tab a revision may lengthen, `GROWS`).
 plan.json is the tabs as last written: each live tab must still equal it, cell for cell,
 before anything is touched. Then the tab's notes and orange boxes are cleared, the new rows
 written, and the marks put back by the row's name, as `build.py` does. The two rows of the
@@ -35,6 +36,7 @@ def _module(name, path):
 bld = _module("bursts_build", HERE / "build.py")
 gal, q, letter, sheets, now = bld.gal, bld.q, bld.letter, bld.sheets, bld.now
 REVISED = (bld.FRB_TAB, bld.GRB_TAB, bld.FLARE_TAB)
+GROWS = (bld.FLARE_TAB,)               # a tab that is not a nearest hundred, so a revision may add rows to it
 
 
 def same(x, y):
@@ -51,31 +53,36 @@ def changes(old, new):
 
 
 def revision_lines(log, lst):
-    direct = [r for r in lst["frb"] if r.get("lookback_from_distance")]
+    added = [r for r in lst["flare"] if r["name"] in log["tabs"][bld.FLARE_TAB]["rows_added"]]
     return [
         "",
-        f"BURST TABS: A LIGHT-TRAVEL TIME FOR EVERY ROW, {bld.DATE} (data/bursts/revise.py, log write_log.json).",
-        "Why: the Nearest Bursts view now plays each burst's light from its source to the Sun and lands it on the "
-        f"date it was detected, so every row needs the time its light took. {len(direct)} fast radio burst sources "
-        f"and all {len(lst['flare'])} magnetar giant flares had none, because their distance is a host galaxy's or "
-        "a magnetar's measured distance and not from a redshift.",
-        f"{bld.FRB_TAB}, Light-travel time (Myr), filled for " + "; ".join(
-            f"{r['name']} {r['lookback_myr']:g} Myr (Distance {r['mly']:g} Mly)" for r in direct) + ".",
-        f"{bld.FLARE_TAB}, new column Light-travel time (kyr): " + "; ".join(
-            f"{r['name']} {r['lookback_kyr']:g} kyr (Distance {r['kly']:g} kly)" for r in lst["flare"]) + ".",
-        f"INFERRED (orange), all {len(direct) + len(lst['flare'])} cells. Method: the lookback time to the redshift "
-        f"whose comoving distance in {lst['cosmology']} equals the row's Distance (data/bursts/research.py, "
-        "travel_myr; bisection on the redshift, Simpson's rule for both integrals), kept to four figures. It is "
-        "the same relation the other rows' Light-travel time comes from, entered from the distance end. Scatter: "
-        "none of its own; it carries the Distance's uncertainty whole (15 to 20% for the three known magnetars, "
-        "the host's distance error for the rest). It assumes the source moves with the expansion and ignores its "
-        "own motion, which nearer than about 300 Mly can be as large; the effect on the time is under 1% nearer "
-        "than 100 Mly, where the time is the distance in light years to that accuracy. Valid range: any distance "
-        "on these tabs (the relation is exact for the cosmology; the farthest row filled is 207 Mly).",
-        "The view draws the lines of these rows, and of GRB 170817A whose time has rested on a measured distance "
-        "since the tab was made, dotted in Play (hybrasil/viz/bursts.py, travel_inferred).",
-        "No other cell of the three tabs changed. No new external source was read: the inputs are the tabs' own "
-        "Distance cells.",
+        f"MAGNETAR GIANT FLARES: TWO CANDIDATES ADDED, {bld.DATE} (data/bursts/revise.py, log write_log.json).",
+        "Why: the owner's pulsar and magnetar research of 5 Dec 2026 lists six extragalactic giant-flare "
+        "candidates (data/nearest_pulsars_and_magnetars/magnetar_flare_event_candidates.json); the tab held four. "
+        f"The owner ruled on 5 Dec that the other two go on it. The tab now holds {len(lst['flare'])} rows.",
+        *(f"{r['name']} ({r['date']}), {r['host']}, Confidence candidate. Distance {r['kly']:g} kly "
+          f"({r['kly_low']:g} to {r['kly_high']:g}): {r['distance_source']}. Position: {r['position']}. Event "
+          f"source: {r['cite']}. Light-travel time {r['lookback_kyr']:g} kyr." for r in added),
+        "Read 6 Dec 2026. GRB 070222: Burns et al. 2021 (ApJL 907, L28, arXiv:2101.05144, full text searched) "
+        "describe it in their Appendix B ('detected by Konus-Wind, HEND on Mars Odyssey, and both SPI-ACS and "
+        "PICsIT on INTEGRAL ... a localization with a 90% containment region of 0.004 deg^2'), associate it to "
+        "M83, tabulate a false alarm rate of 7.8e-6 and 4.5 Mpc, and note 'two distinct but overlapping pulses, "
+        "which is not known to occur from galactic events'. Their 4.5 Mpc names no source; the tab's 4.5 +/- 0.3 "
+        "Mpc is Thim et al. 2003 (ApJ 590, 256, abstract read: distance modulus 28.25 +/- 0.15), the same figure. "
+        "M83's centre is SIMBAD's, through the CfA Sesame resolver.",
+        "GRB 180128A: Trigg et al. (A&A 694, A323, 2025; read as arXiv:2311.09362 v1, full text searched; the "
+        "journal's page refuses automated readers, so the published numbers were NOT checked against it). "
+        "'GRB 180128A triggered GBM on January 28th, 2018 at 05:09:56.60 UT', 'standing out against the "
+        "background distribution at 3.3 sigma significance'; 'The IPN refined the localization to 9.3 deg^2, "
+        "which is centered on NGC 253'. The paper adopts 3.7 Mpc for NGC 253; the tab takes the galaxy as GRB "
+        "200415A's row does, 3.5 +/- 0.2 Mpc (Radburn-Smith et al. 2011), so two flares of one galaxy are at one "
+        "distance. Position: the galaxy's centre, as that row has it.",
+        "Confidence: high that each is its paper's candidate; LOW that either is a magnetar giant flare (Confidence "
+        "'candidate'). GRB 180128A's error region is 9.3 square degrees. Neither has an identified magnetar.",
+        "INFERRED (orange) on the two rows, as on the others: Distance rank, Distance (kly) and its range, "
+        "Light-travel time, Galactic l and b, X Y Z. Distance rank now runs: "
+        + ", ".join(f"{r['rank']} {r['name']}" for r in lst["flare"]) + ". Apart from the ranks of the rows "
+        "beyond GRB 200415A, no other cell of the three tabs changed.",
         "Orange (inferred) cells after the revision: "
         + "; ".join(f"{t}: {v['orange']}" for t, v in log["tabs"].items()) + ". No Wikipedia-derived cell.",
     ]
@@ -90,7 +97,8 @@ def main():
     new = {p["tab"]: p for p in plans}
     for tab in REVISED:
         print(tab, json.dumps(changes(old[tab], new[tab]), ensure_ascii=False))
-        assert len(new[tab]["rows"]) == len(old[tab]["rows"]), "a revision keeps the row count"
+        grown = len(new[tab]["rows"]) - len(old[tab]["rows"])
+        assert grown == 0 or (grown > 0 and tab in GROWS and not changes(old[tab], new[tab])["rows_removed"]),             "a revision keeps the row count, but for a tab that may grow"
         assert len(new[tab]["headers"]) >= len(old[tab]["headers"]), "a revision never narrows a tab"
     other = [p["tab"] for p in plans if p["tab"] not in REVISED]
     assert all(old[t]["rows"] == new[t]["rows"] and old[t]["headers"] == new[t]["headers"] for t in other), other
@@ -118,8 +126,12 @@ def main():
         o, p, tid = old[tab], new[tab], meta[tab]["sheetId"]
         headers, rows = p["headers"], p["rows"]
         nrows, ncols, was = len(rows) + 1, len(headers), len(o["headers"])
+        old_rows = len(o["rows"]) + 1
         last = f"{letter(ncols - 1)}{nrows}"
         requests = [{"clearBasicFilter": {"sheetId": tid}}]
+        if nrows > old_rows:
+            assert meta[tab]["gridProperties"]["rowCount"] == old_rows, f"{tab}: a row was added by hand"
+            requests.append({"appendDimension": {"sheetId": tid, "dimension": "ROWS", "length": nrows - old_rows}})
         if ncols > was:
             requests.append({"appendDimension": {"sheetId": tid, "dimension": "COLUMNS", "length": ncols - was}})
         requests += [
@@ -139,7 +151,8 @@ def main():
         gs.invalidate_cache(sid)
         gs.update_cells(sid, {f"{q(tab)}!A1:{last}": [headers] + rows},
                         expect={f"{q(tab)}!A1": o["headers"][0], f"{q(tab)}!A2": o["rows"][0][0],
-                                f"{q(tab)}!A{nrows}": o["rows"][-1][0]})
+                                f"{q(tab)}!A{old_rows}": o["rows"][-1][0],
+                                **({f"{q(tab)}!A{nrows}": ""} if nrows > old_rows else {})})
         api.batchUpdate(spreadsheetId=sid, body={"requests": [
             {"setBasicFilter": {"filter": {"range": gal.rng(tid, 0, nrows, 0, ncols)}}}]}).execute()
         orange, notes = bld.mark_and_check(gs, api, sid, p)

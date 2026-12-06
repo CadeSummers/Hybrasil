@@ -9966,6 +9966,43 @@
    "lookback_kyr": 11410.0
   },
   {
+   "name": "GRB 180128A",
+   "source": "unknown magnetar",
+   "date": "2018-01-28",
+   "host": "Sculptor Galaxy (NGC 253)",
+   "ra": 11.888,
+   "dec": -25.288,
+   "kpc": 3500.0,
+   "kpc_err": [
+    200.0,
+    200.0
+   ],
+   "confidence": "candidate",
+   "position": "the host galaxy's centre; the IPN's 9.3 square degree error region is centred on the galaxy",
+   "distance_source": "Radburn-Smith et al. 2011, ApJS 195, 18 (NGC 253)",
+   "notes": "Found in a search of archived Fermi bursts, 3.3 sigma above the background: the second candidate from this galaxy. Its error region is wide and its paper adopts 3.7 Mpc.",
+   "cite": "Trigg et al. 2025, A&A 694, A323",
+   "kind": "flare",
+   "cls": "giant flare",
+   "l": 97.372,
+   "b": -87.9638,
+   "kly": 11415.5,
+   "kly_low": 10763.1,
+   "kly_high": 12067.8,
+   "links": [
+    [
+     "Radburn-Smith et al. 2011, ApJS 195, 18",
+     "https://doi.org/10.1088/0067-0049/195/2/18"
+    ],
+    [
+     "Trigg et al. 2025, A&A 694, A323",
+     "https://doi.org/10.1051/0004-6361/202452268"
+    ]
+   ],
+   "rank": 6,
+   "lookback_kyr": 11410.0
+  },
+  {
    "name": "GRB 231115A",
    "source": "unknown magnetar",
    "date": "2023-11-15",
@@ -9999,7 +10036,7 @@
      "https://doi.org/10.1038/s41586-024-07285-4"
     ]
    ],
-   "rank": 6,
+   "rank": 7,
    "lookback_kyr": 11510.0
   },
   {
@@ -10044,8 +10081,45 @@
      "https://doi.org/10.1111/j.1365-2966.2009.16118.x"
     ]
    ],
-   "rank": 7,
+   "rank": 8,
    "lookback_kyr": 11830.0
+  },
+  {
+   "name": "GRB 070222",
+   "source": "unknown magnetar",
+   "date": "2007-02-22",
+   "host": "Southern Pinwheel Galaxy (M83)",
+   "ra": 204.254,
+   "dec": -29.866,
+   "kpc": 4500.0,
+   "kpc_err": [
+    300.0,
+    300.0
+   ],
+   "confidence": "candidate",
+   "position": "the host galaxy's centre; the IPN's 0.004 square degree error region lies on the galaxy",
+   "distance_source": "Thim et al. 2003, ApJ 590, 256 (M83)",
+   "notes": "Two overlapping pulses, which no giant flare in the Milky Way has shown. Its paper puts the chance of a stray alignment with M83 at 1 in 100,000.",
+   "cite": "Burns et al. 2021, ApJL 907, L28",
+   "kind": "flare",
+   "cls": "giant flare",
+   "l": 314.5837,
+   "b": 31.9724,
+   "kly": 14677.0,
+   "kly_low": 13698.6,
+   "kly_high": 15655.5,
+   "links": [
+    [
+     "Thim et al. 2003, ApJ 590, 256",
+     "https://doi.org/10.1086/374888"
+    ],
+    [
+     "Burns et al. 2021, ApJL 907, L28",
+     "https://doi.org/10.3847/2041-8213/abd8c8"
+    ]
+   ],
+   "rank": 9,
+   "lookback_kyr": 14670.0
   }
  ],
  "cosmology": "flat LCDM, H0 = 70 km/s/Mpc, Omega_m = 0.3",

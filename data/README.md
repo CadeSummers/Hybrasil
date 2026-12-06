@@ -11,7 +11,7 @@ sheet wins.
 
 | File | Workbook name when exported | Drive file ID | Exported | How |
 | --- | --- | --- | --- | --- |
-| `hybrasil-20261205-2248.xlsx` | `hybrasil-20261205-2248` | private (`sheet_id.txt`) | 2026-12-06 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
+| `hybrasil-20261206-0849.xlsx` | `hybrasil-20261206-0849` | private (`sheet_id.txt`) | 2026-12-06 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
 
 The middle column is the name the workbook carried **at export time**, not its
 name now. Every edit renames the live sheet to a fresh timestamp
@@ -275,8 +275,11 @@ The `100 Nearest Pulsars` and `Magnetars` tabs (5 Dec 2026), from the owner's re
 that day, checked against the ATNF Pulsar Catalogue 2.9.0 and the McGill Online Magnetar Catalog
 (`validation.md`). The first holds 102 rows: every pulsar as near as the hundredth by ATNF's
 best-estimate distance, 25 of them measured and 77 dispersion-measure model values. The second
-holds 35: 27 confirmed magnetars, 2 magnetar-like pulsars and 6 candidates, 28 with a distance.
-No loader or view reads them yet.
+holds 35: 27 confirmed magnetars, 2 magnetar-like pulsars and 6 candidates, 28 with a published
+distance. Revised 6 Dec 2026 (`build.py revise`): ATNF's proper motions and the speeds inferred
+from them on both tabs, and an assumed distance (`Distance standing: assumed`, orange, no rank)
+for the seven magnetars with none. Read by `hybrasil/data/pulsars_loader.py` and drawn by the
+Nearest Pulsars and Magnetars view (`docs/architecture/pulsars.md`).
 
 | File | What it is |
 | --- | --- |

@@ -69,6 +69,15 @@ def _nearest_black_holes(catalog=None, planetless=None):
     return build_black_holes_figure(holes, source)
 
 
+def _nearest_pulsars(catalog=None, planetless=None):
+    from .data.pulsars_loader import load_neutron_stars_sourced
+    from .viz.pulsars import build_pulsars_figure
+    stars, source = load_neutron_stars_sourced()
+    if not stars.get("pulsar"):
+        raise LookupError("the workbook has no 100 Nearest Pulsars tab")
+    return build_pulsars_figure(stars, source)
+
+
 # key -> (button label, builder), in button order.
 FEATURED_VIEWS: dict[str, tuple[str, Callable]] = {
     "nearby-star-motion": ("Nearby Stellar Motion", _nearby_star_motion),
@@ -95,6 +104,10 @@ LISTED_VIEWS: dict[str, tuple[str, Callable, dict]] = {
                              "aliases": ["black holes", "black hole", "nearest black holes", "black hole candidates",
                                          "Gaia BH1", "Cygnus X-1", "Sgr A*", "X-ray binaries",
                                          "supermassive black holes"]}),
+    "nearest-pulsars": ("Nearest Pulsars and Magnetars", _nearest_pulsars,
+                        {"kind": "pulsars",
+                         "aliases": ["pulsars", "pulsar", "magnetars", "magnetar", "neutron stars", "nearest pulsars",
+                                     "millisecond pulsars", "Vela", "Geminga", "SGR 1806-20", "soft gamma repeaters"]}),
 }
 
 

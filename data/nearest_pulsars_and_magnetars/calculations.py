@@ -42,6 +42,24 @@ def geometry(ra_deg: float, dec_deg: float, distance_ly: float | None = None) ->
     return out
 
 
+KM_S_PER_MAS_YR_KPC = 4.740470      # 1 au/yr in km/s: a proper motion of 1 mas/yr at 1 kpc
+
+
+def transverse(ra_deg: float, dec_deg: float, pmra: float, pmdec: float, kpc: float) -> dict:
+    """Speed across the line of sight, and that velocity on galactic axes, km/s.
+
+    `pmra` is in the RA direction (mu_alpha x cos Dec), both in mas/yr. Relative to the Sun:
+    neither the Sun's own motion nor Galactic rotation is taken out, and there is no radial part.
+    """
+    a, d = math.radians(ra_deg), math.radians(dec_deg)
+    e_ra = (-math.sin(a), math.cos(a), 0.0)
+    e_dec = (-math.sin(d) * math.cos(a), -math.sin(d) * math.sin(a), math.cos(d))
+    k = KM_S_PER_MAS_YR_KPC * kpc
+    v = tuple(k * (pmra * e_ra[i] + pmdec * e_dec[i]) for i in range(3))
+    g = tuple(sum(row[i] * v[i] for i in range(3)) for row in _TO_GALACTIC)
+    return {"speed_km_s": k * math.hypot(pmra, pmdec), "vx_km_s": g[0], "vy_km_s": g[1], "vz_km_s": g[2]}
+
+
 def spin(period_s: float, pdot: float | None = None, upper_limit: bool = False) -> dict:
     """Rotation rate and light cylinder, and the dipole proxies where Pdot is positive."""
     out = {"rotation_hz": 1.0 / period_s, "light_cylinder_km": C_KM_S * period_s / (2 * math.pi)}
