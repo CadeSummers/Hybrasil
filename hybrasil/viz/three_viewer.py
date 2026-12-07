@@ -35,7 +35,7 @@ from typing import Optional
 
 import plotly.graph_objects as go
 
-from . import photosynthesis_rings, reference_orbits
+from . import photosynthesis_rings, reference_orbits, special_objects
 from .export import BAND_KIT_JS
 from .static_plot import SOLVENT_BAND_META
 
@@ -345,6 +345,13 @@ def figure_to_scene(fig: go.Figure) -> dict:
     lines.extend(reference_orbits.scene_lines(
         fig.layout.meta if isinstance(fig.layout.meta, dict) else None))
 
+    # And the special objects (special_objects.py): bodies of their own, the lines they own, and
+    # their info-panel entries.  Added before the frames are read, so each has a place in every frame.
+    extra_bodies, extra_lines, extra_info = special_objects.scene_parts(
+        fig.layout.meta if isinstance(fig.layout.meta, dict) else None)
+    bodies.extend(extra_bodies)
+    lines.extend(extra_lines)
+
     frames = {"names": [], "positions": []}
     for fr in fig.frames or ():
         pos = [list(b["pos"]) for b in bodies]
@@ -382,6 +389,9 @@ def figure_to_scene(fig: go.Figure) -> dict:
         # between two frames is placed on its orbit (kepler_meta()); None for a
         # static figure or a view, which interpolate between frames.
         "kepler": meta.get("kepler"),
+        # Info-panel entries that travel with the scene (the special objects'); the page's table
+        # of bodies answers for everything else (infoFor).
+        "info": extra_info or None,
         "sky": meta.get("sky"),
         # Scene units: AU for every star system, light years for a view.
         "units": meta.get("units", "AU"),

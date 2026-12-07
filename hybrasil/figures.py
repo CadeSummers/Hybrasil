@@ -17,7 +17,7 @@ from .mechanics.time_series import (
     system_time_series,
 )
 from .models.system import StarSystem
-from .viz import heatmap3d, photosynthesis_rings, reference_orbits
+from .viz import heatmap3d, photosynthesis_rings, reference_orbits, special_objects
 from .viz.animation import build_animated_figure
 from .viz.static_plot import build_static_figure
 
@@ -100,4 +100,5 @@ def build_figure(system: StarSystem, t_start: float, t_end: float, *,
     photosynthesis_rings.attach(fig, system, t_start)
     reference_orbits.attach(fig, system, t_start)
     heatmap3d.attach(fig, system)
+    special_objects.attach(fig, system.name, system=system, t_jd=t_start)
     return fig

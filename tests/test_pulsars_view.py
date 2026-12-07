@@ -20,6 +20,9 @@ from hybrasil.views import FEATURED_VIEWS, LISTED_VIEWS, build_view, system_kind
 from hybrasil.viz import pulsars as ps
 from hybrasil.viz.three_viewer import figure_to_scene
 
+# The view on its own: what the special objects add is pinned in test_special_objects_view.py.
+pytestmark = pytest.mark.usefixtures("without_special_objects")
+
 KEY = "nearest-pulsars"
 RESEARCH = Path(__file__).resolve().parents[1] / "data" / "nearest_pulsars_and_magnetars"
 PLAN = RESEARCH / "plan.json"

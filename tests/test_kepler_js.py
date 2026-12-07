@@ -15,6 +15,7 @@ import subprocess
 
 import numpy as np
 import pytest
+from hybrasil.viz import special_objects
 
 from hybrasil.data.builtin_systems import BUILTIN_NAMES, FEATURED_CATALOG_HOSTS
 from hybrasil.data.loader import get_system
@@ -107,9 +108,14 @@ class TestTheTwoImplementationsAgree:
         by_label = {b.label(): b.name for b in system.bodies}
         times = _times(K)
         got = _js_positions(K, times)
+        # A special object with an orbit (a comet, Sedna) is not a body of the system: its Python
+        # is viz/special_objects.orbit_at, and its frame positions are never read (setFrame).
+        special = set(K["bodies"]) - set(by_label)
+        assert special <= set(scene["info"] or {})
         for label in K["bodies"]:
             for t, p in zip(times, got[label]):
-                want = _python_position(system, by_label[label], t)
+                want = (np.array(special_objects.orbit_at(K["bodies"][label]["el"], t)) if label in special
+                        else _python_position(system, by_label[label], t))
                 scale = max(1.0, float(np.linalg.norm(want)))
                 assert np.allclose(p, want, rtol=0, atol=1e-9 * scale), (label, t, p, want)
         # And on a frame, the viewer's position is the figure's own frame position.
@@ -117,7 +123,7 @@ class TestTheTwoImplementationsAgree:
         step = (K["t1"] - K["t0"]) / (K["n"] - 1)
         for fi in (0, 37, FRAMES - 1):
             on_frame = _js_positions(K, [K["t0"] + fi * step])
-            for label in K["bodies"]:
+            for label in set(K["bodies"]) - special:
                 k = names.index(label) * 3
                 assert np.allclose(on_frame[label][0], pos[fi][k:k + 3], rtol=0, atol=1e-9), (label, fi)
 

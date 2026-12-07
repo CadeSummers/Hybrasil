@@ -243,6 +243,7 @@ demand instead of every turn. The rules in them are just as binding.
 | `docs/architecture/bursts.md` | The Nearest Bursts view, `viz/bursts.py`, `data/bursts_loader.py`, `data/bursts/`, its `bursts` kind (listed under Other), scene units of Mly, marker shapes, the bursts overlay in Nearest Galaxies, Play as light on its way (`mechanics/light_travel.py`, `sys.pulses`) |
 | `docs/architecture/black-holes.md` | The Nearest Black Holes view, `viz/black_holes.py`, `data/black_holes_loader.py`, `data/nearest_black_holes/`, its `black-holes` kind (listed under Other), candidates drawn hollow, Compress distances and Andromeda's distance |
 | `docs/architecture/pulsars.md` | The Nearest Pulsars and Magnetars view, `viz/pulsars.py`, `data/pulsars_loader.py`, `data/nearest_pulsars_and_magnetars/`, its `pulsars` kind (listed under Other), scene units of kly, what hollow means (model distance, candidate, assumed distance), assumed distances behind a switch, the model-range lines and the proper-motion arrows |
+| `docs/architecture/special-objects.md` | The Special Objects tabs, `data/special_objects_loader.py`, `viz/special_objects.py`, their switches in Even more features, tracked bodies (`trackAt`), Play spans that start in the past |
 | `docs/architecture/star-motion.md` | The Nearby Stellar Motion view, `views.py` / `FEATURED_VIEWS`, `viz/star_motion.py`, `data/nearby_loader.py`, `data/snapshot.py`, grouped legend rows, owned lines, `scene.units`, `info.rows` |
 
 Rules that stay here because they are easy to break without opening a deep dive:

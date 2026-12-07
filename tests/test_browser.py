@@ -290,6 +290,14 @@ def three_url(tmp_path_factory):
 
 _THREE_HELPERS = r"""
 window.__t3 = {
+  // The viewer's hook with the special objects left out: a view's own bodies and lines.  What the
+  // overlay adds (viz/special_objects.py) is pinned by the tests that switch it on.
+  get own() {
+    const special = k => String(k || '').startsWith('special-');
+    return new Proxy(window.__SA3, { get: (t, p) =>
+      p === 'bodies' ? () => t.bodies().filter(b => !special(b.data.optional))
+      : p === 'lines' ? () => t.lines().filter(l => !special(l.userData.optional)) : t[p] });
+  },
   // Largest deviation of a band's vertices from their best plane, relative to
   // the band's size -- on the geometry actually uploaded to the GPU.
   planarity(mesh) {
@@ -1670,7 +1678,10 @@ def test_three_photosynthesis_rings_are_a_menu_feature_off_by_default(three):
     three.evaluate("() => window.__SA3.switchTo('solar')")
     assert three.evaluate(_RINGS) == {"n": n, "shown": n, "on": True}
     _open_view(three)
-    assert not feat.is_visible()
+    # A view's menu holds the special objects' switches (viz/special_objects.py) and no rings.
+    feat.click()
+    assert not item.is_visible()
+    feat.click()
     three.evaluate("() => window.__SA3.switchTo('solar')")
     feat.click()
     item.click()
@@ -1681,6 +1692,40 @@ def test_three_bands_are_still_flat_with_the_rings_on(three):
     # CLAUDE.md's standing rule: the rings share a star, a plane and a scene
     # with the bands, and must leave every band a flat disc.
     three.evaluate("() => window.__SA3.setOptional('photosynthesis', true)")
+    _three_band_clickthrough(three, "alpha-centauri", "solar")
+
+
+_SPECIAL = """k => { const S = window.__SA3;
+  const b = S.bodies().filter((x) => x.data.optional === k), l = S.lines().filter((x) => x.userData.optional === k);
+  return {n: b.length, shown: b.filter((x) => x.obj.visible).length, on: S.optional(k),
+          lines: l.length, linesShown: l.filter((x) => x.visible).length}; }"""
+
+
+def test_three_special_objects_are_a_menu_feature_off_by_default(three):
+    # docs/architecture/special-objects.md: an optional set per kind, in Even more features, off.
+    three.evaluate("() => window.__SA3.switchTo('solar')")
+    off = three.evaluate(_SPECIAL, "special-craft")
+    assert off["n"] == 22 and off["shown"] == 0 and off["on"] is False
+    assert off["lines"] > 0 and off["linesShown"] == 0
+    three.evaluate("() => window.__SA3.setOptional('special-craft', true)")
+    on = three.evaluate(_SPECIAL, "special-craft")
+    assert on["shown"] == 22 and on["on"] is True and on["linesShown"] == on["lines"]
+    # A tracked body follows its sampled path: in the Space age span Voyager 1 meets Saturn
+    # on 13 November 1980 (JD 2444556.5).
+    three.evaluate("() => window.__SA3.setTimeSpan('space-age')")
+    gap = three.evaluate("""jd => { const S = window.__SA3, s = S.timeSpans().find((x) => x.key === 'space-age');
+        S.setFrame((jd - s.start) / s.days * (S.nFrames() - 1));
+        const at = (n) => S.bodies().find((b) => b.data.name === n).obj.position;
+        return at('Voyager 1').distanceTo(at('Saturn')); }""", 2444556.5)
+    assert gap < 0.05
+    three.evaluate("() => { window.__SA3.setTimeSpan('default'); window.__SA3.setOptional('special-craft', false); }")
+    assert three.evaluate(_SPECIAL, "special-craft")["shown"] == 0
+
+
+def test_three_bands_are_still_flat_with_the_special_objects_on(three):
+    # CLAUDE.md's standing rule: the special objects share a scene with the bands.
+    three.evaluate("() => { for (const k of ['special-craft', 'special-interstellar', 'special-frontier'])"
+                   " window.__SA3.setOptional(k, true); }")
     _three_band_clickthrough(three, "alpha-centauri", "solar")
 
 
@@ -2135,7 +2180,7 @@ def test_app_nearest_pulsars_is_picked_from_the_other_system_type(app):
     _system_type(app, "Other").click()
     app.get_by_role("option", name="Nearest Pulsars and Magnetars").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=PULSARS, timeout=60_000)
-    state = """() => { const S = window.__SA3; const opt = k => S.lines().filter(l => l.userData.optional === k);
+    state = """() => { const S = window.__t3.own; const opt = k => S.lines().filter(l => l.userData.optional === k);
         return { units: S.units(), n: S.bodies().length, shown: S.bodies().filter(b => b.obj.visible).length,
                  hollow: S.bodies().filter(b => b.obj.visible && !b.data.fill).length, frames: S.nFrames(),
                  compressed: S.compressed(),
@@ -2927,7 +2972,7 @@ def test_app_brightest_stars_is_picked_from_stellar_motion_and_has_no_button(app
     _system_type(app, "Stellar Motion").click()
     app.get_by_role("option", name="Brightest Stars in the Night Sky").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=BRIGHTEST, timeout=60_000)
-    r = app.evaluate("""() => { const S = window.__SA3;
+    r = app.evaluate("""() => { const S = window.__t3.own;
         return { units: S.units(), n: S.bodies().length, title: document.title,
                  far: Math.max(...S.bodies().map(b => b.obj.position.length())),
                  shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }""")
@@ -3122,7 +3167,7 @@ def test_app_nearest_galaxies_is_picked_from_the_other_system_type(app):
                                          "nearest-galaxies", "nearest-pulsars"]
     app.get_by_role("option", name="Nearest Galaxies").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=GALAXIES, timeout=60_000)
-    r = app.evaluate("""() => { const S = window.__SA3;
+    r = app.evaluate("""() => { const S = window.__t3.own;
         return { units: S.units(), n: S.bodies().length, title: document.title, sky: S.sky().have,
                  frame: S.motionFrame(), frames: S.nFrames(),
                  hollow: S.bodies().filter(b => !b.data.fill && !b.data.optional).map(b => b.data.name),
@@ -3399,7 +3444,7 @@ def test_app_nearest_bursts_is_picked_from_the_other_system_type(app):
     assert "5 systems" in app.locator("body").inner_text()
     app.get_by_role("option", name="Nearest Bursts").click()
     app.wait_for_function("k => window.__SA3.key === k", arg=BURSTS, timeout=60_000)
-    r = app.evaluate("""() => { const S = window.__SA3;
+    r = app.evaluate("""() => { const S = window.__t3.own;
         return { units: S.units(), n: S.bodies().length, sky: S.sky().have, frames: S.nFrames(),
                  hollow: S.bodies().filter(b => !b.data.fill).length,
                  sight: S.lines().filter(l => l.userData.optional === 'sun-lines').map(l => l.visible),

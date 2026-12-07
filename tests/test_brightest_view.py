@@ -17,6 +17,9 @@ from hybrasil.viz import brightest_stars as bs
 from hybrasil.viz import star_motion as sm
 from hybrasil.viz.three_viewer import figure_to_scene
 
+# The view on its own: what the special objects add is pinned in test_special_objects_view.py.
+pytestmark = pytest.mark.usefixtures("without_special_objects")
+
 pytest.importorskip("openpyxl")
 
 KEY = "brightest-star-motion"

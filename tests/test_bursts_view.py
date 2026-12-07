@@ -18,6 +18,9 @@ from hybrasil.viz import bursts as bx
 from hybrasil.viz import galaxies as gx
 from hybrasil.viz.three_viewer import figure_to_scene
 
+# The view on its own: what the special objects add is pinned in test_special_objects_view.py.
+pytestmark = pytest.mark.usefixtures("without_special_objects")
+
 KEY = "nearest-bursts"
 NEAR = {"FRB 200428", "27 December 2004 giant flare", "27 August 1998 giant flare", "5 March 1979 event",
         "GRB 070201"}
