@@ -685,3 +685,30 @@ drawn that day by the Nearest Pulsars and Magnetars view (`hybrasil/viz/pulsars.
 - [ ] **SGR 0755-2933's assumed 3.5 kpc** is the distance of a Be star that its own paper says is likely not
   the burst's source. The rule (a paper's value, else the median) put it there; the owner may prefer the median.
 - [ ] A marker shape of its own for a rotating radio transient: the viewer draws a disc, a diamond or a square.
+
+## Special objects (6 December 2026)
+
+Notable objects to show in the views they touch, each behind a switch under Even more features:
+spacecraft, the interstellar objects, the Solar System's boundaries, the Wow! signal, humanity's
+messages, single messengers. The data is on the sheet (`Special Objects`, 45 rows; `Special Object
+Trajectories`, 8,013 rows; `data/special_objects/validation.md`). Nothing draws it yet.
+
+- [x] **The two tabs**, researched and written, with `tests/test_special_objects.py`.
+- [x] **The owner's rulings** (6 Dec 2026, `validation.md`): both Wow! horns drawn from minimum to maximum, so
+  labelled; Ehman's positions; the radio shell from 10 Jan 1946; Mariner 10 keeps its row.
+- [ ] **A loader and a model** (`data/special_objects_loader.py`), live sheet else snapshot, as the other tabs have.
+- [ ] **The viewer feature.** What it needs, from reading the viewer:
+  - A body that follows tabulated positions in a star system: a `track` on the scene body, placed by
+    `setFrame()` at `tNow`, and a static path line. Today a body has Kepler elements or sits still, and
+    Kepler is ellipse-only in both copies (`mechanics/kepler.py`, `keplerXYZ()`), so the interstellar
+    objects need the track too, or a hyperbolic branch in both.
+  - A time span that starts in the past: every span starts at now, so 1977 is unreachable.
+  - In an AU scene the far plane is about 15.8 ly: the Wow! ray and the departure directions are stubs
+    in the Solar System and true lengths only in the light-year views.
+  - An overlay line needs an owner (the Sun's marker) or it is always drawn, and a marker body to be
+    clickable; a star system's info entries are built from `system.bodies` only, so overlay entries must
+    be added in `web/app.py` and the CLI.
+  - Ship the tracks in the Solar System scene only, not in every star system's.
+  - A shared optional-set key carries one on/off state across views: one key per kind, not one for all.
+- [ ] **Ideas**: flyby markers along each path; each escape craft's star encounters drawn in Nearby Stellar
+  Motion; the Huygens descent; more craft (Mars cruises, Giotto, NEAR) if the owner wants them.

@@ -11,7 +11,7 @@ sheet wins.
 
 | File | Workbook name when exported | Drive file ID | Exported | How |
 | --- | --- | --- | --- | --- |
-| `hybrasil-20261206-0849.xlsx` | `hybrasil-20261206-0849` | private (`sheet_id.txt`) | 2026-12-06 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
+| `hybrasil-20261206-2330.xlsx` | `hybrasil-20261206-2330` | private (`sheet_id.txt`) | 2026-12-07 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
 
 The middle column is the name the workbook carried **at export time**, not its
 name now. Every edit renames the live sheet to a fresh timestamp
@@ -291,3 +291,21 @@ Nearest Pulsars and Magnetars view (`docs/architecture/pulsars.md`).
 | `build.py` | `build.py write` made the two tabs from `list.json` (`plan.json`, `write_log.json`). |
 | `research/` | Git ignores it. `research.py` needs ATNF's `psrcat_pkg.tar.gz` (www.atnf.csiro.au/research/pulsar/psrcat/download.html) unpacked as `research/psrcat_tar/`, McGill's `TabO1.csv` as `research/mcgill_TabO1.csv`, and the two small files `validation.md` names. |
 | `validation.md` | What passed, what changed, what is unverified, and what was left off the sheet. |
+
+## `special_objects/`
+
+The `Special Objects` and `Special Object Trajectories` tabs (6 Dec 2026): 45 notable objects
+that the viewer is to show in the views they touch, each behind a switch under Even more
+features, and the dated positions of the 25 that have a trajectory. Spacecraft (23, five of them
+leaving the Solar System), the three interstellar objects, the Solar System's boundaries and five
+distant bodies, the Wow! signal and BLC1, the Arecibo message and the radio shell, and four
+single messengers. Not a model: a row's `Views` names where it belongs. No loader and no viewer
+feature yet (`TODO.md`, "Special objects"); `tests/test_special_objects.py` pins the tabs.
+
+| File | What it is |
+| --- | --- |
+| `horizons.py` | Fetches each trajectory from JPL Horizons (Sun-centred, ecliptic of J2000), thins it, finds the encounters along it and the asymptote of anything leaving. Writes `research/tracks.json`. |
+| `research.py` | Assembles `list.json` from `research/`: the trajectories, the Small-Body Database elements, and what was read of each object. |
+| `build.py` | Its dry run writes `plan.json`; `build.py write` made the two tabs (`write_log.json`), and `build.py rulings write` recorded the owner's four rulings in eight text cells. Do not run `write` again: the tabs exist. |
+| `research/` | Git ignores it: the Horizons downloads (about 450 MB), `sbdb.json`, `craft.json` and `signals.json` (every value with its address and the sentence it was read in), `wow_gaia.json`, `links_checked.json`. |
+| `validation.md` | What was read, what was computed, what passed, and what is left for a ruling. |
