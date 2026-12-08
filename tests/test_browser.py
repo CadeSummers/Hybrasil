@@ -2158,9 +2158,10 @@ def test_a_click_lifts_the_map_early(page, app_url):
 # Where the picture's two marked points are on screen, and where the scene's two points are drawn.
 _OPENING_AT = """ruler => { const S = window.__SA3, c = S.camera;
   const cfg = window.SA3_OPENINGS[S.opening().image].slides.find(s => s.name === S.opening().slide);
-  const k = Math.max(innerWidth / cfg.width, innerHeight / cfg.height);
-  const on = p => [(innerWidth - cfg.width * k) / 2 + p.x * cfg.width * k,
-                   (innerHeight - cfg.height * k) / 2 + p.y * cfg.height * k];
+  // Where the picture lies once it has zoomed in to its box: the box covers the window, the mark centred.
+  const k = Math.max(innerWidth / (cfg.box.w * cfg.width), innerHeight / (cfg.box.h * cfg.height));
+  const on = p => [innerWidth / 2 + (p.x - cfg.mark.x) * cfg.width * k,
+                   innerHeight / 2 + (p.y - cfg.mark.y) * cfg.height * k];
   c.updateMatrixWorld(); c.updateProjectionMatrix();
   const at = v => { const q = c.position.clone().set(v[0], v[1], v[2]).project(c);
                     return [(q.x + 1) / 2 * innerWidth, (1 - q.y) / 2 * innerHeight]; };
@@ -2168,6 +2169,14 @@ _OPENING_AT = """ruler => { const S = window.__SA3, c = S.camera;
 _MAP_SET = """k => { const S = window.__SA3;
   const b = S.bodies().filter(x => x.data.optional === k), l = S.lines().filter(x => x.userData.optional === k);
   return { on: S.optional(k), bodies: b.filter(x => x.obj.visible).length, lines: l.filter(x => x.visible).length }; }"""
+
+
+_OPENING_UP = "['picture', 'zoom'].includes(window.__SA3.opening().state)"
+# The opening's picture on screen: its side in px and where its mark is.
+_PICTURE_AT = """() => { const S = window.__SA3, r = document.getElementById('sa3-opening-picture').getBoundingClientRect();
+  const cfg = window.SA3_OPENINGS[S.opening().image].slides.find(s => s.name === S.opening().slide);
+  return { side: r.width, left: r.left, top: r.top, right: r.right, bottom: r.bottom,
+           mark: [r.left + cfg.mark.x * r.width, r.top + cfg.mark.y * r.height] }; }"""
 
 
 def _arrived_and_settled(page, url, width=1400, height=850):
@@ -2190,9 +2199,9 @@ def test_picking_the_pulsar_view_opens_on_the_golden_record(page, app_url):
     errors = _arrived_and_settled(page, app_url)
     assert page.evaluate("() => window.__SA3.opening().state") == "off"
     _pick_pulsars(page)
-    page.wait_for_function("window.__SA3.opening().state === 'picture'", timeout=10_000)
-    assert page.evaluate("() => window.__SA3.opening()") == {"state": "picture", "image": "golden-record",
-                                                               "slide": "standard"}
+    page.wait_for_function(_OPENING_UP, timeout=10_000)
+    got = page.evaluate("() => window.__SA3.opening()")
+    assert (got["image"], got["slide"]) == ("golden-record", "standard")
     assert page.locator("#sa3-opening").count() == 1
     # The scene lies under the picture: the Sun under the pulsar map's centre, the Galaxy's centre under
     # the end of the map's long line, seen from the north galactic pole.
@@ -2202,7 +2211,14 @@ def test_picking_the_pulsar_view_opens_on_the_golden_record(page, app_url):
     # The map's centre, and the Sun under it, are in the middle of the window, where the camera looks.
     assert math.dist(r["mark"], [700, 425]) < 2, r
     assert page.evaluate("() => window.__SA3.controls.target.length()") < 1e-6
-    near = page.evaluate("() => window.__SA3.camera.position.length()")
+    near = page.evaluate("() => window.__SA3.camera.position.toArray()")
+    # The picture starts whole and zooms in to the map: once in, its mark is the window's centre and
+    # the record is larger than the window.
+    page.wait_for_function("window.__SA3.opening().state === 'zoom'", timeout=15_000)
+    page.wait_for_timeout(900)
+    assert page.evaluate("() => window.__SA3.opening().view") == "box"
+    box = page.evaluate(_PICTURE_AT)
+    assert math.dist(box["mark"], [700, 425]) < 2 and box["side"] > 1400, box
     up = page.evaluate("""() => { const S = window.__SA3, c = S.camera, q = c.position.clone().set(0, 5, 0).project(c),
         o = c.position.clone().set(0, 0, 0).project(c); return q.y - o.y; }""")
     assert up > 0                                            # l = 90 is up: not mirrored
@@ -2210,19 +2226,23 @@ def test_picking_the_pulsar_view_opens_on_the_golden_record(page, app_url):
     assert page.evaluate(_MAP_SET, ps.MAP_SET) == {"on": True, "bodies": 11, "lines": 15}
     page.wait_for_function("window.__SA3.opening().state === 'done'", timeout=15_000)
     assert page.locator("#sa3-opening").count() == 0
-    # Then the camera eases out to the view's usual framing, and Back returns to the map's.
-    # (Not a wait for the flight itself: on a slow machine it can start and end within one frame.)
-    page.wait_for_function("d => !window.__SA3.flying() && window.__SA3.camera.position.length() > 1.5 * d",
-                           arg=near, timeout=20_000)
-    assert page.evaluate("() => window.__SA3.controls.target.length()") < 1e-6
+    # The camera stays on the map: no easing out to the view's usual framing.
+    page.wait_for_timeout(2_500)
+    assert not page.evaluate("() => window.__SA3.flying()")
+    assert page.evaluate("() => window.__SA3.camera.position.toArray()") == pytest.approx(near)
     assert page.evaluate(_MAP_SET, ps.MAP_SET)["on"] is True
+    # Orient is what leaves it.
+    page.get_by_role("button", name="Orient").click()
+    page.wait_for_function("d => !window.__SA3.flying() && window.__SA3.camera.position.length() > 1.5 * d",
+                           arg=math.hypot(*near), timeout=20_000)
+    assert page.evaluate("() => window.__SA3.controls.target.length()") < 1e-6
     assert not errors, errors
 
 
 def test_a_click_lifts_the_golden_record_early(page, app_url):
     _arrived_and_settled(page, app_url)
     _pick_pulsars(page)
-    page.wait_for_function("window.__SA3.opening().state === 'picture'", timeout=10_000)
+    page.wait_for_function(_OPENING_UP, timeout=10_000)
     page.mouse.click(700, 700)
     page.wait_for_function("window.__SA3.opening().state === 'done'", timeout=2_500)
 
@@ -2255,9 +2275,16 @@ def test_the_opening_is_a_switch_that_stays_off_and_never_plays_on_a_reload(page
 
 def test_the_opening_slide_follows_the_screen_shape(page, app_url):
     _arrived_and_settled(page, app_url, 420, 900)
+    # The picture's request is left unanswered, which holds the opening on the whole record: all of
+    # it is inside the window.
+    page.route("**/opening/**", lambda route: None)
     page.evaluate("k => { window.__SA3.open(k); }", PULSARS)
     page.wait_for_function("window.__SA3.opening().state === 'picture'", timeout=60_000)
-    assert page.evaluate("() => window.__SA3.opening().slide") == "mobile"
+    assert page.evaluate("() => window.__SA3.opening()") == {"state": "picture", "image": "golden-record",
+                                                               "slide": "mobile", "view": "full"}
+    whole = page.evaluate(_PICTURE_AT)
+    assert whole["left"] > 0 and whole["top"] > 0 and whole["right"] < 420 and whole["bottom"] < 900, whole
+    assert whole["side"] == pytest.approx(0.9 * 420, abs=1)
     from hybrasil.viz import pulsars as ps
     r = page.evaluate(_OPENING_AT, list(ps.GALACTIC_CENTRE_KLY))
     assert math.dist(r["sun"], r["mark"]) < 2 and math.dist(r["centre"], r["end"]) < 2, r

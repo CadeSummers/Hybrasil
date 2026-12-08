@@ -104,8 +104,8 @@ def _openings() -> dict[str, dict]:
 
 
 def opening_files() -> list[str]:
-    """Every file the openings serve, as `<name>/<image>`: each slide's image."""
-    return [f"{name}/{s['image']}" for name, cfg in _openings().items() for s in cfg["slides"]]
+    """Every file the openings serve, as `<name>/<image>`: each slide's image, once."""
+    return list(dict.fromkeys(f"{name}/{s['image']}" for name, cfg in _openings().items() for s in cfg["slides"]))
 
 
 def openings_config(base: str = OPENING_URL) -> Optional[dict]:

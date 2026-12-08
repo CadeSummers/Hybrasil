@@ -160,11 +160,15 @@ def test_every_slide_marks_the_same_two_points_of_the_photograph():
         dy = (s["ruler"]["y"] - s["mark"]["y"]) * s["height"]
         assert math.degrees(math.atan2(dy, dx)) == pytest.approx(
             math.degrees(math.atan2(g[1] - c[1], g[0] - c[0])), abs=0.05), s["name"]
-        # The map's centre is the slide's, so it is the centre of any window that draws it `cover`:
-        # the Sun is in the middle of the screen as the picture fades.
-        assert s["mark"] == {"x": 0.5, "y": 0.5}, s["name"]
-    # On the wide slides the whole long line is in view; on the upright one it runs off the right.
-    assert [0 < s["ruler"]["x"] < 1 for s in cfg["slides"]] == [False, True, True]
+        # One picture, the whole photograph at its own size, for every slide: the opening starts on
+        # all of it, smaller than the window.
+        assert (s["image"], s["width"], s["height"]) == ("record.webp", side, side), s["name"]
+        assert s["mark"] == {"x": round(c[0] / side, 5), "y": round(c[1] / side, 5)}, s["name"]
+        assert 0.5 < s["full"] < 1, s["name"]
+    # Then it zooms in to a box centred on the map's centre.  On the wide slides the whole long line
+    # is in the box; on the upright one it runs off the right.
+    assert [s["ruler"]["x"] - s["mark"]["x"] < s["box"]["w"] / 2 for s in cfg["slides"]] == [False, True, True]
+    assert [s["box"]["w"] < s["box"]["h"] for s in cfg["slides"]] == [True, False, False]
     # The line to the Galaxy's centre runs to the right and is level to within a degree.
     assert abs(cfg["roll_deg"]) < 1.0
-    assert opening_files() == [f"golden-record/{s['image']}" for s in cfg["slides"]]
+    assert opening_files() == ["golden-record/record.webp"]

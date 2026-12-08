@@ -18,25 +18,28 @@ is drawn as lines from the Sun (`docs/architecture/web-app.md`, "Opening";
 
 The photograph itself is not in the repository; the slides made from it are.
 
-## The slides
+## The picture and its slides
 
-| Slide | Size | For |
+There is one picture, `record.webp`: the whole photograph at its own size (2389 × 2389), its
+edge feathered into its own black, which the viewer fills the rest of the window with. A slide
+is a way of framing it for a window shape (7 Dec 2026; before that each slide was a picture of
+its own):
+
+| Slide | Made for | Zoomed in, the window is this much of the photograph across |
 |---|---|---|
-| `mobile.webp` | 1080 × 1920 | a phone held upright |
-| `standard.webp` | 2560 × 1440 | most monitors and laptops |
-| `ultrawide.webp` | 3440 × 1474 | ultrawide monitors |
+| `mobile` | a phone held upright (9 : 16) | 960 px |
+| `standard` | most monitors and laptops (16 : 9) | 2100 px |
+| `ultrawide` | ultrawide monitors (21 : 9) | 2300 px |
 
-- **Each slide is a part of the photograph, the centre of the pulsar map at its own centre**
-  (7 Dec 2026; before that it was the whole cover, the map low and to the left). A window gets
-  the slide whose shape is nearest its own and draws it `cover` and centred, so the map's centre
-  is in the middle of any window, and so is the Sun under it: picture and scene fade about the
-  same point, which is also where the camera looks. Where a slide reaches past the photograph
-  it is filled with the photograph's own black.
-- **How much of the map each shows:** the two wide slides hold all of it (1050 and 1150 px of
-  the photograph either side of the centre). The upright one holds 480 px either side, so the
-  long line to the Galaxy's centre runs off its right edge, and its `ruler` is beyond the slide
-  (`x` > 1). The scale and the roll are fixed all the same.
-- **`opening.json`:** for each slide, two points as fractions of the image. `mark` is the centre
+- **The opening starts on the whole record** (`full`: its side as a fraction of the window's
+  shorter side), **then zooms in to the pulsar map** (`box`: a part of the picture centred on
+  the map's centre, which comes to cover the window). So the map's centre ends in the middle of
+  any window, and so does the Sun under it: picture and scene fade about the same point, which
+  is also where the camera looks.
+- **How much of the map each box holds:** the two wide ones all of it. The upright one holds
+  480 px either side of the centre, so the long line to the Galaxy's centre runs off the right
+  of the window. The scale and the roll are fixed all the same.
+- **`opening.json`:** for each slide, `full`, `box` and two points as fractions of the image. `mark` is the centre
   of the pulsar map, where its lines meet. `ruler` is the far end of the long line to the
   Galaxy's centre. The viewer puts the Sun under the first and the Galaxy's centre under the
   second, which fixes the scale and the roll (0.46° in this photograph).

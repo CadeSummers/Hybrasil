@@ -107,7 +107,8 @@ Read `black-holes.md` first: this view is built the same way and this file says 
 - **The drawn lines are not the etched ones' length.** The map's distances are those of 1971 and
   off by factors of several; the directions agree.
 - **The opening** (`meta["opening"]`, `OPENING_SET`): the view opens on NASA's photograph of the
-  record's cover, which fades into the map drawn in the scene. The view declares it; the viewer
+  record's cover, whole, zooms in to its pulsar map and fades into the map drawn in the scene,
+  where the camera stays until the reader moves it or presses Orient. The view declares it; the viewer
   plays it knowing no view by name (`web-app.md`, "Opening"). Its switch, "Golden Record
   opening", is the one set here that is on by default, and is remembered across visits.
 

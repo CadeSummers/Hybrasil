@@ -297,11 +297,12 @@ intro: the intro plays on arrival at the site, an opening when a view is picked.
   ruler's end under the ruler's (`frameUnderPicture()`). Two points fix the scale and the roll.
   For the record, they are the Sun under the pulsar map's centre and the Galaxy's centre under
   the end of the map's long line.
-- **Where the mark is on the slide is where the fade is centred.** The record's slides put the
-  map's centre at their own (`mark` 0.5, 0.5), and a slide is drawn `cover` and centred, so
-  the map's centre and the Sun are in the middle of the window and the camera looks straight
-  at the Sun. A slide shows the map as a part of the record, not the whole cover. A `ruler`
-  may lie off the slide (the upright one's does).
+- **A slide is a framing of the picture for a window shape**: `full`, how large the whole picture
+  starts, as its longer side over the window's shorter one, and `box`, the part of it, centred on
+  the mark, that it then zooms in to and that comes to cover the window (`slideFrame()`). Slides
+  may share one image. The mark ends at the window's centre, and the anchor under it, which is
+  where the camera looks: picture and scene fade about one point. The record starts whole and
+  ends on its pulsar map.
 
 **When it plays.** When the view is picked: from the dropdown, the search, a button or a link in
 an info panel.
@@ -314,12 +315,15 @@ an info panel.
 
 **The timeline.** The intro's timings and fade curve.
 
-1. The picture shows, the slide nearest the window's shape; `show` is switched on; the camera is
-   placed under it. A resize places it again.
-2. Once the image has loaded, 1.5 s later, the picture fades over 1.25 s. A click or a key skips
-   to the fade; an image that fails to load is lifted at once.
-3. The overlay is removed. 1.2 s later, unless the reader has moved the camera, it eases out to
-   the view's usual framing. Back returns to the picture's framing. `show` stays on.
+1. The whole picture shows, framed by the slide whose box is nearest the window's shape; `show`
+   is switched on; the camera is placed where the picture will lie once zoomed in. A resize
+   places both again.
+2. Once the image has loaded, 0.15 s later, the picture zooms in to its box over 0.6 s, and is
+   held there for the rest of the intro's 1.5 s. Then it fades over 1.25 s. A click or a key
+   skips to the box and the fade; an image that fails to load is lifted at once.
+3. The overlay is removed and **the camera stays where it is** (7 Dec 2026; it used to ease out
+   to the view's usual framing): the reader is left looking at the picture's own framing, drawn
+   in the scene. Orient goes to the usual framing. `show` stays on.
 
 `__SA3.opening()` reports `{state: off|picture|fading|done, image, slide}` for the tests.
 

@@ -286,13 +286,13 @@ class TestTheAPI:
         assert '"image":"/intro/standard.webp"' in page
 
     def test_the_opening_pictures_are_served_and_nothing_else_of_theirs(self, server):
-        for name in ("mobile.webp", "standard.webp", "ultrawide.webp"):
+        for name in ("record.webp",):
             status, got, body = _get(f"{server}/opening/golden-record/{name}")
             assert status == 200 and got == "image/webp" and len(body) > 50_000, name
         for name in ("opening.json", "marks.json", "make_opening.py", "README.md"):
             assert _get(f"{server}/opening/golden-record/{name}")[0] == 404, name
         page = _get(server + "/")[2].decode("utf-8")
-        assert '"image":"/opening/golden-record/standard.webp"' in page
+        assert '"image":"/opening/golden-record/record.webp"' in page
 
 
 class TestTheSwitch:

@@ -3500,14 +3500,18 @@ window.__SA3.intro = () => ({ ...intro, arrived: !!window.SA3_ARRIVED });
 // A view may open on a picture (docs/architecture/web-app.md, "Opening"): the scene's
 // `opening` names it, the switch that allows it and the set it turns on, and gives two points
 // of the scene, `anchor` and `ruler`.  Each slide gives the same two points of the picture
-// (`mark`, `ruler`).  The camera looks down `normal` with the anchor under the mark and the
-// ruler's end under the ruler's, so what is drawn on the picture lies over what is drawn in
-// the scene; then the picture fades as the intro's map does and the camera eases out to the
-// view's usual framing.  It plays when the view is picked, never when the page starts on it,
-// and not with ?intro=0, reduced motion, or its switch off.  The viewer knows no view by name.
+// (`mark`, `ruler`), how large the whole picture starts (`full`) and the part of it, centred
+// on the mark, that it then zooms in to (`box`).  The camera looks down `normal` with the
+// anchor under the mark and the ruler's end under the ruler's as they lie once zoomed in, the
+// mark at the window's centre, so what is drawn on the picture lies over what is drawn in the
+// scene; then the picture fades as the intro's map does, and the camera stays where it is:
+// the reader is left looking at the picture's own framing, in the scene.  Orient leaves it.
+// It plays when the view is picked, never when the page starts on it, and not with ?intro=0,
+// reduced motion, or its switch off.  The viewer knows no view by name.
 const OPENINGS = window.SA3_OPENINGS || null;
-const OPENING_HOLD_MS = 1200;   // on the scene as the picture left it, before easing out
-const opening = { state: 'off', image: null, slide: null };
+const OPENING_REST_MS = 150;    // on the whole picture, before it moves
+const OPENING_ZOOM_MS = 600;    // the whole picture to its box
+const opening = { state: 'off', image: null, slide: null, view: null };
 let openingEl = null, openingToken = 0, booting = true;
 
 function openingAllowed() {
@@ -3521,15 +3525,25 @@ function openingAllowed() {
 function cancelOpening() {
   openingToken++;
   if (openingEl) { openingEl.remove(); openingEl = null; }
-  opening.state = 'off'; opening.image = null; opening.slide = null;
+  opening.state = 'off'; opening.image = null; opening.slide = null; opening.view = null;
 }
 
-// A point of a slide on screen, in px: the slide is drawn `cover`, centred.
-function slidePoint(slide, p) {
+// Where a slide's picture lies in the window: its left, top and px per picture px.
+// 'full': the whole picture, centred.  'box': the slide's box covering the window, the mark centred.
+function slideFrame(slide, view) {
   const W = innerWidth, H = innerHeight;
-  const k = Math.max(W / slide.width, H / slide.height);
-  return { x: (W - slide.width * k) / 2 + p.x * slide.width * k,
-           y: (H - slide.height * k) / 2 + p.y * slide.height * k };
+  if (view === 'full') {
+    const k = Math.min(W, H) * slide.full / Math.max(slide.width, slide.height);
+    return { x: (W - slide.width * k) / 2, y: (H - slide.height * k) / 2, k };
+  }
+  const k = Math.max(W / (slide.box.w * slide.width), H / (slide.box.h * slide.height));
+  return { x: W / 2 - slide.mark.x * slide.width * k, y: H / 2 - slide.mark.y * slide.height * k, k };
+}
+
+// A point of a slide on screen, in px, once the picture has zoomed in to its box.
+function slidePoint(slide, p) {
+  const f = slideFrame(slide, 'box');
+  return { x: f.x + p.x * slide.width * f.k, y: f.y + p.y * slide.height * f.k };
 }
 
 // Look down `o.normal` with o.anchor under the slide's mark and o.ruler under its ruler's end:
@@ -3561,35 +3575,62 @@ async function playOpening() {
   const o = sys.opening, token = ++openingToken, key = sys;
   const live = () => token === openingToken && sys === key;
   const aspect = Math.log(innerWidth / Math.max(innerHeight, 1));
+  const shape = (sl) => Math.log(sl.box.w * sl.width / (sl.box.h * sl.height));
   const slide = OPENINGS[o.image].slides.reduce((a, b) =>
-    (Math.abs(Math.log(b.width / b.height) - aspect) < Math.abs(Math.log(a.width / a.height) - aspect) ? b : a));
+    (Math.abs(shape(b) - aspect) < Math.abs(shape(a) - aspect) ? b : a));
   const el = document.createElement('div');
   el.id = 'sa3-opening';
   el.setAttribute('aria-hidden', 'true');
-  el.style.cssText = 'position:fixed;inset:0;z-index:100000;cursor:pointer;background-size:cover;'
-    + 'background-position:center;background-repeat:no-repeat;'
+  el.style.cssText = 'position:fixed;inset:0;z-index:100000;cursor:pointer;overflow:hidden;'
     + `background-color:${slide.colour};transition:opacity ${INTRO_FADE_MS}ms cubic-bezier(0.5, 0, 0.75, 0);`;
   el.style.transitionTimingFunction = 'linear(0, 0.1 20%, 0.5 80%, 1)';     // kept where it is understood
+  const pic = document.createElement('div');
+  pic.id = 'sa3-opening-picture';
+  pic.style.cssText = `position:absolute;left:0;top:0;width:${slide.width}px;height:${slide.height}px;`
+    + 'transform-origin:0 0;background-size:100% 100%;background-repeat:no-repeat;will-change:transform;';
+  const place = (view) => {
+    const f = slideFrame(slide, view);
+    pic.style.transform = `translate(${f.x}px, ${f.y}px) scale(${f.k})`;
+    opening.view = view;
+  };
+  el.appendChild(pic);
   document.body.appendChild(el);
   openingEl = el;
   Object.assign(opening, { state: 'picture', image: o.image, slide: slide.name });
+  place('full');
   if (o.show) setOptional(o.show, true);
   frameUnderPicture(slide, o);
-  const reframe = () => { if (live() && opening.state !== 'done') frameUnderPicture(slide, o); };
+  const reframe = () => { if (live() && opening.state !== 'done') { place(opening.view); frameUnderPicture(slide, o); } };
   window.addEventListener('resize', reframe);
-  let skip = () => {};
-  const skipped = new Promise((r) => { skip = r; });
+  let skip = () => {}, wasSkipped = false;
+  const skipped = new Promise((r) => { skip = () => { wasSkipped = true; r(); }; });
   const wait = (ms) => Promise.race([new Promise((r) => setTimeout(r, ms)), skipped]);
   el.addEventListener('pointerdown', skip);
   window.addEventListener('keydown', skip, { once: true });
   const loaded = new Promise((resolve) => {
     const img = new Image();
-    img.onload = () => { el.style.backgroundImage = `url("${slide.image}")`; resolve(true); };
+    img.onload = () => { pic.style.backgroundImage = `url("${slide.image}")`; resolve(true); };
     img.onerror = () => resolve(false);
     img.src = slide.image;
   });
-  // The picture, for as long as the intro's map; a picture that fails to load, or is slow, is lifted.
-  if (await Promise.race([loaded, wait(INTRO_WAIT_MS)])) await wait(INTRO_MAP_MS);
+  // The whole picture, a moment; then in to its box; then on the box for the rest of the time the
+  // intro's map is held.  A click or a key goes straight to the box and the fade; a picture that
+  // fails to load, or is slow, is lifted.
+  if (await Promise.race([loaded, wait(INTRO_WAIT_MS)])) {
+    await introFrames(2);
+    await wait(OPENING_REST_MS);
+    if (live() && !wasSkipped) {
+      pic.style.transition = `transform ${OPENING_ZOOM_MS}ms cubic-bezier(0.45, 0, 0.55, 1)`;
+      opening.state = 'zoom';
+      place('box');
+      await wait(OPENING_ZOOM_MS);
+      await wait(Math.max(0, INTRO_MAP_MS - OPENING_REST_MS - OPENING_ZOOM_MS));
+    }
+  }
+  if (live()) {
+    pic.style.transition = 'none';
+    place('box');
+  }
   await introFrames(2);
   if (live()) {
     opening.state = 'fading';
@@ -3601,13 +3642,7 @@ async function playOpening() {
   if (!live()) return;
   el.remove();
   openingEl = null;
-  opening.state = 'done';
-  // Ease out to the view's usual framing, unless the reader has already taken the camera.
-  const at = camera.position.clone();
-  await new Promise((r) => setTimeout(r, OPENING_HOLD_MS));
-  if (!live() || flight || camera.position.distanceTo(at) > 1e-9 * Math.max(1, at.length())) return;
-  pushView();                       // Back: the picture's framing
-  orient(true, 'initial', true);
+  opening.state = 'done';       // and the camera stays: the picture's framing, in the scene
 }
 
 window.__SA3.opening = () => ({ ...opening });
