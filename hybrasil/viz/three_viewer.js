@@ -3509,8 +3509,8 @@ window.__SA3.intro = () => ({ ...intro, arrived: !!window.SA3_ARRIVED });
 // It plays when the view is picked, never when the page starts on it, and not with ?intro=0,
 // reduced motion, or its switch off.  The viewer knows no view by name.
 const OPENINGS = window.SA3_OPENINGS || null;
-const OPENING_REST_MS = 150;    // on the whole picture, before it moves
-const OPENING_ZOOM_MS = 600;    // the whole picture to its box
+const OPENING_REST_MS = 500;    // on the whole picture, before it moves
+const OPENING_ZOOM_MS = 500;    // the whole picture to its box
 const opening = { state: 'off', image: null, slide: null, view: null };
 let openingEl = null, openingToken = 0, booting = true;
 

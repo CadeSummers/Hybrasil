@@ -318,7 +318,7 @@ an info panel.
 1. The whole picture shows, framed by the slide whose box is nearest the window's shape; `show`
    is switched on; the camera is placed where the picture will lie once zoomed in. A resize
    places both again.
-2. Once the image has loaded, 0.15 s later, the picture zooms in to its box over 0.6 s, and is
+2. Once the image has loaded, 0.5 s later, the picture zooms in to its box over 0.5 s, and is
    held there for the rest of the intro's 1.5 s. Then it fades over 1.25 s. A click or a key
    skips to the box and the fade; an image that fails to load is lifted at once.
 3. The overlay is removed and **the camera stays where it is** (7 Dec 2026; it used to ease out
