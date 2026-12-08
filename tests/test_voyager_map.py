@@ -160,9 +160,11 @@ def test_every_slide_marks_the_same_two_points_of_the_photograph():
         dy = (s["ruler"]["y"] - s["mark"]["y"]) * s["height"]
         assert math.degrees(math.atan2(dy, dx)) == pytest.approx(
             math.degrees(math.atan2(g[1] - c[1], g[0] - c[0])), abs=0.05), s["name"]
-        # The whole photograph is on the slide: its side is no more than the slide's shorter one.
-        scale = math.hypot(dx, dy) / math.hypot(g[0] - c[0], g[1] - c[1])
-        assert side * scale <= min(s["width"], s["height"]), s["name"]
+        # The map's centre is the slide's, so it is the centre of any window that draws it `cover`:
+        # the Sun is in the middle of the screen as the picture fades.
+        assert s["mark"] == {"x": 0.5, "y": 0.5}, s["name"]
+    # On the wide slides the whole long line is in view; on the upright one it runs off the right.
+    assert [0 < s["ruler"]["x"] < 1 for s in cfg["slides"]] == [False, True, True]
     # The line to the Galaxy's centre runs to the right and is level to within a degree.
     assert abs(cfg["roll_deg"]) < 1.0
     assert opening_files() == [f"golden-record/{s['image']}" for s in cfg["slides"]]

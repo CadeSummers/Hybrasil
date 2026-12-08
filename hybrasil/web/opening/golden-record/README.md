@@ -26,10 +26,16 @@ The photograph itself is not in the repository; the slides made from it are.
 | `standard.webp` | 2560 × 1440 | most monitors and laptops |
 | `ultrawide.webp` | 3440 × 1474 | ultrawide monitors |
 
-- **Each slide is the whole photograph** on a canvas of its own shape, the rest filled with the
-  photograph's own black. A window gets the slide whose shape is nearest its own and draws it
-  `cover`, so the record is whole in any window from about 9 : 20 (a tall phone) to about
-  2.7 : 1; outside that its rim is cropped, the pulsar map never.
+- **Each slide is a part of the photograph, the centre of the pulsar map at its own centre**
+  (7 Dec 2026; before that it was the whole cover, the map low and to the left). A window gets
+  the slide whose shape is nearest its own and draws it `cover` and centred, so the map's centre
+  is in the middle of any window, and so is the Sun under it: picture and scene fade about the
+  same point, which is also where the camera looks. Where a slide reaches past the photograph
+  it is filled with the photograph's own black.
+- **How much of the map each shows:** the two wide slides hold all of it (1050 and 1150 px of
+  the photograph either side of the centre). The upright one holds 480 px either side, so the
+  long line to the Galaxy's centre runs off its right edge, and its `ruler` is beyond the slide
+  (`x` > 1). The scale and the roll are fixed all the same.
 - **`opening.json`:** for each slide, two points as fractions of the image. `mark` is the centre
   of the pulsar map, where its lines meet. `ruler` is the far end of the long line to the
   Galaxy's centre. The viewer puts the Sun under the first and the Galaxy's centre under the

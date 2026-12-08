@@ -297,6 +297,11 @@ intro: the intro plays on arrival at the site, an opening when a view is picked.
   ruler's end under the ruler's (`frameUnderPicture()`). Two points fix the scale and the roll.
   For the record, they are the Sun under the pulsar map's centre and the Galaxy's centre under
   the end of the map's long line.
+- **Where the mark is on the slide is where the fade is centred.** The record's slides put the
+  map's centre at their own (`mark` 0.5, 0.5), and a slide is drawn `cover` and centred, so
+  the map's centre and the Sun are in the middle of the window and the camera looks straight
+  at the Sun. A slide shows the map as a part of the record, not the whole cover. A `ruler`
+  may lie off the slide (the upright one's does).
 
 **When it plays.** When the view is picked: from the dropdown, the search, a button or a link in
 an info panel.

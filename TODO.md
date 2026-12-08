@@ -673,11 +673,10 @@ drawn that day by the Nearest Pulsars and Magnetars view (`hybrasil/viz/pulsars.
 - [x] **The Voyager pulsar map and the Golden Record opening** (7 Dec 2026): a third tab, Voyager Pulsar Map
   (14 rows, `data/voyager_pulsar_map/`), drawn behind a switch as fifteen lines from the Sun; the view opens on
   NASA's photograph of the record's cover, which fades into them (`hybrasil/web/opening/golden-record/`,
-  `docs/architecture/web-app.md`, "Opening"). **Not released**: a pull request on top of the special objects'.
+  `docs/architecture/web-app.md`, "Opening"). At the owner's word the same day, the slides are cut round
+  the map, its centre at theirs, so picture and scene fade about the Sun in the middle of the window. **Not released**: a pull request on top of the special objects'.
 - [ ] **The opening, to revisit after the owner's look**: the camera eases out to the view's usual framing
-  1.2 s after the fade, where the pulsars are under the Sun's marker again (it could stay on the map); a
-  window
-  wider than 2.7 : 1 or narrower than 9 : 20 crops the record's rim; the etched lines are the 1971 distances and so longer or
+  1.2 s after the fade, where the pulsars are under the Sun's marker again (it could stay on the map); the etched lines are the 1971 distances and so longer or
   shorter than the drawn ones; Sagan et al. 1972 was not opened (the identifications are Johnston's reading).
 - [ ] **Magnetosphere panel.** The owner's `user_magnetosphere.svg` and the field-falloff formulas of
   `CALCULATIONS.md` (`calculations.dipole_equatorial_g`, the light cylinder) as a per-object diagram. The info

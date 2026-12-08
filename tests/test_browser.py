@@ -2199,6 +2199,10 @@ def test_picking_the_pulsar_view_opens_on_the_golden_record(page, app_url):
     r = page.evaluate(_OPENING_AT, list(ps.GALACTIC_CENTRE_KLY))
     assert math.dist(r["sun"], r["mark"]) < 2 and math.dist(r["centre"], r["end"]) < 2, r
     assert r["end"][0] > r["mark"][0] + 200                  # the Galaxy's centre to the right
+    # The map's centre, and the Sun under it, are in the middle of the window, where the camera looks.
+    assert math.dist(r["mark"], [700, 425]) < 2, r
+    assert page.evaluate("() => window.__SA3.controls.target.length()") < 1e-6
+    near = page.evaluate("() => window.__SA3.camera.position.length()")
     up = page.evaluate("""() => { const S = window.__SA3, c = S.camera, q = c.position.clone().set(0, 5, 0).project(c),
         o = c.position.clone().set(0, 0, 0).project(c); return q.y - o.y; }""")
     assert up > 0                                            # l = 90 is up: not mirrored
@@ -2207,8 +2211,9 @@ def test_picking_the_pulsar_view_opens_on_the_golden_record(page, app_url):
     page.wait_for_function("window.__SA3.opening().state === 'done'", timeout=15_000)
     assert page.locator("#sa3-opening").count() == 0
     # Then the camera eases out to the view's usual framing, and Back returns to the map's.
-    page.wait_for_function("window.__SA3.flying()", timeout=5_000)
-    page.wait_for_function("!window.__SA3.flying()", timeout=10_000)
+    # (Not a wait for the flight itself: on a slow machine it can start and end within one frame.)
+    page.wait_for_function("d => !window.__SA3.flying() && window.__SA3.camera.position.length() > 1.5 * d",
+                           arg=near, timeout=20_000)
     assert page.evaluate("() => window.__SA3.controls.target.length()") < 1e-6
     assert page.evaluate(_MAP_SET, ps.MAP_SET)["on"] is True
     assert not errors, errors
@@ -2256,6 +2261,7 @@ def test_the_opening_slide_follows_the_screen_shape(page, app_url):
     from hybrasil.viz import pulsars as ps
     r = page.evaluate(_OPENING_AT, list(ps.GALACTIC_CENTRE_KLY))
     assert math.dist(r["sun"], r["mark"]) < 2 and math.dist(r["centre"], r["end"]) < 2, r
+    assert math.dist(r["mark"], [210, 450]) < 2, r           # the middle of the window here too
 
 
 def test_app_opens_on_a_featured_system_with_a_button_for_each(app):
