@@ -95,6 +95,15 @@ class TestTheSite:
         assert not (out / "intro" / "make_intro.py").exists()
         assert "/intro/*" in (out / "_headers").read_text(encoding="utf-8")
 
+    def test_the_opening_pictures_are_there(self, site):
+        out, _ = site
+        page = (out / "index.html").read_text(encoding="utf-8")
+        folder = out / "opening" / "golden-record"
+        assert sorted(p.name for p in folder.iterdir()) == ["record.webp"]
+        assert all(p.stat().st_size > 50_000 for p in folder.iterdir())
+        assert '"image":"opening/golden-record/record.webp"' in page       # relative, as every URL is
+        assert "/opening/*" in (out / "_headers").read_text(encoding="utf-8")
+
     def test_the_host_files_are_there(self, site):
         out, _ = site
         assert (out / "sky" / "milky_way_4k.jpg").stat().st_size > 1_000_000
@@ -166,6 +175,7 @@ class TestUnderAPathPrefix:
                 assert get(urljoin(page_url, e["url"]))[0] == 200, e["id"]
             assert get(urljoin(page_url, "sky/milky_way_4k.jpg"))[0] == 200
             assert get(urljoin(page_url, "intro/ultrawide.webp"))[0] == 200
+            assert get(urljoin(page_url, "opening/golden-record/record.webp"))[0] == 200
         finally:
             srv.shutdown()
             srv.server_close()

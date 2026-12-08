@@ -462,7 +462,7 @@ function build(key) {
   if (mf && !mf.options.some((o) => o.key === motionFrame)) motionFrame = mf.default;
   // An optional set opens as it was left, else as its default (off).
   for (const o of sys.optionalSets || []) {
-    if (!optionalState.has(o.key)) optionalState.set(o.key, !!o.default);
+    if (!optionalState.has(o.key)) optionalState.set(o.key, o.persist ? keptOptional(o) : !!o.default);
   }
   applyOptional();
   if (sys.altGroup) recolour();
@@ -1342,11 +1342,23 @@ function applyOptional(key) {
     }
   }
 }
+// A set declared `persist` is a preference rather than a state of the picture (whether a view
+// plays its opening): it is remembered across visits, as the sky's switch is.
+const OPTIONAL_PREF = 'sa3.set.';
+function keptOptional(o) {
+  try {
+    const v = localStorage.getItem(OPTIONAL_PREF + o.key);
+    return v === null ? !!o.default : v === 'on';
+  } catch (e) { return !!o.default; }
+}
 function setOptional(key, on) {
   const m = optionalModes(key);
   if (m && on === true) on = m[0].key;          // "on" means the first mode
   if (m && on && !m.some((x) => x.key === on)) on = m[0].key;
   optionalState.set(key, on);
+  if (((sys && sys.optionalSets) || []).some((o) => o.key === key && o.persist)) {
+    try { localStorage.setItem(OPTIONAL_PREF + key, on ? 'on' : 'off'); } catch (e) { /* private mode */ }
+  }
   applyOptional(key);
   if (key === HEATMAP_KEY) resolveBands();
   if (sys.altSize && key === sys.altSize.set) resizeMarkers();
@@ -1375,7 +1387,7 @@ function zoomLimit() {
 
 // 'initial' opens on the figure's own three-quarter view; otherwise Orient
 // looks straight down the band plane's normal, as the Plotly Orient does.
-function orient(animate = true, mode = 'above') {
+function orient(animate = true, mode = 'above', keepHistory = false) {
   const half = sys.half || 1;
   controls.maxDistance = zoomLimit();
   const n = viewNormal();
@@ -1390,7 +1402,7 @@ function orient(animate = true, mode = 'above') {
     const side = Math.abs(n.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
     pos = n.clone().multiplyScalar(half * 2.4).addScaledVector(side.cross(n).normalize(), half * 1e-3);
   }
-  viewHistory.length = 0;
+  if (!keepHistory) viewHistory.length = 0;
   if (animate) { flyTo(new THREE.Vector3(), pos, n); return; }
   camera.up.copy(n);
   controls.target.set(0, 0, 0);
@@ -3328,6 +3340,9 @@ async function openSystem(id) {
   if (token !== openToken) return false;
   ui.clearToast();              // the "Loading…" is done
   build(id);
+  // A view with a picture to open on plays it when it is picked, not when a tab is reopened on it.
+  cancelOpening();
+  if (!booting) playOpening();
   return true;
 }
 
@@ -3481,6 +3496,157 @@ function closeIntro(b) {
 
 window.__SA3.intro = () => ({ ...intro, arrived: !!window.SA3_ARRIVED });
 
+// ── Opening ─────────────────────────────────────────────────────────
+// A view may open on a picture (docs/architecture/web-app.md, "Opening"): the scene's
+// `opening` names it, the switch that allows it and the set it turns on, and gives two points
+// of the scene, `anchor` and `ruler`.  Each slide gives the same two points of the picture
+// (`mark`, `ruler`), how large the whole picture starts (`full`) and the part of it, centred
+// on the mark, that it then zooms in to (`box`).  The camera looks down `normal` with the
+// anchor under the mark and the ruler's end under the ruler's as they lie once zoomed in, the
+// mark at the window's centre, so what is drawn on the picture lies over what is drawn in the
+// scene; then the picture fades as the intro's map does, and the camera stays where it is:
+// the reader is left looking at the picture's own framing, in the scene.  Orient leaves it.
+// It plays when the view is picked, never when the page starts on it, and not with ?intro=0,
+// reduced motion, or its switch off.  The viewer knows no view by name.
+const OPENINGS = window.SA3_OPENINGS || null;
+const OPENING_REST_MS = 500;    // on the whole picture, before it moves
+const OPENING_ZOOM_MS = 500;    // the whole picture to its box
+const opening = { state: 'off', image: null, slide: null, view: null };
+let openingEl = null, openingToken = 0, booting = true;
+
+function openingAllowed() {
+  const o = sys && sys.opening;
+  if (!o || !OPENINGS || !OPENINGS[o.image] || !OPENINGS[o.image].slides.length) return false;
+  if (!optionalOn(o.set) || /(^|[?&])intro=0(&|$)/.test(location.search)) return false;
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false; } catch (e) { /* no matchMedia */ }
+  return true;
+}
+
+function cancelOpening() {
+  openingToken++;
+  if (openingEl) { openingEl.remove(); openingEl = null; }
+  opening.state = 'off'; opening.image = null; opening.slide = null; opening.view = null;
+}
+
+// Where a slide's picture lies in the window: its left, top and px per picture px.
+// 'full': the whole picture, centred.  'box': the slide's box covering the window, the mark centred.
+function slideFrame(slide, view) {
+  const W = innerWidth, H = innerHeight;
+  if (view === 'full') {
+    const k = Math.min(W, H) * slide.full / Math.max(slide.width, slide.height);
+    return { x: (W - slide.width * k) / 2, y: (H - slide.height * k) / 2, k };
+  }
+  const k = Math.max(W / (slide.box.w * slide.width), H / (slide.box.h * slide.height));
+  return { x: W / 2 - slide.mark.x * slide.width * k, y: H / 2 - slide.mark.y * slide.height * k, k };
+}
+
+// A point of a slide on screen, in px, once the picture has zoomed in to its box.
+function slidePoint(slide, p) {
+  const f = slideFrame(slide, 'box');
+  return { x: f.x + p.x * slide.width * f.k, y: f.y + p.y * slide.height * f.k };
+}
+
+// Look down `o.normal` with o.anchor under the slide's mark and o.ruler under its ruler's end:
+// two points fix the scale and the roll.  The camera sits a hair off the normal, toward screen-down,
+// which is what gives a camera looking along its own `up` a roll (orient()).
+function frameUnderPicture(slide, o) {
+  const m = slidePoint(slide, slide.mark), r = slidePoint(slide, slide.ruler);
+  const A = new THREE.Vector3(...o.anchor), n = new THREE.Vector3(...o.normal).normalize();
+  const along = new THREE.Vector3(...o.ruler).sub(A);
+  const px = Math.hypot(r.x - m.x, r.y - m.y);
+  const wpp = along.length() / px;                     // world units per pixel
+  const d = wpp * innerHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2));
+  const e = along.normalize(), f = n.clone().cross(e).normalize();
+  const c = (r.x - m.x) / px, s = -(r.y - m.y) / px;  // the ruler's direction on screen, y up
+  const right = e.clone().multiplyScalar(c).addScaledVector(f, -s);
+  const up = e.clone().multiplyScalar(s).addScaledVector(f, c);
+  const t = A.clone().addScaledVector(right, (innerWidth / 2 - m.x) * wpp)
+    .addScaledVector(up, (m.y - innerHeight / 2) * wpp);
+  flight = null; spin = null;
+  controls.maxDistance = Math.max(controls.maxDistance, d * 1.01);
+  camera.up.copy(n);
+  controls.target.copy(t);
+  camera.position.copy(t).addScaledVector(n, d).addScaledVector(up, -d * 1e-3);
+  controls.update();
+}
+
+async function playOpening() {
+  if (!openingAllowed()) return;
+  const o = sys.opening, token = ++openingToken, key = sys;
+  const live = () => token === openingToken && sys === key;
+  const aspect = Math.log(innerWidth / Math.max(innerHeight, 1));
+  const shape = (sl) => Math.log(sl.box.w * sl.width / (sl.box.h * sl.height));
+  const slide = OPENINGS[o.image].slides.reduce((a, b) =>
+    (Math.abs(shape(b) - aspect) < Math.abs(shape(a) - aspect) ? b : a));
+  const el = document.createElement('div');
+  el.id = 'sa3-opening';
+  el.setAttribute('aria-hidden', 'true');
+  el.style.cssText = 'position:fixed;inset:0;z-index:100000;cursor:pointer;overflow:hidden;'
+    + `background-color:${slide.colour};transition:opacity ${INTRO_FADE_MS}ms cubic-bezier(0.5, 0, 0.75, 0);`;
+  el.style.transitionTimingFunction = 'linear(0, 0.1 20%, 0.5 80%, 1)';     // kept where it is understood
+  const pic = document.createElement('div');
+  pic.id = 'sa3-opening-picture';
+  pic.style.cssText = `position:absolute;left:0;top:0;width:${slide.width}px;height:${slide.height}px;`
+    + 'transform-origin:0 0;background-size:100% 100%;background-repeat:no-repeat;will-change:transform;';
+  const place = (view) => {
+    const f = slideFrame(slide, view);
+    pic.style.transform = `translate(${f.x}px, ${f.y}px) scale(${f.k})`;
+    opening.view = view;
+  };
+  el.appendChild(pic);
+  document.body.appendChild(el);
+  openingEl = el;
+  Object.assign(opening, { state: 'picture', image: o.image, slide: slide.name });
+  place('full');
+  if (o.show) setOptional(o.show, true);
+  frameUnderPicture(slide, o);
+  const reframe = () => { if (live() && opening.state !== 'done') { place(opening.view); frameUnderPicture(slide, o); } };
+  window.addEventListener('resize', reframe);
+  let skip = () => {}, wasSkipped = false;
+  const skipped = new Promise((r) => { skip = () => { wasSkipped = true; r(); }; });
+  const wait = (ms) => Promise.race([new Promise((r) => setTimeout(r, ms)), skipped]);
+  el.addEventListener('pointerdown', skip);
+  window.addEventListener('keydown', skip, { once: true });
+  const loaded = new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => { pic.style.backgroundImage = `url("${slide.image}")`; resolve(true); };
+    img.onerror = () => resolve(false);
+    img.src = slide.image;
+  });
+  // The whole picture, a moment; then in to its box; then on the box for the rest of the time the
+  // intro's map is held.  A click or a key goes straight to the box and the fade; a picture that
+  // fails to load, or is slow, is lifted.
+  if (await Promise.race([loaded, wait(INTRO_WAIT_MS)])) {
+    await introFrames(2);
+    await wait(OPENING_REST_MS);
+    if (live() && !wasSkipped) {
+      pic.style.transition = `transform ${OPENING_ZOOM_MS}ms cubic-bezier(0.45, 0, 0.55, 1)`;
+      opening.state = 'zoom';
+      place('box');
+      await wait(OPENING_ZOOM_MS);
+      await wait(Math.max(0, INTRO_MAP_MS - OPENING_REST_MS - OPENING_ZOOM_MS));
+    }
+  }
+  if (live()) {
+    pic.style.transition = 'none';
+    place('box');
+  }
+  await introFrames(2);
+  if (live()) {
+    opening.state = 'fading';
+    el.style.opacity = '0';
+    await new Promise((r) => setTimeout(r, INTRO_FADE_MS));
+  }
+  window.removeEventListener('resize', reframe);
+  window.removeEventListener('keydown', skip);
+  if (!live()) return;
+  el.remove();
+  openingEl = null;
+  opening.state = 'done';       // and the camera stays: the picture's framing, in the scene
+}
+
+window.__SA3.opening = () => ({ ...opening });
+
 requestAnimationFrame(loop);
 (async () => {
   await loadIndex();
@@ -3491,6 +3657,7 @@ requestAnimationFrame(loop);
   if (!opened && start !== first && (SYSTEMS[first] || INDEX.some((e) => e.id === first))) {
     opened = await openSystem(first);
   }
+  booting = false;
   window.__SA3.ready = true;
   if (window.SA3_ARRIVED && opened) await arrive();
   else closeIntro(null);

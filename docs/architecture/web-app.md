@@ -279,6 +279,58 @@ takes longer than 12 s, lifts the map early. `__SA3.intro()` reports
   are served; `intro_files()` is the list.
 - **`--build-site`:** copied to `site/intro/` and referenced relatively.
 
+## Opening
+
+A view may open on a picture that fades into the scene laid under it. One does: Nearest Pulsars
+and Magnetars opens on NASA's photograph of the Voyager Golden Record cover, whose pulsar map
+becomes the view's own lines (`pulsars.md`, "The Voyager pulsar map"). It is separate from the
+intro: the intro plays on arrival at the site, an opening when a view is picked.
+
+**Who says what.** The viewer knows no view and no picture by name.
+
+- **The scene** (`meta["opening"]`, `scene.opening`): `image`, the picture's folder under
+  `hybrasil/web/opening/`; `set`, the optional set that allows it; `show`, a set to switch on;
+  `normal`, the direction the camera looks down; and two points of the scene, `anchor` and `ruler`.
+- **The picture** (`opening.json`, shipped to the page as `window.SA3_OPENINGS`): a slide per
+  screen shape, each with the same two points as fractions of the image, `mark` and `ruler`.
+- **The viewer** (`// ── Opening ──` in `three_viewer.js`) puts the anchor under the mark and the
+  ruler's end under the ruler's (`frameUnderPicture()`). Two points fix the scale and the roll.
+  For the record, they are the Sun under the pulsar map's centre and the Galaxy's centre under
+  the end of the map's long line.
+- **A slide is a framing of the picture for a window shape**: `full`, how large the whole picture
+  starts, as its longer side over the window's shorter one, and `box`, the part of it, centred on
+  the mark, that it then zooms in to and that comes to cover the window (`slideFrame()`). Slides
+  may share one image. The mark ends at the window's centre, and the anchor under it, which is
+  where the camera looks: picture and scene fade about one point. The record starts whole and
+  ends on its pulsar map.
+
+**When it plays.** When the view is picked: from the dropdown, the search, a button or a link in
+an info panel.
+
+- **Never when the page starts on the view** (a reload, back/forward): `booting`.
+- **Not with `?intro=0`**, which the browser tests' fixtures use, **nor with reduced motion.**
+- **Not with its switch off.** The switch is an optional set declared `persist: true`: the viewer
+  keeps such a set in `localStorage` (`sa3.set.<key>`), so off stays off across visits. Every
+  other set is a state of the picture and is forgotten on reload.
+
+**The timeline.** The intro's timings and fade curve.
+
+1. The whole picture shows, framed by the slide whose box is nearest the window's shape; `show`
+   is switched on; the camera is placed where the picture will lie once zoomed in. A resize
+   places both again.
+2. Once the image has loaded, 0.5 s later, the picture zooms in to its box over 0.5 s, and is
+   held there for the rest of the intro's 1.5 s. Then it fades over 1.25 s. A click or a key
+   skips to the box and the fade; an image that fails to load is lifted at once.
+3. The overlay is removed and **the camera stays where it is** (7 Dec 2026; it used to ease out
+   to the view's usual framing): the reader is left looking at the picture's own framing, drawn
+   in the scene. Orient goes to the usual framing. `show` stays on.
+
+`__SA3.opening()` reports `{state: off|picture|fading|done, image, slide}` for the tests.
+
+**The files.** `hybrasil/web/opening/<name>/`: the slides, `opening.json`, and whatever made them
+(for the record, `make_opening.py`, `marks.json` and a README with the photograph's source). Only
+the slides are served (`/opening/<name>/<slide>.webp`) and copied to the static site.
+
 ## The static site (`--build-site`, `hybrasil/web/static_site.py`)
 
 The hosted app is the API written out as files, so no server and no Google

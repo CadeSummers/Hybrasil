@@ -57,8 +57,8 @@ from ..mechanics.solvent_bands import SolventChoice
 from ..views import FEATURED_VIEWS, LISTED_VIEWS, build_view, system_kind, view_name
 from ..mechanics.units import jd_now
 from ..viz.export import build_body_info, build_solvent_table_js
-from ..viz.three_viewer import (INTRO_DIR, INTRO_URL, SKY_DIR, SKY_FILE, SKY_URL,
-                                build_app_html, intro_config, intro_files,
+from ..viz.three_viewer import (INTRO_DIR, INTRO_URL, OPENING_DIR, OPENING_URL, SKY_DIR, SKY_FILE, SKY_URL,
+                                build_app_html, intro_config, intro_files, opening_files, openings_config,
                                 figure_to_scene)
 from . import discovery, suggestions
 
@@ -335,17 +335,18 @@ def _catalog_or_snapshot(kwargs: dict):
 def app_page(library: SystemLibrary, initial: str, *, api_base: str = "/api",
              index_url: Optional[str] = None, sky: str = SKY_URL,
              suggest_url: Optional[str] = SUGGEST_URL,
-             turnstile_sitekey: Optional[str] = None, intro_base: str = INTRO_URL) -> str:
+             turnstile_sitekey: Optional[str] = None, intro_base: str = INTRO_URL,
+             opening_base: str = OPENING_URL) -> str:
     """The viewer shell for `library`: the server's page, and the static site's.
 
     `intro_base` is where the intro's maps are (`/intro/` here, relative on
-    the static site).
+    the static site), `opening_base` where the openings' pictures are.
     """
     extra_js = build_solvent_table_js(library.bands) + "\nwindow._SA_BODY_INFO = {};"
     return build_app_html(initial, extra_js=extra_js, api_base=api_base,
                           index_url=index_url, sky=sky, suggest_url=suggest_url,
                           turnstile_sitekey=turnstile_sitekey, head=discovery.head_html(),
-                          intro=intro_config(intro_base))
+                          intro=intro_config(intro_base), openings=openings_config(opening_base))
 
 
 def _json(handler: BaseHTTPRequestHandler, status: int, body) -> None:
@@ -368,6 +369,8 @@ def make_handler(library: SystemLibrary, shell_html: str):
     # The intro's maps, by name: nothing else under /intro/ is served.
     intro = {INTRO_URL + name: (INTRO_DIR / name, "image/webp" if name.endswith(".webp")
                                 else "image/png") for name in intro_files()}
+    # And the openings' pictures, the same way: nothing else under /opening/ is served.
+    intro.update({OPENING_URL + name: (OPENING_DIR / name, "image/webp") for name in opening_files()})
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "Hybrasil"

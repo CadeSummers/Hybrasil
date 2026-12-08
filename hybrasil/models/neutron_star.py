@@ -7,9 +7,9 @@ from typing import Optional
 
 @dataclass
 class NeutronStar:
-    """One row of a neutron star tab: 100 Nearest Pulsars or Magnetars.
+    """One row of a neutron star tab: 100 Nearest Pulsars, Magnetars or Voyager Pulsar Map.
 
-    `tab` says which: "pulsar" or "magnetar". `kind` is the pulsar tab's Class ("pulsar",
+    `tab` says which: "pulsar", "magnetar" or "map" (a pulsar tab row with a line of the map for a rank). `kind` is the pulsar tab's Class ("pulsar",
     "millisecond pulsar", "rotating radio transient") or the magnetar tab's Status ("Confirmed",
     "Magnetar-like pulsar", "Candidate", "Disputed candidate"). Distance is from the Sun in light
     years, and (x, y, z) the heliocentric position on galactic axes, as a black hole's is.
@@ -66,6 +66,16 @@ class NeutronStar:
     distance_source: str = ""
     timing_source: str = ""
     links: list[tuple[str, str]] = field(default_factory=list)
+    # The Voyager Pulsar Map tab only: the line of the map, clockwise from the line to the Galactic
+    # centre, and what the diagram shows for it (the period in hydrogen hyperfine periods, the
+    # line's angle from the Galactic centre line and its length where that line is 100).
+    map_line: Optional[int] = None
+    map_name: str = ""
+    map_units: Optional[int] = None
+    map_period_s: Optional[float] = None
+    map_angle_deg: Optional[float] = None
+    map_longitude_deg: Optional[float] = None
+    map_length: Optional[float] = None
 
     @property
     def assumed(self) -> bool:

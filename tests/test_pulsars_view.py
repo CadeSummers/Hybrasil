@@ -53,7 +53,8 @@ def _body(scene, name):
 
 
 def _all(stars):
-    return [s for rows in stars.values() for s in rows]
+    """The two tabs the view is made of; the Voyager Pulsar Map tab is tests/test_voyager_map.py's."""
+    return [s for tab in ("pulsar", "magnetar") for s in stars[tab]]
 
 
 def _pts(line):
@@ -64,7 +65,7 @@ def _pts(line):
 # ── the tabs ────────────────────────────────────────────────────────────────
 
 def test_the_two_tabs_load_ranked_nearest_first(stars):
-    assert {k: len(v) for k, v in stars.items()} == {"pulsar": 102, "magnetar": 35}
+    assert {k: len(v) for k, v in stars.items()} == {"pulsar": 102, "magnetar": 35, "map": 14}
     assert [s.rank for s in stars["pulsar"]] == list(range(1, 103))
     ranked = [s for s in stars["magnetar"] if s.rank is not None]
     assert [s.rank for s in ranked] == list(range(1, 29)) and stars["magnetar"][:28] == ranked
@@ -204,7 +205,8 @@ def test_the_scene_is_in_kly_about_the_sun(built, stars):
     assert scene["half"] == pytest.approx(far * ps.KLY_PER_LY * ps.MARGIN)
     assert scene["half"] * 60 < 1e6                      # inside the camera's fixed depth range
     assert _body(scene, "Solar System")["pos"] == [0.0, 0.0, 0.0]
-    assert len(scene["bodies"]) == 138                   # 102 pulsars, 35 magnetars, the Sun
+    # 102 pulsars, 35 magnetars, the Sun, and the 11 Voyager map pulsars beyond the nearest hundred.
+    assert len(scene["bodies"]) == 138 + 11
     assert not scene.get("drift") and not scene.get("pulses") and not scene.get("motionFrames")
     title = fig.layout.title.text
     # An assumed distance never enters a count: 28 magnetars, not 35.
@@ -227,7 +229,7 @@ def test_hollow_means_a_model_distance_a_candidate_or_an_assumed_distance(built,
             assert body["edge"] == ps.group_of(s)[1] and body["size"] >= ps.RING_SIZE and body["border"] > 0
         else:
             assert body["fill"] == ps.group_of(s)[1] and body["edge"] is None
-    assert sum(1 for b in scene["bodies"] if b["fill"] is None) == 77 + 2 + 7
+    assert sum(1 for b in scene["bodies"] if b["fill"] is None) == 77 + 2 + 7 + 3     # and three map pulsars
     # A millisecond pulsar is the smaller disc.
     assert _body(scene, "PSR J0437-4715")["size"] < _body(scene, "PSR J0633+1746")["size"]
 
@@ -238,9 +240,10 @@ def test_the_legend_groups_say_which_markers_are_hollow(built):
     assert seen == ["Pulsars: measured distance", "Pulsars: model distance (hollow)",
                     "Millisecond pulsars: measured distance", "Millisecond pulsars: model distance (hollow)",
                     "Rotating radio transients: model distance (hollow)", "Magnetars", "Magnetar-like pulsars",
-                    "Magnetar candidates (hollow)", "Magnetars at an assumed distance (hollow)"]
+                    "Magnetar candidates (hollow)", "Magnetars at an assumed distance (hollow)",
+                    "Voyager map pulsars: measured distance", "Voyager map pulsars: model distance (hollow)"]
     count = lambda title: sum(1 for b in scene["bodies"] if b.get("groupTitle") == title)
-    assert [count(t) for t in seen] == [19, 53, 6, 17, 7, 24, 2, 2, 7]
+    assert [count(t) for t in seen] == [19, 53, 6, 17, 7, 24, 2, 2, 7, 8, 3]
     for b in scene["bodies"]:
         if b.get("groupTitle"):
             assert ("(hollow)" in b["groupTitle"]) == (b["fill"] is None), b["name"]
@@ -259,8 +262,11 @@ def test_the_assumed_magnetars_exist_only_in_their_set(built):
 def test_every_switch_is_off_to_begin_with(built):
     _, _, scene = built
     sets = {o["key"]: o for o in scene["optionalSets"]}
-    assert list(sets) == [ps.COMPRESS_SET, ps.LINES_SET, ps.RANGE_SET, ps.ASSUMED_SET, ps.SIZE_SET, ps.MOTION_SET]
-    assert all(o["menu"] == "features" and o["default"] is False for o in sets.values())
+    assert list(sets) == [ps.COMPRESS_SET, ps.LINES_SET, ps.RANGE_SET, ps.ASSUMED_SET, ps.SIZE_SET, ps.MAP_SET,
+                          ps.OPENING_SET, ps.MOTION_SET]
+    assert all(o["menu"] == "features" for o in sets.values())
+    # Only the opening is on to begin with: a preference, kept across visits, that draws nothing itself.
+    assert [k for k, o in sets.items() if o["default"]] == [ps.OPENING_SET] and sets[ps.OPENING_SET]["persist"]
     assert scene["compress"] == {"set": ps.COMPRESS_SET, "r0": ps.COMPRESS_R0_KLY}
     spheres = [ln for ln in scene["lines"] if ln["name"].endswith("light years from the Sun")]
     assert [ln["label"] for ln in spheres] == ["1,000 light years", "10,000 light years", "100,000 light years"]

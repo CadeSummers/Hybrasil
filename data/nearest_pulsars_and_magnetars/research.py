@@ -79,6 +79,54 @@ def motion(refs, p, ra, dec, kpc):
                 vz=t and sig(t["vz_km_s"], 4))
 
 
+def pulsar_row(refs, p, d, rank, checked, owner_rank=None):
+    """One pulsar-tab row from ATNF pulsar `p` at distance `d` = (kpc, basis, reference)."""
+    kpc, basis, ref = d
+    name = p["PSRJ"][0]
+    ra, dec, pos_ref, pos_how = atnf.position(p)
+    ly = sig(kpc * calc.LY_PER_KPC)
+    g = calc.geometry(ra, dec, ly)
+    period, pdot = atnf.spin(p)
+    s = calc.spin(period, pdot) if period else {}
+    types = p.get("TYPE", ("",))[0]
+    cls = "rotating radio transient" if "RRAT" in types else \
+        "millisecond pulsar" if period and period < MSP_PERIOD_S else "pulsar"
+    binary = ""
+    if "BINARY" in p:
+        comp = p.get("BINCOMP", ("",))[0]
+        comp = re.sub(r"\[.*?\]", "", comp)
+        model = p["BINARY"][0]
+        binary = "binary" + (f", companion type {comp}" if comp else "") +                      (" (no orbit model in ATNF)" if model == "?" else f" (ATNF model {model})")
+    measured = basis in ("parallax", "association or HI (DIST_A)")
+    notes = []
+    if not measured:
+        notes.append("MODEL DISTANCE: from the dispersion measure through the YMW16 electron-density model, not "
+                     "measured. The NE2001 model gives " +
+                     (f"{atnf.num(p, 'DIST_DM1'):g} kpc." if atnf.num(p, "DIST_DM1") is not None else "no value."))
+    if "RAJ" not in p:
+        notes.append(f"Position from ATNF's {pos_how}.")
+    elif len(p["RAJ"][0].split(":")) < 3 or len(p["DECJ"][0].split(":")) < 3:
+        notes.append(f"Position known only to ATNF's {pos_how}.")
+    return dict(
+        name="PSR " + name, rank=rank, other="PSR " + p["PSRB"][0] if "PSRB" in p else "", cls=cls,
+        confidence="measured" if measured else "model", ly=ly, kpc=sig(kpc, 5), basis=basis,
+        px=atnf.num(p, "PX"), px_err=p["PX"][1] if "PX" in p else None,
+        dm_kpc=atnf.num(p, "DIST_DM"), ne2001_kpc=atnf.num(p, "DIST_DM1"), dm=atnf.num(p, "DM"),
+        l=sig(g["galactic_l_deg"], 7), b=sig(g["galactic_b_deg"], 6), ra=sig(ra, 9), dec=sig(dec, 8),
+        period=period and sig(period, 10), pdot=pdot and sig(pdot, 5),
+        b_dipole=s.get("b_dipole_g") and sig(s["b_dipole_g"], 4),
+        age=s.get("characteristic_age_yr") and sig(s["characteristic_age_yr"], 4),
+        edot=s.get("spin_down_erg_s") and sig(s["spin_down_erg_s"], 4),
+        binary=binary, assoc=", ".join(x for x in re.sub(r"\[.*?\]", "", p.get("ASSOC", ("",))[0]).split(",")
+                        if x and not x.endswith(":")),
+        owner_rank=owner_rank, checked=checked, notes=" ".join(notes),
+        position_source=cite(refs, pos_ref), distance_source=cite(refs, ref),
+        timing_source=cite(refs, (p.get("P0") or p.get("F0") or ("", None, None))[2]),
+        links=[["ATNF Pulsar Catalogue", ATNF_URL]],
+        **motion(refs, p, ra, dec, kpc),
+    )
+
+
 def pulsars():
     version, psrs = atnf.load()
     assert version == "2.9.0", version
@@ -96,22 +144,8 @@ def pulsars():
     by_name = {n: p for p in psrs for n in atnf.names(p)}
     rows = []
     cut = ranked[N_PULSARS - 1][0]              # every pulsar as near as the hundredth: ties stay
-    for i, (kpc, name, (_, basis, ref), p) in enumerate([x for x in ranked if x[0] <= cut], 1):
-        ra, dec, pos_ref, pos_how = atnf.position(p)
-        ly = sig(kpc * calc.LY_PER_KPC)
-        g = calc.geometry(ra, dec, ly)
-        period, pdot = atnf.spin(p)
-        s = calc.spin(period, pdot) if period else {}
-        types = p.get("TYPE", ("",))[0]
-        cls = "rotating radio transient" if "RRAT" in types else \
-            "millisecond pulsar" if period and period < MSP_PERIOD_S else "pulsar"
-        binary = ""
-        if "BINARY" in p:
-            comp = p.get("BINCOMP", ("",))[0]
-            comp = re.sub(r"\[.*?\]", "", comp)
-            model = p["BINARY"][0]
-            binary = "binary" + (f", companion type {comp}" if comp else "") +                      (" (no orbit model in ATNF)" if model == "?" else f" (ATNF model {model})")
-        measured = basis in ("parallax", "association or HI (DIST_A)")
+    for i, (kpc, name, d, p) in enumerate([x for x in ranked if x[0] <= cut], 1):
+        basis = d[1]
         o = owner.get(name) or next((owner[n] for n in atnf.names(p) if n in owner), None)
         if o is None:
             checked = "ADDED: not in the owner's file, whose secondary catalogue leaves it out or ranks it farther. " \
@@ -123,33 +157,7 @@ def pulsars():
             why = f", which is 1 / ATNF's parallax of {px:g} mas" if px and abs(1 / px - o["distance_kpc"]) < 0.002 else ""
             checked = f"DISTANCE CHANGED: the owner's file has {o['distance_kpc']:.4g} kpc{why}; ATNF 2.9.0's best " \
                       f"estimate is {kpc:.4g} kpc ({basis}). The owner's file ranks it {o['snapshot_rank']}."
-        notes = []
-        if not measured:
-            notes.append("MODEL DISTANCE: from the dispersion measure through the YMW16 electron-density model, not "
-                         "measured. The NE2001 model gives " +
-                         (f"{atnf.num(p, 'DIST_DM1'):g} kpc." if atnf.num(p, "DIST_DM1") is not None else "no value."))
-        if "RAJ" not in p:
-            notes.append(f"Position from ATNF's {pos_how}.")
-        elif len(p["RAJ"][0].split(":")) < 3 or len(p["DECJ"][0].split(":")) < 3:
-            notes.append(f"Position known only to ATNF's {pos_how}.")
-        rows.append(dict(
-            name="PSR " + name, rank=i, other="PSR " + p["PSRB"][0] if "PSRB" in p else "", cls=cls,
-            confidence="measured" if measured else "model", ly=ly, kpc=sig(kpc, 5), basis=basis,
-            px=atnf.num(p, "PX"), px_err=p["PX"][1] if "PX" in p else None,
-            dm_kpc=atnf.num(p, "DIST_DM"), ne2001_kpc=atnf.num(p, "DIST_DM1"), dm=atnf.num(p, "DM"),
-            l=sig(g["galactic_l_deg"], 7), b=sig(g["galactic_b_deg"], 6), ra=sig(ra, 9), dec=sig(dec, 8),
-            period=period and sig(period, 10), pdot=pdot and sig(pdot, 5),
-            b_dipole=s.get("b_dipole_g") and sig(s["b_dipole_g"], 4),
-            age=s.get("characteristic_age_yr") and sig(s["characteristic_age_yr"], 4),
-            edot=s.get("spin_down_erg_s") and sig(s["spin_down_erg_s"], 4),
-            binary=binary, assoc=", ".join(x for x in re.sub(r"\[.*?\]", "", p.get("ASSOC", ("",))[0]).split(",")
-                            if x and not x.endswith(":")),
-            owner_rank=o["snapshot_rank"] if o else None, checked=checked, notes=" ".join(notes),
-            position_source=cite(refs, pos_ref), distance_source=cite(refs, ref),
-            timing_source=cite(refs, (p.get("P0") or p.get("F0") or ("", None, None))[2]),
-            links=[["ATNF Pulsar Catalogue", ATNF_URL]],
-            **motion(refs, p, ra, dec, kpc),
-        ))
+        rows.append(pulsar_row(refs, p, (kpc, basis, d[2]), i, checked, o["snapshot_rank"] if o else None))
     dropped = []
     for n, o in owner.items():
         if not any(r["name"] == "PSR " + n for r in rows):

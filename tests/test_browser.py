@@ -2153,6 +2153,144 @@ def test_a_click_lifts_the_map_early(page, app_url):
     page.wait_for_function("window.__SA3.intro().state === 'done'", timeout=5_000)
 
 
+# ── The opening (docs/architecture/web-app.md, "Opening") ───────────────────
+
+# Where the picture's two marked points are on screen, and where the scene's two points are drawn.
+_OPENING_AT = """ruler => { const S = window.__SA3, c = S.camera;
+  const cfg = window.SA3_OPENINGS[S.opening().image].slides.find(s => s.name === S.opening().slide);
+  // Where the picture lies once it has zoomed in to its box: the box covers the window, the mark centred.
+  const k = Math.max(innerWidth / (cfg.box.w * cfg.width), innerHeight / (cfg.box.h * cfg.height));
+  const on = p => [innerWidth / 2 + (p.x - cfg.mark.x) * cfg.width * k,
+                   innerHeight / 2 + (p.y - cfg.mark.y) * cfg.height * k];
+  c.updateMatrixWorld(); c.updateProjectionMatrix();
+  const at = v => { const q = c.position.clone().set(v[0], v[1], v[2]).project(c);
+                    return [(q.x + 1) / 2 * innerWidth, (1 - q.y) / 2 * innerHeight]; };
+  return { mark: on(cfg.mark), end: on(cfg.ruler), sun: at([0, 0, 0]), centre: at(ruler) }; }"""
+_MAP_SET = """k => { const S = window.__SA3;
+  const b = S.bodies().filter(x => x.data.optional === k), l = S.lines().filter(x => x.userData.optional === k);
+  return { on: S.optional(k), bodies: b.filter(x => x.obj.visible).length, lines: l.filter(x => x.visible).length }; }"""
+
+
+_OPENING_UP = "['picture', 'zoom'].includes(window.__SA3.opening().state)"
+# The opening's picture on screen: its side in px and where its mark is.
+_PICTURE_AT = """() => { const S = window.__SA3, r = document.getElementById('sa3-opening-picture').getBoundingClientRect();
+  const cfg = window.SA3_OPENINGS[S.opening().image].slides.find(s => s.name === S.opening().slide);
+  return { side: r.width, left: r.left, top: r.top, right: r.right, bottom: r.bottom,
+           mark: [r.left + cfg.mark.x * r.width, r.top + cfg.mark.y * r.height] }; }"""
+
+
+def _arrived_and_settled(page, url, width=1400, height=850):
+    """The app as a visitor has it, the arrival's map gone: an opening plays only without ?intro=0."""
+    errors = _arrive(page, url, width, height)
+    page.wait_for_function("window.__SA3.ready && ['done', 'off'].includes(window.__SA3.intro().state)",
+                           timeout=60_000)
+    return errors
+
+
+def _pick_pulsars(page):
+    page.get_by_role("button", name="More Modeled Systems").click()
+    _system_type(page, "Other").click()
+    page.get_by_role("option", name="Nearest Pulsars and Magnetars").click()
+    page.wait_for_function("k => window.__SA3.key === k", arg=PULSARS, timeout=60_000)
+
+
+def test_picking_the_pulsar_view_opens_on_the_golden_record(page, app_url):
+    from hybrasil.viz import pulsars as ps
+    errors = _arrived_and_settled(page, app_url)
+    assert page.evaluate("() => window.__SA3.opening().state") == "off"
+    _pick_pulsars(page)
+    page.wait_for_function(_OPENING_UP, timeout=10_000)
+    got = page.evaluate("() => window.__SA3.opening()")
+    assert (got["image"], got["slide"]) == ("golden-record", "standard")
+    assert page.locator("#sa3-opening").count() == 1
+    # The scene lies under the picture: the Sun under the pulsar map's centre, the Galaxy's centre under
+    # the end of the map's long line, seen from the north galactic pole.
+    r = page.evaluate(_OPENING_AT, list(ps.GALACTIC_CENTRE_KLY))
+    assert math.dist(r["sun"], r["mark"]) < 2 and math.dist(r["centre"], r["end"]) < 2, r
+    assert r["end"][0] > r["mark"][0] + 200                  # the Galaxy's centre to the right
+    # The map's centre, and the Sun under it, are in the middle of the window, where the camera looks.
+    assert math.dist(r["mark"], [700, 425]) < 2, r
+    assert page.evaluate("() => window.__SA3.controls.target.length()") < 1e-6
+    near = page.evaluate("() => window.__SA3.camera.position.toArray()")
+    # The picture starts whole and zooms in to the map: once in, its mark is the window's centre and
+    # the record is larger than the window.
+    page.wait_for_function("window.__SA3.opening().state === 'zoom'", timeout=15_000)
+    page.wait_for_timeout(900)
+    assert page.evaluate("() => window.__SA3.opening().view") == "box"
+    box = page.evaluate(_PICTURE_AT)
+    assert math.dist(box["mark"], [700, 425]) < 2 and box["side"] > 1400, box
+    up = page.evaluate("""() => { const S = window.__SA3, c = S.camera, q = c.position.clone().set(0, 5, 0).project(c),
+        o = c.position.clone().set(0, 0, 0).project(c); return q.y - o.y; }""")
+    assert up > 0                                            # l = 90 is up: not mirrored
+    # The map is on: its eleven pulsars beyond the nearest hundred and all fifteen lines.
+    assert page.evaluate(_MAP_SET, ps.MAP_SET) == {"on": True, "bodies": 11, "lines": 15}
+    page.wait_for_function("window.__SA3.opening().state === 'done'", timeout=15_000)
+    assert page.locator("#sa3-opening").count() == 0
+    # The camera stays on the map: no easing out to the view's usual framing.
+    page.wait_for_timeout(2_500)
+    assert not page.evaluate("() => window.__SA3.flying()")
+    assert page.evaluate("() => window.__SA3.camera.position.toArray()") == pytest.approx(near)
+    assert page.evaluate(_MAP_SET, ps.MAP_SET)["on"] is True
+    # Orient is what leaves it.
+    page.get_by_role("button", name="Orient").click()
+    page.wait_for_function("d => !window.__SA3.flying() && window.__SA3.camera.position.length() > 1.5 * d",
+                           arg=math.hypot(*near), timeout=20_000)
+    assert page.evaluate("() => window.__SA3.controls.target.length()") < 1e-6
+    assert not errors, errors
+
+
+def test_a_click_lifts_the_golden_record_early(page, app_url):
+    _arrived_and_settled(page, app_url)
+    _pick_pulsars(page)
+    page.wait_for_function(_OPENING_UP, timeout=10_000)
+    page.mouse.click(700, 700)
+    page.wait_for_function("window.__SA3.opening().state === 'done'", timeout=2_500)
+
+
+def test_the_opening_is_a_switch_that_stays_off_and_never_plays_on_a_reload(page, app_url):
+    from hybrasil.viz import pulsars as ps
+    _arrived_and_settled(page, app_url)
+    _pick_pulsars(page)
+    page.wait_for_function("window.__SA3.opening().state === 'done'", timeout=20_000)
+    # A reload reopens the view the tab was on, with no picture: the page was not picked.
+    page.reload()
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    assert page.evaluate("() => [window.__SA3.key, window.__SA3.opening().state]") == [PULSARS, "off"]
+    assert page.evaluate(_MAP_SET, ps.MAP_SET) == {"on": False, "bodies": 0, "lines": 0}
+    # Its row in Even more features turns it off, and that is remembered.
+    page.get_by_role("button", name="Even more features").click()
+    item = page.get_by_role("menuitemcheckbox", name="Golden Record opening")
+    assert item.get_attribute("aria-checked") == "true"
+    item.click()
+    assert page.evaluate("() => localStorage.getItem('sa3.set.opening')") == "off"
+    page.reload()
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    page.evaluate("() => window.__SA3.open('solar')")
+    page.wait_for_function("window.__SA3.key === 'solar'", timeout=60_000)
+    _pick_pulsars(page)
+    page.wait_for_timeout(500)
+    assert page.evaluate("() => window.__SA3.opening().state") == "off" and page.locator("#sa3-opening").count() == 0
+    assert page.evaluate(_MAP_SET, ps.MAP_SET)["on"] is False
+
+
+def test_the_opening_slide_follows_the_screen_shape(page, app_url):
+    _arrived_and_settled(page, app_url, 420, 900)
+    # The picture's request is left unanswered, which holds the opening on the whole record: all of
+    # it is inside the window.
+    page.route("**/opening/**", lambda route: None)
+    page.evaluate("k => { window.__SA3.open(k); }", PULSARS)
+    page.wait_for_function("window.__SA3.opening().state === 'picture'", timeout=60_000)
+    assert page.evaluate("() => window.__SA3.opening()") == {"state": "picture", "image": "golden-record",
+                                                               "slide": "mobile", "view": "full"}
+    whole = page.evaluate(_PICTURE_AT)
+    assert whole["left"] > 0 and whole["top"] > 0 and whole["right"] < 420 and whole["bottom"] < 900, whole
+    assert whole["side"] == pytest.approx(0.9 * 420, abs=1)
+    from hybrasil.viz import pulsars as ps
+    r = page.evaluate(_OPENING_AT, list(ps.GALACTIC_CENTRE_KLY))
+    assert math.dist(r["sun"], r["mark"]) < 2 and math.dist(r["centre"], r["end"]) < 2, r
+    assert math.dist(r["mark"], [210, 450]) < 2, r           # the middle of the window here too
+
+
 def test_app_opens_on_a_featured_system_with_a_button_for_each(app):
     assert app.evaluate("() => window.__SA3.key") == "solar"
     featured = app.evaluate("() => window.__SA3.index().filter(e => e.featured).length")
@@ -2190,7 +2328,10 @@ def test_app_nearest_pulsars_is_picked_from_the_other_system_type(app):
                  shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }"""
     r = app.evaluate(state)
     # 102 pulsars, 35 magnetars and the Sun; the seven magnetars at an assumed distance are not drawn.
-    assert r["units"] == "kly" and r["n"] == 138 and r["shown"] == 131
+    # The fixture's ?intro=0 turns the Golden Record opening off, and with it nothing switches the map on:
+    # its eleven pulsars are counted (149 bodies) and hidden.
+    assert app.evaluate("() => window.__SA3.opening().state") == "off"
+    assert r["units"] == "kly" and r["n"] == 138 + 11 and r["shown"] == 131
     # Hollow: the 77 pulsars at a model distance and the two magnetar candidates.
     assert r["hollow"] == 79
     # True distances, and every switch off: no line from the Sun, no model range, no arrow, no far shell.
