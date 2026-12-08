@@ -10,4 +10,22 @@ every run, so they read the committed snapshot in data/ instead
 
 import os
 
+import pytest
+
 os.environ.setdefault("HYBRASIL_DATA_SOURCE", "snapshot")
+
+
+@pytest.fixture(scope="module")
+def without_special_objects():
+    """A view as it is on its own, with no special objects laid over it.
+
+    The special objects (`viz/special_objects.py`) add bodies, lines and switches to every view a
+    row names.  A module that pins a view's own bodies and switches asks for this, by
+    ``pytestmark = pytest.mark.usefixtures("without_special_objects")``; what the overlay adds is
+    pinned in `tests/test_special_objects_view.py`.
+    """
+    from hybrasil.viz import special_objects
+    patch = pytest.MonkeyPatch()
+    patch.setattr(special_objects, "attach", lambda *a, **k: None)
+    yield
+    patch.undo()

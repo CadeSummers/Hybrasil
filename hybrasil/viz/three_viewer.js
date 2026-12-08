@@ -493,6 +493,18 @@ function nFrames() {
   return Math.round(sys.drift.steps * (r.to - r.from)) + 1;
 }
 
+// Where a sampled path ({jd: [...], pos: [x, y, z, ...]}) is at Julian date t: linear between
+// its samples, held at either end (viz/special_objects.py, track_at).
+function trackAt(T, t) {
+  const J = T.jd, P = T.pos, n = J.length;
+  let lo = 0, hi = n - 1;
+  if (t <= J[0]) hi = 0; else if (t >= J[hi]) lo = hi;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (J[m] <= t) lo = m; else hi = m; }
+  if (hi <= lo) { const k = (t <= J[0] ? 0 : n - 1) * 3; return [P[k], P[k + 1], P[k + 2]]; }
+  const w = (t - J[lo]) / (J[hi] - J[lo]), a = lo * 3, b = hi * 3;
+  return [P[a] + (P[b] - P[a]) * w, P[a + 1] + (P[b + 1] - P[a + 1]) * w, P[a + 2] + (P[b + 2] - P[a + 2]) * w];
+}
+
 // Where elements put a body at Julian date t, relative to its parent: the
 // pipeline of mechanics/kepler.py (elements_to_cartesian), step for step.
 // el = [a, e, i, Omega, omega, M0, epoch, period]; tests/test_kepler_js.py
@@ -549,12 +561,20 @@ function setFrame(f) {
   const w = (b === 0) ? 0 : t;            // never interpolate across the wrap
   const K = sys.kepler;
   const span = spanNow();
-  const tNow = (K && K.n === n && n > 1) ? K.t0 + (a + w) * (span ? span.days : K.t1 - K.t0) / (n - 1) : null;
+  // A span may start in the past (the special objects' Space age): `start` then replaces the figure's.
+  const t0 = (span && span.start != null) ? span.start : (K ? K.t0 : 0);
+  const tNow = (K && K.n === n && n > 1) ? t0 + (a + w) * (span ? span.days : K.t1 - K.t0) / (n - 1) : null;
   const memo = {};
   for (let i = 0; i < bodies.length; i++) {
     const name = bodies[i].data.name;
     if (tNow !== null && K.bodies[name]) {
       const p = keplerPosition(K, name, tNow, memo);
+      bodies[i].obj.position.set(p[0], p[1], p[2]);
+      continue;
+    }
+    if (tNow !== null && bodies[i].data.track) {
+      // A special object with a sampled path (a spacecraft): where the path is at this moment.
+      const p = trackAt(bodies[i].data.track, tNow);
       bodies[i].obj.position.set(p[0], p[1], p[2]);
       continue;
     }
@@ -569,7 +589,8 @@ function setFrame(f) {
   for (const m of bandMeshes) placeBand(m);
   liveBands();
   // The figure's own window keeps its dates; another span reads as time elapsed.
-  if (span && tNow !== null) ui.date(elapsedText(tNow - K.t0), jdDate(tNow));
+  if (span && span.start != null && tNow !== null) ui.date(jdDate(tNow));
+  else if (span && tNow !== null) ui.date(elapsedText(tNow - K.t0), jdDate(tNow));
   // Only every sixth frame carries a date (Plotly's slider ticks); the rest are worked out here.
   else ui.date(sys.frames.labels[Math.round(anim.frame) % n] || (tNow !== null ? jdDate(tNow) : ''));
 }
@@ -626,7 +647,7 @@ function resampleCoils() {
       const pts = new Float32Array(Math.max(n, 2) * 3);
       let c = null;
       for (let i = 0; i < n; i++) {
-        const p = keplerPosition(K, u.coil, K.t0 + span.days * i / (n - 1), {});
+        const p = keplerPosition(K, u.coil, (span.start != null ? span.start : K.t0) + span.days * i / (n - 1), {});
         if (!c) c = p.slice();
         pts[i * 3] = p[0] - c[0]; pts[i * 3 + 1] = p[1] - c[1]; pts[i * 3 + 2] = p[2] - c[2];
       }
@@ -2865,7 +2886,9 @@ const ui = (() => {
   function buildLegend() {
     legendBody.innerHTML = '';
     let n = 0;
-    const shownBodies = bodies.filter((b) => b.data.legend !== false && !bodyLook(b.data).group);
+    // A body of an optional set that is off (a special object) is not listed until its switch is on.
+    const shownBodies = bodies.filter((b) => b.data.legend !== false && !bodyLook(b.data).group
+      && bodyInSet(b.data));
     if (shownBodies.length) legendBody.appendChild(heading('Bodies'));
     shownBodies.forEach((b) => {
       const sw = document.createElement('span');
@@ -3249,6 +3272,7 @@ window.__SA3 = {
   showInfo: (name) => ui.showInfo(name),
   setSky, skyUV,
   setFrame, nFrames, anim: () => anim,
+  open: (id) => openSystem(id),
 };
 
 // ── Opening systems ─────────────────────────────────────────────────────────
@@ -3293,7 +3317,7 @@ async function openSystem(id) {
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || r.statusText);
       // A view's entries stay with its scene; a system's go in the page's table (infoFor).
-      if (entry && entry.view) d.scene.info = d.body_info || {};
+      if (entry && entry.view) d.scene.info = Object.assign({}, d.scene.info, d.body_info);
       else window._SA_BODY_INFO = Object.assign(window._SA_BODY_INFO || {}, d.body_info || {});
       SYSTEMS[id] = d.scene;
     } catch (e) {

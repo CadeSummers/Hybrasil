@@ -685,3 +685,24 @@ drawn that day by the Nearest Pulsars and Magnetars view (`hybrasil/viz/pulsars.
 - [ ] **SGR 0755-2933's assumed 3.5 kpc** is the distance of a Be star that its own paper says is likely not
   the burst's source. The rule (a paper's value, else the median) put it there; the owner may prefer the median.
 - [ ] A marker shape of its own for a rotating radio transient: the viewer draws a disc, a diamond or a square.
+
+## Special objects (6 December 2026)
+
+Notable objects to show in the views they touch, each behind a switch under Even more features:
+spacecraft, the interstellar objects, the Solar System's boundaries, the Wow! signal, humanity's
+messages, single messengers. The data is on the sheet (`Special Objects`, 45 rows; `Special Object
+Trajectories`, 8,013 rows; `data/special_objects/validation.md`), drawn by `viz/special_objects.py`.
+
+- [x] **The two tabs**, researched and written, with `tests/test_special_objects.py`.
+- [x] **The owner's rulings** (6 Dec 2026, `validation.md`): both Wow! horns drawn from minimum to maximum, so
+  labelled; Ehman's positions; the radio shell from 10 Jan 1946; Mariner 10 keeps its row.
+- [x] **A loader and a model** (`data/special_objects_loader.py`, `models/special_object.py`).
+- [x] **The viewer feature** (6 Dec 2026, `viz/special_objects.py`, `docs/architecture/special-objects.md`):
+  one switch per kind in Even more features; tracked bodies and two Play spans that start in the past in
+  the Solar System; rays, points and the Wow! minimum-to-maximum lines in the light-year views.
+  A browser test of the switches (7 Dec 2026). **Not released**: a pull request, unmerged until the owner
+  has looked at it (`python -m hybrasil.cli --serve`).
+- [ ] **Before release**: the owner's look at it; labels overlap near the Sun with every set on; a craft in orbit round a planet
+  zigzags (the tab's thinning is wider than its orbit: re-thin those legs, or draw them planet-centred).
+- [ ] **Ideas**: flyby markers along each path; each escape craft's star encounters drawn in Nearby Stellar
+  Motion; the Huygens descent; more craft (Mars cruises, Giotto, NEAR) if the owner wants them.

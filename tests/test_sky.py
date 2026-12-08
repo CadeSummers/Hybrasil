@@ -122,7 +122,9 @@ def _carries_the_sky(fig, system):
     from hybrasil.viz import photosynthesis_rings as pr
     from hybrasil.viz import reference_orbits as ro
     meta = dict(fig.layout.meta)
-    assert set(meta) - set(sky_meta(system)) <= {pr.META_KEY, ro.META_KEY, "optional_sets", "kepler"}
+    from hybrasil.viz import special_objects as so      # and the special objects, where a row names the system
+    assert set(meta) - set(sky_meta(system)) <= {pr.META_KEY, ro.META_KEY, so.META_KEY, "optional_sets", "kepler"}
+    meta.pop(so.META_KEY, None)
     meta.pop(pr.META_KEY, None)
     meta.pop(ro.META_KEY, None)
     meta.pop("optional_sets", None)

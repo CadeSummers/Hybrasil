@@ -117,7 +117,11 @@ def view_name(key: str) -> str:
 
 def build_view(key: str, catalog: Optional[object] = None, planetless: Optional[dict] = None):
     """(figure, body_info) for one view, featured or listed."""
-    return (FEATURED_VIEWS.get(key) or LISTED_VIEWS[key])[1](catalog, planetless)
+    fig, info = (FEATURED_VIEWS.get(key) or LISTED_VIEWS[key])[1](catalog, planetless)
+    # The view's special objects (viz/special_objects.py), behind switches in Even more features.
+    from .viz import special_objects
+    special_objects.attach(fig, view_name(key), info=info)
+    return fig, info
 
 
 def system_kind(key: str) -> str:

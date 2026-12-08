@@ -15,6 +15,9 @@ from hybrasil.views import FEATURED_VIEWS, LISTED_VIEWS, build_view, system_kind
 from hybrasil.viz import galaxies as gx
 from hybrasil.viz.three_viewer import figure_to_scene
 
+# The view on its own: what the special objects add is pinned in test_special_objects_view.py.
+pytestmark = pytest.mark.usefixtures("without_special_objects")
+
 KEY = "nearest-galaxies"
 M31 = "Andromeda Galaxy (M31)"
 DISPUTED = {"Draco II", "Tucana III", "Cetus II", "Balbinot 1", "Eridanus III"}
