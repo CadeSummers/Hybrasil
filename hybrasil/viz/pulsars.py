@@ -52,6 +52,7 @@ KINDS = {
     CANDIDATE: ("Magnetar candidates", "#C792EA", "diamond", 6.0),
 }
 MEASURED_TITLE, MODEL_TITLE = "measured distance", "model distance (hollow)"
+MAP_TITLE = "Voyager map pulsars"
 CANDIDATE_TITLE = "Magnetar candidates (hollow)"
 ASSUMED_TITLE = "Magnetars at an assumed distance (hollow)"
 GROUP_HEADING = "Neutron stars by kind"
@@ -70,6 +71,12 @@ RANGE_SET = "model-range"
 ASSUMED_SET = "assumed-distances"
 SIZE_SET = "size-by-field"
 MOTION_SET = "sky-motion"
+# The Pioneer and Voyager pulsar map (the Voyager Pulsar Map tab), and the view's opening on the record's cover.
+MAP_SET = "voyager-map"
+OPENING_SET = "opening"
+OPENING_IMAGE = "golden-record"
+MAP_COLOUR = "#E8C766"
+MAP_CENTRE_LINE = "Voyager map line to the Galactic centre"
 # Size by magnetic field: the logarithm of the dipole field, from 10^8 gauss (a millisecond pulsar) up.
 SIZE_RANGE = (3.0, 15.0)
 SIZE_ZERO_LOG = 8.0
@@ -88,7 +95,7 @@ GALACTIC_CENTRE_KLY = (26.5, 0.0, 0.0)
 def kind_of(s: NeutronStar) -> str:
     """What the star is, as this view groups it."""
     k = s.kind.strip().lower()
-    if s.tab == "pulsar":
+    if s.tab != "magnetar":
         return k if k in (MSP, RRAT) else PULSAR
     if "candidate" in k:
         return CANDIDATE
@@ -100,13 +107,15 @@ def group_of(s: NeutronStar) -> tuple[str, str]:
     title, colour, _, _ = KINDS[kind_of(s)]
     if s.assumed:
         return ASSUMED_TITLE, colour
-    if s.tab == "pulsar":
+    if s.tab == "map":
+        title = MAP_TITLE
+    if s.tab != "magnetar":
         return f"{title}: {MODEL_TITLE if s.model_distance else MEASURED_TITLE}", colour
     return (CANDIDATE_TITLE if s.candidate else title), colour
 
 
 def _legend_rank(s: NeutronStar) -> tuple:
-    return (s.assumed, list(KINDS).index(kind_of(s)), s.tab == "pulsar" and s.model_distance)
+    return (s.tab == "map", s.assumed, list(KINDS).index(kind_of(s)), s.tab != "magnetar" and s.model_distance)
 
 
 def has_position(s: NeutronStar) -> bool:
@@ -151,6 +160,17 @@ def placed_rows(stars: dict[str, list[NeutronStar]]) -> list[NeutronStar]:
     return sorted(out, key=lambda s: (_legend_rank(s), s.distance_ly))
 
 
+def map_rows(stars: dict[str, list[NeutronStar]], placed: list[NeutronStar]) -> list[tuple[NeutronStar, bool]]:
+    """The Voyager map's pulsars in line order: (the row that is drawn, whether the map tab adds it).
+
+    A map pulsar that is on the view already (three are among the nearest hundred) is that row,
+    drawn once; the rest are the map tab's own rows, which exist only while the map is switched on.
+    """
+    own = {s.name: s for s in placed}
+    return [(own.get(s.name, s), s.name not in own) for s in sorted(stars.get("map", []), key=lambda s: s.map_line or 0)
+            if has_position(s)]
+
+
 def model_range(s: NeutronStar):
     """The two electron-density models' places for a model-distance pulsar, in kly, or None."""
     if not s.model_distance or None in (s.dm_ymw16_kpc, s.dm_ne2001_kpc) or not s.distance_ly:
@@ -184,8 +204,10 @@ def _optional(s: NeutronStar, key: str) -> dict:
 
 
 def build_pulsars_figure(stars: dict[str, list[NeutronStar]], source: str = "") -> tuple[go.Figure, dict]:
-    """(figure, body info) for the two tabs' rows, with the Sun at the origin."""
+    """(figure, body info) for the tabs' rows, with the Sun at the origin."""
     placed = placed_rows(stars)
+    on_map = map_rows(stars, placed)
+    added = sorted((s for s, new in on_map if new), key=lambda s: (_legend_rank(s), s.distance_ly))
     shown = [s for s in placed if not s.assumed]
     far = max(shown, key=lambda s: s.distance_ly)
     half = far.distance_ly * KLY_PER_LY * MARGIN
@@ -206,6 +228,28 @@ def build_pulsars_figure(stars: dict[str, list[NeutronStar]], source: str = "") 
         traces.append(go.Scatter3d(
             x=[p[0]], y=[p[1]], z=[p[2]], mode="markers", name=s.name, marker=marker(s), showlegend=False,
             hoverinfo="name", legendgroup=title, legendgrouptitle=dict(text=title), meta=meta or None))
+    for s in added:
+        # A map pulsar beyond the nearest hundred: there only while the map is on, as an assumed magnetar is.
+        title, _ = group_of(s)
+        p = position(s)
+        meta = {"optional": MAP_SET}
+        if field_size(s) is not None:
+            meta["alt_size"] = field_size(s)
+        traces.append(go.Scatter3d(
+            x=[p[0]], y=[p[1]], z=[p[2]], mode="markers", name=s.name, marker=marker(s), showlegend=False,
+            hoverinfo="name", legendgroup=title, legendgrouptitle=dict(text=title), meta=meta))
+    for s, _ in on_map:
+        p = position(s)
+        traces.append(go.Scatter3d(
+            x=[0.0, p[0]], y=[0.0, p[1]], z=[0.0, p[2]], mode="lines", name=f"{s.name} Voyager map line",
+            line=dict(color=MAP_COLOUR, width=2, dash="solid" if s.solid else "dot"), opacity=0.85,
+            showlegend=False, hoverinfo="skip", meta=_optional(s, MAP_SET)))
+    if on_map:
+        # The map's fifteenth line.  It is the Sun's: the viewer hides a line with its set only if it has an owner.
+        traces.append(go.Scatter3d(
+            x=[0.0, GALACTIC_CENTRE_KLY[0]], y=[0.0, GALACTIC_CENTRE_KLY[1]], z=[0.0, GALACTIC_CENTRE_KLY[2]],
+            mode="lines", name=MAP_CENTRE_LINE, line=dict(color=MAP_COLOUR, width=2), opacity=0.85,
+            showlegend=False, hoverinfo="skip", meta={"owner": SUN_NAME, "optional": MAP_SET}))
     for s in placed:
         _, colour = group_of(s)
         p = position(s)
@@ -270,6 +314,15 @@ def build_pulsars_figure(stars: dict[str, list[NeutronStar]], source: str = "") 
          "title": "Size each marker by the logarithm of its surface dipole field, from a hundred million gauss "
                   "(millisecond pulsars) to a million billion (magnetars). The field is a proxy computed from "
                   "the spin and its slowing, not a measurement; a row with none keeps its size"},
+        *([{"key": MAP_SET, "label": "Voyager pulsar map", "default": False,
+            "title": f"The pulsar map on the Pioneer plaques and the Voyager Golden Record cover, drawn where its "
+                     f"{len(on_map)} pulsars are now thought to be: a line from the Sun to each, and one to the "
+                     f"Galaxy's centre. {len(added)} of them lie beyond the nearest hundred and are drawn only "
+                     "while this is on. They were chosen in 1971 for their timing and their spread of "
+                     "directions, not for being near"},
+           {"key": OPENING_SET, "label": "Golden Record opening", "default": True, "persist": True,
+            "title": "Open this view on NASA's photograph of the Voyager Golden Record cover, which fades into "
+                     "its pulsar map drawn here. Off, the view opens at once"}] if on_map else []),
         {"key": MOTION_SET, "label": "Motion across the sky", "default": False,
          "title": f"An arrow for each star with a measured proper motion: its travel in {ARROW_YEARS:,} years "
                   "at its distance, across the line of sight only and relative to the Sun. No radial speed is "
@@ -283,6 +336,12 @@ def build_pulsars_figure(stars: dict[str, list[NeutronStar]], source: str = "") 
         "alt_size": {"set": SIZE_SET},
         "optional_sets": [dict(o, menu="features") for o in sets],
     }
+    if on_map:
+        # What the viewer needs to open on the record's cover: the picture, the switch that allows it, the
+        # set it turns on, the point that sits under the picture's mark, and the picture's ruler in the
+        # scene (the map's line to the Galactic centre, which the photograph's own line is laid over).
+        meta["opening"] = {"set": OPENING_SET, "image": OPENING_IMAGE, "show": MAP_SET, "anchor": [0.0, 0.0, 0.0],
+                           "normal": [0.0, 0.0, 1.0], "ruler": list(GALACTIC_CENTRE_KLY)}
     fig = go.Figure(data=traces)
     fig.update_layout(
         title=dict(text=title, font=dict(color=themes.FONT_COLOR, size=16)),
@@ -292,7 +351,8 @@ def build_pulsars_figure(stars: dict[str, list[NeutronStar]], source: str = "") 
     )
     ranked = {"pulsar": sum(1 for s in pulsars if s.rank is not None),
               "magnetar": sum(1 for s in magnetars if s.rank is not None)}
-    return fig, pulsars_info(placed, ranked, len(assumed))
+    return fig, pulsars_info(placed + added, ranked, len(assumed), {s.name: m for m in stars.get("map", [])
+                                                                    for s, _ in on_map if s.name == m.name})
 
 
 # ── the info panel ─────────────────────────────────────────────────────────
@@ -326,8 +386,8 @@ def _period(p: float) -> str:
 PROXY = "a proxy from the spin and its slowing (a dipole in a vacuum), not a measurement"
 
 
-def neutron_star_rows(s: NeutronStar, n: int) -> list[list]:
-    """[label, value, note] rows for one neutron star's info panel."""
+def neutron_star_rows(s: NeutronStar, n: int, on_map: NeutronStar | None = None) -> list[list]:
+    """[label, value, note] rows for one neutron star's info panel; `on_map` is its Voyager map row, if any."""
     kind = KINDS[kind_of(s)][0].rstrip("s")
     if s.tab == "magnetar" and s.kind:
         k = s.kind.strip()
@@ -339,7 +399,7 @@ def neutron_star_rows(s: NeutronStar, n: int) -> list[list]:
     rows = [["Kind", kind, hollow]]
     if s.other_name:
         rows.append(["Also called", s.other_name, ""])
-    if s.rank is not None:
+    if s.rank is not None and s.tab != "map":
         among = "pulsars on the tab" if s.tab == "pulsar" else "magnetars with a published distance"
         rows.append(["Distance rank", f"{s.rank} of {n}", f"1 = nearest the Sun, among the {among}"])
     note = _kpc(s.distance_kpc) if s.distance_kpc is not None else ""
@@ -350,7 +410,7 @@ def neutron_star_rows(s: NeutronStar, n: int) -> list[list]:
     if s.assumed:
         rows.append(["Distance standing", "assumed", "no distance is published for it: no rank, and off the map "
                                                      "unless Assumed distances is switched on"])
-    if s.tab == "pulsar":
+    if s.tab != "magnetar":
         rows.append(["Distance confidence", s.confidence or "no data",
                      "a parallax, an association or hydrogen absorption" if not s.model_distance else
                      "from how far its pulses are delayed by the Galaxy's electrons, through a model of them"])
@@ -387,6 +447,19 @@ def neutron_star_rows(s: NeutronStar, n: int) -> list[list]:
                      "length · relative to the Sun, with no speed along the line of sight"
                      + (" · scales with a model distance" if s.model_distance else "")
                      + (" · scales with an assumed distance" if s.assumed else "")])
+    if on_map is not None and on_map.map_line is not None:
+        m = on_map
+        rows.append(["Voyager pulsar map", f"line {m.map_line} of 14",
+                     "counted clockwise from the line to the Galaxy's centre"
+                     + (f" · {m.map_name} to the map's designers" if m.map_name else "")])
+        if m.map_units is not None and m.map_period_s is not None:
+            rows.append(["Period on the map", _period(m.map_period_s),
+                         f"written along the line in binary as {m.map_units:,} periods of the hydrogen "
+                         "hyperfine transition, as measured about 1970"])
+        if m.map_longitude_deg is not None and m.map_length is not None:
+            rows.append(["Drawn on the map", f"toward l {m.map_longitude_deg:.0f}°, length {m.map_length:g}",
+                         "the line to the Galaxy's centre is 100; the map's distances are those of 1971 and off "
+                         "by factors of several, so the line here is longer or shorter than the etched one"])
     if s.l_deg is not None and s.b_deg is not None:
         rows.append(["Galactic position", f"l {s.l_deg:.2f}°, b {s.b_deg:+.2f}°",
                      f"RA {s.ra_deg:.3f}°, Dec {s.dec_deg:+.3f}°" if s.ra_deg is not None else ""])
@@ -401,7 +474,7 @@ def neutron_star_rows(s: NeutronStar, n: int) -> list[list]:
     return rows
 
 
-def pulsars_info(stars: list[NeutronStar], ranked: dict, n_assumed: int = 0) -> dict:
+def pulsars_info(stars: list[NeutronStar], ranked: dict, n_assumed: int = 0, on_map: dict | None = None) -> dict:
     """Body name -> info-panel entry, keyed as the figure names the markers."""
     out = {SUN_NAME: {
         "rows": [["Position", "the origin", "every distance here is measured from the Sun"],
@@ -425,7 +498,7 @@ def pulsars_info(stars: list[NeutronStar], ranked: dict, n_assumed: int = 0) -> 
                   "nearby: this is the nearest known, not the nearest there are"]],
         "zoom_half": SUN_ZOOM_KLY, "sources": [], "goto": system_id_for_host("Sun")}}
     for s in stars:
-        out[s.name] = {"rows": neutron_star_rows(s, ranked.get(s.tab, 0)),
+        out[s.name] = {"rows": neutron_star_rows(s, ranked.get(s.tab, 0), (on_map or {}).get(s.name)),
                        "zoom_half": max(0.08 * s.distance_ly, 40.0) * KLY_PER_LY,
                        "sources": [[label, url] for label, url in s.links]}
     return out

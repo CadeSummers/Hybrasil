@@ -11,6 +11,7 @@ writes
     site/api/systems/<slug>.json     one file per system, as /api/systems/<id>
     site/sky/milky_way_4k.jpg        the background Milky Way
     site/intro/*                     the intro's maps (web/intro/)
+    site/opening/*/*                 the pictures a view opens on (web/opening/)
     site/llms.txt                    the canonical home, licences and citations (web/discovery.py)
     site/_headers, robots.txt, .nojekyll
 
@@ -35,7 +36,7 @@ import shutil
 from pathlib import Path
 from typing import Callable, Optional
 
-from ..viz.three_viewer import INTRO_DIR, SKY_DIR, SKY_FILE, intro_files
+from ..viz.three_viewer import INTRO_DIR, OPENING_DIR, SKY_DIR, SKY_FILE, intro_files, opening_files
 from . import discovery
 from .app import SystemLibrary, app_page
 
@@ -50,6 +51,7 @@ SITEKEY_ENV = "HYBRASIL_TURNSTILE_SITEKEY"
 INDEX_FILE = f"{API_DIR}/systems.json"
 SKY_PATH = f"sky/{SKY_FILE}"
 INTRO_PATH = "intro/"
+OPENING_PATH = "opening/"
 
 # Cloudflare Pages reads this file; GitHub Pages ignores it.  Scenes change
 # with each build, the sky never does, the intro's maps seldom.
@@ -65,6 +67,9 @@ HEADERS = f"""/*
   Cache-Control: public, max-age=2592000
 
 /intro/*
+  Cache-Control: public, max-age=86400
+
+/opening/*
   Cache-Control: public, max-age=86400
 """
 
@@ -159,7 +164,7 @@ def build_site(library: SystemLibrary, out_dir, initial: str = "solar", *,
     page = app_page(library, initial, api_base=API_DIR, index_url=INDEX_FILE, sky=SKY_PATH,
                     suggest_url=SUGGEST_PATH,
                     turnstile_sitekey=os.environ.get(SITEKEY_ENV) or None,
-                    intro_base=INTRO_PATH)
+                    intro_base=INTRO_PATH, opening_base=OPENING_PATH)
     (out / "index.html").write_text(page, encoding="utf-8")
     total += len(page.encode("utf-8"))
     sky = SKY_DIR / SKY_FILE
@@ -173,6 +178,10 @@ def build_site(library: SystemLibrary, out_dir, initial: str = "solar", *,
         for name in names:
             shutil.copyfile(INTRO_DIR / name, out / INTRO_PATH / name)
             total += (INTRO_DIR / name).stat().st_size
+    for name in opening_files():
+        (out / OPENING_PATH / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(OPENING_DIR / name, out / OPENING_PATH / name)
+        total += (OPENING_DIR / name).stat().st_size
     (out / "_headers").write_text(HEADERS, encoding="utf-8")
     (out / "robots.txt").write_text(ROBOTS, encoding="utf-8")
     (out / discovery.LLMS_FILE).write_text(discovery.llms_txt(), encoding="utf-8")

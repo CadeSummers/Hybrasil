@@ -91,6 +91,30 @@ def intro_config(base: str = INTRO_URL) -> Optional[dict]:
     return {"slides": [dict(s, image=base + s["image"]) for s in slides]}
 
 
+# An opening (hybrasil/web/opening/<name>/): a picture a view opens on, which fades into the scene
+# laid under it (three_viewer.js, "Opening").  A view names its picture in `meta["opening"]`; the
+# web app serves the slides under /opening/ and the static site copies them to opening/.
+OPENING_DIR = Path(__file__).parent.parent / "web" / "opening"
+OPENING_URL = "/opening/"
+
+
+def _openings() -> dict[str, dict]:
+    return {p.parent.name: json.loads(p.read_text(encoding="utf-8"))
+            for p in sorted(OPENING_DIR.glob("*/opening.json"))}
+
+
+def opening_files() -> list[str]:
+    """Every file the openings serve, as `<name>/<image>`: each slide's image."""
+    return [f"{name}/{s['image']}" for name, cfg in _openings().items() for s in cfg["slides"]]
+
+
+def openings_config(base: str = OPENING_URL) -> Optional[dict]:
+    """{name: {slides}} with each image a URL under `base`, or None where there is no opening."""
+    out = {name: {"slides": [dict(s, image=f"{base}{name}/{s['image']}") for s in cfg["slides"]]}
+           for name, cfg in _openings().items()}
+    return out or None
+
+
 # The intro's first paint: its overlay, styled and filled in before the
 # three.js module (and the CDN it imports from) has loaded.  It plays on an
 # arrival -- a link, a typed or searched URL -- and never on a reload or
@@ -406,6 +430,9 @@ def figure_to_scene(fig: go.Figure) -> dict:
         # ([{key, label, default, count, title, menu?}]); a set with
         # menu "features" is a row of the Even more features menu instead.
         "optionalSets": meta.get("optional_sets"),
+        # A picture the view opens on, and how the scene lies under it ({set, image, show, anchor,
+        # normal, ruler}; viz/pulsars.py); None for all but one view.
+        "opening": meta.get("opening"),
         # Dropdowns of tick boxes for the sets that name them in `menu` ({key: {label, base?, all?}}):
         # `base` is a row for what is always drawn, `all` one that ticks every box.
         "optionalMenus": meta.get("optional_menus"),
@@ -473,7 +500,7 @@ def _page(systems: dict, labels: dict, kinds: dict, initial: str, extra_js: str,
           api_base: Optional[str], title: str, sky: Optional[str],
           index_url: Optional[str] = None, suggest_url: Optional[str] = None,
           turnstile_sitekey: Optional[str] = None, head: str = "",
-          intro: Optional[dict] = None) -> str:
+          intro: Optional[dict] = None, openings: Optional[dict] = None) -> str:
     intro_css, intro_body = _intro_html(intro)
     importmap = {"imports": {
         "three": f"{_THREE_CDN}/build/three.module.js",
@@ -505,6 +532,7 @@ window.SA3_SKY     = {_script_json(sky)};
 window.SA3_SUGGEST_URL = {_script_json(suggest_url)};
 window.SA3_TURNSTILE_SITEKEY = {_script_json(turnstile_sitekey)};
 window.SA3_ABOUT   = {_script_json(about())};
+window.SA3_OPENINGS = {_script_json(openings)};
 {extra_js}
 </script>
 <script>
@@ -549,7 +577,7 @@ def build_app_html(initial: str, extra_js: str = "", api_base: str = "/api",
                    index_url: Optional[str] = None, sky: str = SKY_URL,
                    suggest_url: Optional[str] = None,
                    turnstile_sitekey: Optional[str] = None, head: str = "",
-                   intro: Optional[dict] = None) -> str:
+                   intro: Optional[dict] = None, openings: Optional[dict] = None) -> str:
     """The web app's shell: no systems in it, everything fetched from `api_base`.
 
     `initial` is the system id opened first -- a featured key or
@@ -560,10 +588,11 @@ def build_app_html(initial: str, extra_js: str = "", api_base: str = "/api",
     posts (no button without one), and `turnstile_sitekey` the hosted site's
     bot check (web/suggestions.py).  `head` is added to the page's <head>:
     the web app's description and JSON-LD (web/discovery.py).  `intro` is
-    `intro_config()`'s, for the map shown on arrival; none, no intro.
+    `intro_config()`'s, for the map shown on arrival; none, no intro.  `openings`
+    is `openings_config()`'s, the pictures a view may open on.
     """
     return _page({}, {}, {}, initial, extra_js, api_base, "Hybrasil Star and Exoplanet Map", sky,
-                 index_url, suggest_url, turnstile_sitekey, head, intro)
+                 index_url, suggest_url, turnstile_sitekey, head, intro, openings)
 
 
 def save_three_html(figures: dict, initial: str, path: str,

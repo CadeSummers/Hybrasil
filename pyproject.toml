@@ -62,8 +62,10 @@ hybrasil = "hybrasil.cli:main"
 include = ["hybrasil*"]
 
 # The viewer's JavaScript, the About panel and Suggest Changes rules, and the
-# Milky Way background and the intro's maps. viz/sky and web/intro are data
+# Milky Way background, the intro's maps and the openings' pictures. viz/sky, web/intro
+# and web/opening are data
 # directories, not packages.
 [tool.setuptools.package-data]
 hybrasil = ["about.json", "viz/*.js", "viz/sky/*.jpg", "web/*.js", "web/*.json",
-            "web/intro/*.webp", "web/intro/*.json"]
+            "web/intro/*.webp", "web/intro/*.json",
+            "web/opening/*/*.webp", "web/opening/*/opening.json"]

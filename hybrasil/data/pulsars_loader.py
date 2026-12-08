@@ -16,11 +16,14 @@ from ..models.neutron_star import NeutronStar
 from .bursts_loader import parse_links
 from .catalog_loader import Table, build_tables
 
-PULSAR_TAB, MAGNETAR_TAB = "100 Nearest Pulsars", "Magnetars"
+PULSAR_TAB, MAGNETAR_TAB, MAP_TAB = "100 Nearest Pulsars", "Magnetars", "Voyager Pulsar Map"
 # tab key -> (tab, the name column, the column that says what kind of star, a header that marks the tab)
 TABS = {
-    "pulsar": (PULSAR_TAB, "pulsar", "class", "distance confidence"),
+    "pulsar": (PULSAR_TAB, "pulsar", "class", "distance rank"),
     "magnetar": (MAGNETAR_TAB, "magnetar", "status", "derivative limit"),
+    # The fourteen pulsars of the Pioneer and Voyager pulsar map: the pulsar tab's columns, a line
+    # of the map in place of a rank (data/voyager_pulsar_map/).
+    "map": (MAP_TAB, "pulsar", "class", "map line"),
 }
 VELOCITY = ("sky-plane velocity x (km/s, toward galactic centre)", "sky-plane velocity y (km/s, toward l = 90)",
             "sky-plane velocity z (km/s, toward north galactic pole)")
@@ -29,7 +32,8 @@ VELOCITY = ("sky-plane velocity x (km/s, toward galactic centre)", "sky-plane ve
 def neutron_star_table(workbook: dict, tab: str) -> Optional[Table]:
     """A neutron star tab, found by its headers as every tab is, or None when the workbook has none."""
     _, name, kind, mark = TABS[tab]
-    return next((t for t in build_tables(workbook) if t.has(name, kind, mark, "period (s)")), None)
+    return next((t for t in build_tables(workbook) if t.has(name, kind, mark, "period (s)", "distance confidence")
+                 or (tab == "magnetar" and t.has(name, kind, mark, "period (s)"))), None)
 
 
 def parse_neutron_stars(workbook: dict, tab: str) -> list[NeutronStar]:
@@ -49,7 +53,7 @@ def parse_neutron_stars(workbook: dict, tab: str) -> list[NeutronStar]:
         name = table.text(row, name_col)
         if not name:
             continue
-        rank = number(row, "distance rank")
+        rank, line, units = number(row, "distance rank"), number(row, "map line"), number(row, "map period (hydrogen units)")
         v = tuple(number(row, h) for h in VELOCITY)
         out.append(NeutronStar(
             name=name, tab=tab, kind=table.text(row, kind_col), rank=None if rank is None else int(rank),
@@ -71,13 +75,19 @@ def parse_neutron_stars(workbook: dict, tab: str) -> list[NeutronStar]:
             transverse_kms=number(row, "transverse speed (km/s)"), velocity_kms=None if None in v else v,
             pm_source=text(row, "proper motion source"), checked=text(row, "checked"), notes=text(row, "notes"),
             position_source=text(row, "position source"), distance_source=text(row, "distance source"),
-            timing_source=text(row, "timing source"), links=parse_links(text(row, "links"))))
-    out.sort(key=lambda s: (s.rank is None, s.rank or 0, s.distance_ly is None, s.distance_ly or 0.0, s.name))
+            timing_source=text(row, "timing source"), links=parse_links(text(row, "links")),
+            map_line=None if line is None else int(line), map_name=text(row, "name on the map (sagan et al. 1972)"),
+            map_units=None if units is None else int(units), map_period_s=number(row, "map period (s)"),
+            map_angle_deg=number(row, "map angle from the galactic centre line (deg)"),
+            map_longitude_deg=number(row, "map longitude (deg)"),
+            map_length=number(row, "map length (galactic centre = 100)")))
+    out.sort(key=lambda s: (s.rank is None, s.rank or 0, s.map_line or 0, s.distance_ly is None, s.distance_ly or 0.0,
+                            s.name))
     return out
 
 
 def load_neutron_stars(workbook: Optional[dict] = None) -> dict[str, list[NeutronStar]]:
-    """{"pulsar": [...], "magnetar": [...]} from the given workbook, else the live sheet, else the snapshot."""
+    """{"pulsar": [...], "magnetar": [...], "map": [...]} from the given workbook, else the live sheet, else the snapshot."""
     return load_neutron_stars_sourced(workbook)[0]
 
 
