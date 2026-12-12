@@ -466,7 +466,7 @@ _KIT_EXPORTS = {
     "outlineMesh": "_outlineMesh", "shellMesh": "_shellMesh",
     "nameMatches": "_nameMatches", "bandPanel": "_bandPanel",
     "showInfoPanel": "showInfoPanel", "hideInfoPanel": "hideInfoPanel",
-    "setInfoGoto": "setInfoGoto", "setInfoSuggest": "setInfoSuggest",
+    "setInfoGoto": "setInfoGoto", "setInfoSuggest": "setInfoSuggest", "setInfoClose": "setInfoClose",
 }
 
 
@@ -510,12 +510,23 @@ def _page(systems: dict, labels: dict, kinds: dict, initial: str, extra_js: str,
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 {head}<style>
   html, body {{ margin: 0; height: 100%; background: #07071a; overflow: hidden;
                font-family: monospace; color: #ccccee; }}
-  #sa3-root {{ position: absolute; inset: 0; }}{intro_css}
+  /* As tall as what shows (dvh), not as the window with the browser's bars away;
+     three_viewer.js, fitRoot(), then sets it from the visual viewport. */
+  #sa3-root {{ position: fixed; top: 0; left: 0; width: 100%; height: 100%; height: 100dvh; }}
+  /* A phone (three_viewer.js, COMPACT): every control is a finger wide. */
+  @media (max-width: 700px), (max-height: 500px) {{
+    #sa3-bar button, #sa3-dock button {{ min-height: 34px; }}
+    #sa3-legend label {{ min-height: 24px; }}
+    /* Safari on a phone zooms the page in on a focused text box whose type is
+       under 16 px, and never zooms back out.  At 16 px it leaves the page alone. */
+    input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea, select {{
+      font-size: 16px !important; }}
+  }}{intro_css}
 </style>
 <script type="importmap">{json.dumps(importmap)}</script>
 </head>

@@ -108,6 +108,8 @@ Double-click zoom converts a body's Cartesian AU position to Plotly's normalized
 
 **Rule**: whenever you add a body — no matter how far out — the centering fix is automatic. No JS changes needed; the Python build pipeline handles it.
 
+All of the above is the Plotly viewer. The three.js viewer frames by camera distance, and since 12 Dec 2026 by the window's shape too: `fitDistance()`, `docs/architecture/three-renderer.md`, "Fitting the window".
+
 ## Multi-scale zoom — how it works
 
 The zoom system supports continuous navigation from the full solar system (~770 AU) down to individual moon orbits (~0.003 AU) without any fixed floor or snap-out.

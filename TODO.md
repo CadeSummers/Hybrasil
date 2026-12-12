@@ -75,6 +75,25 @@ move to Planets.
 
 ## Viewer
 
+- **Phone layout (12 December 2026): the playback dock and the fit to the window,
+  still open.** See `docs/architecture/three-renderer.md`, "The dock" and "Fitting
+  the window".
+  - **Not seen on a real phone.** Checked in headless Chromium at 390x844, 360x740
+    and 844x390 only. A phone browser's moving toolbars (`dvh`), notch insets
+    (`env(safe-area-inset-*)`) and emoji widths are untested.
+  - **A phone on its side frames a system small.** The Solar System's outermost
+    orbit takes about a third of the window's height at 844x390: `fitDistance()`
+    stands back by what the bar and the dock take, which there is nearly half the
+    height.
+  - **A long reference-arrow label runs off the left edge** of an upright phone
+    ("Galactic Center: 26,670 Light Years / ..." in the Solar System).
+  - More Modeled Systems' type buttons and rows still act on `mousedown`, on
+    purpose (the search box keeps its focus); a tap fires it. Toolbar buttons
+    are 34 px tall on a phone, not the 36 first planned.
+  - Why Play was once not shown at all on the owner's phone was never written
+    down; the dock is over every panel now, which covers the likeliest cause (the
+    info panel drawn over the toolbar).
+
 - **In the Plotly viewer, a moon's orbit ellipse stays where its planet
   started.** The three.js viewer (the default) moves it with the planet since
   26 September 2026. See rule 5 in `docs/architecture/three-renderer.md`.
