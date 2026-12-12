@@ -423,19 +423,28 @@
 
   function setInfoGoto(handler) { _infoGoto = handler; }
   function setInfoSuggest(handler) { _infoSuggest = handler; }
+  // A close button on every entry, where the viewer asks for one: the three.js
+  // viewer does, since on a phone there is no pointer to drag the panel away with.
+  var _infoClose = false;
+  function setInfoClose(on) { _infoClose = !!on; }
 
   function createInfoPanel() {
     if (_infoPanelEl) return;
     var el = document.createElement('div');
     el.id = '_sa_info_panel';
     el.style.cssText = [
-      'position:fixed', 'bottom:12px', 'left:12px',
+      // --sa-dock and --sa-top are what the three.js viewer's playback dock and
+      // toolbar take of the window (0 in the Plotly viewer, which sets neither):
+      // the panel stands on the one and stops under the other.
+      'position:fixed', 'bottom:calc(12px + var(--sa-dock, 0px))', 'left:12px',
       'background:rgba(6,6,24,0.94)', 'color:#aaddff',
       'border:1px solid #334d6e', 'border-radius:6px',
       'padding:10px 14px', 'font-family:monospace', 'font-size:12px',
-      'min-width:200px', 'max-width:340px', 'z-index:9997',
+      'min-width:200px', 'max-width:min(340px, calc(100vw - 24px))', 'z-index:9997',
       // A long entry (a star with thirty rows) scrolls rather than running off the top.
-      'max-height:calc(100vh - 24px)', 'overflow-y:auto', 'box-sizing:border-box',
+      'max-height:calc(100vh - 24px - var(--sa-dock, 0px) - var(--sa-top, 0px))',
+      'max-height:calc(100dvh - 24px - var(--sa-dock, 0px) - var(--sa-top, 0px))',
+      'overflow-y:auto', 'box-sizing:border-box', 'touch-action:manipulation',
       'opacity:0', 'transition:opacity 0.25s',
       'pointer-events:auto', 'display:none'
     ].join(';');
@@ -534,7 +543,14 @@
       }
     }
 
+    if (_infoClose) {
+      html = '<button type="button" id="_sa_info_close" aria-label="Close" title="Close"'
+           + ' style="float:right;margin:-4px -8px 4px 8px;min-width:28px;min-height:28px;font:inherit;'
+           + 'color:#aaddff;background:#141c28;border:1px solid #334d6e;border-radius:3px;cursor:pointer;">'
+           + '✕</button>' + html;
+    }
     _infoPanelEl.innerHTML = html;
+    if (_infoClose) document.getElementById('_sa_info_close').addEventListener('click', hideInfoPanel);
     if (target) {
       document.getElementById('_sa_info_goto').addEventListener('click', function () {
         _infoGoto.go(target);

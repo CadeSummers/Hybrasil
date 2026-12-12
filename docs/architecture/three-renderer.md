@@ -257,16 +257,21 @@ Below 700 px wide, or 500 px tall (a phone on its side), the viewer folds its
 controls away so the system has the screen (`COMPACT`, `setCompact()` in
 `three_viewer.js`). Everything starts closed until tapped. Since 13 Oct 2026:
 
-- **The toolbar is one row:** `⦿` Orient, `◁` Back, `◎ Off` Bands, `▶` Play,
-  the time slider and its date, and `⋯`. Each icon-only button keeps its full
-  name as `aria-label`. The `⋯` menu holds search, Sky, Even more features
+- **The toolbar is one row:** `⦿` Orient, `◁` Back, `◎ Off` Bands and `⋯`
+  (playback is in the dock, below). Each icon-only button keeps its full
+  name as `aria-label`. A scene's frame button names its frame alone
+  (`⇢ Solar Reference`) and is cut short rather than taking a row. The `⋯` menu holds search, Sky, Even more features
   (opening in place), the optional-set buttons, Suggest Changes and About.
   These are the same elements, moved by `MENU_ITEMS`, which leaves a comment
   marker where each one stood so it goes back to that exact place on a wider
   screen.
 - **More Modeled Systems** drops from the whole bar, edge to edge.
-- **Markers are drawn at 70%** (`PHONE_MARKER`, `markerPx()`): a star at
-  about 16 px instead of 23, so a crowded inner system stays readable. A
+- **Markers are drawn at 55%** (`PHONE_MARKER`, `markerPx()`; 70% until 12 Dec
+  2026): a star at about 13 px instead of 23, so a crowded inner system stays
+  readable. A scene of more than `CROWD_AT` (60) bodies draws them smaller
+  again, by `sqrt(60 / n)` down to half (`phoneScale()`): Nearby Stellar
+  Motion's stars are at 27.5%. No marker goes under 2 px (`MARKER_FLOOR`), or
+  under its own size where that is smaller. Arrows and lines are not thinned. A
   rotated phone or narrowed window resizes them live (`resizeMarkers()`).
   The pick radius stays `PICK_PX`, so a smaller marker is no harder to tap.
 
@@ -286,6 +291,67 @@ panel pushes the legend header below it, and an open legend is drawn opaque over
 the panel's header. `test_three_a_phone_folds_featured_bands_and_legend` drives all of
 this at iPhone size, and every other browser test runs at 1400 × 850, which is
 not compact.
+
+## The dock: playback along the bottom
+
+Since 12 Dec 2026 playback is not in the toolbar. `dock` (`#sa3-dock`) is a row
+of its own on the bottom edge of every screen, wide or phone: Play, the time
+range arrow, the scrubber and the date. The same elements as before, so every
+handler and `window.__SA3` hook is unchanged.
+
+- **The scrubber takes the width** Play and the date leave, so a long run can
+  be stopped on a moment. The date keeps the widest it has been in the open
+  system (`dateCh`), so the scrubber does not change length as Play runs.
+- **Nothing covers it.** The dock is z-index 9999, over the info panel (9997),
+  the band panel and the legend, and under a dialog. `layout()` measures it and
+  stands everything else on it: the credits, the legend's and band panel's
+  `max-height`, and, through the `--sa-dock` / `--sa-top` custom properties on
+  `<html>`, `band_kit.js`'s info panel. The Plotly viewer sets neither property,
+  and its panel is where it always was.
+- **The time range menu opens upward** and scrolls if it is taller than the
+  window.
+- **Hidden where there is nothing to play** (`nFrames() <= 1`), as Play was.
+- **On a phone** Play is 44 x 40 px and a long date (Nearest Bursts' "... · 12
+  of 30 arrived", any scene with `pulses`) has a line of its own over the
+  scrubber.
+- **The info panel has a close button** (`setInfoClose`, three.js viewer only),
+  and a tap on nothing puts it away. Before this a phone had no way to dismiss
+  it but a drag.
+- Heights are `dvh` where the browser has it (`VH`), the viewport is
+  `viewport-fit=cover`, and the dock and bar pad by the safe-area insets.
+- **Every text box is 16 px on a phone** (the page's compact media query in
+  `three_viewer.py`). Safari zooms the page in on a focused box set smaller
+  (More Modeled Systems' search, which takes focus as it opens) and stays
+  zoomed, cutting the scene off. Not reproducible in Chromium.
+- **The root is as tall as what shows** (`fitRoot()`, called by `resize()`):
+  `#sa3-root` is `position: fixed`, `100dvh`, and then set from
+  `window.visualViewport` (its `height` and `offsetTop`), so the dock stands on
+  Safari's bottom address bar and not under it. Skipped while the page is
+  pinch-zoomed, and while a text box has a keyboard up. Written from the owner's
+  report on an iPhone and not reproducible in Chromium, where the two heights
+  are always equal.
+
+## Fitting the window
+
+Every framing distance was a fixed multiple of a half-width, right only where
+the window's height limits the view. `fitDistance(r, base)` keeps that multiple
+(`base`) and stands further back when the window's *width* would not hold a
+sphere of radius `r`: `FIT_MARGIN * r / (tan(fov / 2) * aspect)`. On a phone the
+height counted is what the bar and the dock leave. A window wider than about
+3:2 is framed exactly as before. `orient()`, `frameBody()`, `frameObjects()`,
+the intro's fly-out and the bursts' arrivals use it; the intro's island and the
+opening picture are pixel-exact already and do not.
+
+`lastFraming` is the opening view or Orient, kept until the user moves the
+camera (a drag, a pinch, a wheel, any flight). While it stands, a resize or a
+turned phone repeats it (`resized()`), so the system fits the new shape; a view
+the user chose is never moved.
+
+Tests: `test_three_play_is_in_a_dock_along_the_bottom_and_nothing_covers_it`
+(wide and three phone sizes), `..._a_system_is_framed_inside_a_phones_window`,
+`..._a_wide_window_is_framed_as_it_always_was`,
+`..._a_turned_phone_is_framed_again_unless_the_view_was_moved`. Not testable
+here: a real phone browser's moving toolbars, notch insets and emoji widths.
 
 ## What it does not do yet
 

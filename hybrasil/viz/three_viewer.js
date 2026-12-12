@@ -32,7 +32,12 @@ const PICK_PX = 14;           // how close the pointer must be to a body
 // smaller, so a crowded inner system stays readable on a small screen.  The
 // pick radius stays PICK_PX: a smaller marker is no smaller a target.
 const COMPACT = window.matchMedia('(max-width: 700px), (max-height: 500px)');
-const PHONE_MARKER = 0.7;
+const PHONE_MARKER = 0.55;
+// A scene of many bodies (Nearby Stellar Motion's few hundred stars) draws each
+// smaller still on a phone: by the square root of how far past CROWD_AT it
+// is, down to CROWD_MIN.  No marker is drawn under MARKER_FLOOR px across, or
+// under its own size where that is smaller.
+const CROWD_AT = 60, CROWD_MIN = 0.5, MARKER_FLOOR = 2;
 
 // ── Renderer, camera, controls ──────────────────────────────────────────────
 const root = document.getElementById('sa3-root');
@@ -240,7 +245,13 @@ function disposeWorld() {
 // A marker's drawn size in device pixels: Plotly's marker size, the 0.9
 // that matches Plotly's look, the pixel ratio, and smaller on a phone.
 function markerPx(size) {
-  return size * 0.9 * renderer.getPixelRatio() * (COMPACT.matches ? PHONE_MARKER : 1);
+  const full = size * 0.9, ratio = renderer.getPixelRatio();
+  if (!COMPACT.matches) return full * ratio;
+  return Math.max(full * phoneScale(), Math.min(full, MARKER_FLOOR)) * ratio;
+}
+function phoneScale() {
+  const n = sys && sys.bodies ? sys.bodies.length : 0;
+  return PHONE_MARKER * Math.max(CROWD_MIN, Math.min(1, Math.sqrt(CROWD_AT / Math.max(n, 1))));
 }
 // A scene with an `altSize` set (Brightest Stars: size by true luminosity)
 // draws each body at its `altSize` while that set is on.
@@ -899,7 +910,8 @@ function pulseFrame(s) {
       const eye = p.clone().sub(t);
       // Going in, remember how far out the view was; coming out, go back there.
       if (act === 1 && !pulse.view.startsWith('true')) pulse.home = eye.length();
-      const far = act === 1 ? (compressOn() ? squashR(P.half) : P.half) * 2.4 : (pulse.home || (sys.half || 1) * 2.4);
+      const near = compressOn() ? squashR(P.half) : P.half, wide = sys.half || 1;
+      const far = act === 1 ? fitDistance(near, near * 2.4) : (pulse.home || fitDistance(wide, wide * 2.4));
       flyTo(new THREE.Vector3(), eye.normalize().multiplyScalar(far));
     }
     pulse.view = view;
@@ -1086,6 +1098,7 @@ function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
 // since a free rotation can leave the view rolled any way at all.
 function flyTo(target, position, up) {
   spin = null;
+  lastFraming = null;
   flight = { t0: performance.now(), fromT: controls.target.clone(), toT: target.clone(),
              fromP: camera.position.clone(), toP: position.clone() };
   if (up) {
@@ -1130,7 +1143,7 @@ function rotateView(q) {
   camera.lookAt(controls.target);
 }
 
-function addSpin(q) { spin = spin ? q.multiply(spin) : q; }
+function addSpin(q) { lastFraming = null; spin = spin ? q.multiply(spin) : q; }
 
 function stepSpin() {
   if (!spin) return;
@@ -1385,6 +1398,25 @@ function zoomLimit() {
   return far;
 }
 
+// How far back shows a sphere of radius `r` whole.  `base` is the distance
+// the caller has always used, right where the window's height is what limits
+// the view; a window narrower than that (a phone held upright) is limited by
+// its width, and the camera stands back until the width holds `r` too.  On a
+// phone the height is what the bar and the dock leave of it.
+const FIT_MARGIN = 0.92;      // of the scene's half-width, which is already padded by a tenth
+function fitDistance(r, base) {
+  const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  let byHeight = base;
+  if (COMPACT.matches) {
+    const h = root.clientHeight || window.innerHeight, c = ui.chrome();
+    byHeight = base * h / Math.max(h / 2, h - c.top - c.bottom);
+  }
+  return Math.max(byHeight, FIT_MARGIN * r / (tan * camera.aspect));
+}
+// The framing a resize repeats: Orient's or the opening view's, until the
+// user moves the camera themselves (a drag, a pinch, a flight elsewhere).
+let lastFraming = null;
+
 // 'initial' opens on the figure's own three-quarter view; otherwise Orient
 // looks straight down the band plane's normal, as the Plotly Orient does.
 function orient(animate = true, mode = 'above', keepHistory = false) {
@@ -1396,18 +1428,20 @@ function orient(animate = true, mode = 'above', keepHistory = false) {
     const e = new THREE.Vector3(sys.eye[0], sys.eye[1], sys.eye[2]);
     // Plotly's eye is in units of the box half-width; a little further back
     // keeps an eccentric outer orbit (Planet Nine) inside the frame.
-    pos = e.multiplyScalar(half * 1.3);
+    pos = e.clone().normalize().multiplyScalar(fitDistance(half, e.length() * half * 1.3));
   } else {
     // A hair off the normal: a camera exactly along `up` has no defined roll.
     const side = Math.abs(n.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
-    pos = n.clone().multiplyScalar(half * 2.4).addScaledVector(side.cross(n).normalize(), half * 1e-3);
+    pos = n.clone().multiplyScalar(fitDistance(half, half * 2.4)).addScaledVector(side.cross(n).normalize(), half * 1e-3);
   }
   if (!keepHistory) viewHistory.length = 0;
-  if (animate) { flyTo(new THREE.Vector3(), pos, n); return; }
+  const again = () => orient(false, mode, true);
+  if (animate) { flyTo(new THREE.Vector3(), pos, n); lastFraming = again; return; }
   camera.up.copy(n);
   controls.target.set(0, 0, 0);
   camera.position.copy(pos);
   controls.update();
+  lastFraming = again;
 }
 
 // Double-click framing: the same zoom_half_au the Plotly viewer uses, which
@@ -1417,7 +1451,7 @@ function frameBody(b) {
   pushView();
   const { p, half } = bodyFrame(b);
   const dir = camera.position.clone().sub(controls.target).normalize();
-  flyTo(p, p.clone().addScaledVector(dir, half * 2.2));
+  flyTo(p, p.clone().addScaledVector(dir, fitDistance(half, half * 2.2)));
   ui.toast(b.data.name);
   ui.showInfo(b.data.name);
 }
@@ -1459,7 +1493,7 @@ function frameObjects(objs, label) {
   const c = box.getCenter(new THREE.Vector3());
   const half = Math.max(box.getSize(new THREE.Vector3()).length() / 2, 1e-5);
   const dir = camera.position.clone().sub(controls.target).normalize();
-  flyTo(c, c.clone().addScaledVector(dir, half * 2.6));
+  flyTo(c, c.clone().addScaledVector(dir, fitDistance(half, half * 2.6)));
   ui.toast(label);
 }
 
@@ -1631,7 +1665,8 @@ renderer.domElement.addEventListener('click', (e) => {
   if (pressedAt && Math.hypot(e.clientX - pressedAt[0], e.clientY - pressedAt[1]) > 4) return;
   const b = pick(e.clientX, e.clientY);
   if (b && b.cloud) cloudInfo(b);
-  if (b) ui.showInfo(b.data.name);
+  // A tap on nothing puts the panel away: a phone has no other way to say so.
+  if (b) ui.showInfo(b.data.name); else ui.hideInfo(400);
 });
 renderer.domElement.addEventListener('pointermove', (e) => {
   const b = pick(e.clientX, e.clientY);
@@ -1642,6 +1677,7 @@ renderer.domElement.addEventListener('pointermove', (e) => {
 // double-click starts would close the panel it just opened.
 controls.addEventListener('start', () => {
   flight = null;
+  lastFraming = null;
   ui.hideInfo(800);
 });
 
@@ -1849,11 +1885,32 @@ function recomputeBands(P, A, G, liveOnly) {
 const ui = (() => {
   const css = 'background:#111130;color:#aaddff;border:1px solid #333366;border-radius:4px;'
             + 'padding:4px 10px;font-family:monospace;font-size:12px;cursor:pointer;';
+  // A phone's browser bars come and go: dvh is the height that is showing now.
+  const VH = window.CSS && CSS.supports && CSS.supports('height', '1dvh') ? 'dvh' : 'vh';
+  const MENU_MAX_H = `calc(100${VH} - 120px)`;
   const bar = document.createElement('div');
+  bar.id = 'sa3-bar';
   // Above the legend and panels (10), so the system dropdown drops over them.
-  Object.assign(bar.style, { position: 'absolute', top: '8px', left: '8px', right: '8px',
+  // Clear of a notch or a rounded corner: never less than the usual 8 px.
+  Object.assign(bar.style, { position: 'absolute', top: 'max(8px, env(safe-area-inset-top))',
+    left: 'max(8px, env(safe-area-inset-left))', right: 'max(8px, env(safe-area-inset-right))',
     display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', zIndex: 12 });
   root.appendChild(bar);
+  bar.style.touchAction = 'manipulation';
+  // Playback has the bottom edge to itself, on every screen: Play, the time
+  // range, a scrubber as wide as the window and the date.  It is over every
+  // panel (the info panel is 9997), so nothing can cover Play, and under a
+  // dialog.  Hidden where there is nothing to play.
+  const DOCK_Z = '9999';
+  const dock = document.createElement('div');
+  dock.id = 'sa3-dock';
+  Object.assign(dock.style, { position: 'absolute', left: '0', right: '0', bottom: '0',
+    display: 'none', flexWrap: 'nowrap', gap: '8px', alignItems: 'center', boxSizing: 'border-box',
+    padding: '14px max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) '
+      + 'max(8px, env(safe-area-inset-left))',
+    background: 'linear-gradient(rgba(6,6,24,0), rgba(6,6,24,0.88) 45%)',
+    touchAction: 'manipulation', zIndex: DOCK_Z });
+  root.appendChild(dock);
   const btn = (text, onClick) => {
     const b = document.createElement('button'); b.textContent = text; b.style.cssText = css;
     b.addEventListener('click', onClick); bar.appendChild(b); return b;
@@ -1905,6 +1962,7 @@ const ui = (() => {
     const box = document.createElement('div');
     box.setAttribute('role', 'menu');
     box.style.cssText = 'position:absolute;top:calc(100% + 4px);left:0;width:300px;max-width:calc(100vw - 16px);'
+      + `max-height:${MENU_MAX_H};overflow-y:auto;`
       + 'box-sizing:border-box;display:none;flex-direction:column;gap:6px;z-index:20;'
       + 'background:rgba(10,10,30,0.97);border:1px solid #333366;border-radius:4px;'
       + 'padding:6px;box-shadow:0 6px 18px rgba(0,0,0,0.5)';
@@ -1936,7 +1994,7 @@ const ui = (() => {
       sync();
     }
     button.addEventListener('click', () => setOpen(!open));
-    document.addEventListener('mousedown', (ev) => { if (open && !wrap.contains(ev.target)) setOpen(false); });
+    document.addEventListener('pointerdown', (ev) => { if (open && !wrap.contains(ev.target)) setOpen(false); });
     const self = {
       wrap, box,
       sync(sets, menu) {
@@ -2026,8 +2084,9 @@ const ui = (() => {
   // The arrow beside Play: what a view's Play runs over (`drift.ranges`), in a
   // menu built like Even more features.  Hidden in a scene that declares none.
   const rangeWrap = document.createElement('span');
-  rangeWrap.style.cssText = 'position:relative;display:none';
-  bar.appendChild(rangeWrap);
+  rangeWrap.style.cssText = 'position:relative;display:none;flex:none';
+  dock.append(playBtn, rangeWrap);
+  playBtn.style.flex = 'none';
   const rangeBtn = document.createElement('button');
   rangeBtn.style.cssText = css;
   rangeBtn.title = 'Time range';
@@ -2037,8 +2096,10 @@ const ui = (() => {
   rangeWrap.appendChild(rangeBtn);
   const rangeBox = document.createElement('div');
   rangeBox.setAttribute('role', 'menu');
-  rangeBox.style.cssText = 'position:absolute;top:calc(100% + 4px);left:0;width:max-content;min-width:230px;'
+  // Upward: the dock is at the bottom.  A list taller than the window scrolls.
+  rangeBox.style.cssText = 'position:absolute;bottom:calc(100% + 4px);left:0;width:max-content;min-width:230px;'
     + 'max-width:min(440px, calc(100vw - 16px));'
+    + `max-height:calc(100${VH} - 72px);overflow-y:auto;`
     + 'box-sizing:border-box;display:none;flex-direction:column;gap:6px;z-index:20;'
     + 'background:rgba(10,10,30,0.97);border:1px solid #333366;border-radius:4px;'
     + 'padding:6px;box-shadow:0 6px 18px rgba(0,0,0,0.5)';
@@ -2047,11 +2108,11 @@ const ui = (() => {
   function closeRanges() {
     rangeOpen = false;
     rangeBox.style.display = 'none';
-    bar.style.zIndex = '12';
+    dock.style.zIndex = DOCK_Z;
   }
   rangeBtn.addEventListener('click', () => {
     if (rangeOpen) closeRanges();
-    else { rangeOpen = true; rangeBox.style.display = 'flex'; bar.style.zIndex = '10000'; }
+    else { rangeOpen = true; rangeBox.style.display = 'flex'; dock.style.zIndex = '10000'; }
     sync();
     if (rangeOpen) {
       // Keep the menu on the screen, measured once sync() has filled its rows:
@@ -2062,7 +2123,7 @@ const ui = (() => {
       if (over > 0) rangeBox.style.left = `${-over}px`;
     }
   });
-  document.addEventListener('mousedown', (ev) => {
+  document.addEventListener('pointerdown', (ev) => {
     if (rangeOpen && !rangeWrap.contains(ev.target)) { closeRanges(); sync(); }
   });
   function syncRanges() {
@@ -2106,11 +2167,17 @@ const ui = (() => {
   }
   const slider = document.createElement('input');
   Object.assign(slider, { type: 'range', min: 0, step: 'any', value: 0 });
-  slider.style.width = '150px';
+  // The whole width that Play and the date leave: room to stop on a moment.
+  slider.style.cssText = 'flex:1 1 60px;min-width:60px;width:auto;height:28px;margin:0;cursor:pointer';
+  slider.setAttribute('aria-label', 'Time');
   slider.addEventListener('input', () => { anim.playing = false; setFrame(+slider.value); sync(); });
-  bar.appendChild(slider);
-  const dateEl = document.createElement('span'); dateEl.style.cssText = 'font-size:12px;min-width:90px';
-  bar.appendChild(dateEl);
+  dock.appendChild(slider);
+  // The date keeps the widest it has been in this system, so the scrubber
+  // beside it does not change length as Play runs.
+  const dateEl = document.createElement('span');
+  dateEl.style.cssText = 'font-size:12px;white-space:nowrap;text-align:right;flex:none';
+  dock.appendChild(dateEl);
+  let dateCh = 0, dateFor = null;
   const spacer = document.createElement('span'); spacer.style.flex = '1'; bar.appendChild(spacer);
 
   // On a phone (compact, below) everything not reached for constantly moves
@@ -2131,12 +2198,13 @@ const ui = (() => {
   menuBox.style.cssText = 'position:absolute;top:calc(100% + 4px);right:0;width:240px;'
     + 'max-width:calc(100vw - 16px);box-sizing:border-box;display:none;flex-direction:column;'
     + 'gap:6px;z-index:20;background:rgba(10,10,30,0.97);border:1px solid #333366;'
-    + 'border-radius:4px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,0.5)';
+    + 'border-radius:4px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,0.5);'
+    + `max-height:calc(100${VH} - 64px);overflow-y:auto`;
   const menuSearch = document.createElement('div');
   menuSearch.style.cssText = 'display:flex;gap:6px';
   menuBox.appendChild(menuSearch);
   menuWrap.append(menuBtn, menuBox);
-  dateEl.after(menuWrap);
+  spacer.before(menuWrap);
 
   // ── Systems: featured buttons, and a More Modeled Systems dropdown ────
   // The featured systems -- the literature-built set -- get a button each.
@@ -2214,7 +2282,7 @@ const ui = (() => {
   moreCaption.style.cssText = 'padding:6px 4px 0;color:#8899bb;font-size:10px';
   const moreList = mk('div');
   moreList.setAttribute('role', 'listbox');
-  moreList.style.cssText = 'margin-top:6px;font-size:12px;max-height:60vh;overflow-y:auto';
+  moreList.style.cssText = `margin-top:6px;font-size:12px;max-height:60${VH};overflow-y:auto`;
   moreBox.append(kindRow, moreIn, moreCaption, moreList);
   const VISIBLE_ROWS = 12;      // the list's height, in systems; the rest scroll
   moreWrap.appendChild(moreBox);
@@ -2275,8 +2343,8 @@ const ui = (() => {
   // The button is a toggle: a second click puts the list away.
   tabMore.addEventListener('click', () => (moreOpen ? closeMore() : openMore()));
   // So does a click anywhere outside the dropdown.
-  document.addEventListener('mousedown', (ev) => {
-    if (moreOpen && !moreWrap.contains(ev.target)) closeMore();
+  document.addEventListener('pointerdown', (ev) => {
+    if (moreOpen &&!moreWrap.contains(ev.target)) closeMore();
   });
 
   function setIndex(index) {
@@ -2375,12 +2443,12 @@ const ui = (() => {
   // Twelve rows tall, measured rather than assumed, since a row's height
   // depends on its text; never taller than 60% of the window.
   function fitList() {
-    moreList.style.maxHeight = '60vh';
+    moreList.style.maxHeight = `60${VH}`;
     const rows = moreList.querySelectorAll('[role=option]');
     if (rows.length <= VISIBLE_ROWS) return;
     const first = rows[0], last = rows[VISIBLE_ROWS - 1];
     const h = last.offsetTop + last.offsetHeight - first.offsetTop;
-    moreList.style.maxHeight = `min(${h}px, 60vh)`;
+    moreList.style.maxHeight = `min(${h}px, 60${VH})`;
   }
 
   // Keep the highlighted row in view while the arrow keys move it.
@@ -2420,6 +2488,8 @@ const ui = (() => {
     overflowY: 'auto', background: 'rgba(10,10,30,0.8)', border: '1px solid #333366',
     borderRadius: '4px', padding: '6px 8px', fontSize: '11px', zIndex: 10 });
   root.appendChild(legend);
+  legend.id = 'sa3-legend';
+  legend.style.touchAction = 'manipulation';
   // The header shows only on a phone (compact), where the rows fold behind it.
   const legendHead = document.createElement('button');
   legendHead.type = 'button';
@@ -2450,7 +2520,7 @@ const ui = (() => {
     Object.assign(box.style, { background: 'rgba(10,10,30,0.97)', border: '1px solid #333366',
       borderRadius: '6px', boxShadow: '0 6px 24px rgba(0,0,0,0.6)', color: '#aaddff',
       fontFamily: 'monospace', fontSize: '12px', padding: '14px 16px', boxSizing: 'border-box',
-      width: 'min(560px, calc(100vw - 32px))', maxHeight: 'calc(100vh - 32px)', overflowY: 'auto' });
+      width: 'min(560px, calc(100vw - 32px))', maxHeight: `calc(100${VH} - 32px)`, overflowY: 'auto' });
     overlay.appendChild(box);
     document.body.appendChild(overlay);
     let opener = null;
@@ -2776,17 +2846,23 @@ const ui = (() => {
     // Inside the menu, Even more features and a scene's own dropdowns open in
     // place rather than as a second popup hanging off the screen's edge.
     for (const m of setMenus) {
-      Object.assign(m.box.style, compact ? { position: 'static', width: 'auto', marginTop: '6px' }
-        : { position: 'absolute', width: '300px', marginTop: '' });
+      // In place it is part of the ⋯ menu's own scroll, not a second one inside it.
+      Object.assign(m.box.style, compact
+        ? { position: 'static', width: 'auto', marginTop: '6px', maxHeight: 'none', overflowY: 'visible' }
+        : { position: 'absolute', width: '300px', marginTop: '', maxHeight: MENU_MAX_H, overflowY: 'auto' });
     }
     searchIn.style.width = compact ? '100%' : '130px';
     searchIn.style.boxSizing = compact ? 'border-box' : '';
-    // The time slider takes what is left of the first row.
-    // The time-range arrow shares the phone's one row: it and the slider give up the room it needs.
-    Object.assign(slider.style, compact ? { width: 'auto', flex: '1 1 36px', minWidth: '36px' }
-      : { width: '150px', flex: '', minWidth: '' });
-    rangeBtn.style.padding = compact ? '4px 5px' : '4px 10px';
-    Object.assign(dateEl.style, compact ? { minWidth: '', fontSize: '11px' } : { minWidth: '90px', fontSize: '12px' });
+    // The dock: a thumb's worth of Play and scrubber on a phone.
+    slider.style.height = compact ? '36px' : '28px';
+    Object.assign(playBtn.style, compact ? { minWidth: '44px', minHeight: '40px', fontSize: '15px' }
+      : { minWidth: '', minHeight: '', fontSize: '12px' });
+    Object.assign(rangeBtn.style, compact ? { minWidth: '36px', minHeight: '40px' } : { minWidth: '', minHeight: '' });
+    dateEl.style.fontSize = compact ? '11px' : '12px';
+    // The frame button names its frame alone, and gives way rather than taking a row.
+    Object.assign(frameBtn.style, compact
+      ? { maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }
+      : { maxWidth: '', overflow: '', textOverflow: '', whiteSpace: '' });
     spacer.style.display = compact ? 'none' : '';
     // More Modeled Systems drops from the whole bar, edge to edge, rather than
     // from its button, which on a phone sits too far right for a list that wide.
@@ -2816,7 +2892,7 @@ const ui = (() => {
     paintMenu();
   }
   menuBtn.addEventListener('click', () => setMenuOpen(!menuOpen));
-  document.addEventListener('mousedown', (ev) => {
+  document.addEventListener('pointerdown', (ev) => {
     if (menuOpen && !menuWrap.contains(ev.target)) setMenuOpen(false);
   });
   // A search, Suggest Changes or About is somewhere to go: fold the menu.
@@ -2849,7 +2925,7 @@ const ui = (() => {
     bar.style.zIndex = '10000';     // over the panels, as the other dropdowns are
     sync();
   });
-  document.addEventListener('mousedown', (ev) => {
+  document.addEventListener('pointerdown', (ev) => {
     if (featuredOpen && !featuredWrap.contains(ev.target)) closeFeatured();
   });
   function setLegendOpen(open) {
@@ -3053,9 +3129,26 @@ const ui = (() => {
     if (compact && panel && panel.el.style.display !== 'none' && panel.isOpen()) {
       lt = panel.el.getBoundingClientRect().bottom - root.getBoundingClientRect().top + 6;
     }
+    // Everything at the bottom stands on the dock, and nothing reaches under it.
+    const d = dock.offsetHeight;
+    chrome.top = t; chrome.bottom = d;
     legend.style.top = `${lt}px`;
-    legend.style.maxHeight = compact ? `calc(100% - ${lt + 8}px)` : '70%';
+    legend.style.maxHeight = compact ? `calc(100% - ${lt + 8 + d}px)` : `min(70%, calc(100% - ${lt + 8 + d}px))`;
     legend.style.zIndex = compact && legendOpen ? '9999' : '10';
+    credits.style.bottom = `${d + 6}px`;
+    if (panel) panel.el.style.maxHeight = `calc(100% - ${t + 8 + d}px)`;
+    // band_kit.js's info panel is the page's, not this bar's: it reads these.
+    const rs = document.documentElement.style;
+    if (rs.getPropertyValue('--sa-dock') !== `${d}px`) rs.setProperty('--sa-dock', `${d}px`);
+    if (rs.getPropertyValue('--sa-top') !== `${t}px`) rs.setProperty('--sa-top', `${t}px`);
+  }
+  const chrome = { top: 0, bottom: 0 };
+  // Long text (a burst's "… · 12 of 30 arrived") has a line of its own on a phone, over the scrubber.
+  function paintDate() {
+    const ownLine = compact && !!(sys && (sys.pulses || dateCh > 16));
+    dock.style.flexWrap = ownLine ? 'wrap' : 'nowrap';
+    Object.assign(dateEl.style, ownLine ? { order: '-1', flex: '1 0 100%', textAlign: 'center', minWidth: '' }
+      : { order: '', flex: 'none', textAlign: 'right', minWidth: dateCh ? `${dateCh}ch` : '' });
   }
   window.addEventListener('resize', layout);
 
@@ -3069,7 +3162,9 @@ const ui = (() => {
     frameBtn.style.display = mf ? '' : 'none';
     if (mf) {
       const o = mf.options.find((x) => x.key === motionFrame) || mf.options[0];
-      frameBtn.textContent = `⇢  ${mf.title}: ${o.label}`;
+      const full = `${mf.title}: ${o.label}`;
+      frameBtn.textContent = compact ? `⇢  ${o.label}` : `⇢  ${full}`;
+      if (compact) frameBtn.setAttribute('aria-label', full); else frameBtn.removeAttribute('aria-label');
     }
     const allSets = (sys && sys.optionalSets) || [];
     const sets = allSets.filter((o) => !o.menu);
@@ -3104,6 +3199,8 @@ const ui = (() => {
     // A static figure (--mode static) has one moment and nothing to play.
     const animated = nFrames() > 1;
     for (const el of [playBtn, slider, dateEl]) el.style.display = animated ? '' : 'none';
+    dock.style.display = animated ? 'flex' : 'none';
+    paintDate();
     syncRanges();
     slider.max = Math.max(0, nFrames() - 1);
     slider.value = anim.frame;
@@ -3195,7 +3292,13 @@ const ui = (() => {
     hideInfo(grace = 0) {
       if (K && Date.now() - infoShownAt >= grace) K.hideInfoPanel();
     },
-    date(text, title) { dateEl.textContent = text; dateEl.title = title || ''; },
+    date(text, title) {
+      dateEl.textContent = text; dateEl.title = title || '';
+      if (dateFor !== world) { dateFor = world; dateCh = 0; }
+      if (text.length > dateCh) { dateCh = text.length; paintDate(); }
+    },
+    // What the controls take of the window, top and bottom, in pixels.
+    chrome: () => chrome,
     hover(b, x, y) {
       if (!b) { tip.style.display = 'none'; renderer.domElement.style.cursor = ''; return; }
       const p = b.at || b.obj.position;       // where it is, not where compressed distances draw it
@@ -3220,7 +3323,22 @@ const ui = (() => {
 })();
 
 // ── Loop ────────────────────────────────────────────────────────────────────
+// A phone browser draws its own bars over the page (Safari's address bar,
+// along the bottom), and a root as tall as the layout viewport leaves the
+// dock under them.  The visual viewport is the part that shows: the root is
+// exactly that.  Not while the page is pinch-zoomed, and not for a keyboard,
+// which would squeeze the scene for as long as a search is being typed.
+function fitRoot() {
+  const vv = window.visualViewport;
+  if (!vv || Math.abs(vv.scale - 1) > 0.01) return;
+  const a = document.activeElement;
+  const typing = a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && /^(text|search|email|url|number|)$/.test(a.type)));
+  if (typing && vv.height < window.innerHeight - 100) return;
+  root.style.top = `${vv.offsetTop}px`;
+  root.style.height = `${vv.height}px`;
+}
 function resize() {
+  fitRoot();
   const w = root.clientWidth || window.innerWidth, h = root.clientHeight || window.innerHeight;
   renderer.setSize(w, h);
   labelRenderer.setSize(w, h);
@@ -3228,7 +3346,20 @@ function resize() {
   camera.updateProjectionMatrix();
   for (const m of lineMats) m.resolution.set(w, h);
 }
-window.addEventListener('resize', resize);
+// A turned phone, or a window dragged narrower, is framed again -- if the view
+// is still the one Orient or the opening gave, and not the user's own.
+function resized() {
+  resize();
+  if (lastFraming && sys) lastFraming();
+}
+window.addEventListener('resize', resized);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', resized);
+  // The bars sliding in or out can move the viewport without resizing it.
+  window.visualViewport.addEventListener('scroll', () => { if (root.style.top !== `${window.visualViewport.offsetTop}px`) resized(); });
+}
+// A keyboard put away: the root takes the whole window again.
+document.addEventListener('focusout', () => setTimeout(resized, 300));
 
 const FRAME_MS = 50;       // one figure frame per 50 ms, as the Plotly player
 function loop(now) {
@@ -3360,6 +3491,7 @@ if (window.SABandKit && window.SABandKit.setInfoGoto) {
   });
 }
 // Its "Suggest Changes" button: the form, with that body as the object.
+if (window.SABandKit && window.SABandKit.setInfoClose) window.SABandKit.setInfoClose(true);
 if (window.SA3_SUGGEST_URL && window.SABandKit && window.SABandKit.setInfoSuggest) {
   window.SABandKit.setInfoSuggest({ go: (name) => ui.suggest({ object: name }) });
 }
@@ -3452,7 +3584,7 @@ function frameOnIsland(b, slide) {
   const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
   const t = p.clone().addScaledVector(right, -(h.x - h.W / 2) * wpp)
     .addScaledVector(up, (h.y - h.H / 2) * wpp);
-  flight = null; spin = null;
+  flight = null; spin = null; lastFraming = null;
   controls.target.copy(t);
   camera.position.copy(t).addScaledVector(dir, d);
   controls.update();
@@ -3487,7 +3619,7 @@ function closeIntro(b) {
   if (b) {
     const { p, half } = bodyFrame(b);
     const dir = camera.position.clone().sub(controls.target).normalize();
-    flyTo(p, p.clone().addScaledVector(dir, half * 2.2));
+    flyTo(p, p.clone().addScaledVector(dir, fitDistance(half, half * 2.2)));
     ui.toast(b.data.name);
     ui.showInfo(b.data.name);
   }
@@ -3562,7 +3694,7 @@ function frameUnderPicture(slide, o) {
   const up = e.clone().multiplyScalar(s).addScaledVector(f, c);
   const t = A.clone().addScaledVector(right, (innerWidth / 2 - m.x) * wpp)
     .addScaledVector(up, (m.y - innerHeight / 2) * wpp);
-  flight = null; spin = null;
+  flight = null; spin = null; lastFraming = null;
   controls.maxDistance = Math.max(controls.maxDistance, d * 1.01);
   camera.up.copy(n);
   controls.target.copy(t);

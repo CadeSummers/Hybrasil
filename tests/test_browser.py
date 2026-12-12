@@ -794,8 +794,9 @@ _FIRST_DRAWN = """f => { const S = window.__SA3, b = S.bodies()[0];
 
 
 def test_three_markers_are_smaller_on_a_phone(page, three_url):
-    # Every body is drawn at 70% on a phone, and the change follows the
+    # Every body is drawn at 55% on a phone, and the change follows the
     # layout live: a phone turned, a window narrowed.  0.9 is the Plotly match.
+    # (Neither system is crowded, and no marker here is small enough to meet the 2 px floor.)
     page.set_viewport_size({"width": 1400, "height": 850})
     page.goto(three_url)
     page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
@@ -804,14 +805,14 @@ def test_three_markers_are_smaller_on_a_phone(page, three_url):
     page.set_viewport_size({"width": 390, "height": 844})
     # The media query's change event lands on the next rendering step, after
     # matchMedia() already says so: wait for the markers, not the query.
-    page.wait_for_function(_FIRST_DRAWN, arg=0.9 * 0.7, timeout=5_000)
+    page.wait_for_function(_FIRST_DRAWN, arg=0.9 * 0.55, timeout=5_000)
     phone = page.evaluate(_MARKER_SIZES)
-    assert all(drawn == pytest.approx(size * 0.9 * 0.7) for drawn, size in phone.values())
-    assert phone["Sun"][0] == pytest.approx(wide["Sun"][0] * 0.7)
+    assert all(drawn == pytest.approx(max(size * 0.9 * 0.55, min(size * 0.9, 2))) for drawn, size in phone.values())
+    assert phone["Sun"][0] == pytest.approx(wide["Sun"][0] * 0.55)
     # A system opened on the phone is built small, not just resized.
     page.evaluate("() => window.__SA3.switchTo('trappist-1')")
     built = page.evaluate(_MARKER_SIZES)
-    assert all(drawn == pytest.approx(size * 0.9 * 0.7) for drawn, size in built.values())
+    assert all(drawn == pytest.approx(max(size * 0.9 * 0.55, min(size * 0.9, 2))) for drawn, size in built.values())
     page.set_viewport_size({"width": 1400, "height": 850})
     page.wait_for_function(_FIRST_DRAWN, arg=0.9, timeout=5_000)
     back = page.evaluate(_MARKER_SIZES)
@@ -876,6 +877,177 @@ def test_three_a_phone_folds_featured_bands_and_legend(page, three_url):
     assert not toggle.is_visible() and not menu.is_visible() and about.is_visible()
     assert page.get_by_text("Orient").is_visible()           # labelled again
     assert not errors, errors
+
+
+# ── Playback dock, and a system that fits the window (three-renderer.md, "The dock") ──
+
+_PHONES = [(390, 844), (360, 740), (844, 390)]
+
+# Play, as the page holds it: where it is, and whether it is what a tap at its centre reaches.
+_PLAY = """() => {
+  const b = document.querySelector('#sa3-dock button'), r = b.getBoundingClientRect();
+  const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+  const d = document.getElementById('sa3-dock').getBoundingClientRect();
+  return { inDock: !!b, onTop: hit === b, left: r.left, right: r.right, top: r.top, bottom: r.bottom,
+           dock: { top: d.top, bottom: d.bottom, height: d.height },
+           slider: document.querySelector('#sa3-dock input[type=range]').getBoundingClientRect().width,
+           W: innerWidth, H: innerHeight, scrollW: document.documentElement.scrollWidth }; }"""
+
+# How much of the window the drawn orbits take: the largest |x| and |y| of any orbit point, in
+# normalised device coordinates (1 is the window's edge).
+_ORBIT_SPAN = """() => { const S = window.__SA3, cam = S.camera, v = cam.position.clone();
+  cam.updateMatrixWorld(); let x = 0, y = 0;
+  for (const o of S.lines()) {
+    if (!/ orbit$/.test(o.userData.name) || !o.visible) continue;
+    const a = o.geometry.attributes.instanceStart || o.geometry.attributes.position;
+    for (let i = 0; i < a.count; i++) {
+      v.set(a.getX(i), a.getY(i), a.getZ(i)).applyMatrix4(o.matrixWorld).project(cam);
+      x = Math.max(x, Math.abs(v.x)); y = Math.max(y, Math.abs(v.y));
+    } }
+  return { x, y, d: cam.position.distanceTo(S.controls.target) }; }"""
+
+
+def _phone(page, url, width, height):
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.set_viewport_size({"width": width, "height": height})
+    page.goto(url)
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    page.evaluate(_THREE_HELPERS)
+    return errors
+
+
+@pytest.mark.parametrize("width,height", [(1400, 850)] + _PHONES)
+def test_three_play_is_in_a_dock_along_the_bottom_and_nothing_covers_it(page, three_url, width, height):
+    # Playback has the bottom edge on every screen.  Play is what a tap on it reaches whatever
+    # else is open: the info panel (which once drew over the toolbar), the legend, the band panel.
+    errors = _phone(page, three_url, width, height)
+    compact = width <= 700 or height <= 500
+
+    def play():
+        p = page.evaluate(_PLAY)
+        assert p["inDock"] and p["onTop"], p
+        assert 0 <= p["left"] and p["right"] <= p["W"] and p["bottom"] <= p["H"], p
+        assert p["dock"]["bottom"] == pytest.approx(p["H"], abs=1) and p["top"] > p["H"] / 2, p
+        assert p["scrollW"] <= p["W"], "the page scrolls sideways"
+        return p
+
+    first = play()
+    # The scrubber has the width Play and the date leave: the best part of the window.
+    assert first["slider"] > 0.45 * width
+    page.evaluate("() => window.__SA3.showInfo('Jupiter')")
+    page.wait_for_timeout(400)
+    panel = page.locator("#_sa_info_panel")
+    assert panel.is_visible()
+    box = panel.bounding_box()
+    assert box["y"] >= 0 and box["y"] + box["height"] <= first["dock"]["top"] + 1, "the panel is under the dock"
+    assert box["x"] + box["width"] <= width
+    play()
+    if compact:
+        legend = page.get_by_role("button", name="Legend", exact=False)
+        legend.click()
+        play()
+        legend.click()          # open, it is drawn over the band panel's header
+        page.get_by_role("button", name="Band inputs", exact=False).click()
+        play()
+    # The time range opens upward, inside the window.
+    page.get_by_role("button", name="Time range").click()
+    rows = page.get_by_role("menuitemradio")
+    assert rows.count() >= 3
+    for i in range(rows.count()):
+        r = rows.nth(i).bounding_box()
+        assert r["y"] >= 0 and r["y"] + r["height"] <= first["top"] and r["x"] >= 0 \
+            and r["x"] + r["width"] <= width, r
+    page.get_by_role("button", name="Time range").click()
+    # It plays from there, and the dock does not change height as the date runs.
+    page.get_by_role("button", name="Play").click()
+    page.wait_for_function("window.__SA3.anim().frame > 3", timeout=10_000)
+    assert page.evaluate(_PLAY)["dock"]["height"] == first["dock"]["height"]
+    page.get_by_role("button", name="Pause").click()
+    assert not page.evaluate("window.__SA3.anim().playing")
+    assert not errors, errors
+
+
+def test_three_the_info_panel_closes_from_its_button_and_from_a_tap_on_nothing(page, three_url):
+    errors = _phone(page, three_url, 390, 844)
+    panel = page.locator("#_sa_info_panel")
+    page.evaluate("() => window.__SA3.showInfo('Jupiter')")
+    page.wait_for_timeout(400)
+    assert panel.is_visible()
+    page.get_by_role("button", name="Close").click()
+    page.wait_for_timeout(500)
+    assert not panel.is_visible()
+    # A tap on empty sky: no body under it, so the panel goes.
+    page.evaluate("() => window.__SA3.showInfo('Jupiter')")
+    page.wait_for_timeout(600)
+    spot = page.evaluate("""() => { const S = window.__SA3;
+        for (const [x, y] of [[40, 400], [350, 420], [60, 600], [330, 250]]) if (!S.pick(x, y)) return [x, y];
+        return null; }""")
+    assert spot, "nowhere empty to tap"
+    page.mouse.click(*spot)
+    page.wait_for_timeout(500)
+    assert not panel.is_visible()
+    assert not errors, errors
+
+
+@pytest.mark.parametrize("key", ["solar", "alpha-centauri"])
+def test_three_a_system_is_framed_inside_a_phones_window(page, three_url, key):
+    # Upright, the window's width is what limits the view: every orbit is inside it on arrival and
+    # after Orient, and the system is not left small in the middle either.
+    errors = _phone(page, three_url, 390, 844)
+    page.evaluate("k => window.__SA3.switchTo(k)", key)
+    opened = page.evaluate(_ORBIT_SPAN)
+    assert opened["x"] <= 1 and opened["y"] <= 1, opened
+    assert opened["x"] > 0.5, opened
+    page.evaluate("() => window.__SA3.orient(false, 'above')")
+    above = page.evaluate(_ORBIT_SPAN)
+    assert above["x"] <= 1 and above["y"] <= 1, above
+    assert not errors, errors
+
+
+def test_three_a_wide_window_is_framed_as_it_always_was(three):
+    # The fit only ever moves the camera back, and a wide window needs none of it.
+    r = three.evaluate("""() => { const S = window.__SA3; S.switchTo('solar');
+        return { d: S.camera.position.length(), max: S.controls.maxDistance }; }""")
+    half = r["max"] / 60
+    assert r["d"] == pytest.approx(1.25 * 3 ** 0.5 * 1.3 * half, rel=1e-6)
+    three.evaluate("() => window.__SA3.orient(false, 'above')")
+    assert three.evaluate("() => window.__SA3.camera.position.length()") == pytest.approx(2.4 * half, rel=1e-5)
+
+
+def test_three_a_turned_phone_is_framed_again_unless_the_view_was_moved(page, three_url):
+    errors = _phone(page, three_url, 390, 844)
+    upright = page.evaluate(_ORBIT_SPAN)
+    page.set_viewport_size({"width": 844, "height": 390})
+    page.wait_for_function("d => Math.abs(window.__SA3.camera.position.length() - d) > d * 0.05",
+                           arg=upright["d"], timeout=5_000)
+    side = page.evaluate(_ORBIT_SPAN)
+    assert side["d"] < upright["d"] and side["x"] <= 1 and side["y"] <= 1, (upright, side)
+    # The user's own view is theirs: a drag, and the next turn leaves the camera where it is.
+    page.mouse.move(400, 200)
+    page.mouse.down()
+    page.mouse.move(460, 230, steps=4)
+    page.mouse.up()
+    page.evaluate("() => window.__SA3.settle()")
+    mine = page.evaluate(_ORBIT_SPAN)["d"]
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.wait_for_timeout(400)
+    assert page.evaluate(_ORBIT_SPAN)["d"] == pytest.approx(mine)
+    assert not errors, errors
+
+
+def test_app_play_is_in_reach_in_a_view_with_long_dates_on_a_phone(page, app_url):
+    # Nearest Bursts' date is a sentence.  On a phone it has a line of its own over the scrubber,
+    # which keeps its width; Play is still the first thing in the dock.
+    errors = _phone(page, app_url + "?intro=0", 360, 740)
+    _open_bursts(page)
+    p = page.evaluate(_PLAY)
+    assert p["inDock"] and p["onTop"] and p["bottom"] <= p["H"] and p["scrollW"] <= p["W"], p
+    assert p["slider"] > 0.5 * 360
+    date = page.locator("#sa3-dock span").last.bounding_box()
+    assert date["y"] + date["height"] <= p["top"] + 1, "the date is not on its own line over Play"
+    assert not errors, errors
+
 
 
 def test_three_searching_a_band_switches_on_that_band_only(three):
@@ -2011,7 +2183,10 @@ def test_three_the_author_is_credited_bottom_right(page, three_url, size):
     sky = page.get_by_text("Deep Star Maps 2020", exact=False)
     a, s = author.bounding_box(), sky.bounding_box()
     assert a["x"] + a["width"] == pytest.approx(size[0] - 8, abs=1)
-    assert a["y"] + a["height"] == pytest.approx(size[1] - 6, abs=1)
+    # It stands on the playback dock, which has the bottom edge.
+    dock = page.locator("#sa3-dock").bounding_box()
+    assert dock["y"] + dock["height"] == pytest.approx(size[1], abs=1)
+    assert a["y"] + a["height"] == pytest.approx(dock["y"] - 6, abs=1)
     assert a["x"] >= s["x"] + s["width"], "the author credit overlaps the sky credit"
     style = "el => { const c = getComputedStyle(el); return [c.fontFamily, c.fontSize, c.color]; }"
     assert author.evaluate(style) == sky.evaluate(style)
