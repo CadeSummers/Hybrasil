@@ -124,6 +124,17 @@ reason it is one in Plotly: it is the same mesh.
 4. **Wide lines only.** Fat `Line2` draws each segment as its own quad. Three
    12,000-point coils as `Line2` took Alpha Centauri from 17 to 103 ms a frame
    under software rendering; as 1 px lines they cost nothing measurable.
+   - **A fat line is cut ahead of the camera, not at the near plane** (`trimAheadOfCamera()`, since 12 Dec 2026).
+     `LineMaterial` shortens a segment that runs behind the camera to the near plane. At `1e-8` that is far below
+     what float32 can place on a segment hundreds of AU long, so the cut fell on either side of the camera from
+     frame to frame and the segment came and went: the reference arrows (one segment each, the star end behind
+     any zoomed-in camera) flickered, drawn on 2 frames of 40 in the test's pose.
+   - The patch rewrites one line of three.js's vertex shader through `onBeforeCompile`, cutting
+     `TRIM_FRACTION` (a thousandth) of the segment's own length ahead of the camera. `1e-4` still flickered;
+     `5e-2` visibly shortened the arrow.
+   - It hangs on that shader line's wording, so a three.js upgrade can silently drop it: `__SA3.lineTrim()` says
+     whether the rewrite took, and `test_three_a_reference_arrow_does_not_flicker_with_its_star_behind_the_camera`
+     fails if it did not.
 5. **An orbit round a moving parent rides with it** -- a moon's round its planet, and any other ellipse whose parent
    moves, such as Castor C's round the Castor AB barycentre.
    - The ellipse is sampled round the parent where the parent is at `t_start` (`system_orbit_paths()`).

@@ -586,6 +586,59 @@ def test_three_a_rotation_axis_rides_its_body(three):
         assert w < 1e-6, f"{name}'s axis is {w:.2%} of its own length off the body"
 
 
+# A camera part-way along a reference arrow, looking at its tip: the arrow's star end is behind it,
+# which is where anyone zoomed in on a planet stands.  Moved a little each frame, as a drag does.
+_ARROW_PIXELS = r"""async ([key, steps]) => {
+  const S = window.__SA3;
+  S.switchTo(key);
+  await new Promise(r => setTimeout(r, 500));
+  S.controls.enableDamping = false;
+  const gl = S.renderer.getContext(), out = {};
+  for (const a of S.lines().filter(l => /^(Galactic Center|Solar System:)/.test(l.userData.name))) {
+    const V = S.camera.position.constructor;
+    const s = a.geometry.attributes.instanceStart.data.array;
+    const p0 = new V(s[0], s[1], s[2]).add(a.position), p1 = new V(s[3], s[4], s[5]).add(a.position);
+    const len = p0.distanceTo(p1), dir = p1.clone().sub(p0).normalize();
+    const side = new V(0, 0, 1).cross(dir);
+    if (side.length() < 1e-6) side.set(1, 0, 0).cross(dir);
+    side.normalize();
+    const up = dir.clone().cross(side);
+    const hex = parseInt(a.userData.color.slice(1), 16);
+    const rgb = [hex >> 16, (hex >> 8) & 255, hex & 255], counts = [];
+    for (let i = 0; i < steps; i++) {
+      S.camera.position.copy(p0).addScaledVector(dir, len * (0.3 + 0.0005 * i))
+        .addScaledVector(side, len * 0.02).addScaledVector(up, len * 0.01);
+      S.controls.target.copy(p1);
+      S.controls.update();
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      S.renderer.render(S.scene, S.camera);
+      const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new Uint8Array(w * h * 4);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      let n = 0;
+      for (let k = 0; k < px.length; k += 4) {
+        if (Math.abs(px[k] - rgb[0]) < 40 && Math.abs(px[k + 1] - rgb[1]) < 40
+            && Math.abs(px[k + 2] - rgb[2]) < 40) n++;
+      }
+      counts.push(n);
+    }
+    out[a.userData.name] = counts;
+  }
+  return { counts: out, trim: S.lineTrim() };
+}"""
+
+
+@pytest.mark.parametrize("key", ["solar", "alpha-centauri", "trappist-1"])
+def test_three_a_reference_arrow_does_not_flicker_with_its_star_behind_the_camera(three, key):
+    """Before the trim, the Solar System's arrow was drawn on 2 frames of 40 from here."""
+    got = three.evaluate(_ARROW_PIXELS, [key, 24])
+    # The shader line `trimAheadOfCamera()` rewrites is three.js's: a new version may reword it.
+    assert got["trim"] is True, "the fat-line shader no longer holds the near-plane trim this patches"
+    assert got["counts"], "no reference arrow"
+    for name, counts in got["counts"].items():
+        assert min(counts) > 200, f"{name} vanished on a frame: {counts}"
+        assert max(counts) - min(counts) < 0.1 * max(counts), f"{name} flickers: {counts}"
+
+
 @pytest.mark.parametrize("key", BUILTIN_NAMES)
 def test_three_every_band_is_a_flat_disc(three, key):
     # Arrive from another system first, as the Plotly test does.

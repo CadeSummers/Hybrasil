@@ -300,6 +300,26 @@ function resizeMarkers() {
 }
 COMPACT.addEventListener('change', resizeMarkers);
 
+// A fat line whose segment runs behind the camera is cut short by its shader,
+// at the near plane.  Ours is 1e-8 away, far below what float32 can place on a
+// segment hundreds of AU long, so the cut landed on either side of the camera
+// from one frame to the next and the whole segment came and went: a reference
+// arrow (one segment, its star usually behind a zoomed-in camera) flickered.
+// Cut it a thousandth of its own length ahead of the camera instead -- far
+// enough to be exact, too near to see.  `trimmed` says the shader still holds
+// the line this rewrites; the browser tests read it.
+const TRIM_FRACTION = 1e-3;
+const trimmed = { ok: null };
+function trimAheadOfCamera(mat) {
+  mat.onBeforeCompile = (shader) => {
+    const was = shader.vertexShader;
+    shader.vertexShader = was.replace(/(float nearEstimate = [^;]*;)/,
+      `$1\n nearEstimate = min( nearEstimate, - ${TRIM_FRACTION} * length( end.xyz - start.xyz ) );`);
+    trimmed.ok = shader.vertexShader !== was;
+  };
+  mat.customProgramCacheKey = () => 'trim-ahead-of-camera';
+}
+
 function build(key) {
   disposeWorld();
   current = key; sys = SYSTEMS[key];
@@ -335,6 +355,7 @@ function build(key) {
         color: L.color, linewidth: L.width, transparent: L.opacity < 1,
         opacity: L.opacity, dashed, worldUnits: false });
       if (dashed) { mat.dashSize = len / 120; mat.gapSize = len / 180; }
+      trimAheadOfCamera(mat);
       lineMats.push(mat);
       line = new Line2(geo, mat);
     } else {
@@ -3429,6 +3450,7 @@ window.__SA3 = {
   flying: () => !!flight,
   bands: () => bandMeshes, bodies: () => bodies, clouds: () => clouds,
   camera, controls, renderer, scene,
+  lineTrim: () => trimmed.ok,
   markerPx,
   rotateView, spinning: () => !!spin,
   settle: () => { if (spin) { rotateView(spin); spin = null; } },   // the coast, at once
