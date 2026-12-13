@@ -306,6 +306,7 @@ function build(key) {
   lineGroupsOff.clear();
   world = new THREE.Group();
   bodies = []; bandMeshes = []; lineMats = []; followers = []; clouds = [];
+  following = null;
   renderer.setClearColor(new THREE.Color(sys.background || '#070714'));
   const rot = sys.sky && sys.sky.galactic_to_frame;
   sky.have = !!rot;
@@ -1099,6 +1100,7 @@ function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
 function flyTo(target, position, up) {
   spin = null;
   lastFraming = null;
+  following = null;
   flight = { t0: performance.now(), fromT: controls.target.clone(), toT: target.clone(),
              fromP: camera.position.clone(), toP: position.clone() };
   if (up) {
@@ -1237,6 +1239,26 @@ function viewNormal() {
 // it had reached, so Back lands on the body rather than short of it.
 const viewHistory = [];
 const HISTORY_MAX = 12;
+// ── Following a body ────────────────────────────────────────────────────────
+// A body the view was framed on (a double-click, a search, the info panel's
+// button) is followed: as Play or the scrubber moves it, the camera and what
+// it looks at move by as much, so the body stays where it was on the screen.
+// Turning and zooming round it keep following; framing anything else, Orient,
+// Back and a system switch let go.
+let following = null;      // { b, at }: the body, and where it was when last followed
+function follow(b) { following = b ? { b, at: b.obj.position.clone() } : null; }
+const _moved = new THREE.Vector3();
+function stepFollow() {
+  if (!following) return;
+  const p = following.b.obj.position;
+  _moved.subVectors(p, following.at);
+  if (!_moved.lengthSq()) return;
+  following.at.copy(p);
+  controls.target.add(_moved);
+  camera.position.add(_moved);
+  if (flight) for (const v of [flight.fromT, flight.toT, flight.fromP, flight.toP]) v.add(_moved);
+}
+
 function pushView() {
   const t = flight ? flight.toT : controls.target, p = flight ? flight.toP : camera.position;
   viewHistory.push({ t: t.clone(), p: p.clone(), up: camera.up.clone() });
@@ -1437,6 +1459,7 @@ function orient(animate = true, mode = 'above', keepHistory = false) {
   if (!keepHistory) viewHistory.length = 0;
   const again = () => orient(false, mode, true);
   if (animate) { flyTo(new THREE.Vector3(), pos, n); lastFraming = again; return; }
+  following = null;
   camera.up.copy(n);
   controls.target.set(0, 0, 0);
   camera.position.copy(pos);
@@ -1452,6 +1475,7 @@ function frameBody(b) {
   const { p, half } = bodyFrame(b);
   const dir = camera.position.clone().sub(controls.target).normalize();
   flyTo(p, p.clone().addScaledVector(dir, fitDistance(half, half * 2.2)));
+  follow(b);
   ui.toast(b.data.name);
   ui.showInfo(b.data.name);
 }
@@ -2160,7 +2184,7 @@ const ui = (() => {
     }
     for (const b of rangeBox.querySelectorAll('button')) {
       const r = ranges.find((x) => x.key === b.dataset.range), on = r.key === chosen;
-      b.textContent = `${on ? '◉' : '○'}  ${r.label}`;
+      b.textContent = `${on ? '◉' : '○'}  ${r.label}${r.plays ? ` · ${r.plays}` : ''}`;
       b.setAttribute('aria-checked', String(on));
       b.style.background = on ? '#2a2a70' : '#111130';
     }
@@ -3340,17 +3364,22 @@ function fitRoot() {
 function resize() {
   fitRoot();
   const w = root.clientWidth || window.innerWidth, h = root.clientHeight || window.innerHeight;
+  const changed = w !== sizedTo[0] || h !== sizedTo[1];
+  sizedTo = [w, h];
   renderer.setSize(w, h);
   labelRenderer.setSize(w, h);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
   for (const m of lineMats) m.resolution.set(w, h);
+  return changed;
 }
+let sizedTo = [0, 0];
 // A turned phone, or a window dragged narrower, is framed again -- if the view
 // is still the one Orient or the opening gave, and not the user's own.
+// Only where the size did change: a keyboard put away, or Safari's bars moving
+// the viewport without resizing it, calls this too and has nothing to re-frame.
 function resized() {
-  resize();
-  if (lastFraming && sys) lastFraming();
+  if (resize() && lastFraming && sys) lastFraming();
 }
 window.addEventListener('resize', resized);
 if (window.visualViewport) {
@@ -3362,11 +3391,19 @@ if (window.visualViewport) {
 document.addEventListener('focusout', () => setTimeout(resized, 300));
 
 const FRAME_MS = 50;       // one figure frame per 50 ms, as the Plotly player
+// A span that declares how long it plays (`seconds`, animation.play_seconds: a
+// long one plays for longer, so the inner bodies can be followed) spreads the
+// figure's frames over that; anything else keeps the Plotly player's pace.
+function frameMs() {
+  const span = !sys.drift && spanNow();
+  return span && span.seconds ? span.seconds * 1000 / nFrames() : FRAME_MS;
+}
 function loop(now) {
   requestAnimationFrame(loop);
   const dt = anim.last ? now - anim.last : 0;
   anim.last = now;
-  if (sys && anim.playing && nFrames() > 1) { setFrame(anim.frame + dt / FRAME_MS); ui.sync(); }
+  if (sys && anim.playing && nFrames() > 1) { setFrame(anim.frame + dt / frameMs()); ui.sync(); }
+  stepFollow();
   stepFlight(now);
   stepSpin();
   controls.update();
@@ -3414,7 +3451,7 @@ window.__SA3 = {
   compressed: compressOn, markerSize: (b) => bodySize(b.data), infoFor,
   showInfo: (name) => ui.showInfo(name),
   setSky, skyUV,
-  setFrame, nFrames, anim: () => anim,
+  setFrame, nFrames, anim: () => anim, frameMs, following: () => following && following.b.data.name,
   open: (id) => openSystem(id),
 };
 
@@ -3584,7 +3621,7 @@ function frameOnIsland(b, slide) {
   const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
   const t = p.clone().addScaledVector(right, -(h.x - h.W / 2) * wpp)
     .addScaledVector(up, (h.y - h.H / 2) * wpp);
-  flight = null; spin = null; lastFraming = null;
+  flight = null; spin = null; lastFraming = null; following = null;
   controls.target.copy(t);
   camera.position.copy(t).addScaledVector(dir, d);
   controls.update();
@@ -3620,6 +3657,7 @@ function closeIntro(b) {
     const { p, half } = bodyFrame(b);
     const dir = camera.position.clone().sub(controls.target).normalize();
     flyTo(p, p.clone().addScaledVector(dir, fitDistance(half, half * 2.2)));
+    follow(b);
     ui.toast(b.data.name);
     ui.showInfo(b.data.name);
   }
@@ -3694,7 +3732,7 @@ function frameUnderPicture(slide, o) {
   const up = e.clone().multiplyScalar(s).addScaledVector(f, c);
   const t = A.clone().addScaledVector(right, (innerWidth / 2 - m.x) * wpp)
     .addScaledVector(up, (m.y - innerHeight / 2) * wpp);
-  flight = null; spin = null; lastFraming = null;
+  flight = null; spin = null; lastFraming = null; following = null;
   controls.maxDistance = Math.max(controls.maxDistance, d * 1.01);
   camera.up.copy(n);
   controls.target.copy(t);

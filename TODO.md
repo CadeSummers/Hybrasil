@@ -75,6 +75,20 @@ move to Planets.
 
 ## Viewer
 
+- **Play over a long span still whirls the inner bodies (12 December 2026).** A
+  span now plays for up to 90 s (`animation.play_seconds()`), which is enough
+  where the longest orbit is a few hundred of the shortest and not where it is
+  millions. Counted over the snapshot, 488 systems with spans: 157 spans reach
+  the cap, and at 90 s the quickest body still turns
+  - over 1,000 times a second in 62 (sig CrB: 3 million; 55 Cancri's star span:
+    234,000; Upsilon Andromedae's: 15,000; Castor's: 2,300),
+  - 100 to 1,000 in 33, 10 to 100 in 41 (55 Cancri's planet span: 84; Alpha
+    Centauri: 63; the Solar System, Eris over Mercury: 26),
+  - under 10 in 21 (Upsilon Andromedae's planet span: 3).
+  No run time fixes the first group. An idea, not decided: a body turning faster
+  than a few times a second stops being drawn as a moving marker (its orbit ring
+  is what the blur would be) and the menu row says which bodies that is.
+
 - **Phone layout (12 December 2026): the playback dock and the fit to the window,
   still open.** See `docs/architecture/three-renderer.md`, "The dock" and "Fitting
   the window".

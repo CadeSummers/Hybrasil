@@ -83,6 +83,13 @@ reason it is one in Plotly: it is the same mesh.
      longer one is a faster system. `setFrame()` places each body by Kepler's equation at
      `t0 + fraction × span.days` (`spanNow()`), and followers, bands and the live band re-solve read the bodies as
      they always do.
+   - **A longer span plays for longer** (since 12 Dec 2026). Until then every span played in six seconds, and over
+     the Solar System's longest orbit Mercury went round 387 times a second. `animation.play_seconds()` gives each
+     span but the default `seconds`: 6 for one shortest orbit, then `6 x sqrt(span / shortest orbit)`, capped at 90
+     (`PLAY_BASE_S`, `PLAY_MAX_S`); the shortest orbit is the quickest round a star, never a moon's. The menu row
+     says so (`plays`, worded in Python: "plays in 1 min 30 s"), and the viewer spreads the same frames over it
+     (`frameMs()`). The cap is not a cure: a star orbit of 100,000 years over a one-day planet is still tens of
+     thousands of turns a second, and 157 spans reach the cap (`TODO.md`, "Viewer").
    - **The readout** is time elapsed (`+0.76 d`, `+24.0 yr`) on any span but the default, with the date as its
      tooltip. The default shows the date on every frame: Python labels only every sixth (Plotly's slider ticks),
      and `jdDate()` works out the rest.
@@ -291,6 +298,17 @@ panel pushes the legend header below it, and an open legend is drawn opaque over
 the panel's header. `test_three_a_phone_folds_featured_bands_and_legend` drives all of
 this at iPhone size, and every other browser test runs at 1400 × 850, which is
 not compact.
+
+## Following a body
+
+A body the view was framed on (`frameBody()`: a double-click, a search, the info
+panel's button, the intro's close) is followed since 12 Dec 2026. `stepFollow()`,
+a step of the render loop, moves the camera and its target by however far the
+body has moved since the last step, so Play and the scrubber leave it where it
+was on the screen; a flight under way has its ends moved too. Turning and
+zooming keep following. `flyTo()` to anything else, Orient, Back, a system
+switch and the intro's own framings let go (`following = null`). Before this a
+framed inner planet left the view on the first frame of Play.
 
 ## The dock: playback along the bottom
 

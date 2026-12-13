@@ -32,7 +32,8 @@ def test_trappist_runs_from_b_to_h():
     assert by["default"]["days"] == 30.0 and by["default"]["label"] == "Default: 30.0 d (as drawn)"
     assert by["shortest"]["body"] == "TRAPPIST-1b" and by["shortest"]["days"] == pytest.approx(1.51, abs=0.01)
     assert by["shortest"]["label"] == "Shortest planet orbit: TRAPPIST-1b (1.51 d)"
-    assert by["year"] == {"key": "year", "days": 365.0, "label": "One Earth year (365 d)"}
+    assert by["year"] == {"key": "year", "days": 365.0, "label": "One Earth year (365 d)",
+                          "seconds": 90.0, "plays": "plays in 1 min 30 s"}
     assert by["longest"]["body"] == "TRAPPIST-1h" and by["longest"]["label"].endswith("(18.8 d)")
 
 
@@ -103,3 +104,33 @@ def test_a_coil_names_its_body():
     coils = [ln for ln in scene["lines"] if ln.get("coil")]
     assert coils and all(ln["name"].startswith(ln["coil"] + " trajectory") for ln in coils)
     assert all(ln["coil"] in scene["kepler"]["bodies"] for ln in coils)
+
+
+# ── How long a span plays (animation.play_seconds) ──────────────────────────
+
+def test_a_longer_span_plays_for_longer_and_never_past_the_cap():
+    # Six seconds for the shortest orbit, as every span once played; then by the square root of how
+    # many of that orbit the span covers; never more than a minute and a half.
+    assert animation.play_seconds(1.51, 1.51) == 6.0
+    assert animation.play_seconds(0.5, 1.51) == 6.0
+    assert animation.play_seconds(4 * 1.51, 1.51) == pytest.approx(12.0)
+    assert animation.play_seconds(18.8, 1.51) == pytest.approx(6 * (18.8 / 1.51) ** 0.5)
+    assert animation.play_seconds(1e9, 1.0) == animation.PLAY_MAX_S == 90.0
+
+
+def test_every_span_but_the_figures_own_says_how_long_it_plays():
+    by = {s["key"]: s for s in _spans("trappist-1", 30.0)}
+    assert "seconds" not in by["default"] and "plays" not in by["default"]
+    assert by["shortest"]["seconds"] == 6.0 and by["shortest"]["plays"] == "plays in 6 s"
+    assert by["longest"]["seconds"] == pytest.approx(21.2, abs=0.1) and by["longest"]["plays"] == "plays in 21 s"
+    # The Solar System's longest confirmed orbit is 2,300 of Mercury's: capped.
+    solar = {s["key"]: s for s in _spans("solar")}
+    assert solar["longest"]["seconds"] == 90.0 and solar["longest"]["plays"] == "plays in 1 min 30 s"
+    assert solar["year"]["seconds"] == pytest.approx(6 * (365 / 87.969) ** 0.5, abs=0.1)
+
+
+def test_a_moon_slows_nothing_down():
+    # Io goes round in 1.77 days; the quickest orbit round a star is Mercury's, and the shortest
+    # span is one of those.
+    solar = {s["key"]: s for s in _spans("solar")}
+    assert solar["shortest"]["body"] == "Mercury" and solar["shortest"]["seconds"] == 6.0
