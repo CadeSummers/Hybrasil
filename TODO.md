@@ -3,6 +3,65 @@
 Issues noticed while adding 55 Cnc g and drawing multi-star catalog systems
 whole (23 September 2026). None of them was fixed in that change.
 
+## Check up on new research (13 December 2026)
+
+The exoplanet tabs go stale as releases come out. `major-upcoming-publications.md` lists
+what is expected and when; the workbook's **Research log** tab says when each tab was last
+researched. When a date below has passed, re-research the tabs it names from their
+`Last researched` date onward (the December 2026 pass, `data/research_2026_12/`, is the
+pattern: one brief, one agent per topic, report before writing), then update the log and
+the markdown.
+
+- **Monthly:** NASA Exoplanet Archive news (it is folding Gaia DR4 in through about Feb 2027),
+  the TOI table, the Gaia DR4 papers list.
+- **Jan 2027:** Roman coronagraph observations of nearby stars begin to appear; Terra
+  Hunting status (25-26 Jan).
+- **Mar 2027:** JWST Cycle 6 programme list.
+- **Jul-Sep 2027:** TOIs from TESS sectors 115-116 (sky never observed before).
+- **During 2027:** Gaia DR4's RV-constrained exoplanet orbits and SB2 orbit papers.
+- **2028:** PLATO's first public data; Rubin DR1 (Jul-Nov).
+- **Not before Dec 2030:** Gaia DR5.
+- Not a trigger: Roman's microlensing planets (thousands of light years away).
+- Still to do from the December 2026 pass: match Gaia DR4 into Known within 100ly and
+  Planetless 4+ Stars, and the two black hole tabs (DR4 reports new dormant black holes).
+
+### Left open by the December 2026 pass (`data/research_2026_12/REPORT.md`)
+
+- **Upsilon Andromedae d's inclination.** Lammers et al. 2026 (arXiv:2612.06296) and four Gaia DR4
+  fits put planet d at i = 100-105 deg; the featured system is drawn from Deitrick et al. 2015
+  (24.55 deg, HST astrometry), and with it the mutual inclination the system is known for. The
+  row is flagged; the built-in and `tests/test_upsilon_andromedae.py` are unchanged. Decide
+  whether to redraw it.
+- **Inclinations for 74 more planets on file** are in Gaia DR4, but its own fits disagree with
+  each other for them (`agent_output/V2.json`, `known_planet_updates`). Only the 24 with one
+  clear source were written. Revisit when the DR4 RV-constrained orbit papers appear (2027).
+- **Four parameter updates not written** because the agent read them from garbled PDF text:
+  HD 168009 b (refit), 51 Eri b (a 9.36 au, e 0.574, arXiv:2611.25120), LTT 1445 A b and c
+  (arXiv:2611.17300). Re-read the PDFs. HD 48948 b/c/d waits on an erratum nobody has opened.
+- **New hosts that are members of multiple stars have no Multi-stars rows.** Their Systems rows
+  count the stars and name the companions in `System stars`; the companions are not drawn.
+- **GJ 896 A b** was not recovered by Gaia DR4 (one sentence in arXiv:2612.15775). Flagged, kept.
+- **HD 109647 b** is probably its host's new stellar companion (HD 109647 B, Gaia DR4). Flagged.
+- **HD 127506 B** is named by this workbook: the Gaia paper calls it 'Known' and the older
+  radial-velocity paper was not opened. Find its published designation.
+- **The archive pull drops rows with no distance.** G 268-110 b and SPECULOOS-3 b were missed in
+  September for that reason. Filter on parallax as well next time.
+- **0.937285 R-earth is a copied default**, still on TOI-2427 c and HD 3651 B (fixed on
+  TOI-4324 b; right for TOI-6662 b). Rejected candidates' GJ 275.2 Ab carries a template
+  radius formula (`=3.22/...`) it has no source for.
+- **SB9, WDS, ORB6 and the MSC could not be queried on 13 Dec 2026** (CDS was down). The
+  Multi-stars research rests on Gaia DR4 and arXiv alone; retry the catalogues.
+- **Exomoons:** nothing new was found that belongs on the tab; no row changed.
+- **Six Gaia DR4 candidates were held back:** five whose host is a brown dwarf (2MASS
+  J07003664+3157266, GJ 1001 BC, DENIS J082303.1-491201, 2MASS J20360316+1051295, GJ 3517),
+  since a brown dwarf is a planet and cannot be a host row, and G 245-25 (100.12 ly). Decide
+  how a planet round a starless brown dwarf is filed, with Luhman 16 and WISE J0336.
+- **A system whose only candidate is tiered `unlikely` reads as refuted** in Nearby Stellar
+  Motion (30 refuted systems now, 12 before: 17 are new Gaia hosts). That is the existing rule
+  doing what it says; decide whether an unlikely Gaia candidate should count as refuted.
+- **EO Psc has no radial velocity on file**, so the new star pair has no motion arrow.
+- **20 new host rows have no luminosity** (white dwarfs, late M dwarfs): no band is drawn there.
+
 ## Filters that do not span their tab (9 October 2026)
 
 A sort through a tab's basic filter moves only the filter's columns. On 9 Oct 2026 a sort of Planetless 4+ Stars
@@ -217,13 +276,16 @@ The search is complete; see [`unconfirmed_search.md`](unconfirmed_search.md) §8
   - Recorded, not fixed: LAWD 37's 7600 K (sources give 7880-8062), WD 2105-820's age (progenitor
     lifetime, not total), WD 2149+021's class text, GJ 237's planet host should read GJ 237 B, GJ 65's
     class is just "M" (M5.5 V published), psi1 Dra A's Gaia id (1651268660203160448) is missing.
-- **Tschudi 2026 flags 11 M-dwarf TESS candidates as false positives.** The list is
-  only in its machine-readable tables, which nobody has opened. Check them against
-  the TOI rows on Unconfirmed; any match moves to Rejected candidates (C03).
-- **Van Maanen 2 b and GD 140 b are tiered `ambiguous` on a proper-motion anomaly
-  that two catalogues disagree on.** One finds Van Maanen 2's hugely significant and
-  the other doesn't; GD 140 is split the same way. Decide which catalogue to trust,
-  and move either to Rejected if its anomaly is not significant (C03).
+- [x] **Tschudi 2026's 11 false positives: none is on file** (13 Dec 2026). The tables were opened
+  (TOI-785.01, 789.02, 864.01, 1738.01, 4567.02, 5775.01, 6408.01, 7281.01, 5311.01, 5575.01,
+  6524.01); nothing to move. The survey's v2.0 revision has since dropped one of its own new
+  candidates that IS on file (TOI-4353's 2.93 d signal): it is flagged on Unconfirmed and moves
+  to Rejected candidates once the revised paper is out.
+- [x] **Van Maanen 2 b went to Rejected candidates** (13 Dec 2026): Gaia DR4 removes the
+  proper-motion anomaly. DR4's own 6.2 d candidate for the star is a separate Unconfirmed row,
+  tiered `unlikely`.
+- **GD 140 b stays `ambiguous`**: Kervella 2022 finds its anomaly at S/N 3.5, the HGCA at
+  1.5 sigma, and Gaia DR4 has no orbit or acceleration solution for it (mild evidence against).
 - **Keep it current** (§5.6): re-pull the TOI table whenever the tab is revisited, and
   watch for Gaia DR4 (December 2026).
 

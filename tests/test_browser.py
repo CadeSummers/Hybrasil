@@ -1662,14 +1662,14 @@ _REFUTED = """() => { const S = window.__SA3, r = S.bodies().filter(b => b.data.
 
 
 def test_three_a_refuted_system_shows_only_when_its_box_is_ticked(three):
-    # Twelve Systems-tab stars had every planet rejected and have no companion star to open.  They stay in the view, ringed in red, but hidden
+    # Thirty Systems-tab stars (twelve before 13 Dec 2026) had every planet rejected or tiered unlikely and have no companion star to open.  They stay in the view, ringed in red, but hidden
     # until Systems Modeled's Refuted Systems box is ticked; the panel greys out "Go to system" and says why in red.
     _open_view(three)
     _systems_modeled(three)
     btn = three.locator("button[data-optional=refuted]")
     legend = three.locator("label", has_text="Exoplanet system refuted")
     r = three.evaluate(_REFUTED)
-    assert r["n"] == 12 and r["shown"] == 0 and r["arrows"] == 0 and legend.count() == 0
+    assert r["n"] == 30 and r["shown"] == 0 and r["arrows"] == 0 and legend.count() == 0
     assert r["kapteyn"]["edge"] == "#FF4444" and r["kapteyn"]["fill"] == "#FF4A3A"       # an M dwarf, ringed red
     # No other box shows them.
     for key in ("planetless", "known", "known-unconfirmed"):
@@ -1677,13 +1677,13 @@ def test_three_a_refuted_system_shows_only_when_its_box_is_ticked(three):
         r = three.evaluate(_REFUTED)
         assert r["shown"] == 0 and r["arrows"] == 0 and legend.count() == 0, key
         three.locator(f"button[data-optional='{key}']").click()
-    # Ticked: the twelve and their arrows, no cloud, every ordinary star still there.
+    # Ticked: the thirty and their arrows, no cloud, every ordinary star still there.
     btn.click()
     r = three.evaluate(_REFUTED)
     assert btn.inner_text().endswith("Refuted Systems") and r["mode"] == "on" and _ticked(three, "refuted")
-    assert r["shown"] == 12 and r["arrows"] == r["nArrows"] > 5 and r["clouds"] == 0
+    assert r["shown"] == 30 and r["arrows"] == r["nArrows"] > 5 and r["clouds"] == 0
     assert r["restShown"] == r["rest"] > 300
-    assert legend.count() == 1 and "(12)" in legend.inner_text()
+    assert legend.count() == 1 and "(30)" in legend.inner_text()
     # Its legend row hides them and their arrows, as a class row does.
     legend.locator("input").uncheck()
     r = three.evaluate(_REFUTED)
@@ -1726,7 +1726,7 @@ def test_three_a_refuted_system_shows_only_when_its_box_is_ticked(three):
     assert not _ticked(three, "refuted") and three.evaluate(_REFUTED)["shown"] == 0
     assert three.evaluate("() => window.__SA3.search('Kapteyn')")
     r = three.evaluate(_REFUTED)
-    assert _ticked(three, "refuted") and r["shown"] == 12
+    assert _ticked(three, "refuted") and r["shown"] == 30
 
 
 def test_three_systems_modeled_is_a_dropdown_of_tick_boxes(three):
@@ -1754,7 +1754,7 @@ def test_three_systems_modeled_is_a_dropdown_of_tick_boxes(three):
     assert base.is_disabled() and base.get_attribute("aria-checked") == "true" and base.inner_text().startswith("☑")
     assert three.evaluate(state, keys) == dict.fromkeys(keys, False) and every.get_attribute("aria-checked") == "false"
     default = three.evaluate("() => window.__SA3.bodies().filter(b => b.obj.visible).length")
-    assert default == 410                       # the 409 systems with a planet or a candidate, and the Sun
+    assert default == 491                       # the 490 systems with a planet or a candidate, and the Sun
 
     # Each box is its own: the two clouds no longer share a button.
     row("known").click()
@@ -1770,7 +1770,7 @@ def test_three_systems_modeled_is_a_dropdown_of_tick_boxes(three):
     every.click()
     assert three.evaluate(state, keys) == dict.fromkeys(keys, True)
     assert every.get_attribute("aria-checked") == "true" and all(_ticked(three, k) for k in keys)
-    assert three.evaluate("() => window.__SA3.bodies().filter(b => b.obj.visible).length") == default + 85 + 12
+    assert three.evaluate("() => window.__SA3.bodies().filter(b => b.obj.visible).length") == default + 86 + 30
     row("refuted").click()
     assert every.get_attribute("aria-checked") == "false" and not _ticked(three, "refuted")
     every.click()
@@ -1886,16 +1886,16 @@ def test_three_planetless_systems_are_a_tick_box_off_by_default(three):
     legend_row = three.locator("label", has_text="High star count systems (no known planet)")
     assert btn.inner_text().endswith("High Star Count Systems") and not _ticked(three, "planetless")
     off = three.evaluate(_PLANETLESS)
-    assert off["n"] == 85 and off["shown"] == 0 and off["arrowsShown"] == 0 and not off["on"]
+    assert off["n"] == 86 and off["shown"] == 0 and off["arrowsShown"] == 0 and not off["on"]
     assert 80 <= off["arrows"] <= 85
     assert legend_row.count() == 0
     before = three.evaluate(_SHOWN_BY_FRAME)["sun"]
 
     btn.click()
     assert _ticked(three, "planetless")
-    assert three.evaluate(_PLANETLESS) == dict(off, shown=85, arrowsShown=off["arrows"], on=True)
+    assert three.evaluate(_PLANETLESS) == dict(off, shown=86, arrowsShown=off["arrows"], on=True)
     assert three.evaluate(_SHOWN_BY_FRAME) == {"sun": before + off["arrows"]}
-    assert "High star count systems (no known planet) (85)" in legend_row.inner_text()
+    assert "High star count systems (no known planet) (86)" in legend_row.inner_text()
     # Its legend row hides them and their arrows, as a class row does.
     legend_row.locator("input").uncheck()
     assert three.evaluate(_PLANETLESS)["shown"] == 0 and three.evaluate(_PLANETLESS)["arrowsShown"] == 0
@@ -1906,7 +1906,7 @@ def test_three_planetless_systems_are_a_tick_box_off_by_default(three):
     three.wait_for_function("() => window.__SA3.key === 'alpha-centauri'")
     assert not btn.is_visible() and not three.get_by_role("button", name="Systems Modeled").is_visible()
     _open_view(three)
-    assert _ticked(three, "planetless") and three.evaluate(_PLANETLESS)["shown"] == 85
+    assert _ticked(three, "planetless") and three.evaluate(_PLANETLESS)["shown"] == 86
 
     _systems_modeled(three)
     btn.click()
@@ -2731,8 +2731,8 @@ def test_app_more_systems_is_a_dropdown_of_every_system_by_planets_then_distance
     # with them the eleven Planetless 4+ Stars systems whose brown dwarfs are
     # planets (7 Oct 2026; GJ 310.1's since 9 Oct), each placed by its planets and stars too.
     assert [i for i in ids if i.startswith("catalog:")] == ["catalog:Test A", "catalog:Cand X", "catalog:Bin Sys"]
-    assert ids[0] == "catalog:Test A" and len(ids) == 14
-    assert "14 systems" in app.evaluate("() => document.querySelector('[role=listbox]')"
+    assert ids[0] == "catalog:Test A" and len(ids) == 16
+    assert "16 systems" in app.evaluate("() => document.querySelector('[role=listbox]')"
                                         ".previousElementSibling.textContent")
     # The featured buttons stay in the bar while it is open.
     assert app.get_by_role("button", name="TRAPPIST-1", exact=True).is_visible()
@@ -2782,13 +2782,13 @@ def test_app_the_dropdown_asks_for_a_system_type_planetary_first(app):
     # (7 Oct 2026, docs/hybrasil-instructions.md section 6).
     ids = app.evaluate(_OPTION_IDS)
     assert [i for i in ids if i.startswith("catalog:")] == ["catalog:Test A", "catalog:Cand X", "catalog:Bin Sys"]
-    assert {i[len("planetless:"):] for i in ids if i.startswith("planetless:")} == {"GJ 570", "ksi UMa", "GJ 867", "GJ 569", "tau Cyg", "pi1 Cnc", "GJ 9829", "BD+37 1091", "BD+39 496", "GJ 3347", "GJ 310.1"}
+    assert {i[len("planetless:"):] for i in ids if i.startswith("planetless:")} == {"GJ 570", "ksi UMa", "GJ 867", "GJ 569", "tau Cyg", "pi1 Cnc", "GJ 9829", "BD+37 1091", "BD+39 496", "GJ 3347", "GJ 310.1", "sig CrB", "GJ 3376"}
     # High Star Count (Planetless): every hierarchy on the tab with no planet, and searching stays within the type.
     # Castor is planetary since its brown dwarf Cc became a planet.
     planetless.click()
     assert planetless.get_attribute("aria-pressed") == "true"
     ids = app.evaluate(_OPTION_IDS)
-    assert len(ids) == 68 and all(i.startswith("planetless:") for i in ids) and "castor" not in ids
+    assert len(ids) == 66 and all(i.startswith("planetless:") for i in ids) and "castor" not in ids
     # Most stars first, then nearest, as the Planetary list goes by planets.
     stars = app.evaluate("() => [...document.querySelectorAll('[role=option]')]"
                          ".map(o => window.__SA3.index().find(e => e.id === o.dataset.id).n_stars)")
@@ -2920,7 +2920,7 @@ def test_app_more_systems_shows_twelve_and_scrolls_to_the_rest(page, padded_app_
         return {n: rows.length, inView, scrolls: l.scrollHeight > l.clientHeight,
                 planets: rows.map(r => parseInt(r.children[1].textContent, 10) || 0)};
     }""")
-    assert geom["n"] == 34                      # every system, none held back: 3 + 20 + 11 planetless
+    assert geom["n"] == 36                      # every system, none held back: 3 + 20 + 13 planetless
     assert geom["inView"][:12] == [True] * 12   # twelve rows tall...
     assert not any(geom["inView"][12:])         # ...and the rest below the fold
     assert geom["scrolls"]

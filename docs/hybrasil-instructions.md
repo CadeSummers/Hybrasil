@@ -301,6 +301,11 @@ new version is cut.
    table, and every inferred value's full method.
 3. Pink-border any Wikipedia-derived cell and log it with both links.
    Orange-border any inferred cell.
+3a. Update the tab's row on **Research log**: `Last changed` and `What changed`
+   on every edit; `Last researched`, its scope and the sources pulled (with
+   pull dates) only when outside sources were pulled for the whole tab, not
+   for a single object. A new tab gets a row in the same edit
+   (`tests/test_research_log.py` checks the snapshot).
 4. Rename the workbook to `hybrasil-{YYYYMMDD}-{HHMM}` for the time of the
    edit: `gs.rename_workbook(None, gs.versioned_title())`.
 5. Re-export into `data/` and update that directory's README, so the

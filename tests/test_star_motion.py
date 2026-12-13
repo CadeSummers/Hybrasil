@@ -337,7 +337,8 @@ def test_a_refuted_system_is_one_with_rejected_candidates_and_nothing_else(stars
     # and no stars to open in a planet's place.
     opens = set(snapshot_catalog.hosts()) | set(snapshot_catalog.star_systems())
     assert refuted == {s.name for s in stars if s.rejected and s.name not in opens and not s.is_sun}
-    assert len(refuted) == 12 and {"Kapteyn", "GJ 682"} <= refuted
+    # 30 since 13 Dec 2026: Gliese 48, and 17 hosts whose only candidate is a Gaia DR4 one tiered unlikely.
+    assert len(refuted) == 30 and {"Kapteyn", "GJ 682"} <= refuted
     # HIP 55507, GJ 680 and GJ 773 B left it when star pairs got pages: each "planet" was a companion star.
     # GJ 4113 and APM 89 followed once their pairs were on Multi-stars (data/refuted_pairs/).
     assert not refuted & {"HIP 55507", "GJ 680", "Gaia DR3 4188996885011268608",
@@ -369,10 +370,10 @@ def test_a_refuted_system_is_ringed_red_and_waits_for_its_tick_box(view, stars):
                                                                                   if b.get("drift")}
     # A tick box of its own in the Systems Modeled dropdown, off to begin with.
     box = next(o for o in scene["optionalSets"] if o["key"] == sm.REFUTED_SET)
-    assert (box["label"], box["default"], box["count"], box["menu"]) == ("Refuted Systems", False, 12, "systems")
+    assert (box["label"], box["default"], box["count"], box["menu"]) == ("Refuted Systems", False, 30, "systems")
     assert "refuted" in box["title"] and "modes" not in box
     # The title counts them apart, and the five star pairs with no planet with the high star count systems.
-    assert "409 systems within 100 ly" in scene["title"] and "(+12 refuted systems on request)" in scene["title"]
+    assert "490 systems within 100 ly" in scene["title"] and "(+30 refuted systems on request)" in scene["title"]
 
 
 def test_the_systems_modeled_dropdown_holds_four_tick_boxes_all_off(view):
@@ -393,16 +394,17 @@ def test_only_systems_with_a_planet_or_a_candidate_are_drawn_by_default(view, st
     scene = view[2]
     by = {s.name: s for s in stars}
     default = [b["name"] for b in scene["bodies"] if not b.get("optional") and b["name"] != sm.SUN_NAME]
-    assert len(default) == 409 and all(by[n].planets for n in default)
+    assert len(default) == 490 and all(by[n].planets for n in default)
     # The Systems tab's star pairs with no planet wait with the high star count systems, ringed like them.
     pairs = {s.name for s in stars if s.has_position and not s.is_sun and not s.planets and not s.refuted}
-    assert len(pairs) == 5 and {"HIP 55507", "GJ 680"} <= pairs
+    assert len(pairs) == 6 and {"HIP 55507", "GJ 680"} <= pairs
     drawn = {b["name"]: b for b in scene["bodies"] if b["name"] in pairs}
     assert {b["optional"] for b in drawn.values()} == {sm.PLANETLESS_SET}
     assert {b["group"] for b in drawn.values()} == {sm.PLANETLESS_GROUP}
     assert {b["edge"] for b in drawn.values()} == {sm.PLANETLESS_RING}
-    # Each keeps its arrows and its page of stars.
-    assert pairs <= {ln["owner"] for ln in scene["lines"] if ln.get("owner")}
+    # Each keeps its arrows and its page of stars. EO Psc (13 Dec 2026) has no radial velocity, so no motion.
+    assert {p for p in pairs if not by[p].has_motion} == {"EO Psc"}
+    assert {p for p in pairs if by[p].has_motion} <= {ln["owner"] for ln in scene["lines"] if ln.get("owner")}
     assert view[1]["GJ 680"]["goto"] == "catalog:GJ 680"
 
 
@@ -516,26 +518,27 @@ def test_every_planetless_system_is_offered_with_a_position_and_a_motion(view):
     extra = load_planetless_nearby()
     assert len(extra) == 80 and all(s.planetless and s.has_position and s.has_motion for s in extra)
     opt = [b for b in view[2]["bodies"] if b.get("optional") == sm.PLANETLESS_SET]
-    # ...and the Systems tab's five star pairs with no planet beside them.
-    assert {s.name for s in extra} <= {b["name"] for b in opt} and len(opt) == len(extra) + 5
+    # ...and the Systems tab's six star pairs with no planet beside them.
+    assert {s.name for s in extra} <= {b["name"] for b in opt} and len(opt) == len(extra) + 6
 
 
 def test_the_planetless_set_is_one_ringed_group_off_by_default(view):
     sets = [o for o in view[2]["optionalSets"] if o["key"] == sm.PLANETLESS_SET]
-    assert sets == [{"key": sm.PLANETLESS_SET, "label": "High Star Count Systems", "default": False, "count": 85,
+    assert sets == [{"key": sm.PLANETLESS_SET, "label": "High Star Count Systems", "default": False, "count": 86,
                      "menu": "systems", "title": sets[0]["title"]}]
     opt = [b for b in view[2]["bodies"] if b.get("optional") == sm.PLANETLESS_SET]
     assert {b["group"] for b in opt} == {sm.PLANETLESS_GROUP}
     assert {b["edge"] for b in opt} == {sm.PLANETLESS_RING} and all(b["fill"] for b in opt)
-    assert "+85 high star count systems on request" in view[2]["title"]
+    assert "+86 high star count systems on request" in view[2]["title"]
     # The Systems-tab count in the title is its systems with a planet (426 rows; 12 refuted and 5 star pairs apart).
-    assert "409 systems within 100 ly" in view[2]["title"]
+    assert "490 systems within 100 ly" in view[2]["title"]
 
 
 def test_a_planetless_systems_arrows_are_owned_by_it(view):
     names = {b["name"] for b in view[2]["bodies"] if b.get("optional") == sm.PLANETLESS_SET}
     arrows = [l for l in view[2]["lines"] if l.get("owner") in names]
-    assert len(arrows) == 2 * len(names)                     # one per frame
+    # One per frame, for every system with a motion: EO Psc (an SB2, added 13 Dec 2026) has no radial velocity on file.
+    assert len(arrows) == 2 * (len(names) - 1) and "EO Psc" not in {l["owner"] for l in arrows}
     assert all(l["group"] == sm.MOTION_GROUP for l in arrows)
 
 
@@ -650,7 +653,7 @@ def test_no_planetless_systems_means_no_button():
     stars, source = load_nearby()
     scene = figure_to_scene(sm.build_star_motion_figure(stars, source))
     # With no tab systems the set holds the Systems tab's own star pairs alone; no cloud, no box for one.
-    assert [(o["key"], o["count"]) for o in scene["optionalSets"]] == [(sm.PLANETLESS_SET, 5), (sm.REFUTED_SET, 12)]
+    assert [(o["key"], o["count"]) for o in scene["optionalSets"]] == [(sm.PLANETLESS_SET, 6), (sm.REFUTED_SET, 30)]
     assert {b.get("optional") for b in scene["bodies"]} == {None, sm.PLANETLESS_SET, sm.REFUTED_SET}
     assert not scene["clouds"]
 

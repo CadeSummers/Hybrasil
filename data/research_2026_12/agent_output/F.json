@@ -1,0 +1,275 @@
+{
+ "agent": "F",
+ "scope": "Exomoons: new candidates since ~20 Sep 2026, older candidates the tab lacks, and rulings on the 31 rows on file",
+ "sources_pulled": [
+  {
+   "what": "arXiv API, abstract queries (exomoon, exomoons, 'moon candidate', exosatellite, 'binary planet', circumplanetary+satellite, exo-Io, satellite+'brown dwarf'), submitted 10 Sep - 13 Dec 2026; raw XML in F_raw/",
+   "url": "https://export.arxiv.org/api/query",
+   "pulled": "2026-12-13",
+   "rows": 19
+  },
+  {
+   "what": "arXiv listing search, all fields: exomoon OR exomoons OR exosatellite (290 hits; first 31, back to Apr 2026, read)",
+   "url": "https://arxiv.org/search/?query=exomoon+OR+exomoons+OR+exosatellite&searchtype=all&abstracts=show&order=-announced_date_first&size=100",
+   "pulled": "2026-12-13",
+   "rows": 31
+  },
+  {
+   "what": "arXiv advanced search, title moon/moons/satellite(s)/exosatellite, astro-ph, 10 Sep - 13 Dec 2026 (113 hits, 103 read, 3 relevant)",
+   "url": "https://arxiv.org/search/advanced",
+   "pulled": "2026-12-13",
+   "rows": 113
+  },
+  {
+   "what": "arXiv listing searches by host: 'CD-35 2722', 'WASP-49', 'Kepler-1625' OR 'Kepler-1708', 'HD 206893', GJ 229, eps Ind, 'Pictoris b' + obliquity/moon; brown-dwarf-companion binaries 10 Sep - 13 Dec 2026 (9 hits, none relevant)",
+   "url": "https://arxiv.org/search/",
+   "pulled": "2026-12-13",
+   "rows": 0
+  },
+  {
+   "what": "Wikipedia 'List of exomoon candidates' (pointer only; 25 rows + STORM 58 i-iii)",
+   "url": "https://en.wikipedia.org/wiki/List_of_exomoon_candidates",
+   "pulled": "2026-12-13",
+   "rows": 28
+  },
+  {
+   "what": "Perez-Rodrigo & Rebollido 2026 Table 1, a 24-candidate literature catalogue (cross-check for candidates the tab lacks)",
+   "url": "https://arxiv.org/html/2609.07320v2",
+   "pulled": "2026-12-13",
+   "rows": 24
+  },
+  {
+   "what": "Oza et al. 2019 Table 3 (14 exo-Io systems; checked for hosts within 100 ly)",
+   "url": "https://ar5iv.labs.arxiv.org/html/1908.10732",
+   "pulled": "2026-12-13",
+   "rows": 14
+  }
+ ],
+ "findings": [
+  {
+   "object": "beta Pic b-i (hypothetical moon, Poon, Rein & Pham 2024)",
+   "host": "bet Pic",
+   "aliases": [
+    "beta Pictoris b I",
+    "bet Pic b moon",
+    "HD 39060 b"
+   ],
+   "distance_ly": 64.4,
+   "action": "add",
+   "from_tab": null,
+   "to_tab": "Exomoons",
+   "values": {
+    "period_d": "21-49 (3-7 weeks, Sect. 4)",
+    "a_au": "0.03-0.05 (40-70 planet radii)",
+    "e": 0,
+    "mass": 15,
+    "mass_unit_and_type": "M-earth, LOWER bound of a model requirement (>~ Neptune mass; moon/planet ratio >~ 6e-3), not measured",
+    "radius_rearth": null,
+    "method": "Dynamical inference: a moon that would put beta Pic b in secular spin-orbit resonance and excite a predicted obliquity of up to ~60 deg; nothing observed"
+   },
+   "tier": "unlikely",
+   "what_changed": "Not on the Exomoons tab; host planet IS on planets.csv as 'bet Pic b'. It is the one within-100-ly entry of the Perez-Rodrigo & Rebollido 2026 24-candidate catalogue that the tab lacks. Tier unlikely because the premise has since gone: JWST gives a 9.00 +/- 0.13 h rotation with an equator-on view, consistent with spin-orbit alignment (Zhou et al. 2026), and two searches found no moon.",
+   "source": {
+    "cite": "Poon, Rein & Pham 2024, Open Journal of Astrophysics 7",
+    "arxiv": "2412.05988",
+    "doi": "",
+    "url": "https://arxiv.org/html/2412.05988v1"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Paper adopts beta Pic b = 9.3 +2.6/-2.5 M_Jup (Brandt 2021); circular equatorial moon assumed; the authors frame it conditionally ('may host a large exomoon' IF the obliquity is non-zero). Rulings since: (1) Zhou et al. 2026, arXiv:2607.13133 (accepted, AAS journal): P_rot 9.00 +/- 0.13 h, equator-on, spin consistent with line-of-sight spin-orbit alignment (https://arxiv.org/abs/2607.13133). (2) Kenworthy et al. 2026, arXiv:2606.04685 (MNRAS accepted): CRIRES+ RVs Oct 2024 - Mar 2025, no moon; limits 80 M-earth at 1 d, 1 M_Jup at 200 d (https://arxiv.org/abs/2606.04685) -- does not by itself exclude a 15 M-earth moon at 3-7 weeks. (3) arXiv:2512.00160, GRAVITY astrometry: 3-sigma limits <~180 M-earth at ~50 d, 65 at ~300 d, 50 at 700 d, 30 at 1100 d (read from the arXiv listing only, abstract page not opened). DOI of Poon 2024 not on the page fetched. Perez-Rodrigo & Rebollido list it at 0.053 M_Jup (16.8 M-earth), planet 11.90 M_Jup."
+  },
+  {
+   "object": "eps Ind A b double-PSF feature (binary planet / moon not confirmed)",
+   "host": "eps Ind A",
+   "aliases": [
+    "Epsilon Indi A b",
+    "eps Indi Ab",
+    "GJ 845 A b",
+    "HD 209100 b"
+   ],
+   "distance_ly": 11.87,
+   "action": "no_change_notable",
+   "from_tab": null,
+   "to_tab": "Exomoons",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "none claimed; sensitivity 1.3 M_Jup (130 K) beyond 2 au, 2.5 M_Jup (180 K) down to 0.52 au",
+    "radius_rearth": null,
+    "method": "Direct imaging, archival JWST/MIRI F1550C coronagraphy, single- vs double-PSF Bayesian comparison"
+   },
+   "tier": "n/a",
+   "what_changed": "Published April 2026, before the tab was built, and not on it. A double-PSF (binary planet) fit to eps Ind A b is statistically preferred, but the authors say it 'can most plausibly be explained by systematics' and report no candidate parameters. Host planet is on planets.csv as 'eps Ind A b'.",
+   "source": {
+    "cite": "Garza, Limbach, Bowens-Rubin et al. 2026, AJ accepted",
+    "arxiv": "2604.23448",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2604.23448"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Hill radius ~2.3 au (1.3 lambda/D); planet ~6 M_Jup at ~30 au, 3.6 pc. Abstract only was read. Not proposed as a row: no separation, flux ratio or mass is published for the second PSF. Owner to decide whether a 'not claimed' feature belongs on the tab as 'unlikely'."
+  },
+  {
+   "object": "CD-35 2722 b I",
+   "host": "CD-35 2722",
+   "aliases": [
+    "CD-35 2722 B exosatellite"
+   ],
+   "distance_ly": 73.03,
+   "action": "no_change_notable",
+   "from_tab": "Exomoons",
+   "to_tab": "Exomoons",
+   "values": {
+    "period_d": 171.112,
+    "a_au": 0.2,
+    "e": 0.269,
+    "mass": 0.918,
+    "mass_unit_and_type": "M_Jup, Msini (values on file, unchanged)",
+    "radius_rearth": null,
+    "method": "RV of the host brown dwarf (VLT/CRIRES+)"
+   },
+   "tier": "strong",
+   "what_changed": "No ruling since September 2026. The arXiv listing for 'CD-35 2722' has one 2026 entry, the superseded preprint 2607.05193 already noted on file; no follow-up, refit or refutation was found. An October 2026 ScienceDaily item is a repost of the July ESO release.",
+   "source": {
+    "cite": "arXiv listing search 'CD-35 2722', 13 Dec 2026",
+    "arxiv": "2607.05193",
+    "doi": "10.1038/s41586-026-10751-w",
+    "url": "https://arxiv.org/search/?query=%22CD-35+2722%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Absence of evidence from an arXiv listing and a web search; ADS citations of the Nature paper were not checked."
+  },
+  {
+   "object": "Literature candidates assessed for stability (Kepler-1625 b I and others on file)",
+   "host": "multiple (22 of the 24 catalogue entries are on the tab)",
+   "aliases": [],
+   "distance_ly": null,
+   "action": "no_change_notable",
+   "from_tab": "Exomoons",
+   "to_tab": "Exomoons",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Hill, Roche and Laplace stability criteria applied to a 24-candidate catalogue"
+   },
+   "tier": "n/a",
+   "what_changed": "A&A-accepted review posted 7 Sep 2026 (v2 11 Sep), probably not consulted for the tab. Of 13 candidates with enough constraints, 8 can be stable and 5 fail both Hill and Roche at planet e = 0; all satisfy the Laplace criterion except Kepler-1625 b-i. Could be cited in the Alternative solution / flags cell of Kepler-1625 b I.",
+   "source": {
+    "cite": "Perez-Rodrigo & Rebollido 2026, 'That's no moon: Exomoon survival and detection limitations', A&A accepted",
+    "arxiv": "2609.07320",
+    "doi": "",
+    "url": "https://arxiv.org/html/2609.07320v2"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "The page text read does not name which 5 fail or which 13 were assessed (the per-candidate table is in the paper's GitHub repository, not reached). Its catalogue rows not on the tab: Beta Pic b-i only (see first finding); it cites Kepler-1513 b-i without the 2024 refutation the tab already records. Its catalogue omits HD 206893 B I, CD-35 2722 b I, WASP-39 b, KOI-868.01, which the tab has."
+  },
+  {
+   "object": "On-file rows with no new ruling: WASP-49 b I, HD 189733 b (both rows), HD 206893 B I, GJ 229 Bb, eps Ind Bb, Kepler-1625 b I, Kepler-1708 b I",
+   "host": "multiple",
+   "aliases": [],
+   "distance_ly": null,
+   "action": "no_change_notable",
+   "from_tab": "Exomoons",
+   "to_tab": "Exomoons",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": ""
+   },
+   "tier": "n/a",
+   "what_changed": "arXiv listing searches by host name found nothing since September 2026 that confirms, refutes or refits any of them. WASP-49: newest entry is Oct 2025 (2510.10826, a migration-survival study, already older than the tab). Kepler-1625 / Kepler-1708: newest Jan 2025. GJ 229: newest Dec 2024. eps Ind: 2026 entries concern eps Ind A b's atmosphere only. HD 206893: two 2026 entries (2601.02156, 2611.26774), neither about the moon.",
+   "source": {
+    "cite": "arXiv listing searches, 13 Dec 2026",
+    "arxiv": "",
+    "doi": "",
+    "url": "https://arxiv.org/search/?query=%22WASP-49%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "2611.26774 ('Searching for substellar companion candidates with Gaia IV', 19 Nov 2026) includes HD 206893 among five debris-disk stars; abstract not opened, belongs to the planets agents (and HD 206893 is beyond 100 ly). pi1 Cnc Eb, DH Tau, J1407, the Fox & Wiegert KOIs, WASP-12/39/76/121 and the microlensing rows were covered only by the general exomoon queries, not by a search per host."
+  }
+ ],
+ "beyond_100ly": [
+  {
+   "object": "STORM 58 i, ii, iii",
+   "status": "NEW, 8 Dec 2026. Three candidate moons transiting a ~8.5 M_Jup free-floating planetary-mass object in the Orion Nebula Cluster (JWST/NIRCam GO 8155): radii 4.56, 6.52, 8.88 R-earth, most probable periods 0.82, ~1.5, ~3 d, masses 0.5-10 M-earth; four dips at 4.1, 10.0, 23.8, 4.7 sigma; transiting dust clumps not excluded. Unconfirmed. Orion, roughly 1300-1500 ly (distance not in the abstracts; 1500 ly is a news figure).",
+   "source": "Vanderburg et al. arXiv:2612.13875; Ashtari et al. arXiv:2612.13876; survey 2612.13877; membership 2612.13874 (ApJL focus issue)",
+   "url": "https://arxiv.org/abs/2612.13875"
+  },
+  {
+   "object": "Kepler-1625 b I",
+   "status": "On file, ambiguous. No new paper since Jan 2025; Perez-Rodrigo & Rebollido 2026 find it the only literature candidate outside the Laplace-stable region.",
+   "url": "https://arxiv.org/html/2609.07320v2"
+  },
+  {
+   "object": "Kepler-1708 b I",
+   "status": "On file, ambiguous. No new paper found since Jan 2025.",
+   "url": "https://arxiv.org/search/?query=%22Kepler-1625%22+OR+%22Kepler-1708%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50"
+  },
+  {
+   "object": "Kepler-167 e (moon signal, not on file)",
+   "status": "JWST/NIRSpec transit: 7 of 12 analysis choices favour a moon on a Roche-skimming orbit, but the driver is one mid-transit feature ambiguous with a spot crossing; the authors call it not secure and ask for the October 2027 transit. Kipping et al., arXiv:2511.15317 v2 (29 May 2026), AJ accepted.",
+   "url": "https://arxiv.org/abs/2511.15317"
+  },
+  {
+   "object": "HD 206893 B I",
+   "status": "On file, ambiguous (133 ly). No follow-up found.",
+   "url": "https://arxiv.org/search/?query=%22HD+206893%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50"
+  },
+  {
+   "object": "WASP-49 b I",
+   "status": "On file, ambiguous (634 ly). No 2026 paper found.",
+   "url": "https://arxiv.org/search/?query=%22WASP-49%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50"
+  },
+  {
+   "object": "LP 890-9 c (null)",
+   "status": "JWST excludes moons down to 0.1 R-earth (arXiv:2609.05301, 4 Sep 2026); listing gist only, abstract not opened. About 105 ly: confirm against the pack before treating as out of range.",
+   "url": "https://arxiv.org/abs/2609.05301"
+  },
+  {
+   "object": "TOI-700 d and e (null)",
+   "status": "JWST upper limits only (arXiv:2604.05235, 6 Apr 2026); listing gist only. About 101 ly.",
+   "url": "https://arxiv.org/abs/2604.05235"
+  },
+  {
+   "object": "Oza et al. 2019 exo-Io list",
+   "status": "Table 3 has 14 hosts; only HD 189733 b is within 100 ly, and it is on file. 55 Cnc e is NOT in the paper. The others (WASP-52b, XO-2N b, HAT-P-12b, WASP-6b, WASP-31b, WASP-96b, HD 209458b, WASP-17b, WASP-69b, HAT-P-1b) are model inputs like the WASP rows on file, all beyond 100 ly.",
+   "url": "https://ar5iv.labs.arxiv.org/html/1908.10732"
+  }
+ ],
+ "not_reached": [
+  "arXiv API returned HTTP 429 for every query after the first eight (host-name and title queries); those were redone through arxiv.org listing searches read via a summarising fetch, which truncates long pages. The all-fields exomoon listing was read only back to April 2026 (31 of 290).",
+  "ADS citation lists for the 31 on-file discovery papers were not checked; rulings were searched by host name and keyword on arXiv only.",
+  "exoplanet.eu: not queried; no exomoon list was located there.",
+  "Perez-Rodrigo & Rebollido 2026 per-candidate stability results (GitHub repository) not reached; the HTML names only Kepler-1625 b-i.",
+  "aanda.org returned 403 for A&A 708, A372 (a detectability study for the ET mission, no candidate; known from a search snippet only).",
+  "arXiv:2609.02708 (beta Pic c Hill-sphere transits): abstract read; the 'candidate event around 2019 July 26' is not described there. It concerns dust in the Hill sphere, not a moon, and the paper rules out a Hill-sphere origin for the 1981 dip.",
+  "arXiv:2512.00160, 2609.05301, 2604.05235, 2611.26774: known from arXiv listing gists only."
+ ],
+ "judgement_calls": [
+  "beta Pic b-i: add as 'unlikely' (a prediction whose premise the July 2026 JWST rotation result removes) or leave off because nothing was ever observed? The tab already holds model-input moons (HD 189733 b I, WASP rows), so adding is consistent.",
+  "eps Ind A b: the preferred double-PSF fit is explicitly attributed to systematics and has no published parameters. Listed as notable, not as a row.",
+  "Brown-dwarf pairs round stars within 100 ly are 'planet + moon' under the workbook's rule, as eps Ind Bb, GJ 229 Bb and pi1 Cnc Eb already are. From memory only, NOT verified this session and with no numbers taken: HD 130948 BC, GJ 417 BC, GJ 1001 BC and GJ 337 CD look like the same case; a pack search by those names finds none of them on Systems, Planets or Exomoons (GJ 337 matched only GJ 3378; GJ 417 only GJ 4176). Worth a dedicated check (Dupuy & Liu 2017 is the usual dynamical-mass source). Free-floating brown-dwarf binaries are a separate, much larger question.",
+  "STORM 58 is the strongest photometric multi-moon claim to date but is far beyond 100 ly and has no star; the tab already records such objects (2MASS J1119, J2117, Kepler rows) for reference. Add three reference rows, or keep the tab to what the workbook can draw?",
+  "Kepler-167 e: an ambiguous JWST moon signal the tab lacks; same question as STORM 58."
+ ]
+}

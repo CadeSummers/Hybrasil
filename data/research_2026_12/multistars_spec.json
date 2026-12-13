@@ -1,0 +1,76 @@
+[
+ {
+  "system": "EO Psc",
+  "action": "new_system",
+  "old_count": 1,
+  "new_count": 2,
+  "host_overrides": {
+   "Role in system": "host (HD 8997; the primary of a 10.98 d double-lined binary)",
+   "Star data source": "host: as the Systems tab's row for EO Psc, in the COMBINED light of the SB2 | 13 Dec 2026: the pair goes on Multi-stars. No component values are published beyond Gaia DR4's loose masses; the Systems values are kept."
+  },
+  "rows": [
+   {
+    "after": "EO Psc",
+    "values": {
+     "Star (component)": "EO Psc B",
+     "Role in system": "companion (SB2 secondary of HD 8997; Gaia DR4 AstroSpectroSB2)",
+     "Mass (M-sun)": 0.89,
+     "Star data source": "mass: Gaia DR4 nss_masses m2, 0.89 M-sun with a 16-84% range of 0.40-2.08: LOOSE, and above the 0.8198 M-sun this workbook holds for the primary, which a secondary giving 0.37 of the light cannot be. Read it as 'a K dwarf'. No class, Teff or luminosity of its own is published.",
+     "Kinematics source": "none of its own: unresolved, shares EO Psc's Gaia entry",
+     "Orbital eccentricity (e)": 0.0412,
+     "Orbit described": "B relative to A",
+     "Orbit source": "Gaia DR4 archive (released 2 Dec 2026; gaiadr4.nss_two_body_orbit, nss_masses; queried 13 Dec 2026), source 288781167053300480, solution AstroSpectroSB2 (significance 15.2): P 10.98357 +/- 0.00012 d, e 0.0412 +/- 0.0023, i 133.96 +/- 8.25 deg, K1 39.07 +/- 5.42 km/s, flux ratio 0.37, photocentre a0 0.93 mas; nss_masses m1 1.08 (0.49-2.54), m2 0.89 (0.40-2.08) M-sun. This photocentre orbit is what inflated the RUWE that 'EO Psc b' was read from (Rejected candidates). An 11-day double-lined binary was reported by Griffin 1987 (Observatory 107, 194), seen as an abstract only.",
+     "Separation from": "EO Psc",
+     "Separation (AU)": 0.121,
+     "Separation type": "semi-major axis",
+     "Separation source": "COMPUTED here, not published: Kepler III on Gaia DR4's P and m1 + m2. Orange; see cell note."
+    },
+    "orange": {
+     "Separation (AU)": "INFERRED: Kepler's third law, P 10.98357 d and m1 + m2 = 1.08 + 0.89 = 1.97 M-sun (Gaia DR4 nss_masses) -> 0.121 au. The masses are loose (total 0.9-4.6 M-sun at 16-84%), so 0.09-0.16 au; with the workbook's 0.82 M-sun primary and a 0.65 M-sun secondary it is 0.110 au."
+    }
+   }
+  ],
+  "systems_text": "EO Psc: K2.5V (host; HD 8997, SB2 primary)\nEO Psc B: K dwarf, no class published (SB2 secondary, P = 10.98 d; Gaia DR4)",
+  "stars_note": "13 Dec 2026: 1 -> 2. Gaia DR4 (2 Dec 2026) solves the host as a double-lined astrometric + spectroscopic binary, P 10.98357 d (nss_two_body_orbit, AstroSpectroSB2). The October 2026 audit used the MSC (3+ stars) and Gaia resolved pairs, and missed it. Was 1.",
+  "sp_paragraph": "EO Psc (HD 8997): Gaia DR4 archive (released 2 Dec 2026; gaiadr4.nss_two_body_orbit, nss_masses; queried 13 Dec 2026), source 288781167053300480, solution AstroSpectroSB2 (significance 15.2): P 10.98357 +/- 0.00012 d, e 0.0412 +/- 0.0023, i 133.96 +/- 8.25 deg, K1 39.07 +/- 5.42 km/s, flux ratio 0.37, photocentre a0 0.93 mas; nss_masses m1 1.08 (0.49-2.54), m2 0.89 (0.40-2.08) M-sun. Semi-major axis 0.121 au INFERRED (Kepler III on those values; the masses are loose, so 0.09-0.16 au). The RUWE-only candidate EO Psc b is this orbit and went to Rejected candidates the same day.",
+  "flags": [],
+  "sources_checked": [
+   "Gaia DR4 archive (released 2 Dec 2026; gaiadr4.nss_two_body_orbit, nss_masses; queried 13 Dec 2026)"
+  ]
+ },
+ {
+  "system": "HD 109647",
+  "action": "new_system",
+  "old_count": 1,
+  "new_count": 2,
+  "rows": [
+   {
+    "after": "HD 109647",
+    "values": {
+     "Star (component)": "HD 109647 B",
+     "Role in system": "companion (Gaia DR4 neighbour at 1.04 arcsec with the host's parallax; FLAGGED: no paper on the pair, the name B is this workbook's)",
+     "Star data source": "no mass, class or Teff published. Gaia DR4: G 12.18 against the host's 8.28, BP-RP 2.97, the colours of a mid-M dwarf.",
+     "Kinematics source": "Gaia DR4 gaia_source 1568610571482928128: parallax 38.553 +/- 0.139 mas, proper motion (111.9, -20.4) mas/yr against the host's (90.9, +20.0); RUWE 9.9",
+     "Gaia DR3 source_id": "1568610571482928128",
+     "Orbit source": "none: no orbit is solved",
+     "Separation from": "HD 109647",
+     "Separation (AU)": 27.2,
+     "Separation type": "projected",
+     "Separation source": "COMPUTED here, not published: 1.04 arcsec x the host's Gaia DR4 distance. Orange; see cell note."
+    },
+    "orange": {
+     "Separation (AU)": "INFERRED: 1.04 arcsec / 0.038249 arcsec (host parallax, Gaia DR4) = 27.2 au, PROJECTED: a lower limit on the true separation. The two parallaxes (38.553 +/- 0.139 and 38.249 +/- 0.030 mas) differ by 2.1 sigma; the 45 mas/yr difference in proper motion is 5.6 km/s, inside the ~6 km/s orbital speed of a 1.2 M-sun pair at this separation, so it reads as orbital motion."
+    }
+   }
+  ],
+  "systems_text": "HD 109647: K0V (host)\nHD 109647 B: mid-M dwarf by colour (1.04 arcsec, 27 au projected; Gaia DR4 common parallax, no paper yet)",
+  "stars_note": "13 Dec 2026: 1 -> 2. Gaia DR4 gives the 1.04 arcsec neighbour (source 1568610571482928128) its first parallax, 38.553 +/- 0.139 mas against the host's 38.249 +/- 0.030; in DR3 it had a position only. FLAGGED: no paper on the pair was found and the WDS could not be checked on 13 Dec 2026 (CDS down). Was 1.",
+  "sp_paragraph": "HD 109647: Gaia DR4 gaia_source 1568610571482444032 (host) and 1568610571482928128 (the neighbour): common parallax, 1.04 arcsec apart, 27.2 au projected (INFERRED: separation x distance). The star explains several times over the 17 m/s/yr radial-velocity trend that is the candidate HD 109647 b (Unconfirmed), which is flagged there.",
+  "flags": [
+   "HD 109647 B rests on Gaia DR4 alone; hosts' RUWE rose from 1.31 (DR3) to 2.70 (DR4)."
+  ],
+  "sources_checked": [
+   "Gaia DR4 archive (released 2 Dec 2026; gaiadr4.nss_two_body_orbit, nss_masses; queried 13 Dec 2026)"
+  ]
+ }
+]

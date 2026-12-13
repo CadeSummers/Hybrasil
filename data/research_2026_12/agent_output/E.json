@@ -1,0 +1,346 @@
+{
+  "agent": "E",
+  "scope": "Retractions: planets on the Planets tab refuted, disputed or reclassified since 20 Sep 2026; Rejected rows rehabilitated",
+  "sources_pulled": [
+    {
+      "what": "arXiv OAI-PMH, set physics:astro-ph:EP, datestamps 2026-09-15..2026-12-13 (title, abstract, comments, journal-ref)",
+      "url": "https://oaipmh.arxiv.org/oai?verb=ListRecords&metadataPrefix=arXiv&set=physics:astro-ph:EP",
+      "pulled": "2026-12-13",
+      "rows": 1408
+    },
+    {
+      "what": "arXiv OAI-PMH, set physics:astro-ph:SR, same dates",
+      "url": "https://oaipmh.arxiv.org/oai?verb=ListRecords&metadataPrefix=arXiv&set=physics:astro-ph:SR",
+      "pulled": "2026-12-13",
+      "rows": 2181
+    },
+    {
+      "what": "arXiv API, cat:astro-ph.EP + filtered astro-ph.SR/IM/GA, submitted 2026-09-15..2026-12-13 (cross-check of the OAI pull)",
+      "url": "https://export.arxiv.org/api/query",
+      "pulled": "2026-12-13",
+      "rows": 1037
+    },
+    {
+      "what": "NASA Exoplanet Archive pscomppars, sy_dist < 33 pc or sy_plx > 30 mas, with pl_controv_flag",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "pulled": "2026-12-13",
+      "rows": 613
+    },
+    {
+      "what": "NASA Exoplanet Archive ps, sy_dist < 33 pc, releasedate > 2026-09-15",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "pulled": "2026-12-13",
+      "rows": 36
+    },
+    {
+      "what": "NASA Exoplanet Archive news archive (items 25 Sep to 11 Dec 2026) and Removed Targets page (last updated 9 Dec 2026)",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/removed_targets.html",
+      "pulled": "2026-12-13",
+      "rows": 0
+    },
+    {
+      "what": "exoplanet.eu /catalog/json/, star_distance < 31 pc, by status: Confirmed 1007, Candidate 157, Controversial/Retracted/Unconfirmed 36, with last-update dates",
+      "url": "https://exoplanet.eu/catalog/json/",
+      "pulled": "2026-12-13",
+      "rows": 1200
+    },
+    {
+      "what": "Full text read: arXiv 2611.26667, 2611.31057, 2612.03619, 2612.06171, 2612.15775 (PDF), 2610.07181; searched for workbook hosts: 2612.02752, 2612.02820, 2612.03385, 2612.06296, 2612.07913, 2612.10883, 2612.15394, 2612.15481, 2611.31419, 2611.35279",
+      "url": "https://arxiv.org/html/",
+      "pulled": "2026-12-13",
+      "rows": 16
+    },
+    {
+      "what": "Gaia DR3 gaia_source cone search for HD 33636",
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "pulled": "2026-12-13",
+      "rows": 1
+    }
+  ],
+  "findings": [
+    {
+      "object": "Gliese 48 b",
+      "host": "Gliese 48",
+      "aliases": [
+        "GJ 48 b",
+        "Gl 48 b",
+        "Ross 318 b"
+      ],
+      "distance_ly": 26.85,
+      "action": "retract",
+      "from_tab": "Planets",
+      "to_tab": "Rejected",
+      "values": {
+        "period_d": 39.6299,
+        "a_au": 0.1752,
+        "e": 0.0,
+        "mass": 8.11,
+        "mass_unit_and_type": "M_earth, m sin i (the withdrawn claim, as on file)",
+        "radius_rearth": null,
+        "method": "Radial velocity"
+      },
+      "tier": "n/a",
+      "what_changed": "ACCEPTED RETRACTION. The discovery paper was withdrawn by its own authors on 29 Oct 2026 (arXiv v3): 'an error identified in the input dataset extraction and processing, which renders the reported planetary signal unconfirmed'. NASA designated Gl 48 b a False Positive Planet and removed it from the Planetary Systems tables on 19 Nov 2026; exoplanet.eu lists it (as Ross 318 b) with status Unconfirmed and the paper as 'retracted'.",
+      "source": {
+        "cite": "Conzo, Moriconi & Correa Jr. 2026, OEJV 273 (withdrawn); NASA Exoplanet Archive news 19 Nov 2026 and Removed Targets page (updated 9 Dec 2026)",
+        "arxiv": "2605.11123v3",
+        "doi": "10.5817/OEJV2026-0273",
+        "url": "https://arxiv.org/abs/2605.11123"
+      },
+      "verified": true,
+      "from_wikipedia": false,
+      "confidence": "high",
+      "notes": "Strength: withdrawn by the discoverers and removed by NASA; nothing else ever supported it (the row on file already said WEAK, and CARMENES DR1 had flagged the star's 43.5 d signal as activity). Also opened: https://exoplanetarchive.ipac.caltech.edu/docs/exonews_archive.html , https://exoplanetarchive.ipac.caltech.edu/docs/removed_targets.html , https://exoplanet.eu/catalog/ross_318_b--12304/ . Not in today's pscomppars pull (E_raw/nasa_pscomppars_33pc.csv). exoplanet.eu's page shows P 39.5047 d, m sin i 0.02095 MJup (the journal version) against the 39.6299 d on file (arXiv v2). The Gliese 48 Systems row was added on 27 Sep only for this planet; it now hosts nothing."
+    },
+    {
+      "object": "GJ 9404 b",
+      "host": "GJ 9404",
+      "aliases": [
+        "HIP 60093 b",
+        "BD+29 2279 b"
+      ],
+      "distance_ly": 77.9,
+      "action": "move",
+      "from_tab": "Planets",
+      "to_tab": "Unconfirmed",
+      "values": {
+        "period_d": 13.4586,
+        "a_au": 0.0943,
+        "e": 0.49,
+        "mass": 11.9,
+        "mass_unit_and_type": "M_earth, m sin i (Baycroft et al. 2023, as on file)",
+        "radius_rearth": null,
+        "method": "Radial velocity"
+      },
+      "tier": "ambiguous",
+      "what_changed": "DISPUTED by one paper. A re-analysis of the same 54 HARPS-N spectra, modelling rotation jointly in RV, FWHM and S-index with Gaussian processes, finds the evidence for any planet at 2-100 d is at most Delta ln Z = -0.4 for every activity model: 'insufficient for a widely accepted planet detection'. The title says it demotes GJ 9404 b to a candidate. Rotation period 23.2 d; RV periodogram power clusters at 13.5, 15.9 and 17.2 d.",
+      "source": {
+        "cite": "Stefanov, Suarez Mascareno, Gonzalez Hernandez et al. 2026, RNAAS 10, 350",
+        "arxiv": "2611.26667",
+        "doi": "",
+        "url": "https://arxiv.org/abs/2611.26667"
+      },
+      "verified": true,
+      "from_wikipedia": false,
+      "confidence": "high",
+      "notes": "Strength: one refereed-light note (RNAAS, accepted), not rebutted; the planet itself rested on one RV-only re-analysis (Baycroft et al. 2023) of a HADES candidate (Pinamonti et al. 2022). exoplanet.eu changed its status to Controversial on 23 Nov 2026 (https://exoplanet.eu/catalog/gj_9404_b--8143/). NASA still lists it as confirmed, pl_controv_flag 0, in today's pull. By the owner's 28 Sep ruling (argued against, nothing rebutting) this is Unconfirmed / ambiguous, not Rejected: the paper says candidate, not refuted. Full text read (E_raw/html_2611.26667v1.txt)."
+    },
+    {
+      "object": "GJ 896 A b",
+      "host": "GJ 896",
+      "aliases": [],
+      "distance_ly": 20.42,
+      "action": "move",
+      "from_tab": "Planets",
+      "to_tab": "Unconfirmed",
+      "values": {
+        "period_d": 284.39,
+        "a_au": 0.64282,
+        "e": 0.35,
+        "mass": 2.259,
+        "mass_unit_and_type": "M_Jup, true mass (Curiel et al. 2022 VLBA astrometry, as on file)",
+        "radius_rearth": null,
+        "method": "Astrometry"
+      },
+      "tier": "ambiguous",
+      "what_changed": "NOT RECOVERED in Gaia DR4. The Gaia Collaboration's exoplanet-candidate paper states that GJ 896 A b 'is not detected by Gaia: the archive contains only nss_acceleration_astro solutions for both GJ 896 A and GJ 896 B, despite the expectedly well-sampled period of ~238 days and angular orbit size of ~0.5 mas' (Sect. 5.1.2).",
+      "source": {
+        "cite": "Gaia Collaboration, Sozzetti et al. 2026, 'Gaia Data Release 4: The Exoplanet Candidate Catalogue', A&A (in press)",
+        "arxiv": "2612.15775",
+        "doi": "",
+        "url": "https://arxiv.org/abs/2612.15775"
+      },
+      "verified": true,
+      "from_wikipedia": false,
+      "confidence": "low",
+      "notes": "Strength: one sentence in a catalogue paper, not a dedicated refutation, and no upper limit is given. GJ 896 AB is a close active M-dwarf pair, which is hard for Gaia. The paper writes ~238 d; the claimed period on file is 284.39 d. Read from the PDF (HTML not available), E_raw/pdf_2612.15775_flow.txt line 358. Owner's call whether a non-detection remark meets the 28 Sep 'argued against, nothing rebutting' rule; if not, keep on Planets with a flag."
+    },
+    {
+      "object": "HIP 79431 b",
+      "host": "HIP 79431",
+      "aliases": [
+        "HIP 79431 B"
+      ],
+      "distance_ly": 47.4,
+      "action": "update",
+      "from_tab": "Planets",
+      "to_tab": "Planets",
+      "values": {
+        "period_d": 109.919,
+        "a_au": 0.358,
+        "e": null,
+        "mass": 31.32,
+        "mass_unit_and_type": "M_Jup, true mass (+8.46/-9.65), i = 176.3 (+0.7/-1.6) deg",
+        "radius_rearth": null,
+        "method": "Radial velocity + Hipparcos/Gaia DR2/DR3 astrometry"
+      },
+      "tier": "n/a",
+      "what_changed": "RECLASSIFIED as a brown dwarf: m sin i 2.10 M_Jup on file -> true mass 31.32 (+8.46/-9.65) M_Jup on a nearly face-on orbit (i = 176.3 deg); P 111.7 -> 109.919 +/- 0.008 d; a 0.36 -> 0.358 au. A brown dwarf is a planet by the project's rule, so the row stays on Planets with the true mass and 'Mass type' = Mass.",
+      "source": {
+        "cite": "Xuan, Gan, Feng et al. 2026, 'Dawn of the Gaia Era: Revisiting Cold Jupiters Orbiting M Dwarfs with Astrometry+Doppler Data Joint Analysis'",
+        "arxiv": "2611.31057",
+        "doi": "",
+        "url": "https://arxiv.org/abs/2611.31057"
+      },
+      "verified": true,
+      "from_wikipedia": false,
+      "confidence": "medium",
+      "notes": "Not a retraction under rule 3 (31 M_Jup is far below hydrogen burning). One paper; the authors note a large Hipparcos jitter (22.17 mas) so the mass and inclination are driven by Gaia DR2/DR3 catalogue astrometry, pre-DR4. Same paper, Table 4, gives first true masses worth writing as updates: GJ 649 b 0.835 (+0.223/-0.212) M_Jup, i 18.4 deg; GJ 849 b 0.929, c 0.947 M_Jup; GJ 328 b 2.310 M_Jup; GJ 9066 c 0.404 (+0.169/-0.129) M_Jup (retrograde solution preferred); GJ 179 b 0.982; GJ 463 b 3.178 (prograde) or 2.919 (retrograde); GJ 832 b 0.938 +/- 0.038; GJ 676 A b 5.353, GJ 676 A c 9.254 (+0.358/-0.360) M_Jup with P 11038.6 d and a 8.361 au (on file: 13.49 M_Jup, P 4400 d, a 5.2 au, flagged '>13 MJ - likely BD'); GJ 508.2 b 5.835 (+1.129/-1.090) M_Jup, P 8591.8 d, a 6.661 au (on file: lower limits 1.85 M_Jup, 5300 d). Table read through a text conversion of the arXiv HTML; re-check each number against the PDF before writing."
+    },
+    {
+      "object": "HD 127506 B (astrometric companion, P = 2660 d)",
+      "host": "HD 127506",
+      "aliases": [
+        "Gaia DR4 1480314599451475712"
+      ],
+      "distance_ly": 73.48,
+      "action": "add",
+      "from_tab": null,
+      "to_tab": "Planets",
+      "values": {
+        "period_d": 2660,
+        "a_au": null,
+        "e": null,
+        "mass": 48.1,
+        "mass_unit_and_type": "M_Jup, true (dark-companion) mass from Gaia DR4 astrometry; i = 131.8 +/- 0.4 deg",
+        "radius_rearth": null,
+        "method": "Astrometry (Gaia DR4), known from radial velocity"
+      },
+      "tier": "n/a",
+      "what_changed": "Gaia DR4's gold sample lists a 'Known' companion of HD 127506 with P = 2660 +/- 37 d, M2 = 48.1 M_Jup, i = 131.8 +/- 0.4 deg (Table 7). The only HD 127506 row on file is 'HD 127506 b' at P = 65.78 d, 0.086 M_Jup m sin i, which is a different object. A 48 M_Jup companion is a brown dwarf, so by rule 3 it belongs on Planets and is missing.",
+      "source": {
+        "cite": "Gaia Collaboration, Segransan, Delisle et al. 2026, 'Gaia Data Release 4: Exploring the brown-dwarf desert and the architectures of multiple systems'",
+        "arxiv": "2612.06171",
+        "doi": "",
+        "url": "https://arxiv.org/abs/2612.06171"
+      },
+      "verified": true,
+      "from_wikipedia": false,
+      "confidence": "medium",
+      "notes": "Outside the strict retraction scope; found while checking Gaia DR4 true masses for stars hiding among the planets (none found within 100 ly). The table gives no semi-major axis or eccentricity. NASA's pscomppars today carries only 'HD 127506 b' at 65.78 d with Feng et al. 2022 as reference; which published companion the Gaia one matches (it says only 'Known', from a cross-match on the host) was not traced to its RV paper in this session. Name the row after that paper's designation, not the one used here. Same table: HD 113538 (P 2600 +/- 1200 d, 0.9 M_Jup, i 113 deg), HD 114386 (977 +/- 33 d, 1.6 M_Jup, i 121 deg), 14 Her (1731 +/- 33 d, 7.3 M_Jup, i 137.7 +/- 1.7 deg) all stay planetary."
+    },
+    {
+      "object": "HD 33636 b",
+      "host": "HD 33636",
+      "aliases": [
+        "Gaia DR3 3238810137558836352"
+      ],
+      "distance_ly": 96.5,
+      "action": "add",
+      "from_tab": null,
+      "to_tab": "Unconfirmed",
+      "values": {
+        "period_d": 1650,
+        "a_au": null,
+        "e": 0.53,
+        "mass": 6.3,
+        "mass_unit_and_type": "M_Jup, true mass (+/- 2.0) from the Gaia DR4 OrbitalAlternativeMultiple solution; i = 77 +/- 5 deg",
+        "radius_rearth": null,
+        "method": "Astrometry (Gaia DR4), found by radial velocity"
+      },
+      "tier": "strong",
+      "what_changed": "REHABILITATION CLAIMED of a planet refuted in 2007 (not on any hybrasil tab). Bean et al. 2007 (HST/FGS) made it a face-on 0.14 Msun M dwarf; the Gaia Collaboration now finds P = 1650 +/- 466 d, e = 0.53 +/- 0.04, i = 77 +/- 5 deg, Mc ~ 6.3 +/- 2.0 M_Jup (an alternative Orbital solution: P = 1890 +/- 151 d, i = 77 +/- 2 deg) and concludes 'HD 33636 b is confirmed by Gaia as a planetary-mass companion and should be included again in the NASA exoplanet archive' (Sect. 5.2 e).",
+      "source": {
+        "cite": "Gaia Collaboration, Sozzetti et al. 2026, 'Gaia Data Release 4: The Exoplanet Candidate Catalogue', A&A (in press)",
+        "arxiv": "2612.15775",
+        "doi": "",
+        "url": "https://arxiv.org/abs/2612.15775"
+      },
+      "verified": true,
+      "from_wikipedia": false,
+      "confidence": "medium",
+      "notes": "Distance from Gaia DR3 parallax 33.798 +/- 0.053 mas = 29.59 pc = 96.5 ly (gea.esac.esa.int TAP, cone search; RUWE 1.88 matches the figure the paper quotes; E_raw/gaia_hd33636.csv). HD 33636 is not on Systems, so this needs a new Systems row. NASA has not re-added it as of 13 Dec 2026 (not in today's pull). One paper against one older paper, so Unconfirmed / strong is suggested rather than Planets; owner's call. Original RV values (Perrier et al. 2003; Butler et al. 2006: m sin i ~ 9 M_Jup, a ~ 3.3 au) are as the Gaia paper quotes them, not read at source."
+    },
+    {
+      "object": "eps Eri b",
+      "host": "eps Eri",
+      "aliases": [
+        "GJ 144 b",
+        "HIP 16537 b"
+      ],
+      "distance_ly": 10.45,
+      "action": "no_change_notable",
+      "from_tab": "Planets",
+      "to_tab": "Planets",
+      "values": {
+        "period_d": 2820,
+        "a_au": null,
+        "e": 0.0,
+        "mass": 1.2,
+        "mass_unit_and_type": "M_Jup, true mass (+/- 0.27), Gaia DR4 astrometry alone, circular fit; i = 46 +/- 6 deg",
+        "radius_rearth": null,
+        "method": "Astrometry (Gaia DR4)"
+      },
+      "tier": "n/a",
+      "what_changed": "One of the 15 contested planets kept with a flag in September: now independently detected in Gaia DR4 epoch astrometry alone (a = 1.66 +/- 0.34 mas, P = 2820 +/- 380 d, i = 46 +/- 6 deg, M = 1.20 +/- 0.27 M_Jup). A separate joint RV + astrometry + JWST/NIRCam model gives 0.91 +/- 0.06 M_Jup. The CONTESTED flag on the row can be retired.",
+      "source": {
+        "cite": "Gaia Collaboration, Kervella, Panuzzo et al. 2026, 'Gaia Data Release 4: High-accuracy dynamics of the nearest stars', Sect. 5.3; Llop-Sayson et al. 2026 (AJ, accepted)",
+        "arxiv": "2612.03619",
+        "doi": "",
+        "url": "https://arxiv.org/abs/2612.03619"
+      },
+      "verified": true,
+      "from_wikipedia": false,
+      "confidence": "high",
+      "notes": "Second source: arXiv:2609.19131 (abstract read only). On file: 1.0005 M_Jup, P 2651 d, a 3.51 au, e 0.4; the e = 0.4 looks stale against the near-circular orbit both papers describe, but neither value was taken for writing here. Same Gaia paper, Sect. 5.4: GJ 832 b recovered (0.882 +/- 0.057 M_Jup, P 3600 +/- 170 d, i 51.0 +/- 3.1 deg); Sect. 5.2: a tentative 5.8 +/- 2.0 yr, 5.2 +/- 3.9 M_earth signal at Proxima 'compatible with the candidate planet Proxima c' (an Unconfirmed row; support, not confirmation)."
+    },
+    {
+      "object": "GJ 357 e (87.3 d signal)",
+      "host": "GJ 357",
+      "aliases": [
+        "Gl 357 e",
+        "TOI-562",
+        "L 678-39"
+      ],
+      "distance_ly": 30.8,
+      "action": "no_change_notable",
+      "from_tab": "Rejected",
+      "to_tab": "Rejected",
+      "values": {
+        "period_d": 87.31,
+        "a_au": null,
+        "e": 0.0,
+        "mass": null,
+        "mass_unit_and_type": "K = 1.50 (+0.38/-0.39) m/s; 'which we do not claim as planetary'",
+        "radius_rearth": null,
+        "method": "Radial velocity"
+      },
+      "tier": "unlikely",
+      "what_changed": "Not rehabilitated; the case against it is stronger. Leave-one-out cross-validation on Luque et al.'s 141 RVs gives the fourth Keplerian Delta elpd / SE = 0.20, 'no predictive support', and the signal 'lacks multi-instrument support' (HARPS and PFS for, UVES and CARMENES against), although the Bayesian evidence mildly favours it (Delta ln Z = 3.4).",
+      "source": {
+        "cite": "Nixon, Basant, Luque, Welbanks & Lamontagne 2026, AJ 172, 283",
+        "arxiv": "2610.07181",
+        "doi": "",
+        "url": "https://arxiv.org/abs/2610.07181"
+      },
+      "verified": true,
+      "from_wikipedia": false,
+      "confidence": "high",
+      "notes": "exoplanet.eu still lists it as Candidate (updated 7 Oct 2026, quoting this paper's m sin i 0.01601 M_Jup). The same paper prefers one eccentric planet over two for GJ 4276, which agrees with the single GJ 4276 b on file."
+    }
+  ],
+  "beyond_100ly": [
+    "Kepler-1541 b: NASA False Positive Planet since 11 Dec 2026; Gaia DR4 favours a white-dwarf companion (arXiv:2612.06171).",
+    "HD 16760 b (stellar, 0.33 Msun lower limit, i = 4 deg), HD 162020 b (0.40 Msun; distance not checked here, and it is on no hybrasil tab) and KIC 7917485 b (0.43 Msun): 'stellar in nature, rather than confirmed planets' per Gaia DR4 (arXiv:2612.15775, Sect. 5.2).",
+    "HD 73256 b: flagged false positive at NASA after Ment et al. 2018, but a Gaia DR4 SB1 solution recovers a ~2 M_Jup, 2.5 d companion (arXiv:2612.15775).",
+    "HD 202206 b and c: both substellar per Gaia DR4 (arXiv:2612.15775).",
+    "rho CrB d, WASP-18 c, TOI-1272 c: on NASA's False Positive list with 2026 references; rho CrB d is within 100 ly but is already on no hybrasil tab (rho CrB e on file cites the same Zhao et al. 2026).",
+    "HD 3167: arXiv:2609.19277 questions the perpendicular-orbits claim, not the planets."
+  ],
+  "not_reached": [
+    "OpenAlex full-text search (40 host queries for the contested and rejected planets): HTTP 429 on every request. The contested-planet re-check therefore rests on arXiv titles and abstracts, NASA and exoplanet.eu, not on full text: a paper that argues against one of them only in its body would be missed.",
+    "SIMBAD TAP: 'page unavailable' (404). Aliases are therefore only those the sources themselves give.",
+    "ADS: no API token; not queried.",
+    "arXiv 2612.15775 Tables C.1 / C.2 (Gaia DR4 vs literature for about 100 known planets, some 30 of them on the Planets tab): the PDF text extraction scrambles the columns, so the per-planet Gaia masses were not taken. The text names no workbook planet as stellar; the tables should be read from the Gaia archive or CDS before any true mass is written.",
+    "Gaia DR4 archive tables themselves (exoplanet candidates, nss_masses) were not queried; only the papers were read.",
+    "NASA's removed-targets page gives no removal dates; dates are from the news archive. No September copy of pscomppars with pl_controv_flag is on file, so newly set controversial flags cannot be told from old ones."
+  ],
+  "judgement_calls": [
+    "GJ 896 A b: does one sentence of Gaia DR4 non-detection count as 'argued against, nothing rebutting' (move to Unconfirmed / ambiguous), or is it a flag on a confirmed row?",
+    "HD 33636 b: Unconfirmed / strong (suggested) or straight to Planets on the Gaia Collaboration's 'confirmed'? Either way it needs a new Systems row at 96.5 ly.",
+    "Gliese 48: once its only planet is rejected, does the Systems row added on 27 Sep stay?",
+    "HIP 79431 b and HD 127506's 48 M_Jup companion are brown dwarfs, hence planets by rule 3: confirm the row names (b vs B) the owner wants.",
+    "Twelve planets tiered 'confirmed' with no flag carry NASA's pl_controv_flag = 1 today: tau Cet f, g, h; GJ 667 C e, f, g; HD 20794 e; HD 40307 g; HD 219134 f, g; AU Mic e; rho CrB b. These disputes predate September and no new paper on them was found, so nothing is proposed; they were not among the 28 Sep contested set and may deserve the same review. (Also flagged and already handled: nu Oct A b, GJ 15 A b kept with a note; HD 140901 b, BD-06 1339 b, DE CVn b, RR Cae b, HD 147513 b, alf Tau b on Unconfirmed; Kapteyn c, GJ 229 b, GJ 229 A c on Rejected.)",
+    "Contested planets kept with a flag in September: no new paper found for GJ 3998 b/c, BD-210397 b, GJ 15 A b, nu Oct A b, HD 115404 A b/c, GJ 3323 c, HD 177565 b, HD 21411 b, HD 39855 b, GJ 9689 b, Gl 725 A b, GJ 251 c (abstract-level search only). eps Eri b is now supported by Gaia DR4. None of the 11 moved to Unconfirmed in September, and none of the 103 Rejected rows, was rehabilitated."
+  ]
+}

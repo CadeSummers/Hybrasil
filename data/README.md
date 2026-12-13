@@ -11,7 +11,7 @@ sheet wins.
 
 | File | Workbook name when exported | Drive file ID | Exported | How |
 | --- | --- | --- | --- | --- |
-| `hybrasil-20261207-1747.xlsx` | `hybrasil-20261207-1747` | private (`sheet_id.txt`) | 2026-12-07 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
+| `hybrasil-20261213-1608.xlsx` | `hybrasil-20261213-1608` | private (`sheet_id.txt`) | 2026-12-13 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
 
 The middle column is the name the workbook carried **at export time**, not its
 name now. Every edit renames the live sheet to a fresh timestamp
@@ -27,7 +27,7 @@ fixes it.
 from the spreadsheet's export URL with the credential `hybrasil/` already
 uses. It carries:
 
-- all 26 tabs, every cell, as **formulas with cached values**;
+- every tab (37 on 13 Dec 2026), every cell, as **formulas with cached values**;
 - the provenance borders exactly as the sheet holds them: orange `FFFF9900`
   and pink `FFFF3399`, checked after export with no palette drift;
 - hover notes, fills (the luminosity colour ramp), column widths, fonts and
@@ -115,6 +115,22 @@ automatically. `docs/hybrasil-instructions.md` is the authority on
 versioning. Step 9 of its checklist is what refreshes this directory, and it
 runs *after* the sheet is edited, never instead of editing it. Keep one
 snapshot, named after the version it was exported from.
+
+## `backups/`
+
+Exports kept on purpose, apart from the one current snapshot, and read by no
+code: `snapshot.latest_snapshot()` looks only at `data/hybrasil-*.xlsx`.
+
+| File | What | Drive copy |
+| --- | --- | --- |
+| `backups/hybrasil-20261207-1747-pre-research.xlsx` | The workbook as it stood on 13 Dec 2026, before the December 2026 research refresh (`research_2026_12/`) and before the Research log tab was added | `hybrasil-20261207-1747-backup-1` |
+
+## `research_log/`
+
+`build.py` created the workbook's **Research log** tab (13 Dec 2026): one row
+per tab, when its cells last changed and when outside sources were last pulled
+for it. The tab is kept by hand from then on
+(`docs/hybrasil-instructions.md`, checklist step 3a).
 
 ## `Nearby stars within 100 light years.xlsx`
 

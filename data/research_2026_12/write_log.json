@@ -1,0 +1,876 @@
+{
+ "moves": {
+  "date": "2026-12-13",
+  "planet_rows": {
+   "Gliese 48 b": "Rejected candidates row 105",
+   "GJ 9404 b": "Unconfirmed within 100 ly row 180",
+   "EO Psc b": "Rejected candidates row 106",
+   "Van Maanen 2 b": "Rejected candidates row 107",
+   "TOI-6981 b": "Planets within 100 ly row 541"
+  },
+  "deleted": {
+   "Gliese 48 b": "Planets within 100 ly row 528",
+   "GJ 9404 b": "Planets within 100 ly row 296",
+   "EO Psc b": "Unconfirmed within 100 ly row 128",
+   "Van Maanen 2 b": "Unconfirmed within 100 ly row 117",
+   "TOI-6981.01": "Unconfirmed within 100 ly row 16"
+  },
+  "systems": {
+   "Gliese 48": {
+    "'Systems within 100 ly'!G191": "0",
+    "'Systems within 100 ly'!AA191": "",
+    "'Systems within 100 ly'!AB191": ""
+   },
+   "GJ 9404": {
+    "'Systems within 100 ly'!O202": "0.0754278283897842",
+    "'Systems within 100 ly'!P202": "0.221 - 0.572\n(conservative: 0.292 - 0.544)",
+    "'Systems within 100 ly'!G202": "0",
+    "'Systems within 100 ly'!AA202": "",
+    "'Systems within 100 ly'!AB202": ""
+   },
+   "TOI-6981": {
+    "'Systems within 100 ly'!G395": "1"
+   }
+  },
+  "fixes": "Distance lookups repointed to Systems column D (TOI-6981 b, GJ 9404 b); the Rejected template's =3.22/... radius cleared from the three new Rejected rows (none has a measured radius; Gliese 48 b's 0.937285 R-earth on Planets was a copied value)"
+ },
+ "planets": {
+  "date": "2026-12-13",
+  "planet_rows": {
+   "Gaia-9 b": "Planets within 100 ly row 542",
+   "HD 361 b": "Planets within 100 ly row 543",
+   "HD 127506 B": "Planets within 100 ly row 544"
+  },
+  "distance_fix": [
+   "'Planets within 100 ly'!C542",
+   "'Planets within 100 ly'!C543",
+   "'Planets within 100 ly'!C544"
+  ],
+  "planetless": [
+   "'Planetless 4+ Stars'!H99",
+   "'Planetless 4+ Stars'!H100",
+   "'Planetless 4+ Stars'!H101",
+   "'Planetless 4+ Stars'!H244",
+   "'Planetless 4+ Stars'!H246",
+   "'Planetless 4+ Stars'!H256",
+   "'Planetless 4+ Stars'!H427",
+   "'Planetless 4+ Stars'!H476"
+  ],
+  "systems": {
+   "'Systems within 100 ly'!G346": "1",
+   "'Systems within 100 ly'!AA346": "HD 361 b:1195 (3.76 MJ)",
+   "'Systems within 100 ly'!AB346": "Mass",
+   "'Systems within 100 ly'!G179": "2",
+   "'Systems within 100 ly'!AA179": "HD 127506 b:27.33\nHD 127506 B:15987 (50.3 MJ, brown dwarf)",
+   "'Systems within 100 ly'!AB179": "Mass, Msini"
+  },
+  "title": "hybrasil-20261213-1526",
+  "primary_class_fix": [
+   [
+    "GJ 570 G",
+    "GJ 570",
+    "GJ 570 A",
+    "K4V"
+   ],
+   [
+    "ksi UMa D",
+    "ksi UMa",
+    "ksi UMa Aa",
+    "G0V"
+   ],
+   [
+    "GJ 867 Bb",
+    "GJ 867",
+    "GJ 867 Aa",
+    "M2V"
+   ],
+   [
+    "GJ 569 Bb",
+    "GJ 569",
+    "GJ 569 Aa",
+    "M2.5V"
+   ],
+   [
+    "alf Gem Cc",
+    "alf Gem",
+    "alf Gem Aa",
+    "A1V"
+   ],
+   [
+    "pi1 Cnc Ea",
+    "pi1 Cnc",
+    "pi1 Cnc Aa",
+    "G9V"
+   ],
+   [
+    "GJ 9829 C",
+    "GJ 9829",
+    "GJ 9829 A",
+    "F7V"
+   ],
+   [
+    "BD+37 1091 Ab",
+    "BD+37 1091",
+    "BD+37 1091 Aa",
+    "F8V"
+   ],
+   [
+    "GJ 310.1 Bb",
+    "GJ 310.1",
+    "GJ 310.1 Aa",
+    "F8V"
+   ],
+   [
+    "Gaia-9 b",
+    "sig CrB",
+    "sig CrB Aa",
+    "G0V"
+   ]
+  ]
+ },
+ "updates": {
+  "date": "2026-12-13",
+  "planets": {
+   "GJ 143 b": {
+    "row": 344,
+    "old": {
+     "Mass (M-earth)": 22.7,
+     "Eccentricity": 0.188,
+     "Radius (R-earth)": 2.6116737000000003,
+     "Orbital period (d)": 35.61253,
+     "Semi-major axis (au)": 0.1915
+    },
+    "new": {
+     "Mass (M-earth)": 25.9,
+     "Eccentricity": 0.122,
+     "Radius (R-earth)": 2.809,
+     "Orbital period (d)": 35.613442,
+     "Semi-major axis (au)": 0.1904
+    }
+   },
+   "GJ 143 c": {
+    "row": 134,
+    "old": {
+     "Eccentricity": "",
+     "Radius (R-earth)": 0.896712,
+     "Orbital period (d)": 7.78993,
+     "Semi-major axis (au)": 0.0695
+    },
+    "new": {
+     "Eccentricity": 0.25,
+     "Radius (R-earth)": 0.984,
+     "Orbital period (d)": 7.789787,
+     "Semi-major axis (au)": 0.0691
+    }
+   },
+   "HD 39091 c": {
+    "row": 9,
+    "old": {
+     "Mass (M-earth)": "",
+     "Mass type": "Mass, Msini",
+     "Eccentricity": 0
+    },
+    "new": {
+     "Mass (M-earth)": 3.5,
+     "Mass type": "Mass",
+     "Eccentricity": 0.03
+    }
+   },
+   "HD 39091 d": {
+    "row": 311,
+    "old": {
+     "Orbital period (d)": 124.64,
+     "Eccentricity": 0.22,
+     "Semi-major axis (au)": 0.506
+    },
+    "new": {
+     "Orbital period (d)": 123.1,
+     "Eccentricity": 0.41,
+     "Semi-major axis (au)": 0.506
+    }
+   },
+   "TOI-4324 b": {
+    "row": 527,
+    "old": {
+     "Radius (R-earth)": 0.937285
+    },
+    "new": {
+     "Radius (R-earth)": 1.23
+    }
+   },
+   "TOI-2540 b": {
+    "row": 520,
+    "old": {
+     "Radius (R-earth)": 2.592463
+    },
+    "new": {
+     "Radius (R-earth)": 2.29
+    }
+   }
+  },
+  "title": "hybrasil-20261213-1528"
+ },
+ "masses": {
+  "date": "2026-12-13",
+  "planets": {
+   "HD 114386 b": {
+    "row": 417,
+    "old": 362,
+    "old_type": "Msini",
+    "new": 457.0,
+    "kind": "direct"
+   },
+   "HD 33564 b": {
+    "row": 487,
+    "old": 2892,
+    "old_type": "Msini",
+    "new": 3014.3,
+    "kind": "direct"
+   },
+   "HD 134987 b": {
+    "row": 429,
+    "old": 512,
+    "old_type": "Msini",
+    "new": 576.9,
+    "kind": "direct"
+   },
+   "HD 113538 c": {
+    "row": 409,
+    "old": 296,
+    "old_type": "Msini",
+    "new": 317.5,
+    "kind": "direct"
+   },
+   "14 Her b": {
+    "row": 486,
+    "old": 2829,
+    "old_type": "Mass",
+    "new": 2364.6,
+    "kind": "direct"
+   },
+   "GJ 876 b": {
+    "row": 449,
+    "old": 723,
+    "old_type": "Mass",
+    "new": 851.8,
+    "kind": "direct"
+   },
+   "GJ 876 c": {
+    "row": 399,
+    "old": 227,
+    "old_type": "Mass",
+    "new": 264.4,
+    "kind": "direct"
+   },
+   "GJ 317 b": {
+    "row": 433,
+    "old": 536,
+    "old_type": "Msini",
+    "new": 607.1,
+    "kind": "direct"
+   },
+   "HD 82943 b": {
+    "row": 432,
+    "old": 534,
+    "old_type": "Mass",
+    "new": 1303.1,
+    "kind": "direct"
+   },
+   "HD 82943 c": {
+    "row": 442,
+    "old": 623,
+    "old_type": "Mass",
+    "new": 1624.1,
+    "kind": "direct"
+   },
+   "HD 128311 b": {
+    "row": 435,
+    "old": 562,
+    "old_type": "Mass, Msini",
+    "new": 619.8,
+    "kind": "direct"
+   },
+   "HD 128311 c": {
+    "row": 458,
+    "old": 1204,
+    "old_type": "Mass, Msini",
+    "new": 1039.3,
+    "kind": "direct"
+   },
+   "GJ 3021 b": {
+    "row": 456,
+    "old": 1071,
+    "old_type": "Msini",
+    "new": 1079.75,
+    "kind": "sini",
+    "i": 97.3
+   },
+   "TYC 2187-512-1 b": {
+    "row": 377,
+    "old": 105,
+    "old_type": "Msini",
+    "new": 105.14,
+    "kind": "sini",
+    "i": 87.02
+   },
+   "HD 70642 b": {
+    "row": 444,
+    "old": 633,
+    "old_type": "Msini",
+    "new": 1198.88,
+    "kind": "sini",
+    "i": 31.87
+   },
+   "HD 10647 b": {
+    "row": 410,
+    "old": 299,
+    "old_type": "Msini",
+    "new": 308.42,
+    "kind": "sini",
+    "i": 75.8
+   },
+   "HD 164922 b": {
+    "row": 381,
+    "old": 116,
+    "old_type": "Msini",
+    "new": 117.28,
+    "kind": "sini",
+    "i": 98.46
+   },
+   "GJ 3512 c": {
+    "row": 386,
+    "old": 144,
+    "old_type": "Msini",
+    "new": 144.9,
+    "kind": "sini",
+    "i": 83.6
+   },
+   "HD 60532 c": {
+    "row": 453,
+    "old": 798,
+    "old_type": "Msini",
+    "new": 828.52,
+    "kind": "sini",
+    "i": 74.4
+   },
+   "bet Pic c": {
+    "row": 484,
+    "kind": "note"
+   },
+   "HD 154345 b": {
+    "row": 418,
+    "kind": "note"
+   },
+   "HD 190360 b": {
+    "row": 434,
+    "kind": "note"
+   },
+   "HD 218566 b": {
+    "row": 365,
+    "kind": "note"
+   },
+   "ups And d": {
+    "row": 461,
+    "kind": "note"
+   }
+  },
+  "systems": {
+   "'Systems within 100 ly'!AA183": "HD 114386 b:457\nHD 114386 c:118",
+   "'Systems within 100 ly'!AB183": "Mass, Msini",
+   "'Systems within 100 ly'!AA118": "HD 33564 b:3014",
+   "'Systems within 100 ly'!AB118": "Mass",
+   "'Systems within 100 ly'!AA174": "HD 134987 b:577\nHD 134987 c:260",
+   "'Systems within 100 ly'!AB174": "Mass, Msini",
+   "'Systems within 100 ly'!AA184": "HD 113538 b:114\nHD 113538 c:318",
+   "'Systems within 100 ly'!AB184": "Mass, Msini",
+   "'Systems within 100 ly'!AA310": "14 Her b:2365\n14 Her c:2511 (7.90 MJ)",
+   "'Systems within 100 ly'!AB310": "Mass",
+   "'Systems within 100 ly'!AA207": "GJ 876 b:852\nGJ 876 c:264\nGJ 876 d:6.83\nGJ 876 e:14.60",
+   "'Systems within 100 ly'!AB207": "Mass",
+   "'Systems within 100 ly'!AA258": "GJ 317 b:607\nGJ 317 c:454 (1.43 MJ)",
+   "'Systems within 100 ly'!AB258": "Mass, Msini",
+   "'Systems within 100 ly'!AA97": "HD 82943 b:1303\nHD 82943 c:1624",
+   "'Systems within 100 ly'!AB97": "Mass",
+   "'Systems within 100 ly'!AA178": "HD 128311 b:620\nHD 128311 c:1039",
+   "'Systems within 100 ly'!AB178": "Mass",
+   "'Systems within 100 ly'!AA262": "GJ 3021 b:1080",
+   "'Systems within 100 ly'!AB262": "Mass",
+   "'Systems within 100 ly'!AA10": "TYC 2187-512-1 b:105",
+   "'Systems within 100 ly'!AB10": "Mass",
+   "'Systems within 100 ly'!AA101": "HD 70642 b:1199",
+   "'Systems within 100 ly'!AB101": "Mass",
+   "'Systems within 100 ly'!AA186": "HD 10647 b:308",
+   "'Systems within 100 ly'!AB186": "Mass",
+   "'Systems within 100 ly'!AA155": "HD 164922 b:117\nHD 164922 c:13.00\nHD 164922 d:4.00\nHD 164922 e:10.52",
+   "'Systems within 100 ly'!AB155": "Mass, Msini",
+   "'Systems within 100 ly'!AA247": "GJ 3512 b:147\nGJ 3512 c:145",
+   "'Systems within 100 ly'!AB247": "Mass, Msini",
+   "'Systems within 100 ly'!AA105": "HD 60532 b:337 (1.06 MJ)\nHD 60532 c:829",
+   "'Systems within 100 ly'!AB105": "Mass, Msini"
+  },
+  "title": "hybrasil-20261213-1530"
+ },
+ "multistars": {
+  "date": "2026-12-13",
+  "orbits": {
+   "Gl 725 B": {
+    "row": 144,
+    "old": {
+     "Orbital eccentricity (e)": "",
+     "Separation (AU)": 40.73,
+     "Separation type": "projected"
+    },
+    "e": 0.4,
+    "a_au": 93.7
+   },
+   "GJ 15 B": {
+    "row": 174,
+    "old": {
+     "Orbital eccentricity (e)": "",
+     "Separation (AU)": 122.368,
+     "Separation type": "projected"
+    },
+    "e": 0.734,
+    "a_au": 87.5
+   },
+   "GJ 896 B": {
+    "row": 153,
+    "old": {
+     "Orbital eccentricity (e)": "",
+     "Separation (AU)": 33.7,
+     "Separation type": "projected"
+    },
+    "e": 0.197,
+    "a_au": 30.19
+   },
+   "GJ 338 B": {
+    "row": 88,
+    "old": {
+     "Orbital eccentricity (e)": "",
+     "Separation (AU)": 108.15,
+     "Separation type": "projected"
+    },
+    "e": 0.301,
+    "a_au": 122.5
+   },
+   "GJ 257 B": {
+    "row": 154,
+    "old": {
+     "Orbital eccentricity (e)": "",
+     "Separation (AU)": 19.25,
+     "Separation type": "projected"
+    },
+    "e": 0.2,
+    "a_au": 19.99
+   },
+   "GJ 4113 B": {
+    "row": 203,
+    "old": {
+     "Orbital eccentricity (e)": 0.4698,
+     "Separation (AU)": 0.584,
+     "Separation type": "semi-major axis"
+    },
+    "e": 0.4238,
+    "a_au": 0.587
+   },
+   "GJ 773 Bb": {
+    "row": 187,
+    "old": {
+     "Orbital eccentricity (e)": 0.162505,
+     "Separation (AU)": 0.678,
+     "Separation type": "semi-major axis"
+    },
+    "e": 0.0549,
+    "a_au": 0.683
+   },
+   "HD 23439 Bb": {
+    "row": 9,
+    "old": {
+     "Orbital eccentricity (e)": 0.6614,
+     "Separation (AU)": 0.249,
+     "Separation type": "semi-major axis"
+    },
+    "e": 0.6665,
+    "a_au": 0.238
+   },
+   "GJ 376 Bb": {
+    "row": 10,
+    "old": {
+     "Orbital eccentricity (e)": 0,
+     "Separation (AU)": 3,
+     "Separation type": "assumed"
+    },
+    "e": 0.512,
+    "a_au": 1.12
+   }
+  },
+  "new": [
+   "EO Psc B",
+   "HD 109647 B"
+  ],
+  "title": "hybrasil-20261213-1533"
+ },
+ "notes": {
+  "date": "2026-12-13",
+  "rows": [
+   [
+    "Planets within 100 ly",
+    "GJ 896 A b",
+    447,
+    {}
+   ],
+   [
+    "Planets within 100 ly",
+    "HIP 79431 b",
+    445,
+    {}
+   ],
+   [
+    "Planets within 100 ly",
+    "eps Eri b",
+    413,
+    {}
+   ],
+   [
+    "Unconfirmed within 100 ly",
+    "HD 109647 b",
+    54,
+    {}
+   ],
+   [
+    "Unconfirmed within 100 ly",
+    "61 Cyg b",
+    121,
+    {}
+   ],
+   [
+    "Unconfirmed within 100 ly",
+    "HD 107146 candidate (PMa, a 2.5-20 au)",
+    116,
+    {}
+   ],
+   [
+    "Unconfirmed within 100 ly",
+    "LAWD 37 b",
+    115,
+    {}
+   ],
+   [
+    "Unconfirmed within 100 ly",
+    "Proxima Cen c",
+    23,
+    {}
+   ],
+   [
+    "Unconfirmed within 100 ly",
+    "HIP 79431 c",
+    101,
+    {}
+   ],
+   [
+    "Unconfirmed within 100 ly",
+    "TOI-4353.01",
+    15,
+    {
+     "Orbital period (d)": 39.89909
+    }
+   ],
+   [
+    "Unconfirmed within 100 ly",
+    "TOI-4353 candidate P=2.93d",
+    128,
+    {}
+   ],
+   [
+    "Unconfirmed within 100 ly",
+    "TOI-6284 candidate P=5.24d",
+    126,
+    {
+     "Orbital period (d)": 5.244551,
+     "Radius (R-earth)": 0.877
+    }
+   ],
+   [
+    "Unconfirmed within 100 ly",
+    "TOI-6284 candidate P=7.35d",
+    127,
+    {
+     "Orbital period (d)": 7.349289,
+     "Radius (R-earth)": 0.987
+    }
+   ]
+  ],
+  "title": "hybrasil-20261213-1535"
+ },
+ "hosts": {
+  "date": "2026-12-13",
+  "rows": {
+   "GJ 3618": 428,
+   "GJ 388": 429,
+   "GJ 445": 430,
+   "GJ 169.1 B": 431,
+   "LP 368-128": 432,
+   "GJ 1128": 433,
+   "GJ 4053": 434,
+   "GJ 518": 435,
+   "AP Col": 436,
+   "del Eri": 437,
+   "GJ 2012": 438,
+   "GJ 4247": 439,
+   "GJ 3306": 440,
+   "GJ 1123": 441,
+   "PM J20502-3424": 442,
+   "LP 655-48": 443,
+   "GJ 1028": 444,
+   "UPM J0815-2344": 445,
+   "HD 75632 B": 446,
+   "BD+45 2247 B": 447,
+   "PM J22403-4931 B": 448,
+   "HD 175224 B": 449,
+   "UPM J0838-2843": 450,
+   "GJ 3631": 451,
+   "WT 795": 452,
+   "WD 1408-591": 453,
+   "G 98-7": 454,
+   "GJ 3252": 455,
+   "LP 768-113": 456,
+   "GJ 3533": 457,
+   "CD-33 13497 B": 458,
+   "GJ 699.1": 459,
+   "alf Cir": 460,
+   "SPECULOOS-3": 461,
+   "G 261-23": 462,
+   "UPM J0850-2822": 463,
+   "WT 562": 464,
+   "HD 126053": 465,
+   "GJ 3765": 466,
+   "HD 35854": 467,
+   "tau01 Hya B": 468,
+   "GJ 3132": 469,
+   "HD 13579": 470,
+   "GJ 3702": 471,
+   "HD 148653": 472,
+   "GJ 836": 473,
+   "L 59-2": 474,
+   "HD 180161": 475,
+   "PM J05434-3041": 476,
+   "SCR J1659-6958": 477,
+   "GJ 1080": 478,
+   "L 325-274 B": 479,
+   "L 140-250": 480,
+   "HD 13513 B": 481,
+   "HD 59468": 482,
+   "LSPM J0709+0800": 483,
+   "GJ 3365": 484,
+   "TYC 3322-300-1": 485,
+   "GJ 3197": 486,
+   "HD 18757": 487,
+   "h UMa B": 488,
+   "HIP 55052": 489,
+   "2MASS J21235271-3908176": 490,
+   "L 255-28": 491,
+   "GJ 3548": 492,
+   "G 120-37": 493,
+   "HD 114853": 494,
+   "2MASS J06595849+1717162": 495,
+   "TOI-7931": 496,
+   "HD 78727": 497,
+   "2MASS J19262435-1045398": 498,
+   "LP 595-21": 499,
+   "LP 627-13": 500,
+   "HD 307727": 501,
+   "LP 721-12": 502,
+   "UCAC4 374-166946": 503,
+   "2MASS J20175647+1114138": 504,
+   "GJ 4042": 505,
+   "59 Dra": 506,
+   "UCAC4 427-010701": 507,
+   "G 8-52": 508,
+   "TOI-4616": 509,
+   "LSPM J1703+2433": 510,
+   "GJ 4245": 511,
+   "2MASS J12492353-2035592": 512,
+   "UCAC4 670-055878": 513,
+   "HD 38973": 514,
+   "G 134-68": 515,
+   "HD 348282": 516,
+   "2MASS J04201642+3825492": 517,
+   "GJ 9465": 518,
+   "HD 224635": 519,
+   "HD 33636": 520,
+   "G 176-59": 521,
+   "LSPM J1507+7613": 522,
+   "2MASS J05220819+3534089": 523,
+   "HD 208536": 524,
+   "GJ 4372": 525,
+   "HD 221231": 526,
+   "HD 150433": 527
+  },
+  "skipped": [
+   [
+    "890663968224294400",
+    "2MASS J07003664+3157266",
+    "host is a brown dwarf: held"
+   ],
+   [
+    "4996141155411984128",
+    "GJ 1001",
+    "host is a brown dwarf: held"
+   ],
+   [
+    "5514929155583865216",
+    "DENIS J082303.1-491201",
+    "host is a brown dwarf: held"
+   ],
+   [
+    "1754495583527340416",
+    "2MASS J20360316+1051295",
+    "host is a brown dwarf: held"
+   ],
+   [
+    "5761985432616501376",
+    "GJ 3517",
+    "host is a brown dwarf: held"
+   ],
+   [
+    "572320030170942848",
+    "G 245-25",
+    "beyond 100 ly: 100.12"
+   ]
+  ],
+  "title": "hybrasil-20261213-1603"
+ },
+ "candidates": {
+  "date": "2026-12-13",
+  "planet_rows": {
+   "HD 175224 B (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 178",
+   "HD 18757 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 179",
+   "h UMa B (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 180",
+   "HIP 55052 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 181",
+   "HD 199509 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 182",
+   "HD 307727 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 183",
+   "HD 208536 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 184",
+   "2MASS J04201642+3825492 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 185",
+   "HD 221231 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 186",
+   "GJ 65 A (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 187",
+   "GJ 3618 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 188",
+   "GJ 388 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 189",
+   "GJ 445 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 190",
+   "GJ 169.1 B (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 191",
+   "LP 368-128 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 192",
+   "GJ 4274 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 193",
+   "GJ 4053 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 194",
+   "GJ 4248 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 195",
+   "GJ 4247 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 196",
+   "GJ 3306 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 197",
+   "GJ 1123 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 198",
+   "PM J20502-3424 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 199",
+   "LP 655-48 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 200",
+   "BD+45 2247 B (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 201",
+   "PM J22403-4931 B (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 202",
+   "UPM J0838-2843 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 203",
+   "GJ 3631 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 204",
+   "WT 795 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 205",
+   "GJ 3252 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 206",
+   "LP 768-113 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 207",
+   "GJ 3533 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 208",
+   "CD-33 13497 B (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 209",
+   "GJ 699.1 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 210",
+   "alf Cir (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 211",
+   "G 261-23 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 212",
+   "WT 562 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 213",
+   "GJ 3765 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 214",
+   "tau01 Hya B (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 215",
+   "GJ 3132 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 216",
+   "HD 13579 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 217",
+   "GJ 3702 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 218",
+   "HD 148653 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 219",
+   "L 59-2 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 220",
+   "GJ 836 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 221",
+   "HD 180161 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 222",
+   "SCR J1659-6958 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 223",
+   "GJ 1080 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 224",
+   "L 325-274 B (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 225",
+   "L 140-250 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 226",
+   "HD 13513 B (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 227",
+   "HD 59468 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 228",
+   "LSPM J0709+0800 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 229",
+   "GJ 3365 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 230",
+   "TYC 3322-300-1 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 231",
+   "GJ 3197 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 232",
+   "2MASS J06595849+1717162 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 233",
+   "GJ 3376 Aa (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 234",
+   "L 255-28 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 235",
+   "GJ 3548 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 236",
+   "HD 78727 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 237",
+   "BD+37 1091 Ba (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 238",
+   "LP 721-12 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 239",
+   "2MASS J20175647+1114138 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 240",
+   "UCAC4 374-166946 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 241",
+   "59 Dra (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 242",
+   "UCAC4 427-010701 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 243",
+   "G 8-52 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 244",
+   "2MASS J12492353-2035592 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 245",
+   "UCAC4 670-055878 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 246",
+   "LSPM J1703+2433 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 247",
+   "G 134-68 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 248",
+   "GJ 9465 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 249",
+   "HD 224635 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 250",
+   "2MASS J05220819+3534089 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 251",
+   "G 176-59 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 252",
+   "LSPM J1507+7613 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 253",
+   "HD 52265 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 254",
+   "GJ 4372 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 255",
+   "Van Maanen 2 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 256",
+   "GJ 1128 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 257",
+   "GJ 518 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 258",
+   "AP Col (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 259",
+   "GJ 2012 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 260",
+   "UPM J0815-2344 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 261",
+   "HD 75632 B (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 262",
+   "WD 1408-591 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 263",
+   "G 98-7 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 264",
+   "UPM J0850-2822 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 265",
+   "PM J05434-3041 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 266",
+   "2MASS J21235271-3908176 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 267",
+   "G 120-37 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 268",
+   "LP 595-21 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 269",
+   "LP 627-13 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 270",
+   "GJ 4245 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 271",
+   "HD 348282 (Gaia DR4 candidate)": "Unconfirmed within 100 ly row 272"
+  },
+  "distance_fix": 0,
+  "radius_cleared": 0,
+  "class_fallback": 0,
+  "title": "hybrasil-20261213-1604"
+ },
+ "newplanets": {
+  "date": "2026-12-13",
+  "planet_rows": {
+   "TOI-4616 b": "Planets within 100 ly row 545",
+   "G 268-110 b": "Planets within 100 ly row 546",
+   "SPECULOOS-3 b": "Planets within 100 ly row 547",
+   "HIP 88962 b": "Planets within 100 ly row 548",
+   "HD 126053 b": "Planets within 100 ly row 549",
+   "2MASS J19262435-1045398 b": "Planets within 100 ly row 550",
+   "HD 114853 b": "Unconfirmed within 100 ly row 273",
+   "del Eri b": "Unconfirmed within 100 ly row 274",
+   "HD 35854 b": "Unconfirmed within 100 ly row 275",
+   "GJ 393 c": "Unconfirmed within 100 ly row 276",
+   "HD 38973 b": "Unconfirmed within 100 ly row 277",
+   "HD 33636 b": "Unconfirmed within 100 ly row 278",
+   "HD 150433 b": "Unconfirmed within 100 ly row 279",
+   "TOI-7931.01": "Unconfirmed within 100 ly row 280"
+  },
+  "title": "hybrasil-20261213-1606"
+ },
+ "provenance": {
+  "date": "2026-12-13",
+  "sp": [
+   5953,
+   5961
+  ],
+  "research_log": 48,
+  "title": "hybrasil-20261213-1608"
+ }
+}
