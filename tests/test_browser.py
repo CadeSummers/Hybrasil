@@ -1132,7 +1132,9 @@ def test_three_a_framed_body_is_followed_as_time_moves_and_orient_lets_go(three)
     start = three.evaluate(where)
     assert start["name"] == "Mars" and abs(start["x"]) < 1e-3 and abs(start["y"]) < 1e-3
     three.evaluate("() => window.__SA3.setFrame(40)")
-    three.wait_for_timeout(200)            # the follow is a step of the render loop
+    # The follow is a step of the render loop: wait for frames, not for a time.  200 ms was not
+    # always one frame on a slow runner, and the camera had then not moved at all.
+    three.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
     moved = three.evaluate(where)
     assert abs(moved["x"]) < 1e-3 and abs(moved["y"]) < 1e-3 and moved["off"] < 1e-6 * 1.5, moved
     # Turning the view keeps following; Orient lets go.
