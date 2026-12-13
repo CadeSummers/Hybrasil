@@ -421,8 +421,9 @@ def test_three_play_runs_one_cycle_of_the_shortest_or_longest_orbit(three):
     assert three.get_by_text("Run time, by orbits around a star").is_visible()
     rows = three.get_by_role("menuitemradio")
     assert rows.all_inner_texts() == [
-        "\u25c9 Default: 30.0 d (as drawn)", "\u25cb Shortest planet orbit: TRAPPIST-1b (1.51 d)",
-        "\u25cb One Earth year (365 d)", "\u25cb Longest planet orbit: TRAPPIST-1h (18.8 d)"]
+        "\u25c9 Default: 30.0 d (as drawn)", "\u25cb Shortest planet orbit: TRAPPIST-1b (1.51 d) \u00b7 plays in 6 s",
+        "\u25cb One Earth year (365 d) \u00b7 plays in 1 min 30 s",
+        "\u25cb Longest planet orbit: TRAPPIST-1h (18.8 d) \u00b7 plays in 21 s"]
     rows.nth(1).click()
     assert three.evaluate(f"() => {S}.timeSpan()") == "shortest"
     assert three.evaluate(f"() => [{S}.anim().frame, {S}.anim().playing]") == [0, False]
@@ -1048,6 +1049,48 @@ def test_app_play_is_in_reach_in_a_view_with_long_dates_on_a_phone(page, app_url
     assert date["y"] + date["height"] <= p["top"] + 1, "the date is not on its own line over Play"
     assert not errors, errors
 
+
+
+def test_three_a_long_span_plays_for_longer_and_the_menu_says_so(three):
+    # The frames are the figure's; a span that declares its seconds spreads them over that.
+    r = three.evaluate("""() => { const S = window.__SA3; S.switchTo('solar');
+        const out = { base: S.frameMs(), n: S.nFrames() };
+        S.setTimeSpan('longest'); out.long = S.frameMs();
+        S.setTimeSpan('shortest'); out.short = S.frameMs();
+        S.setTimeSpan('default'); out.back = S.frameMs();
+        return out; }""")
+    assert r["base"] == r["back"] == 50
+    assert r["long"] * r["n"] == pytest.approx(90_000) and r["short"] * r["n"] == pytest.approx(6_000)
+    three.get_by_role("button", name="Time range").click()
+    assert three.get_by_role("menuitemradio", name="plays in 1 min 30 s", exact=False).count() == 1
+    assert "plays in" not in three.get_by_role("menuitemradio", name="Default", exact=False).inner_text()
+    three.get_by_role("button", name="Time range").click()
+
+
+def test_three_a_framed_body_is_followed_as_time_moves_and_orient_lets_go(three):
+    # Double-click, search and the info panel's button frame a body (frameBody).  From then on the
+    # camera moves with it, so it stays where it was on the screen through Play and the scrubber.
+    where = """() => { const S = window.__SA3, b = S.bodies().find(x => x.data.name === 'Mars');
+        S.camera.updateMatrixWorld(); const v = b.obj.position.clone().project(S.camera);
+        return { x: v.x, y: v.y, off: b.obj.position.distanceTo(S.controls.target), name: S.following() }; }"""
+    three.evaluate("""() => { const S = window.__SA3; S.switchTo('solar');
+        S.frameBody(S.bodies().find(b => b.data.name === 'Mars')); }""")
+    three.wait_for_function("() => !window.__SA3.flying()", timeout=10_000)
+    start = three.evaluate(where)
+    assert start["name"] == "Mars" and abs(start["x"]) < 1e-3 and abs(start["y"]) < 1e-3
+    three.evaluate("() => window.__SA3.setFrame(40)")
+    three.wait_for_timeout(200)            # the follow is a step of the render loop
+    moved = three.evaluate(where)
+    assert abs(moved["x"]) < 1e-3 and abs(moved["y"]) < 1e-3 and moved["off"] < 1e-6 * 1.5, moved
+    # Turning the view keeps following; Orient lets go.
+    three.mouse.move(700, 450)
+    three.mouse.down()
+    three.mouse.move(740, 470, steps=4)
+    three.mouse.up()
+    assert three.evaluate("() => window.__SA3.following()") == "Mars"
+    three.evaluate("() => window.__SA3.orient(false, 'above')")
+    assert three.evaluate("() => window.__SA3.following()") is None
+    three.evaluate("() => window.__SA3.setFrame(0)")
 
 
 def test_three_searching_a_band_switches_on_that_band_only(three):

@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Build an animated 3D Plotly figure for a star system."""
 
+import math
+
 import numpy as np
 import plotly.graph_objects as go
 from ..models.system import StarSystem
@@ -56,6 +58,31 @@ def kepler_meta(system: StarSystem, times_jd: np.ndarray) -> dict:
 SPAN_DEFAULT = "default"
 YEAR_DAYS = 365.0
 SPANS_HEADING = "Run time, by orbits around a star"
+
+
+# How long one run of a span plays, in seconds.  The figure's own window and a
+# span no longer than the shortest orbit play in PLAY_BASE_S, as every span did
+# until 12 Dec 2026.  A longer one plays for longer, by the square root of how
+# many of the shortest orbit it covers, so the inner bodies are not flung round
+# a hundred times a second (Mercury, over Neptune's 165 years); never more than
+# PLAY_MAX_S, since nobody watches for ten minutes.
+PLAY_BASE_S = 6.0
+PLAY_MAX_S = 90.0
+
+
+def play_seconds(days: float, shortest_days: float) -> float:
+    """The seconds one run over `days` plays for, where the quickest orbit drawn takes `shortest_days`."""
+    if shortest_days <= 0 or days <= shortest_days:
+        return PLAY_BASE_S
+    return min(PLAY_MAX_S, PLAY_BASE_S * math.sqrt(days / shortest_days))
+
+
+def play_text(seconds: float) -> str:
+    """A run time as the menu words it: "plays in 21 s", "plays in 1 min 30 s"."""
+    s = int(round(seconds))
+    if s < 60:
+        return f"plays in {s} s"
+    return f"plays in {s // 60} min {s % 60} s" if s % 60 else f"plays in {s // 60} min"
 
 
 def span_text(days: float) -> str:
@@ -119,6 +146,11 @@ def time_spans(system: StarSystem, default_days: float) -> list[dict]:
         far = max(stars, key=period)
         if period(far) > period(last):
             spans.append(row("longest-star", "Longest star orbit", far))
+    # A moon sets no span and slows none down either: the quickest orbit round a star does.
+    quickest = min(period(b) for b in planets + stars)
+    for s in spans[1:]:
+        s["seconds"] = round(play_seconds(s["days"], quickest), 1)
+        s["plays"] = play_text(s["seconds"])
     return spans
 
 
