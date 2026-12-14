@@ -2476,6 +2476,11 @@ def test_picking_the_pulsar_view_opens_on_the_golden_record(page, app_url):
     got = page.evaluate("() => window.__SA3.opening()")
     assert (got["image"], got["slide"]) == ("golden-record", "standard")
     assert page.locator("#sa3-opening").count() == 1
+    # Its note is up from the start, bottom right, over the picture, in the view's own words.
+    note = page.locator("#sa3-opening-note")
+    assert note.is_visible() and ps.OPENING_NOTE["paragraphs"][1] in note.inner_text()
+    nb = note.bounding_box()
+    assert nb["x"] + nb["width"] > 1400 - 20 and nb["y"] + nb["height"] > 850 - 40 and nb["x"] > 700, nb
     # The scene lies under the picture: the Sun under the pulsar map's centre, the Galaxy's centre under
     # the end of the map's long line, seen from the north galactic pole.
     r = page.evaluate(_OPENING_AT, list(ps.GALACTIC_CENTRE_KLY))
@@ -2504,6 +2509,11 @@ def test_picking_the_pulsar_view_opens_on_the_golden_record(page, app_url):
     assert not page.evaluate("() => window.__SA3.flying()")
     assert page.evaluate("() => window.__SA3.camera.position.toArray()") == pytest.approx(near)
     assert page.evaluate(_MAP_SET, ps.MAP_SET)["on"] is True
+    # The note outlasts the picture by seven seconds, then fades away.
+    assert note.is_visible() and page.evaluate("() => getComputedStyle(document.getElementById('sa3-opening-note')).opacity") == "1"
+    page.wait_for_timeout(2_500)                            # 5 s after the picture went
+    assert note.count() == 1
+    page.wait_for_function("() => !document.getElementById('sa3-opening-note')", timeout=6_000)
     # Orient is what leaves it.
     page.get_by_role("button", name="Orient").click()
     page.wait_for_function("d => !window.__SA3.flying() && window.__SA3.camera.position.length() > 1.5 * d",

@@ -76,6 +76,22 @@ MAP_SET = "voyager-map"
 OPENING_SET = "opening"
 OPENING_IMAGE = "golden-record"
 MAP_COLOUR = "#E8C766"
+# What the opening's note says while the record's cover is up and for a few seconds after: what the record
+# and its map are, and why the scene's lines are not the etched ones' length (docs/architecture/pulsars.md).
+OPENING_NOTE = {
+    "title": "The Golden Record's pulsar map",
+    "paragraphs": [
+        "This is the cover of the Golden Record: a gold-plated disc of sounds and pictures from Earth that "
+        "NASA sent out of the Solar System on the two Voyager probes in 1977. The starburst on it is a map "
+        "to the Sun. Each of its fourteen lines points to a pulsar, a dead star that spins and ticks like a "
+        "clock, with the rate of its ticking written along the line. The long fifteenth line points to the "
+        "centre of the Galaxy.",
+        "The map was drawn in 1971, and it is partly wrong. Its directions hold up, but the length of a line "
+        "stands for the pulsar's distance, and distances to pulsars were rough estimates then: some are off "
+        "by as much as ten times. The gold lines in the scene are the same fourteen pulsars at the distances "
+        "known today, which is why they do not match the etching.",
+    ],
+}
 MAP_CENTRE_LINE = "Voyager map line to the Galactic centre"
 # Size by magnetic field: the logarithm of the dipole field, from 10^8 gauss (a millisecond pulsar) up.
 SIZE_RANGE = (3.0, 15.0)
@@ -341,7 +357,8 @@ def build_pulsars_figure(stars: dict[str, list[NeutronStar]], source: str = "") 
         # set it turns on, the point that sits under the picture's mark, and the picture's ruler in the
         # scene (the map's line to the Galactic centre, which the photograph's own line is laid over).
         meta["opening"] = {"set": OPENING_SET, "image": OPENING_IMAGE, "show": MAP_SET, "anchor": [0.0, 0.0, 0.0],
-                           "normal": [0.0, 0.0, 1.0], "ruler": list(GALACTIC_CENTRE_KLY)}
+                           "normal": [0.0, 0.0, 1.0], "ruler": list(GALACTIC_CENTRE_KLY),
+                           "note": OPENING_NOTE}
     fig = go.Figure(data=traces)
     fig.update_layout(
         title=dict(text=title, font=dict(color=themes.FONT_COLOR, size=16)),

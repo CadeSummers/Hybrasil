@@ -140,7 +140,10 @@ def test_the_scene_declares_its_opening_and_nothing_names_the_view(scene):
     sc, _ = scene
     o = sc["opening"]
     assert o == {"set": ps.OPENING_SET, "image": "golden-record", "show": ps.MAP_SET, "anchor": [0.0, 0.0, 0.0],
-                 "normal": [0.0, 0.0, 1.0], "ruler": list(ps.GALACTIC_CENTRE_KLY)}
+                 "normal": [0.0, 0.0, 1.0], "ruler": list(ps.GALACTIC_CENTRE_KLY), "note": ps.OPENING_NOTE}
+    # The note says what the record is, and that the etched lengths are 1971's: the words are the view's.
+    text = " ".join(o["note"]["paragraphs"])
+    assert o["note"]["title"] and "Golden Record" in text and "1971" in text and "distance" in text
     assert o["image"] in openings_config()
     # The ruler lies in the plane the camera looks down on.
     assert sum(a * b for a, b in zip(o["normal"], o["ruler"])) == 0

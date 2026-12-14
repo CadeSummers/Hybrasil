@@ -3703,8 +3703,10 @@ window.__SA3.intro = () => ({ ...intro, arrived: !!window.SA3_ARRIVED });
 const OPENINGS = window.SA3_OPENINGS || null;
 const OPENING_REST_MS = 500;    // on the whole picture, before it moves
 const OPENING_ZOOM_MS = 500;    // the whole picture to its box
+const OPENING_NOTE_MS = 7000;   // the note stays this long once the picture has gone
+const OPENING_NOTE_FADE_MS = 1000;
 const opening = { state: 'off', image: null, slide: null, view: null };
-let openingEl = null, openingToken = 0, booting = true;
+let openingEl = null, openingNoteEl = null, openingToken = 0, booting = true;
 
 function openingAllowed() {
   const o = sys && sys.opening;
@@ -3717,6 +3719,7 @@ function openingAllowed() {
 function cancelOpening() {
   openingToken++;
   if (openingEl) { openingEl.remove(); openingEl = null; }
+  if (openingNoteEl) { openingNoteEl.remove(); openingNoteEl = null; }
   opening.state = 'off'; opening.image = null; opening.slide = null; opening.view = null;
 }
 
@@ -3762,6 +3765,50 @@ function frameUnderPicture(slide, o) {
   controls.update();
 }
 
+// The opening's note: what the picture is, in the scene's own words (`opening.note`: a title
+// and paragraphs).  Bottom right, over the picture from the start; it outlasts the picture by
+// OPENING_NOTE_MS, then fades.  Its close button, or leaving the view, takes it away sooner.
+function showOpeningNote(note) {
+  if (!note || !(note.paragraphs || []).length) return null;
+  const box = document.createElement('div');
+  box.id = 'sa3-opening-note';
+  box.setAttribute('role', 'note');
+  box.style.cssText = 'position:fixed;right:12px;bottom:28px;z-index:100001;box-sizing:border-box;'
+    + 'width:380px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 56px);overflow:auto;'
+    + 'background:rgba(17,17,48,0.94);color:#cfe6ff;border:1px solid #333366;border-radius:6px;'
+    + 'padding:12px 14px;font-family:monospace;font-size:12px;line-height:1.5;'
+    + `transition:opacity ${OPENING_NOTE_FADE_MS}ms ease;`;
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = '\u00d7';
+  close.setAttribute('aria-label', 'Close');
+  close.style.cssText = 'float:right;margin:-6px -6px 0 8px;background:none;border:none;color:#aaddff;'
+    + 'font-size:18px;line-height:1;cursor:pointer;padding:4px;';
+  close.addEventListener('click', () => { box.remove(); if (openingNoteEl === box) openingNoteEl = null; });
+  box.appendChild(close);
+  if (note.title) {
+    const h = document.createElement('div');
+    h.textContent = note.title;
+    h.style.cssText = 'font-weight:bold;color:#ffffff;margin-bottom:6px;';
+    box.appendChild(h);
+  }
+  note.paragraphs.forEach((t, i) => {
+    const para = document.createElement('p');
+    para.textContent = t;
+    para.style.margin = i ? '8px 0 0' : '0';
+    box.appendChild(para);
+  });
+  document.body.appendChild(box);
+  openingNoteEl = box;
+  return box;
+}
+
+function fadeOpeningNote(box) {
+  if (!box || !box.isConnected) return;
+  box.style.opacity = '0';
+  setTimeout(() => { box.remove(); if (openingNoteEl === box) openingNoteEl = null; }, OPENING_NOTE_FADE_MS);
+}
+
 async function playOpening() {
   if (!openingAllowed()) return;
   const o = sys.opening, token = ++openingToken, key = sys;
@@ -3788,6 +3835,8 @@ async function playOpening() {
   el.appendChild(pic);
   document.body.appendChild(el);
   openingEl = el;
+  if (openingNoteEl) openingNoteEl.remove();
+  const note = showOpeningNote(o.note);
   Object.assign(opening, { state: 'picture', image: o.image, slide: slide.name });
   place('full');
   if (o.show) setOptional(o.show, true);
@@ -3835,6 +3884,7 @@ async function playOpening() {
   el.remove();
   openingEl = null;
   opening.state = 'done';       // and the camera stays: the picture's framing, in the scene
+  setTimeout(() => fadeOpeningNote(note), OPENING_NOTE_MS);
 }
 
 window.__SA3.opening = () => ({ ...opening });
