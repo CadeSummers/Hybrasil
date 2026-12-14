@@ -3768,8 +3768,9 @@ function frameUnderPicture(slide, o) {
 // The opening's note: what the picture is, in the scene's own words (`opening.note`: a title
 // and paragraphs).  Bottom right, over the picture from the start; it outlasts the picture by
 // OPENING_NOTE_MS, then fades.  Its close button, or leaving the view, takes it away sooner.
+// Not on a phone (COMPACT): there it would cover half the picture it is about.
 function showOpeningNote(note) {
-  if (!note || !(note.paragraphs || []).length) return null;
+  if (!note || !(note.paragraphs || []).length || COMPACT.matches) return null;
   const box = document.createElement('div');
   box.id = 'sa3-opening-note';
   box.setAttribute('role', 'note');
@@ -3802,6 +3803,10 @@ function showOpeningNote(note) {
   openingNoteEl = box;
   return box;
 }
+
+COMPACT.addEventListener('change', () => {
+  if (COMPACT.matches && openingNoteEl) { openingNoteEl.remove(); openingNoteEl = null; }
+});
 
 function fadeOpeningNote(box) {
   if (!box || !box.isConnected) return;
