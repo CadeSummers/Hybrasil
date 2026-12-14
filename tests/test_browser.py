@@ -2565,6 +2565,8 @@ def test_the_opening_slide_follows_the_screen_shape(page, app_url):
     page.wait_for_function("window.__SA3.opening().state === 'picture'", timeout=60_000)
     assert page.evaluate("() => window.__SA3.opening()") == {"state": "picture", "image": "golden-record",
                                                                "slide": "mobile", "view": "full"}
+    # A phone gets no note: it would cover half the picture it is about.
+    assert page.locator("#sa3-opening-note").count() == 0
     whole = page.evaluate(_PICTURE_AT)
     assert whole["left"] > 0 and whole["top"] > 0 and whole["right"] < 420 and whole["bottom"] < 900, whole
     assert whole["side"] == pytest.approx(0.9 * 420, abs=1)
