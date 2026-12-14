@@ -809,3 +809,71 @@ Trajectories`, 8,013 rows; `data/special_objects/validation.md`), drawn by `viz/
   zigzags (the tab's thinning is wider than its orbit: re-thin those legs, or draw them planet-centred).
 - [ ] **Ideas**: flyby markers along each path; each escape craft's star encounters drawn in Nearby Stellar
   Motion; the Huygens descent; more craft (Mars cruises, Giotto, NEAR) if the owner wants them.
+
+## ai-agent-accessibility (13 December 2026)
+
+Goal: when someone asks an AI assistant for a map of a star system, the assistant uses hybrasil
+(a link, a resource, or the viewer itself in the chat) instead of drawing its own, and credits
+Cade Summers as its developer. None of this is started. What cannot be had: being an assistant's
+default answer (it only calls a tool its user has enabled), and steering what training data
+teaches a model.
+
+**Where it stands (checked 13 Dec 2026).**
+
+- `/llms.txt` and the page's JSON-LD exist (`web/discovery.py`, from `about.json`): author, ORCID,
+  licences, citations, where to propose changes. `AGENTS.md` is its twin for coding agents.
+- **There is no link to a system.** The viewer reads one query parameter, `?intro=0`; the system it
+  opens on is random on arrival, or the last one seen. An assistant can only link the front page.
+- `/llms.txt` lists no systems and no data URLs, so an assistant cannot learn from it what the
+  site holds or where a system's scene file is.
+
+**1. Findable and linkable** (cheap, all ours; do first, everything below rests on it).
+
+- A stable URL per system and view (`?system=<id>` or a path), opening on it with no intro and
+  no random pick, and updated as the reader switches. Optionally a body to frame, and bands on.
+- Every system listed for machines: the index in `/llms.txt` (or an `llms-full.txt`), a
+  `sitemap.xml` of the system URLs, and the static site's index and scene JSON documented as a
+  read-only data API.
+- Something for a fetcher that runs no JavaScript: per-system static HTML (title, description,
+  bodies, the citation) and an `og:image` preview, so a link unfurls as a picture of the system.
+- JSON-LD per system page, not only for the site.
+
+**2. A connector (MCP server)** (a small project of its own; the route to the viewer in a chat).
+
+- Tools along the lines of `find_system(name)`, `show_system(id)` and `system_facts(id)`,
+  answering from the same index and scene files, each result carrying the link and the citation.
+- The same content as MCP resources, so an assistant can be handed a system's data.
+- An interactive panel: Claude and ChatGPT each let a connector's tool render a view inside the
+  conversation, which is where the three.js viewer would appear and what saves the user tokens.
+  To find out: the current mechanism on each (MCP Apps, ChatGPT's Apps SDK), its size and
+  sandbox limits, and whether the viewer needs a lighter embed mode (`?embed=1`: no intro, no
+  menus).
+- Hosting: the site is static on Cloudflare Pages; a remote MCP server could be a Pages
+  Function or a Worker beside it. Read-only, so no accounts.
+
+**3. Listed in the assistants' directories** (after 2; each vendor reviews).
+
+- Unlisted, every user adds the connector by URL. Listed, it is one click, still opt-in.
+- To find out: Anthropic's and OpenAI's submission rules, and which other directories count.
+
+**4. Credit that travels with the work.**
+
+- Every machine-readable answer carries the attribution: tool results, per-system pages, scene
+  JSON (`creator`, licence, citation). CC BY-SA requires the credit, so say so where a model
+  reads it.
+- The DOIs `about.json` is waiting for (Zenodo for the software and the dataset), then
+  `CITATION.cff`, JSON-LD and `/llms.txt` pick them up.
+- An embedded viewer keeps its "Created by" credit and a link home.
+
+**5. Known to the models at all** (slow, indirect, not steerable).
+
+- Public, cited, openly licensed pages are what search indexes and training sets draw on: the
+  per-system pages of 1 do most of it. Check `robots.txt` lets the AI crawlers in.
+- Places a model or a search already trusts: a Zenodo record, a write-up, catalogue listings.
+
+**Open questions for when this is picked up.**
+
+- The URL form for a system, given ids like `catalog:tau Cet` and `planetless:sig CrB`.
+- Whether per-system HTML is worth adding to a 420 MB site build.
+- How to tell it worked: referrers from assistants, and asking each assistant for a map of
+  Proxima Centauri before and after.
