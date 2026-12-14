@@ -111,6 +111,9 @@ Read `black-holes.md` first: this view is built the same way and this file says 
   where the camera stays until the reader moves it or presses Orient. The view declares it; the viewer
   plays it knowing no view by name (`web-app.md`, "Opening"). Its switch, "Golden Record
   opening", is the one set here that is on by default, and is remembered across visits.
+- **The opening's note** (`OPENING_NOTE`, 13 Dec 2026): what the record and its map are, and
+  that the etched lengths are 1971's distances, which is why the scene's lines do not lie over
+  the etching once the picture fades.
 
 ## Viewer: what this view added
 

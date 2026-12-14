@@ -291,6 +291,10 @@ intro: the intro plays on arrival at the site, an opening when a view is picked.
 - **The scene** (`meta["opening"]`, `scene.opening`): `image`, the picture's folder under
   `hybrasil/web/opening/`; `set`, the optional set that allows it; `show`, a set to switch on;
   `normal`, the direction the camera looks down; and two points of the scene, `anchor` and `ruler`.
+  Optionally `note`, a `title` and `paragraphs`: a text box, bottom right, that is up from the
+  start, over the picture, and fades 7 s after the picture has gone (`showOpeningNote()`,
+  `OPENING_NOTE_MS`; 13 Dec 2026). It has a close button, and leaving the view removes it. The
+  words are the view's, never the viewer's.
 - **The picture** (`opening.json`, shipped to the page as `window.SA3_OPENINGS`): a slide per
   screen shape, each with the same two points as fractions of the image, `mark` and `ruler`.
 - **The viewer** (`// ── Opening ──` in `three_viewer.js`) puts the anchor under the mark and the
