@@ -152,7 +152,8 @@ class TestSystemTypes:
         assert len(planetless) == 79
         assert {e["name"] for e in planetless if e["kind"] == "planetary"} == {
             "GJ 570", "ksi UMa", "GJ 867", "GJ 569", "tau Cyg", "pi1 Cnc", "GJ 9829", "BD+37 1091", "BD+39 496",
-            "GJ 3347", "GJ 310.1"}
+            "GJ 3347", "GJ 310.1",
+            "sig CrB", "GJ 3376"}       # 13 Dec 2026: Gaia-9 b (Planets), and GJ 3376 Aa's Gaia DR4 candidate
         assert all(e["kind"] == "planetless" for e in planetless if not e["n_planets"])
         assert "planetless:alf Gem" not in ids and ids.count("castor") == 1
 

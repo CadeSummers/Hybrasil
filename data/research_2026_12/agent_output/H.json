@@ -1,0 +1,234 @@
+{
+  "agent": "H",
+  "scope": "Dated list of upcoming publications and data releases, 13 Dec 2026 to about 2030, that would be a reason to re-research the exoplanet tabs (within 100 ly). All pages opened 2026-12-13.",
+  "releases": [
+    {
+      "name": "NASA Exoplanet Archive: Gaia DR4 integration",
+      "what": "The archive is folding Gaia DR4 planets, parameters and DR4 source ids into its tables in its weekly updates. 3 Dec 2026 update added HD 112987 b, HIP 88962 b, TOI-6981 b (total 6,476) and said further DR4 updates were planned 'for the coming weeks'; 11 Dec 2026 update added PDS 70 e and Gaia-14 b and DR4 ids in several tables and alias cards.",
+      "expected_date": "2026-12 to 2027-02",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "Planets and Unconfirmed: any DR4 astrometric planet or brown dwarf of a star within 100 ly will reach pscomppars in these weeks; Rejected: the archive is also restoring refuted planets as 'False Positive Planet' rows (Gl 581 d restored 15 Oct, Gl 48 b demoted 19 Nov), a ready list to check Rejected against. Re-pull pscomppars (last pulled 26 Sep 2026) once the DR4 work settles.",
+      "source": {"title": "NASA Exoplanet Archive news archive", "url": "https://exoplanetarchive.ipac.caltech.edu/docs/exonews_archive.html"},
+      "verified": true,
+      "notes": "No end date is given for the DR4 integration; the range is my reading of 'coming weeks'."
+    },
+    {
+      "name": "Rubin Observatory Data Preview 2, complete release",
+      "what": "Second phase of DP2 (visit and difference images, Prompt Products Database); early DP2 came out 27 Jul 2026.",
+      "expected_date": "2026-12-15",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "Almost nothing directly: a preview on commissioning data. Listed because it is the next dated event and because Rubin proper motions and parallaxes are the route to new nearby brown dwarfs (planet tabs, by the brown-dwarf rule) later, at DR1.",
+      "source": {"title": "Rubin Observatory Early Science Program", "url": "https://rubinobservatory.org/for-scientists/resources/early-science"},
+      "verified": true,
+      "notes": "Page gives the target as 'Dec 15 2026'. Schedule document RTN-011 is at v10.0, dated 2026-11-19 (https://rtn-011.lsst.io/); its table was not readable as text."
+    },
+    {
+      "name": "TESS Year 9, sectors 112-121 (and Cycle 10 proposals)",
+      "what": "Sector 111 ends 22 Dec 2026. Then: S112 22 Dec 2026-17 Jan 2027, S113 to 13 Feb, S114 to 14 Mar (last 'rolled' southern sectors), S115 to 12 Apr, S116 to 10 May (ecliptic, not observed before), S117 10 May-7 Jun, S118 to 3 Jul, S119 to 29 Jul, S120 to 23 Aug, S121 to 19 Sep 2027 (start of a northern campaign). Cycle 10 Guest Investigator proposals are due 28 Jan 2027. JWST Cycle 6 overlaps TESS sectors 119 to 132.",
+      "expected_date": "2026-12-22 to 2027-09-19",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "Unconfirmed and Planets: each sector yields new TOIs a few months later, and the two never-observed ecliptic sectors (115-116, Mar-May 2027) are the ones most likely to give first-ever TOIs round bright stars within 100 ly. Re-pull the TOI table (last pulled 23 Sep 2026) after each batch of sectors.",
+      "source": {"title": "TESS Year 9 Observations (MIT)", "url": "https://tess.mit.edu/tess-year-9-observations/"},
+      "verified": true,
+      "notes": "The page calls the pointings provisional. Cycle 10 deadline and the JWST overlap are from https://heasarc.gsfc.nasa.gov/docs/tess/ (news of 17 Nov and 26 Aug 2026), also opened. That page also says TESS-SPOC FFI target lists grow about 4x from Sector 97."
+    },
+    {
+      "name": "Roman Coronagraph Instrument: first six months of observations",
+      "what": "Technology-demonstration coronagraph observations of bright nearby stars, planned by the Community Participation Program; data have no exclusive-use period.",
+      "expected_date": "2026-12 to 2027-06",
+      "date_confidence": "inferred",
+      "what_it_holds_for_us": "The one Roman product that can touch the workbook. Planets / Unconfirmed: reflected-light or thermal images of known giant planets and discs round stars within 100 ly (47 UMa at 45 ly and beta Pic at 63 ly are named as science targets in a companion paper I did not open) could give an orbit inclination, hence a true mass in place of m sin i. No new-planet survey is planned.",
+      "source": {"title": "Wolff et al., The Roman Coronagraph Community Participation Program (arXiv:2608.17077)", "url": "https://arxiv.org/abs/2608.17077"},
+      "verified": true,
+      "notes": "Opened the abstract only: it confirms planning for 'the initial in-orbit checkout and the first six months of observations' and that data become public early. The window 'mid-December 2026 to June 2027' and the target names come from search snippets of this paper and of arXiv:2511.08862, not from text I read. The official Roman schedule page lists coronagraph timing as 'TBD'."
+    },
+    {
+      "name": "Nancy Grace Roman Space Telescope: start of full science operations",
+      "what": "Commissioning ends; first images were released 7 Dec 2026 and Roman reached L2 about 11 Dec. Data 'will be made public as soon as it's processed' (prompt products on MAST).",
+      "expected_date": "2027-01-01",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "Nothing for the planet tabs from the wide-field surveys (microlensing planets are kiloparsecs away). Possible later interest: Roman infrared proper motions of cold brown dwarfs near the Sun, none scheduled as a product.",
+      "source": {"title": "NASA Releases First Images From Nancy Grace Roman Space Telescope (7 Dec 2026)", "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/"},
+      "verified": true,
+      "notes": "Quote: 'full science operations expected to begin by Friday, Jan. 1, 2027'. A NASA press release, so official."
+    },
+    {
+      "name": "CHEOPS second extended mission (EM2)",
+      "what": "ESA's SPC confirmed CHEOPS to the end of 2029. EM2 science programme: resonant chains, exomoon searches, atmospheres, transits of known long-period planets.",
+      "expected_date": "2027-01-01 to 2029-12-31",
+      "date_confidence": "official",
+      "what_it_holds_for_us": "Planets: radii for RV planets of bright nearby stars found to transit (CHEOPS's speciality; most of its targets are within 100 ly). Exomoons: the EM2 programme names exomoon searches. No catalogue release is scheduled; results arrive paper by paper.",
+      "source": {"title": "DLR: CHEOPS science programme for the 2nd extension (15 Oct 2026)", "url": "https://www.dlr.de/en/wr/about-us/departments-1/extrasolar-planets-and-atmospheres/news-from-our-department-epa/cheops-science-programm-for-extended-mission"},
+      "verified": true,
+      "notes": "Dates from a consortium institute's page (DLR). The mission's own page cheops.unibe.ch refused the connection; the ESA announcement was not opened."
+    },
+    {
+      "name": "Terra Hunting Experiment / HARPS3: status report",
+      "what": "Royal Society meeting 'Developing a network of high-stability spectrographs to find Earth twins', with a talk on the HARPS3 detector repair and the start of the ten-year survey. First light planned for June 2026 failed when the cryostat broke on the day.",
+      "expected_date": "2027-01-25 to 2027-01-26",
+      "date_confidence": "official",
+      "what_it_holds_for_us": "Planets / Unconfirmed, eventually: THE watches about 40 bright Sun-like stars, nearly all within 100 ly, nightly for 10 years. No planets before the 2030s; the meeting is when a start date may be given. No data release plan found.",
+      "source": {"title": "Royal Society: Developing a network of high-stability spectrographs to find Earth twins", "url": "https://royalsociety.org/science-events-and-lectures/2027/01/finding-earths/"},
+      "verified": true,
+      "notes": "Conflict: the ING instrument page (https://www.ing.iac.es/astronomy/instruments/harps3/, last modified 17 Aug 2026, opened) says HARPS3 'is being used for the Terra Hunting Experiment and the HARPS3 Open Time programme'. The Royal Society abstract says first light is not yet achieved. Neither gives a start date."
+    },
+    {
+      "name": "JWST Cycle 6: review, selections, start",
+      "what": "Proposals were due 30 Sep 2026 (extended to 1 Oct). Peer review 1-11 Feb 2027; selection notices early to mid-March 2027; observing 1 Jul 2027 to 30 Jun 2028.",
+      "expected_date": "2027-03 (programme list); 2027-07-01 (cycle start)",
+      "date_confidence": "official",
+      "what_it_holds_for_us": "The March 2027 list of approved programmes shows which stars within 100 ly get direct imaging or eclipse photometry in 2027-28: Planets (new imaged companions, brown dwarfs included), Unconfirmed (candidates such as imaged points needing a second epoch) and Rejected (candidates that fail common proper motion).",
+      "source": {"title": "JWST Call for Proposals for Cycle 6 (JWST User Documentation)", "url": "https://jwst-docs.stsci.edu/jwst-opportunities-and-policies/jwst-call-for-proposals-for-cycle-6"},
+      "verified": true,
+      "notes": "STScI's January 2026 news item said notifications 'mid to late March 2027'; the call page says 'early to mid-March'. White papers for Multi-Cycle Treasury programmes were due 4 Nov 2026; no selection date exists yet (page opened, same site). Cycle 7 is not announced; by the Cycle 5 and 6 pattern a call in mid-2027 with an autumn deadline is likely (inferred)."
+    },
+    {
+      "name": "Roman Galactic Bulge Time Domain Survey: observing seasons",
+      "what": "High-cadence seasons 12 Feb-24 Apr 2027, 16 Aug-27 Oct 2027, 12 Feb-25 Apr 2028; low-cadence 16 Aug-27 Oct 2028. Survey data releases follow 'approximately six months after all the necessary observations have been collected'; prompt products sooner.",
+      "expected_date": "2027-02-12 to 2028-10-27; first planet releases not dated",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "None: every microlensing planet will be thousands of light years away. Listed so that 'Roman's first planets' (2027-28) is not mistaken for a reason to re-research.",
+      "source": {"title": "Roman Observations in the First Two Years of Science Operations (updated 18 Nov 2026)", "url": "https://roman-docs.stsci.edu/roman-community-defined-surveys/roman-observations-in-the-first-two-years-of-science-operations"},
+      "verified": true,
+      "notes": "Release rule from https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products/data-releases (opened); it gives no calendar dates and no DR numbering. Dates depend on coronagraph scheduling."
+    },
+    {
+      "name": "Gaia DR4: papers and tables still to come",
+      "what": "ESA's DR4 papers page marks as 'Expected 2027': 'Exoplanet orbit processing with radial velocity constraints', the SB2 radial-velocity and orbit paper, the compact-companion ellipsoidal search, and the two eclipsing-binary catalogue papers. The DR4 content page marks three performance-verification tables 'Expected in 2027' (cluster_members, cluster_means, epoch_photometry_time_delays). Already out (arXiv, Dec 2026): Exoplanet Candidate Catalogue (2612.15775), astrometric orbit determination for exoplanet discovery (2612.02820), new transiting candidates (2612.03385), high-accuracy dynamics of the nearest stars (2612.03619), brown-dwarf desert and multiple-system architectures (2612.06171), mass-luminosity relation (2612.03650), astrometric binaries (2612.04623), SB1s and multiples (2612.07386).",
+      "expected_date": "2027",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "Planets / Unconfirmed: the 2027 RV-constrained orbit paper documents the rv_constrained_* tables, which turn m sin i into true masses for nearby RV planets. Multi-stars and Planetless 4+ Stars: the SB2 orbit paper. The December papers already out are the larger job (nearest-stars dynamics and the brown-dwarf-desert tables are almost wholly within our volume) and belong to this pass, not a later one.",
+      "source": {"title": "Gaia DR4 papers (ESA Cosmos)", "url": "https://www.cosmos.esa.int/web/gaia/dr4-papers"},
+      "verified": true,
+      "notes": "Content page: https://www.cosmos.esa.int/web/gaia/dr4 (opened; last updated 14 Sep 2026, says content is 'pending one final update'). I did not open the individual arXiv records; the ids are as ESA's page lists them. Also expect a 'known issues' list to grow: re-check before trusting a DR4 orbit."
+    },
+    {
+      "name": "PLATO launch",
+      "what": "ESA's PLATO, Ariane 6 from Kourou to L2. First field is LOPS2 in the southern sky.",
+      "expected_date": "2027-03 to 2027-04",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "No data at launch. PLATO's bright-star sample (V under about 11) includes FGK stars within 100 ly in LOPS2: later, Planets (transiting planets with RV masses) and Unconfirmed.",
+      "source": {"title": "ESA Plato mission page", "url": "https://www.esa.int/missions/about-us/directorates/science/plato"},
+      "verified": true,
+      "notes": "Three official figures disagree: ESA mission page 'planned for April 2027'; ESA's PLATO data-products page assumes 'late March 2027'; DLR (20 Jul 2026, https://www.dlr.de/en/latest/news/2026/plato-space-telescope-electronics-ready-for-space, opened) 'currently scheduled for March 2027'."
+    },
+    {
+      "name": "Euclid DR1, full release",
+      "what": "DR1-Foundation (raw and calibrated images, catalogues, spectra over about 1,900 deg2) came out in November 2026; the full DR1 with higher-level products follows.",
+      "expected_date": "2027-06 to 2027-07 (page says 'mid-2027')",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "Marginal. Planet tabs only through new very cold brown dwarfs within 100 ly found in Euclid's near-infrared photometry and spectra, which would be free-floating objects with no host, so outside the workbook's host-system tabs unless they turn out to be companions. No ultracool-dwarf product is named.",
+      "source": {"title": "Euclid DR1 Timeline (ESA Cosmos)", "url": "https://www.cosmos.esa.int/web/euclid/dr1-timeline"},
+      "verified": true,
+      "notes": "ESA's timeline pages call release dates tentative. A 'June 2027' figure appeared only in a search snippet."
+    },
+    {
+      "name": "SPHEREx High Reliability Source Catalog and all-sky data cubes",
+      "what": "Source catalogue (time-resolved calibrated 0.75-5 micron spectra of high-SNR stars and galaxies): August 2027 and January 2028. All-sky data cubes: November 2026 and December 2027.",
+      "expected_date": "2027-08; 2027-12; 2028-01",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "Marginal: low-resolution infrared spectra of every bright nearby star and of nearby brown dwarfs (spectral types, hence the stars tabs' classifications and the temperatures of brown dwarfs on the planet tabs). No planet discoveries.",
+      "source": {"title": "SPHEREx Data Products (Caltech)", "url": "https://spherex.caltech.edu/page/data-products"},
+      "verified": true,
+      "notes": "I did not check whether the November 2026 all-sky cube was issued on time. Weekly quick-release images continue at IRSA."
+    },
+    {
+      "name": "TESS Year 10 begins",
+      "what": "Year 9 ends with Sector 121 on 19 Sep 2027; the northern campaign begun in sectors 117-120 continues. No Year 10 pointing table is published yet.",
+      "expected_date": "2027-09-19",
+      "date_confidence": "inferred",
+      "what_it_holds_for_us": "Unconfirmed / Planets: continued TOIs for northern stars within 100 ly; watch tess.mit.edu/observations for the Year 10 table.",
+      "source": {"title": "TESS Observations (MIT)", "url": "https://tess.mit.edu/observations/"},
+      "verified": true,
+      "notes": "The observations page describes nothing beyond Year 9; the start date is the end of Sector 121."
+    },
+    {
+      "name": "PLATO first public data (first observing quarter)",
+      "what": "Level-1 validation takes about 6 months for the first quarter and 3 months afterwards. Non-Prime targets: public within 3 months of validation. Prime Sample: as soon as possible and no later than one year after validation. About 6% of the Prime Sample is consortium-proprietary until 6 months after ground follow-up ends. Level-3 planet parameters on publication.",
+      "expected_date": "2028-H1 to 2029-H1",
+      "date_confidence": "inferred",
+      "what_it_holds_for_us": "Unconfirmed first (PLATO candidates round bright nearby stars), then Planets as RV masses arrive. The bright nearby stars we care about are Prime Sample targets, the slowest tier.",
+      "source": {"title": "PLATO Data Products (ESA Cosmos)", "url": "https://www.cosmos.esa.int/web/plato/data-products"},
+      "verified": true,
+      "notes": "The page's dated schedule is a graphic I could not read. The range is my arithmetic: launch March-April 2027, a commissioning period of a few months (length not verified), a 3-month quarter, 6 months' validation, then 3 to 12 months. An EPSC 2026 abstract seen only as a search snippet says about nine months after the end of the first quarter."
+    },
+    {
+      "name": "Rubin Observatory LSST Data Release 1",
+      "what": "First full data release, on the first year of survey data.",
+      "expected_date": "2028-07 to 2028-11",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "Planet tabs, through nearby brown dwarfs: parallaxes and proper motions for faint southern ultracool dwarfs, including wide companions to stars within 100 ly. Also faint white-dwarf companions (Multi-stars).",
+      "source": {"title": "Rubin Observatory Early Science Program", "url": "https://rubinobservatory.org/for-scientists/resources/early-science"},
+      "verified": true,
+      "notes": "Quote: 'The current expectation window is Jul-Nov 2028.' No DR2 date on the page."
+    },
+    {
+      "name": "TESS third extended mission (EM3) ends; next Senior Review",
+      "what": "EM3 is planned as September 2025 to September 2028, after an 'Excellent' rating in the 2025 Senior Review, under a budget cut of about 30%. Continuation needs the next Senior Review.",
+      "expected_date": "2028-09",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "Sets how long new TOIs keep coming for the Unconfirmed tab.",
+      "source": {"title": "Guide to TESS for EM planning (HEASARC, PDF)", "url": "https://heasarc.gsfc.nasa.gov/docs/tess/docs/Guide-to-TESS-for-EM-planning.pdf"},
+      "verified": false,
+      "notes": "I fetched the PDF but could not read its text; the dates are from search snippets of it and of the ExoPAG 32 TESS update (whose URL now redirects elsewhere)."
+    },
+    {
+      "name": "Ariel launch",
+      "what": "ESA's atmospheric survey mission; nominal four years of operations, with a possible two more.",
+      "expected_date": "2029",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "Little: Ariel characterises atmospheres of known transiting planets and finds none. It can refine radii and ephemerides of transiting planets within 100 ly from about 2030.",
+      "source": {"title": "ESA Ariel factsheet", "url": "https://www.esa.int/Science_Exploration/Space_Science/Ariel_factsheet"},
+      "verified": true,
+      "notes": "Quote: 'Planned launch: 2029'. No data policy on the page."
+    },
+    {
+      "name": "ELT first test observations, then first science instruments",
+      "what": "ESO's Extremely Large Telescope.",
+      "expected_date": "2029; 2030-12",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "From 2031: direct imaging of planets round the nearest stars (Planets, Unconfirmed), nothing before the workbook's 2030 horizon.",
+      "source": {"title": "ELT timeline (ESO)", "url": "https://elt.eso.org/about/timeline/"},
+      "verified": true,
+      "notes": "Quotes: 'set to make its first test observations in 2029'; 'first observations with scientific instruments are expected to be delivered in December 2030'."
+    },
+    {
+      "name": "Gaia DR5",
+      "what": "Final release, on the full 10.5 years of data: 'Complete Gaia Legacy Archive of all data'.",
+      "expected_date": "not before 2030-12",
+      "date_confidence": "official-tentative",
+      "what_it_holds_for_us": "Every tab: longer baseline finds planets and brown dwarfs at wider orbits round stars within 100 ly, firms up or refutes DR4 candidates (Unconfirmed to Planets or Rejected), and closes orbits of nearby binaries (Multi-stars, Planetless 4+ Stars).",
+      "source": {"title": "Gaia Data Release scenario (ESA Cosmos)", "url": "https://www.cosmos.esa.int/web/gaia/release"},
+      "verified": true,
+      "notes": "Quote: 'not before the end of 2030'. No intermediate release between DR4 and DR5 is listed."
+    }
+  ],
+  "recurring": [
+    {"name": "NASA Exoplanet Archive", "cadence": "Roughly weekly (12 updates between 27 Aug and 11 Dec 2026, a few weeks skipped); each lists planets added, parameters added and demotions to False Positive Planet", "url": "https://exoplanetarchive.ipac.caltech.edu/docs/exonews_archive.html"},
+    {"name": "exoplanet.eu (Encyclopaedia of Exoplanetary Systems)", "cadence": "Catalogue updated continuously with no stated schedule; its news page is irregular (last items 24 Nov 2026, 24 Jun 2026, 25 Feb 2026). 8,756 objects, up to 60 Mjup, so it holds brown dwarfs the NASA archive omits", "url": "https://exoplanet.eu/news/"},
+    {"name": "TESS TOI list", "cadence": "Not stated on the TOI page; releases announced on the tess-toi-info mailing list, sectors last about 27 days", "url": "https://tess.mit.edu/toi-releases/"},
+    {"name": "Rocky Worlds DDT (JWST + HST) high-level products at MAST", "cadence": "A release every two to four weeks through 2026, latest 11 Dec 2026 (LHS 1140 b eclipse 3). Nine targets: GJ 3929 b, LTT 1445 A b and c, LHS 1140 b, TOI-198 b, TOI-1452 b, TOI-771 b, HD 260655 c, TOI-244 b. LTT 1445 A b and TOI-198 b products 'Coming Soon'. No end date given. Bears on atmospheres, not on the workbook's orbit columns", "url": "https://archive.stsci.edu/hlsp/rocky-worlds"},
+    {"name": "Gaia DR4 papers list", "cadence": "Updated as papers appear; several marked 'Expected 2027'", "url": "https://www.cosmos.esa.int/web/gaia/dr4-papers"},
+    {"name": "HWO Target Stars and Systems list (TSS25, Tuchow et al. 2025, PASP 137, arXiv:2509.20544)", "cadence": "'A living catalog that will be continually updated leading up to the mission'; no dated next version. Hosted on Zenodo (records/17195128) and CDS. Nearly all its stars are within 100 ly", "url": "https://arxiv.org/abs/2509.20544"},
+    {"name": "NIRPS reduced spectra, ESO archive", "cadence": "Open stream since 20 May 2025, growing as data are processed, from 1 Apr 2023 onward", "url": "https://eso.org/sci/publications/announcements/sciann17706.html"},
+    {"name": "KPF reduced data, Keck Observatory Archive", "cadence": "Level-2 products (with RVs) first released 10 Apr 2025; rolling thereafter. The proprietary rule was not on the page I opened", "url": "https://koa.ipac.caltech.edu/UserGuide/KPF/reduced_data.html"},
+    {"name": "Roman prompt data products at MAST", "cadence": "From January 2027: prompt products days after observation; survey data releases about six months after a survey's observations are complete", "url": "https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products/data-releases"},
+    {"name": "TESS observations and sector table", "cadence": "One sector about every 27 days; yearly pointing table", "url": "https://tess.mit.edu/observations/"}
+  ],
+  "not_reached": [
+    "MSC (Tokovinin), https://www.ctio.noirlab.edu/~atokovin/stars/ : TLS certificate could not be verified; I did not bypass the check. Update cadence not established.",
+    "WDS and ORB6: https://crf.usno.navy.mil/wds refused the connection; the mirror at www.astro.gsu.edu/wds/ had its certificate rejected; VizieR's B/wds and J/ApJS/235/6 pages redirected to a mirror that returned an empty viewer. Update cadence not established.",
+    "TESS EM3 end date: the HEASARC planning guide PDF downloaded but its text could not be extracted (no PDF renderer here); EM3 = Sep 2025 to Sep 2028 rests on search snippets.",
+    "TOI catalogue cadence and any planned TOI catalogue paper: the TOI page states neither; none found.",
+    "roman.gsfc.nasa.gov home page returned no text. Coronagraph observing dates and targets: official page says TBD; the dates I give are from a paper's abstract plus search snippets.",
+    "Rocky Worlds observing schedule page (rockyworlds.stsci.edu/data.html and targets.html: 404; the targets page that did load carries no dates). Programme end date not found.",
+    "JWST exclusive-access (proprietary) period rules and the expiry dates of specific nearby-star programmes: the policy page was not reached; no Cycle 5 nearby-star programme list was opened. JWST Cycle 7 dates: not announced.",
+    "www.stsci.edu/jwst/science-planning/proposal-deadlines-and-schedules: 404.",
+    "CARMENES: no DR2 or other dated release found (DR1 was A&A 670, A139, 2023; seen in search results only).",
+    "ESPRESSO, SPIRou, HPF, MAROON-X, NEID: no planned catalogue or data release found in two combined searches; none opened.",
+    "HARPS3 / Terra Hunting Experiment start date: not given anywhere; ING page and Royal Society abstract disagree on whether it is observing.",
+    "cheops.unibe.ch: connection refused. NASA ExEP mission star list page on the Exoplanet Archive (docs/ExEP_Mission_Stars.html): 404; no ExEP list update after 2023 found.",
+    "PLATO release schedule graphic (first two years) on the data-products page: an image, not read.",
+    "www.esa.int/Science_Exploration/Space_Science/Plato: 404 (the mission page moved to /missions/about-us/directorates/science/plato)."
+  ]
+}

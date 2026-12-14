@@ -1,0 +1,616 @@
+{
+ "verifier": "V1",
+ "checked": [
+  {
+   "object": "TOI-6981 b",
+   "agents": [
+    "A",
+    "C",
+    "D"
+   ],
+   "proposed": "move Unconfirmed -> Planets",
+   "verdict": "confirmed_with_corrections",
+   "source_opened": "https://arxiv.org/abs/2609.37597 ; https://arxiv.org/html/2609.37597",
+   "source_says": "Scott et al., 'TOI-6981 b: a transiting sub-Neptune at the water ice line', v2 4 Nov 2026, accepted MNRAS. Table 3: P = 60.778853 (+0.000055/-0.000077) d, Rb = 2.51 +/- 0.11 Re, a = 0.1997 (+0.0132/-0.0140) au, e <= 0.58 (95% upper limit), parallax 39.48 +/- 0.03 mas, 25.47 pc; mass 6.84 +/- 0.52 Me is a Chen & Kipping estimate.",
+   "corrections": {
+    "a_au (agent C)": "0.208 +/- 0.012 -> 0.1997 (+0.0132/-0.0140); C's figure is the TESS limb-darkening coefficient u2 (0.208 +/- 0.012) on the same table line, not the semi-major axis",
+    "a_au (agent D)": "'not quoted directly' -> it is quoted: 0.1997 au",
+    "e": "upper limit only (<= 0.58, 95%); do not enter as a value",
+    "mass": "6.84 Me is model-derived (mass-radius relation), not measured",
+    "archive eccentricity (agent A)": "'the archive stores 0.58 as if it were a value' -> pscomppars carries pl_orbeccenlim = 1, i.e. it is flagged as an upper limit"
+   },
+   "distance_ly": 82.61,
+   "on_file_check": "systems.csv has TOI-6981; unconfirmed.csv has TOI-6981.01 (P 425.45 d); not on Planets. NASA pscomppars has TOI-6981 b (Scott et al. 2026); TOI table still PC at 425.45 d.",
+   "strength": "statistically validated (FPP/NFPP <= 4.2e-5), accepted paper",
+   "notes": "Agent A's values are the right ones. Period on file (425.45 d) is the 7x alias. Distance from the paper's parallax 39.48 mas = 82.6 ly."
+  },
+  {
+   "object": "TOI-4616 b",
+   "agents": [
+    "A"
+   ],
+   "proposed": "new_system -> Planets",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2603.10905 ; https://arxiv.org/html/2603.10905",
+   "source_says": "Lang et al. (47 authors), 'TOI-4616 b: a benchmark Earth-sized planet transiting a nearby M4 dwarf', 11 Mar 2026, 'Submitted to MNRAS'. Table 3: P = 1.55382 d, e fixed 0; abstract R = 1.22 Re, 28.10 +/- 0.07 pc, FPP 0.0135 against a 0.015 threshold.",
+   "corrections": {
+    "status": "arXiv comment still says 'Submitted to MNRAS' (v1 only); the validation clears the TRICERATOPS threshold narrowly (0.0135 vs 0.015)"
+   },
+   "distance_ly": 91.73,
+   "on_file_check": "No TOI-4616 row on any pack tab; host absent from Systems. NASA pscomppars: TOI-4616 b, P 1.55382, e 0, R 1.22, sy_plx 35.5565 mas (Lang et al. 2026); TOI-4616.01 is TFOPWG CP.",
+   "strength": "statistically validated, marginal FPP",
+   "notes": "No mass measured; no semi-major axis in the paper's table."
+  },
+  {
+   "object": "G 268-110 b",
+   "agents": [
+    "A"
+   ],
+   "proposed": "new_system -> Planets",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2504.03364 ; https://arxiv.org/html/2504.03364",
+   "source_says": "Kaminski et al. 2025, A&A 696, A101 (CARMENES). Table 3: P = 1.432630 (+0.000072/-0.000076) d, Msini 1.52 +/- 0.25 Me. Text: 'We first derived a tentative orbital period ... However, the RV data suffer from strong aliasing'.",
+   "corrections": {},
+   "distance_ly": 31.92,
+   "on_file_check": "No row for G 268-110 / GJ 1028 / J01048-181 on any pack tab. NASA pscomppars has G 268-110 b with sy_plx and sy_dist empty, as agent A says.",
+   "strength": "published planet; period flagged tentative by the authors (aliasing)",
+   "notes": "Distance to be confirmed from Gaia below. Gaia DR4 parallax 102.195 +/- 0.010 mas (source 2358022227591374336) = 9.785 pc."
+  },
+  {
+   "object": "SPECULOOS-3 b",
+   "agents": [
+    "A"
+   ],
+   "proposed": "new_system -> Planets",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2406.00794 ; https://arxiv.org/html/2406.00794",
+   "source_says": "Gillon et al. 2024 (Nature Astronomy). P = 0.71912603 +/- 0.00000057 d, R = 0.977 +/- 0.022 Re, a = 0.007330 +/- 0.000055 au, i = 89.44 deg; parallax 59.701 +/- 0.043 mas, 16.750 pc. No mass measured.",
+   "corrections": {},
+   "distance_ly": 54.63,
+   "on_file_check": "No SPECULOOS-3 / LSPM J2049+3336 row on any pack tab. NASA pscomppars has it with sy_plx and sy_dist empty; mass 0.894 Me flagged 'M-R relationship'.",
+   "strength": "published discovery (transit)",
+   "notes": ""
+  },
+  {
+   "object": "HD 126053 b",
+   "agents": [
+    "C"
+   ],
+   "proposed": "new_system -> Planets",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2609.32097 ; https://arxiv.org/html/2609.32097",
+   "source_says": "Gupta et al., NEID Earth Twin Survey VI, 26 Sep 2026, 'Submitted to AAS Journals'. P = 10.9145 (+0.0014/-0.0012) d, K = 1.11 +/- 0.10 m/s, msini = 3.60 +/- 0.34 Me, a = 0.0933 +/- 0.0010 au, e = 0.07 (+0.08/-0.05); Gaia DR3 parallax 57.271 +/- 0.038 mas, 17.45 pc.",
+   "corrections": {
+    "status": "submitted, not yet accepted"
+   },
+   "distance_ly": 56.95,
+   "on_file_check": "HD 126053 / HIP 70319 / GJ 547: no row on any pack tab",
+   "strength": "single-instrument discovery, authors say 'detect and confirm'",
+   "notes": "The same paper notes archival 21.4 d and 60.8 d signals for THIS star (HD 126053) that NEID does not see: see the HD 168009 entry. Not yet in NASA pscomppars. Name collision: exoplanet.eu calls this planet 'HD 126053 c' and uses 'HD 126053 b' for a 23.9 MJup imaged companion at 2630 au (discovered 2012, a T dwarf). By the workbook rule that brown dwarf is a planet-tab row too, and the new Systems row should not be written as if the star were alone; that companion was not verified at source in this pass."
+  },
+  {
+   "object": "HD 168009 candidate P=61.3d",
+   "agents": [
+    "D"
+   ],
+   "proposed": "move Unconfirmed -> Rejected",
+   "verdict": "not_supported",
+   "source_opened": "https://arxiv.org/html/2609.32097 (Sect. III.1, Fig. 5 caption, Sect. V.1.2, VI.3)",
+   "source_says": "The quoted sentence ('no evidence for the 21 d and 61 d signals that were present in the archival data ... transient or spurious') is about HD 126053, not HD 168009: Fig. 5 caption 'For HD 126053, we detect signals at 21 d and 61 d in the combined periodogram. For HD 168009, signals are detected at 15 d, 182 d, and 367 d'; the sentence sits in the paragraph on HD 126053's archival RVs (21.4 d and 60.8 d, Hamilton/HIRES/APF).",
+   "corrections": {
+    "object of the quoted sentence": "HD 168009 -> HD 126053",
+    "27.76 d signal": "agent says 'not proposed as a candidate' -> the paper calls it 'HD 168009 c candidate signal' (Sect. VI.3): unable to confirm, but 'no compelling evidence to attribute the signal to stellar activity'"
+   },
+   "distance_ly": 76.0,
+   "on_file_check": "unconfirmed.csv has 'HD 168009 candidate P=61.3d' (ambiguous), sourced to Gupta et al. 2025 NETS III (arXiv:2506.23704) Table 3, a NEID signal with K 2.62 m/s, e 0.57; planets.csv has HD 168009 b",
+   "strength": "none: the paper never mentions the NETS III 61.3 d NEID signal. Indirectly, its NEID-only and NEID+HIRES+Hamilton searches of HD 168009 return only 15.14 d and 27.76 d, so 61.3 d is not recovered, but nothing is said about it.",
+   "notes": "Do not move to Rejected on this citation. At most a tier change (ambiguous -> unlikely) on the grounds of non-recovery, the owner's call. A new 27.8 d 'HD 168009 c' candidate could be considered for Unconfirmed."
+  },
+  {
+   "object": "del Eri b",
+   "agents": [
+    "C"
+   ],
+   "proposed": "new_system -> Planets",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2611.31419 ; https://arxiv.org/html/2611.31419 (Sect. IV.2.1, Table B4)",
+   "source_says": "Li, Currie et al. (8 authors), 23 Nov 2026, submitted to AJ and resubmitted after referee comments. HIP 17378 b: P = 601.6 +/- 2.6 d, K = 2.07 +/- 0.11 m/s, msini = 0.103 +/- 0.006 MJup, a = 1.542 +/- 0.004 au, e = 0.185 +/- 0.092; star at 9.08 pc. 'a bona fide giant planet at ~1.5 au with a poorly constrained eccentricity'.",
+   "corrections": {},
+   "distance_ly": 29.64,
+   "on_file_check": "No row for del Eri / HD 23249 / HIP 17378 / GJ 150 on any pack tab. Not in NASA pscomppars; exoplanet.eu lists it Confirmed (its 'published in a refereed paper' label is applied to preprints and proves nothing).",
+   "strength": "contested: Laliotis et al. 2023 'source requiring confirmation', Harada et al. 2025 argue false positive (as cited by the paper); the joint astrometric fit gives a ~5 MJup face-on e~0.9 solution the authors do not trust",
+   "notes": "Mass is msini. Paper not yet accepted. A contested signal: Unconfirmed/strong is defensible instead of Planets. Gaia DR3 parallax 110.03 +/- 0.19 mas."
+  },
+  {
+   "object": "HD 361 b",
+   "agents": [
+    "C",
+    "D",
+    "G"
+   ],
+   "proposed": "add -> Planets",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/html/2611.31419 (Sect. IV.1.1) ; https://arxiv.org/abs/2611.35711",
+   "source_says": "Both arXiv ids are real and both report HD 361 b independently. Li et al. (2611.31419): true mass 4.37 (+1.2/-0.91) MJup, a = 8.6 (+3.6/-1.2) au, e = 0.17 (+0.24/-0.12), P = 24.4 (+18/-3.7) yr, i = 61 or 116 deg, 27.31 pc. Wu et al. (2611.35711, v2 1 Dec 2026, submitted to AJ): P = 20.26 (+0.65/-0.62) yr, 3.76 (+0.44/-0.30) MJup, e = 0.07 (+0.04/-0.03).",
+   "corrections": {
+    "a_au (agent C)": "8.61 -> 8.6 (+3.6/-1.2)"
+   },
+   "distance_ly": 89.07,
+   "on_file_check": "systems.csv has HD 361 (0 planets); unconfirmed.csv has only the single-transit CTOI 289624436.01 row, a different object. Not in NASA pscomppars yet; exoplanet.eu 'HIP 669 b' carries Wu et al.'s values.",
+   "strength": "two independent in-window preprints, neither accepted yet; they agree within errors",
+   "notes": "Neither agent is wrong: two papers. Wu et al. is the tighter fit (period error 3% against Li's +74%/-15%) and the dedicated paper; prefer its values, cite both. Wu et al. Table: a = 7.35 +/- 0.17 au, Mp sin i = 3.41 (+0.15/-0.14) MJup. Gaia DR3 parallax 36.617 mas."
+  },
+  {
+   "object": "HD 35854 b",
+   "agents": [
+    "C"
+   ],
+   "proposed": "new_system -> Planets",
+   "verdict": "confirmed_with_corrections",
+   "source_opened": "https://arxiv.org/html/2611.31419 (Sect. IV.1.2)",
+   "source_says": "HIP 25421 (HD 35854, GJ 1079), K2/3 V, 17.86 pc. RV signal at ~1871 d; orvara: true mass 0.102 (+0.088/-0.037) MJup, e = 0.18 (+0.22/-0.13), i = 92 +/- 50 deg; semi-major axis posterior has two peaks, 1.36 (+0.12/-0.15) au (P 1.78 yr) and 2.81 (+0.34/-0.37) au (P 5.30 +2.24/-1.56 yr); the authors adopt a = 2.81 au.",
+   "corrections": {
+    "period_d": "1871 is the RV periodogram period; the adopted orbit is a 2.81 au with P 5.30 yr (about 1936 d). The orbit is bimodal and the alternative (1.36 au, 1.78 yr) is not excluded"
+   },
+   "distance_ly": 58.26,
+   "on_file_check": "No row for HD 35854 / HIP 25421 / GJ 1079 on any pack tab. Not in NASA pscomppars.",
+   "strength": "single preprint, not accepted; orbit ambiguous between two solutions",
+   "notes": "Inclination is essentially unconstrained (92 +/- 50), so 'true mass' is weak."
+  },
+  {
+   "object": "HD 114853 b",
+   "agents": [
+    "C"
+   ],
+   "proposed": "new_system -> Planets",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/html/2611.31419 (Sect. IV.2.2, Table B4)",
+   "source_says": "HIP 64550 (HD 114853), G1.5 V, 25.01 pc: P = 74.092 +/- 0.092 d, K = 2.21 +/- 0.23 m/s, msini = 0.043 +/- 0.005 MJup (13.7 Me), a = 0.3382 +/- 0.0003 au, e = 0.14 +/- 0.09. orvara did not converge; Octofitter 15.9 Me.",
+   "corrections": {},
+   "distance_ly": 81.57,
+   "on_file_check": "No row for HD 114853 / HIP 64550 on any pack tab. Not in NASA pscomppars. Gaia DR3 parallax 39.986 mas.",
+   "strength": "single preprint, not accepted",
+   "notes": "Mass is msini."
+  },
+  {
+   "object": "GJ 393 c",
+   "agents": [
+    "C"
+   ],
+   "proposed": "add -> Planets",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/html/2611.31419 (Table B4, B5)",
+   "source_says": "HIP 51317 c: msini 0.052 +/- 0.008 MJup, a = 1.209 +/- 0.001 au, e = 0.853 +/- 0.036, K = 3.86 +/- 0.45 m/s, P = 731.6 +/- 0.8 d (2.003 yr); Octofitter i = 90 +/- 41 (prior-dominated). Star at 7.04 pc.",
+   "corrections": {},
+   "distance_ly": 22.95,
+   "on_file_check": "systems.csv has GJ 393; planets.csv has GJ 393 b only. NASA pscomppars has only GJ 393 b.",
+   "strength": "single preprint, not accepted; listed without the paper's 'candidate' footnote",
+   "notes": "I share agent C's doubt: a period of 2.003 yr with e 0.85 is what an annual sampling alias looks like, the orvara fit failed, and the paper gives it no dedicated discussion. Unconfirmed is the safer tab."
+  },
+  {
+   "object": "HD 150433 b",
+   "agents": [
+    "C"
+   ],
+   "proposed": "new_system -> Planets (known planet, host missing)",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/html/2611.31419 (Tables B1, B6)",
+   "source_says": "HIP 81681 (G5V, 30.38 pc): known planet, literature period 1096.2 d, RV period found 1011.1 d; Octofitter mass 0.179 (+0.078/-0.040) MJup, a = 1.96 (+0.15/-0.18) au, e = 0.082, i = 91 +/- 40 deg (prior-dominated), P = 2.764 yr.",
+   "corrections": {
+    "mass type": "'true mass' overstates it: the inclination is prior-dominated, so 0.18 MJup is effectively msini",
+    "'known RV planet'": "it is known only from an unrefereed 2011 preprint (the exoplanet.eu row says 'submitted', and NASA has never listed it); Li et al. 2026 is its first independent re-detection (RV period 1011 d against the literature 1096 d)"
+   },
+   "distance_ly": 99.07,
+   "on_file_check": "No row for HD 150433 / HIP 81681 on any pack tab. NOT in NASA pscomppars under any name. exoplanet.eu: discovered 2011, 'Submitted to a professional journal', P 1096.2 d, msini 0.168 MJup, a 1.93 au.",
+   "strength": "planet rests on a 2011 preprint plus this 2026 preprint; neither refereed",
+   "notes": "Distance 30.38 pc is 0.28 pc inside the limit; parallax checked below. Gaia DR3 parallax 32.921 +/- 0.020 mas: inside the 32.6 mas limit by 0.32 mas (99.07 ly). Unconfirmed/strong is defensible given no refereed paper."
+  },
+  {
+   "object": "Gaia-9 b",
+   "agents": [
+    "B"
+   ],
+   "proposed": "add -> Planets (host sig CrB, on Planetless 4+ Stars)",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2612.15775 (PDF, Sect. 6.5.1, Table 4) ; https://gea.esac.esa.int/tap-server/tap/sync (gaiadr4.nss_multiple_orbits, nss_masses, source 1328866562170960384)",
+   "source_says": "Gaia Collaboration, Sozzetti et al., 9 Dec 2026, accepted A&A. sigma1 CrB, 'one of the components of the notable quintuple stellar system sigma CrB': MAO candidate Mc = 1.1 MJ, P = 932 d; 105 HIRES RVs over 22 yr give K = 11 +/- 2 m/s, P = 952 +/- 9 d, e = 0.22 +/- 0.15, 'validating the candidate'. Table 4 names it Gaia-9. DR4 archive: P = 932.205 +/- 25.5 d, e = 0.232 +/- 0.175, i = 50.75 +/- 8.7 deg, a0 = 0.0987 mas, significance 8.2, m2 = 0.0012288 Msun = 1.29 MJup (1.12-1.45), parallax 44.085 mas.",
+   "corrections": {
+    "a_au": "1.89 is the agent's Kepler III derivation, not a catalogue value (the agent says so)"
+   },
+   "distance_ly": 73.98,
+   "on_file_check": "sig CrB is on planetless_4plus.csv (5 stars; 'sig CrB B' = sig1 CrB is a row there), not on Systems or Planets. Adding the planet makes the hierarchy a planet host.",
+   "strength": "Gaia Collaboration paper confirms it with independent RVs",
+   "notes": "Paper text gives 1.1 MJ, the archive nss_masses 1.29 MJ; both real."
+  },
+  {
+   "object": "HD 33636 b",
+   "agents": [
+    "B",
+    "E",
+    "C"
+   ],
+   "proposed": "new_system -> Unconfirmed (strong)",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2612.15775 (PDF, Sect. 5.2 e) ; Gaia DR4 TAP, source 3238810137558836352",
+   "source_says": "Paper: MAO solution P = 1650 +/- 466 d, e = 0.53 +/- 0.04, a0 = 0.72 +/- 0.29 mas, i = 77 +/- 5 deg, Mc ~ 6.3 +/- 2.0 MJ, Pexo 0.95; Orbital solution P = 1890 +/- 151 d, i = 77 +/- 2 deg. 'HD 33636 b is confirmed by Gaia as a planetary-mass companion and should be included again in the NASA exoplanet archive'. Archive matches: OrbitalAlternativeAcceleration significance only 2.50; Orbital significance 18.3; nss_masses m2 0.00599-0.856 Msun (6.28-896 MJup), parallax 33.740 +/- 0.015 mas.",
+   "corrections": {
+    "mass (agent C)": "896 MJup is the UPPER bound of the nss_masses range, not a mass; the paper's value is ~6.3 +/- 2.0 MJup",
+    "mass (agents B, E)": "6.28 MJup is the lower bound of the archive range and the paper's adopted value; the range itself runs to 0.86 Msun"
+   },
+   "distance_ly": 96.67,
+   "on_file_check": "No HD 33636 / HIP 24205 row on any pack tab (not on Rejected either). Not in NASA pscomppars; exoplanet.eu lists HD 33636 b as Confirmed with the old RV/astrometry values (P 2828 d, mass 15.4 MJup).",
+   "strength": "one catalogue paper against Bean et al. 2007 (HST/FGS: 0.14 Msun face-on); the adopted MAO solution has a0 significance of only 2.5",
+   "notes": "B and E agree; C read the same rows but reported the upper bound. Unconfirmed is right; not yet re-added by NASA."
+  },
+  {
+   "object": "GJ 896 A b",
+   "agents": [
+    "E"
+   ],
+   "proposed": "move Planets -> Unconfirmed",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2612.15775 (PDF, Sect. 5.1.2)",
+   "source_says": "'the only other exoplanet candidate inferred by astrometry (GJ 896 A b, Curiel et al. 2022) is not detected by Gaia: the archive contains only nss_acceleration_astro solutions for both GJ 896 A and GJ 896 B, despite the expectedly well-sampled period of ~238 days and angular orbit size of ~0.5 mas.'",
+   "corrections": {},
+   "distance_ly": 20.42,
+   "on_file_check": "planets.csv has GJ 896 A b; systems.csv and multi_stars.csv have GJ 896 A + B. Still in NASA pscomppars (Curiel et al. 2022) and Confirmed on exoplanet.eu.",
+   "strength": "one sentence in a catalogue paper; no upper limit, no dedicated analysis. Note the paper itself calls it an 'exoplanet candidate' and misquotes the period (238 d against Curiel's 284.4 d).",
+   "notes": "Weak grounds for a demotion on its own; a flag on the Planets row is the proportionate response unless the owner's rule is that any contested planet moves."
+  },
+  {
+   "object": "GJ 9404 b",
+   "agents": [
+    "C",
+    "D",
+    "E"
+   ],
+   "proposed": "move Planets -> Unconfirmed",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2611.26667",
+   "source_says": "Stefanov, Suarez Mascareno, Gonzalez Hernandez et al. (7 authors), 'Stellar activity demotes GJ 9404 b to a planetary candidate', 19 Nov 2026, accepted in RNAAS. Re-analysis of the same 54 HARPS-N RVs: 'Current evidence supports the existence of planets in the period range 2-100 d by at most Delta ln Z = -0.4 for any considered stellar-activity model, which is insufficient for a widely accepted planet detection.' d = 23.8 pc; claimed P = 13.4586 (+0.0044/-0.0067) d.",
+   "corrections": {},
+   "distance_ly": 77.84,
+   "on_file_check": "planets.csv has GJ 9404 b; systems.csv has GJ 9404. Still in NASA pscomppars (Baycroft et al. 2023, P 13.4586, msini 11.9 Me, e 0.49).",
+   "strength": "one paper disputes (RNAAS note, not peer-reviewed in the full sense), not rebutted",
+   "notes": "Gaia DR3 parallax 41.902 mas."
+  },
+  {
+   "object": "Gliese 48 b",
+   "agents": [
+    "C",
+    "E"
+   ],
+   "proposed": "retract Planets -> Rejected",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2605.11123 ; https://exoplanetarchive.ipac.caltech.edu/docs/exonews_archive.html ; NASA TAP pscomppars",
+   "source_says": "Conzo, Moriconi & Correa Jr, 'Detection and characterization of the temperate super-earth Gliese 48 b'; v3 of 29 Oct 2026 is a 1 KB withdrawal: 'The authors are withdrawing this paper due to an error identified in the input dataset extraction and processing, which renders the reported planetary signal unconfirmed'. Abstract: P = 39.6299 +/- 0.29 d, Msini 8.11 +/- 1.63 Me.",
+   "corrections": {},
+   "distance_ly": 26.85,
+   "on_file_check": "planets.csv has Gliese 48 b; systems.csv has Gliese 48. Absent from NASA pscomppars today.",
+   "strength": "withdrawn by authors AND archive reclassified",
+   "notes": "NASA news: 'Gl 48 b has been designated as a False Positive Planet (FPP) based on the withdrawn discovery paper ... they have been removed from the Planetary Systems tables.' Systems row for Gliese 48 then has no planet."
+  },
+  {
+   "object": "HIP 88962 b",
+   "agents": [
+    "A",
+    "C"
+   ],
+   "proposed": "new_system -> Planets",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2611.16032 ; https://arxiv.org/html/2611.16032 (Table 1) ; https://arxiv.org/html/2611.31057 (Sect. V.12, tables)",
+   "source_says": "Boss, Butler, Teske et al. (10 authors), 11 Nov 2026. Table 1: P = 7055 (+688/-481) d, K = 94.9 (+5.2/-4.2) m/s, e = 0.718 (+0.032/-0.029), i = 91 (+22/-23) deg, Omega 210 deg; abstract: true mass 4.83 MJup, a = 6.15 +/- 0.5 au; K7V, 0.62 Msun, 27.3 pc. Xuan et al. (2611.31057) give the same joint fit: 4.830 (+0.630/-0.517) MJup, P 7054.9 d, a 6.154 au, parallax 36.67 +/- 0.01 mas.",
+   "corrections": {
+    "mass type": "'true mass' is honest only loosely: i = 91 +/- 22 deg, so the mass is Msini with a weak inclination constraint (exoplanet.eu lists the same 4.83 as both mass and msini)"
+   },
+   "distance_ly": 88.94,
+   "on_file_check": "No row for HIP 88962 / GJ 4042 / BD-12 4935 on any pack tab. NASA pscomppars has HIP 88962 b (Boss et al. 2026; P 7055, a 6.15, e 0.718, sy_plx 36.6285); NASA news lists it among 'Three New Planets'.",
+   "strength": "preprint, but accepted into the NASA archive; period (19.3 yr) exceeds the 16 yr RV baseline",
+   "notes": "A and C agree; the two arXiv ids are the discovery paper and its companion joint-analysis paper, sharing authors, not independent confirmations."
+  },
+  {
+   "object": "HD 38973 b",
+   "agents": [
+    "C"
+   ],
+   "proposed": "new_system -> Planets (agent could not find the paper, verified=false)",
+   "verdict": "confirmed_with_corrections",
+   "source_opened": "https://arxiv.org/abs/2605.21306 ; https://arxiv.org/html/2605.21306",
+   "source_says": "The paper exists: Errico, Wittenmyer, Horner, Carter & Wallace, 'HD 38973 b -- a cold Saturn orbiting a Sun-like star', arXiv:2605.21306, 20 May 2026 (AAT + HARPS RVs). P = 2733 (+210/-190) d, Mp sin i = 0.22 +/- 0.03 MJup, a = 3.91 (+0.21/-0.19) au, e = 0.23 +/- 0.15, K = 3.11 m/s, best-fitting true mass 0.240 (+0.102/-0.040) MJup from the HGCA non-detection; star 1.071 Msun, parallax 34.8288 +/- 0.0171 mas, 28.712 pc.",
+   "corrections": {
+    "source": "exoplanet.eu row only -> Errico et al. 2026, arXiv:2605.21306",
+    "'new since September'": "the preprint is dated 20 May 2026, before the last literature pass; it was missed then, not published since",
+    "mass": "0.22 MJup is msini; the paper also gives a true-mass estimate 0.240 (+0.102/-0.040) MJup (an upper-bound-driven posterior, not a detection of inclination)"
+   },
+   "distance_ly": 93.65,
+   "on_file_check": "No row for HD 38973 / HIP 27244 on any pack tab. Not in NASA pscomppars.",
+   "strength": "single preprint; arXiv page carries no journal comment, so refereed status is unknown (exoplanet.eu's 'published in a refereed paper' label is not reliable)",
+   "notes": "Agent C's catalogue values (P, a, e, msini, K, omega 152) all match the paper's Table 2. Gaia DR3 parallax 34.829 mas agrees."
+  },
+  {
+   "object": "2MASS J19262435-1045398 b",
+   "agents": [
+    "C"
+   ],
+   "proposed": "new_system -> Planets (brown dwarf)",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2611.41859 ; https://arxiv.org/html/2611.41859 (Table 1)",
+   "source_says": "Kalinowski, Albrecht, Marcussen, Winn et al. (8 authors), v2 1 Dec 2026, submitted to A&A. Table 1 column 2MASS J19262435-1045398: P = 175.47 +/- 0.12 d, e = 0.3150 +/- 0.0040, i = 26.69 (+0.92/-0.86) deg, K1 = 1.5913 km/s, M2 = 44.5 (+1.7/-1.6) MJup, a = 0.4252 +/- 0.0034 au, parallax 38.698 +/- 0.064 mas; host 0.2905 Msun.",
+   "corrections": {},
+   "distance_ly": 84.28,
+   "on_file_check": "No row matching J1926 / 19262435 on any pack tab. Not in NASA pscomppars.",
+   "strength": "Gaia DR3 orbit confirmed by NIRPS/HARPS RVs; preprint, submitted",
+   "notes": "Parallax from the joint fit 38.698 mas (84.3 ly); Gaia DR3 single-star parallax 38.228 +/- 0.140 mas (85.3 ly). Either is inside 100 ly. The paper notes RV-only and Gaia-only fits differ in argument of periastron at 1.9 sigma. A brown dwarf, so a planet-tab row by the workbook rule."
+  },
+  {
+   "object": "GJ 1048 b",
+   "agents": [
+    "C"
+   ],
+   "proposed": "new_system -> Planets (wide brown dwarf, catalogue row only)",
+   "verdict": "confirmed_with_corrections",
+   "source_opened": "https://arxiv.org/abs/astro-ph/0012445 ; https://arxiv.org/abs/astro-ph/0404252 ; exoplanet.eu catalogue CSV",
+   "source_says": "Gizis, Kirkpatrick & Wilson 2001: 'a probable L1 companion to the nearby K2 dwarf GJ 1048 ... projected separation of 250 A.U. ... GJ 1048B may be a high-mass brown dwarf below the hydrogen-burning limit'. Seifahrt, Neuhauser & Mugrauer 2004 prove common proper motion. exoplanet.eu: mass 65 MJup, a 250 au, 21.2 pc.",
+   "corrections": {
+    "a_au": "250 au is a projected separation, not a semi-major axis",
+    "mass": "65 MJup is a model-dependent catalogue figure; the discovery paper says only that it 'may be' substellar. An L1 dwarf sits on the stellar/substellar boundary: whether it is a planet-tab brown dwarf or a Multi-stars star depends on the system's age (< ~1 Gyr claimed)"
+   },
+   "distance_ly": 69.1,
+   "on_file_check": "No row for GJ 1048 / HD 16270 on any pack tab. Not in NASA pscomppars.",
+   "strength": "real, long-known companion; its substellar nature is not established",
+   "notes": "Distance from the catalogue's 21.2 pc; not re-derived from a parallax in this pass. Tab choice (Planets vs Multi-stars) is the owner's call under the protium rule."
+  },
+  {
+   "object": "LHS 5166 b",
+   "agents": [
+    "C"
+   ],
+   "proposed": "new_system -> Planets (wide brown dwarf, catalogue row only)",
+   "verdict": "confirmed_with_corrections",
+   "source_opened": "https://arxiv.org/abs/astro-ph/0509255 (abstract only; no HTML for a 2005 paper) ; exoplanet.eu catalogue CSV",
+   "source_says": "Seifahrt, Mugrauer, Wiese & Neuhauser 2005, 'New brown dwarf companions to dM(e) stars': 'new astrometric and spectroscopic data to confirm two new M/L dwarf systems, G124-62 and LHS5166'. exoplanet.eu: mass 58 MJup, a 160 au, 18.69 pc, discovered 2005.",
+   "corrections": {
+    "values": "mass 58 MJup and separation 160 au are exoplanet.eu's; I confirmed the paper and the companion's existence from the abstract but did not read the numbers in the paper body",
+    "a_au": "a projected separation"
+   },
+   "distance_ly": 60.97,
+   "on_file_check": "No row for LHS 5166 / LP 903-20 on any pack tab. Not in NASA pscomppars.",
+   "strength": "published, spectroscopically and astrometrically confirmed L-dwarf companion; mass is age-dependent",
+   "notes": "Numbers need reading from the paper (A&A 440, 967) before entry."
+  },
+  {
+   "object": "SCR J1214-2345 b",
+   "agents": [
+    "C"
+   ],
+   "proposed": "new_system -> Planets (catalogue row only)",
+   "verdict": "confirmed_with_corrections",
+   "source_opened": "https://arxiv.org/abs/2103.00144 ; https://arxiv.org/html/2103.00144",
+   "source_says": "Scholz 2021 (RNAAS): SCR J1214-2345 B, G = 20.58, parallax 94.18 +/- 1.08 mas, 'was measured next (separation 3.5 arcsec) to the nearby M4.5 dwarf SCR J1214-2345' (parallax 92.89 +/- 0.03 mas, d = 10.77 pc); 'the faintest brown dwarf discovery made by Gaia so far'; photometric type 'T1 +/- 3 ... needs to be confirmed by spectroscopic follow-up'.",
+   "corrections": {
+    "a_au": "370 -> about 38 au projected (3.5 arcsec x 10.77 pc; my arithmetic). The exoplanet.eu 370 au is ten times too large against the discovery paper",
+    "mass": "10 MJup is exoplanet.eu's; the discovery note gives no mass (it assumes a 0.5 Msun system total for an orbital-motion estimate). A T1 +/- 3 field dwarf would normally be several tens of MJup"
+   },
+   "distance_ly": 35.11,
+   "on_file_check": "No row for SCR J1214-2345 on any pack tab. Not in NASA pscomppars.",
+   "strength": "common parallax and proper motion in Gaia EDR3; spectral type photometric only",
+   "notes": "A brown dwarf, so a planet-tab row by the workbook rule, but neither catalogue number should be entered as it stands."
+  },
+  {
+   "object": "TOI-4642 b",
+   "agents": [
+    "C"
+   ],
+   "proposed": "move Unconfirmed -> Planets (exoplanet.eu only, verified=false)",
+   "verdict": "could_not_verify",
+   "source_opened": "exoplanet.eu catalogue CSV ; NASA TAP (pscomppars, toi) ; NASA news archive ; arXiv API search",
+   "source_says": "exoplanet.eu lists TOI-4642 b as Confirmed (P 3.60224 d, R 0.1044 RJup, updated 2026-11-17). NASA: not in pscomppars; TOI-4642.01 is still TFOPWG 'PC' (rowupdate 2024-09-27). No arXiv paper has TOI-4642 in title or abstract.",
+   "corrections": {},
+   "distance_ly": 77.14,
+   "on_file_check": "systems.csv and multi_stars.csv have TOI-4642 (+ TOI-4642 B); unconfirmed.csv has TOI-4642.01.",
+   "strength": "one catalogue's status flag, with no paper found",
+   "notes": "exoplanet.eu's 'Published in a refereed paper' label is attached to plain preprints elsewhere in the same file (HIP 669 b, GJ 393 c), so it is not evidence. Do not move until a paper or a NASA disposition is found. Distance from the TOI table's 23.651 pc."
+  },
+  {
+   "object": "TOI-5735 b",
+   "agents": [
+    "C"
+   ],
+   "proposed": "move Unconfirmed -> Planets (exoplanet.eu only, verified=false)",
+   "verdict": "could_not_verify",
+   "source_opened": "exoplanet.eu catalogue CSV ; NASA TAP (pscomppars, toi) ; NASA news archive ; arXiv API search",
+   "source_says": "exoplanet.eu lists TOI-5735 b as Confirmed (P 2.120816 d, R 0.0749 RJup, i 86.62, 'discovered 2025', updated 2026-11-17). NASA: not in pscomppars; TOI-5735.01 is still 'PC' (rowupdate 2025-02-14). No arXiv paper has TOI-5735 in title or abstract.",
+   "corrections": {},
+   "distance_ly": 74.74,
+   "on_file_check": "systems.csv has TOI-5735; unconfirmed.csv has TOI-5735.01.",
+   "strength": "one catalogue's status flag, with no paper found",
+   "notes": "Same caveat as TOI-4642 b. Distance from the TOI table's 22.914 pc."
+  },
+  {
+   "object": "TOI-2540 c",
+   "agents": [
+    "C"
+   ],
+   "proposed": "move Unconfirmed -> Planets (exoplanet.eu only, verified=false)",
+   "verdict": "could_not_verify",
+   "source_opened": "exoplanet.eu catalogue CSV ; NASA TAP (pscomppars, toi) ; NASA news archive ; arXiv API search",
+   "source_says": "exoplanet.eu lists TOI-2540 c as Confirmed (P 22.081997 d, R 0.2043 RJup, updated 2026-11-17). NASA: pscomppars has only TOI-2540 b (Collier et al. 2026); TOI-2540.02 is TFOPWG 'APC' (ambiguous planet candidate, rowupdate 2024-09-17), not PC.",
+   "corrections": {
+    "radius": "exoplanet.eu gives c the identical radius it gives b (0.2043 RJup = 2.29 Re): possibly copied from b, though the TOI table's own value for .02 is 2.287 Re"
+   },
+   "distance_ly": 62.47,
+   "on_file_check": "systems.csv has HD 274255; planets.csv has TOI-2540 b; unconfirmed.csv has TOI-2540.02.",
+   "strength": "one catalogue's status flag; NASA's validation paper for the system added b only, and TFOPWG rates .02 ambiguous",
+   "notes": "I could not find Collier et al. 2026 on arXiv by title/abstract search to see what it says about the 22 d signal. Leans against the move."
+  },
+  {
+   "object": "TOI-4353 candidate P=2.93d",
+   "agents": [
+    "D"
+   ],
+   "proposed": "move Unconfirmed -> Rejected",
+   "verdict": "confirmed",
+   "source_opened": "https://gitlab.com/yohanntschudi/mdwarf-transit-survey (README.md; data_confirmation/revision_2026-10/results/ephemerides_2026-11/ephemerides_2026-11.csv; inversion_readout_real_new_2026-11.csv) ; https://arxiv.org/abs/2607.23781",
+   "source_says": "arXiv v3 (3 Aug 2026) abstract still says '13 new transit candidates of 0.7-2.0 Earth radii'. The repository README for the revision says 'eight small planet candidates (0.88-2.16 R_Earth, 1.96-7.35 d) survive every stage'. TIC 176797879 (TOI-4353) is absent from the 17-row ephemerides table; its only non-TOI signals in the readout are 3.464438 d (fa_cut: non_unique, bad_fit) and 69.206 d (invalid_transits, bad_fit). No 2.9278 d signal remains.",
+   "corrections": {
+    "arXiv comment": "the on-file row says 'submitted to A&A'; arXiv and the README say The Astronomical Journal"
+   },
+   "distance_ly": 81.81,
+   "on_file_check": "unconfirmed.csv has 'TOI-4353 candidate P=2.93d' (ambiguous, Tschudi tier 2) and TOI-4353.01; systems.csv has TOI-4353.",
+   "strength": "dropped by its own author in an unpublished revision (repository tables only; no statement naming the candidate, and no revised paper yet)",
+   "notes": "The disappearance is real, but 'Rejected' is stronger than the evidence states: a 0.73 Re grazing candidate falling below a revised pipeline's cut is non-recovery, not refutation. Unconfirmed/unlikely until the revised paper appears is the cautious alternative."
+  },
+  {
+   "object": "EO Psc b",
+   "agents": [
+    "B",
+    "G"
+   ],
+   "proposed": "move Unconfirmed -> Rejected",
+   "verdict": "confirmed",
+   "source_opened": "https://gea.esac.esa.int/tap-server/tap/sync (gaiadr4.nss_two_body_orbit, nss_multiple_orbits, nss_masses; source 288781167053300480)",
+   "source_says": "DR4 AstroSpectroSB2 (significance 15.2): P = 10.98357 +/- 0.00012 d, e = 0.0412 +/- 0.0023, i = 133.96 +/- 8.25 deg, a0 = 0.931 +/- 0.061 mas, K1 = 39.07 +/- 5.42 km/s, K2 = 47.49 +/- 6.58 km/s, 36 RVs for each component. nss_masses: m1 = 1.083 (0.489-2.536), m2 = 0.891 (0.402-2.085) Msun, flux ratio 0.37. A second solution (OrbitalAlternativeAcceleration, significance 61) has the same period.",
+   "corrections": {},
+   "distance_ly": 76.39,
+   "on_file_check": "unconfirmed.csv has EO Psc b (ambiguous; RUWE-only, 'A RUWE of 3 more often means a stellar companion'); systems.csv has EO Psc with 1 star; no Multi-stars row.",
+   "strength": "archive data, read by the agents (no paper says it); but a double-lined 11 d orbit with both velocity amplitudes measured leaves no room for the RUWE excess to be a planet",
+   "notes": "B and G agree and the archive bears them out. DR4 parallax 42.697 +/- 0.068 mas (76.4 ly; 75.95 on file from DR3). The masses are loose (factor ~2 either way) because the inclination error is 8 deg."
+  },
+  {
+   "object": "EO Psc B",
+   "agents": [
+    "G",
+    "B"
+   ],
+   "proposed": "add -> Multi-stars (Stars in system 1 -> 2)",
+   "verdict": "confirmed",
+   "source_opened": "Gaia DR4 TAP, source 288781167053300480 (as above)",
+   "source_says": "Double-lined: K2 = 47.49 km/s measured from 28 good secondary RVs; m2 = 0.891 Msun (16-84%: 0.402-2.085), flux ratio 0.374 (0.263-0.474). A star on any reading.",
+   "corrections": {
+    "a_au": "0.121 au is agent G's Kepler III derivation (stated as such), not a catalogue value"
+   },
+   "distance_ly": 76.39,
+   "on_file_check": "No EO Psc companion on multi_stars.csv; systems.csv says 1 star.",
+   "strength": "archive orbit with both components' velocities",
+   "notes": "Agent G's claim that Griffin 1987 already knew the 11 d SB2 was not checked here. The on-file row also notes a WDS entry (J01291+2143A), a different, wider pair."
+  },
+  {
+   "object": "HD 109647 B",
+   "agents": [
+    "G"
+   ],
+   "proposed": "add -> Multi-stars (Stars in system 1 -> 2)",
+   "verdict": "confirmed",
+   "source_opened": "Gaia DR4 and DR3 TAP, gaia_source, sources 1568610571482444032 and 1568610571482928128",
+   "source_says": "DR4: host parallax 38.249 +/- 0.030 mas, G 8.277, pm (111.94, -20.42) mas/yr, RUWE 2.70; neighbour parallax 38.553 +/- 0.139 mas, G 12.175, BP-RP 2.965, pm (90.89, +20.01) mas/yr, RUWE 9.95. Separation 1.04 arcsec from the DR4 positions. DR3: the neighbour had G 12.109 and no parallax or proper motion; host RUWE 1.31.",
+   "corrections": {},
+   "distance_ly": 85.27,
+   "on_file_check": "systems.csv has HD 109647 with 1 star; unconfirmed.csv has HD 109647 b (RV trend only, 'could equally be a brown dwarf or star'); no Multi-stars row.",
+   "strength": "archive data, the agent's own reading; common parallax to 2.1 sigma, proper motions differ by 45 mas/yr which is plausible orbital motion at ~27 au, but the companion's RUWE of 9.9 means its astrometry is poor",
+   "notes": "Absolute G about 10.1: an M dwarf, so a star. Worth saying on the Unconfirmed row: this companion is the obvious source of the 17 m/s/yr RV trend that 'HD 109647 b' rests on, which argues for demoting that candidate."
+  },
+  {
+   "object": "HD 127506 B",
+   "agents": [
+    "B",
+    "E",
+    "G"
+   ],
+   "proposed": "add -> Planets (brown dwarf)",
+   "verdict": "confirmed_with_corrections",
+   "source_opened": "Gaia DR4 TAP (nss_two_body_orbit, nss_masses; source 1480314599451475712) ; https://arxiv.org/html/2612.06171 (table of known companions)",
+   "source_says": "Archive AstroSpectroSB1 (significance 67): P = 2661.88 +/- 39.82 d, e = 0.6876 +/- 0.0064, i = 131.80 +/- 0.38 deg, a0 = 9.275 mas, K1 = 0.916 +/- 0.054 km/s; nss_masses m1 = 0.705, m2 = 0.048046 Msun (0.04500-0.05118) = 50.3 MJup (47.1-53.6). Archive OrbitalAlternative: P = 2659.9 +/- 36.8 d, i = 131.83. Segransan et al. (2612.06171): 'HD 127506 ... 2660 +/- 37 ... 48.1 ... 131.8 +/- 0.4 Known'.",
+   "corrections": {
+    "mass, 48.1 vs 50.3 MJup": "both are real and neither agent misread: 48.1 MJup is the paper's value, tied to the astrometry-only OrbitalAlternative solution (P 2660 +/- 37); 50.3 MJup (47.1-53.6) is the archive's nss_masses value from the combined astrometric + spectroscopic solution (P 2661.9 +/- 39.8). They agree within the archive's own 1-sigma range. Enter 50.3 with its range and cite the paper's 48.1 in the note, or the reverse; the difference is not significant",
+    "'new' companion": "the paper labels it 'Known': HD 127506's long-period brown-dwarf companion is in the older RV literature. The row is missing from the workbook, not new to science",
+    "a_au": "3.42 au is the agents' Kepler III derivation"
+   },
+   "distance_ly": 73.46,
+   "on_file_check": "systems.csv has HD 127506; planets.csv has only HD 127506 b (65.78 d, Feng et al. 2022). NASA pscomppars likewise has only the 65.78 d planet.",
+   "strength": "Gaia Collaboration gold-sample entry plus archive orbit at significance 67; previously known from RVs",
+   "notes": "DR4 parallax 44.401 mas. With a 50 MJup companion at 3.4 au and e 0.69 (periastron ~1.07 au), the 65.8 d, 0.29 au 'HD 127506 b' of Feng et al. 2022 deserves a second look; not assessed here."
+  },
+  {
+   "object": "HD 207496 unseen stellar companion (DR4 orbit)",
+   "agents": [
+    "B"
+   ],
+   "proposed": "add -> Multi-stars",
+   "verdict": "not_supported",
+   "source_opened": "Gaia DR4 TAP (nss_multiple_orbits, nss_masses, gaia_source; sources 6356417496318028928 and 6356417496318028800)",
+   "source_says": "The DR4 numbers are as the agent gives them: source 6356417496318028928, OrbitalAlternativeAcceleration, significance 143, P = 978.29 +/- 2.79 d, e = 0.4370 +/- 0.0099, i = 76.78 +/- 0.29 deg, a0 = 15.195 mas; nss_masses m1 = 0.517, m2 0.135-0.409 Msun. But that source is G = 10.86, BP-RP 2.43: the M dwarf HD 207496 B (GJ 4230), 7.6 arcsec from the planet host. The planet host is the other source, 6356417496318028800 (G 8.00, RUWE 1.08, parallax 42.267 mas), which has no orbit.",
+   "corrections": {
+    "action": "add -> update: the companion is already on Multi-stars as 'HD 207496 Bb', added 2 Oct 2026 from the Gaia DR3 orbit of the same source id (P 1048.57 +/- 6.38 d, e 0.406, m2 >= 0.199 Msun). DR4 revises that row: P 1048.57 -> 978.29 +/- 2.79 d, e 0.406 -> 0.437, m2 lower bound 0.199 -> 0.135 Msun (range to 0.409), m1 0.557 -> 0.517",
+    "which star": "the agent's open question is settled by the pack itself: the orbit is B's, not the planet host's. HD 207496 b's star has no close stellar companion from this"
+   },
+   "distance_ly": 77.0,
+   "on_file_check": "multi_stars.csv: HD 207496 (host), HD 207496 B (Gaia DR3 6356417496318028928, noted as likely unresolved, RUWE 37.8) and HD 207496 Bb (unseen companion of B, from that source's DR3 orbit). systems.csv already counts 3 stars. rejected.csv has TOI-1113.01 on the same Gaia source.",
+   "strength": "n/a (not a new object)",
+   "notes": "Adding it would duplicate HD 207496 Bb and make the system look quadruple. DR4 parallax for B is now 42.345 +/- 0.055 mas, agreeing with the primary's 42.267, so the on-file remark that B's own parallax is unusable can be retired."
+  },
+  {
+   "object": "beta Pic b-i (hypothetical moon)",
+   "agents": [
+    "F"
+   ],
+   "proposed": "add -> Exomoons (tier unlikely)",
+   "verdict": "confirmed",
+   "source_opened": "https://arxiv.org/abs/2412.05988 ; https://arxiv.org/html/2412.05988 ; https://arxiv.org/abs/2607.13133",
+   "source_says": "Poon, Rein & Pham 2024 (Open J. Astrophys.): a moon of 'at least a Neptune-mass' (>~ 15 Me, moon/planet mass ratio >~ 6e-3) at 0.03-0.05 au (40-70 planet radii), period 3-7 weeks, could excite a ~60 deg obliquity; 'a nonzero obliquity detection of beta Pictoris b implies that it may host a large exomoon'. Zhou et al. 2026 (JWST NIRCam, accepted): P_rot = 9.00 +/- 0.13 h, 'favors an equator-on viewing geometry, consistent with line-of-sight spin-orbit alignment'.",
+   "corrections": {},
+   "distance_ly": 64.4,
+   "on_file_check": "planets.csv has bet Pic b, c, d; exomoons.csv has no bet Pic row.",
+   "strength": "a conditional theoretical prediction, never a detection, whose premise (a tilted planet) the 2026 JWST result does not support",
+   "notes": "Every value is a model requirement, not a measurement. Whether a never-observed, now-unmotivated hypothetical belongs on the tab at all is the owner's call; 'unlikely' is the right tier if it does. The agent's claims about the Perez-Rodrigo & Rebollido 2026 catalogue and the two moon searches were not checked here."
+  },
+  {
+   "object": "HIP 79431 b",
+   "agents": [
+    "B",
+    "C",
+    "D",
+    "E",
+    "G"
+   ],
+   "proposed": "update on Planets: reclassified as a 31 MJup brown dwarf (stays on Planets)",
+   "verdict": "confirmed_with_corrections",
+   "source_opened": "https://arxiv.org/abs/2611.31057 ; https://arxiv.org/html/2611.31057 (Sect. V.11, parameter tables)",
+   "source_says": "Xuan, Gan, Feng et al. (25 authors), 23 Nov 2026, submitted: 'HIP 79431B ... is a brown dwarf with a true mass of 31.32 (+8.46/-9.65) MJ on a nearly face-on orbit (i = 176.3 +0.7/-1.6 deg)'; P = 109.919 +/- 0.008 d, a = 0.358 au, e = 0.332 +/- 0.010; fitted Hipparcos jitter 22.17 mas 'indicating substantial excess'.",
+   "corrections": {
+    "status of the 31 MJup mass": "one preprint using Hipparcos + Gaia DR2/DR3 catalogue astrometry with a large fitted jitter. Agent B reports that Gaia DR4's own RV-constrained fits of the epoch astrometry give 1.9-2.75 MJup at i = 72-92 deg, and Destriez et al. (2610.31006) prefer a second companion; I did not re-pull those, but they contradict a face-on orbit"
+   },
+   "distance_ly": 47.54,
+   "on_file_check": "planets.csv has HIP 79431 b (msini 2.10 MJup, P 111.7 d); unconfirmed.csv has HIP 79431 c; systems.csv has HIP 79431 (Sharjah).",
+   "strength": "one paper claims; the newer DR4 epoch astrometry does not obviously support it",
+   "notes": "Not a change of tab under the workbook rule either way. Do not overwrite msini 2.10 with a 'true mass' of 31.3 MJup; record it as a disputed claim. Distance checked independently: Gaia DR3 parallax 68.610 +/- 0.029 mas = 47.5 ly, as on file. (The stellar table in Xuan et al.'s HTML shows 75.88 in the column that reads as parallax for HIP 88962; the same column is 177.93 for HIP 12961, so that column is garbled or is not parallax. Not used.)"
+  },
+  {
+   "object": "Upsilon Andromedae c and d (inclinations)",
+   "agents": [
+    "B",
+    "C"
+   ],
+   "proposed": "update on Planets: Gaia DR4 inclinations and true masses",
+   "verdict": "confirmed_with_corrections",
+   "source_opened": "https://arxiv.org/abs/2612.15775 (PDF, Sect. 5.1.1 and 7.3 item 8) ; Gaia DR4 TAP gaiadr4.rv_constrained_multiple_systems and rv_combined_orbital_solutions, source 348020482735930112",
+   "source_says": "Archive RvConstrained: c P 241.257 d, e 0.2596, a0 0.0990 mas, i = 1.308945 rad = 75.00 deg; d P 1276.46 d, e 0.2986, a0 0.5351 mas, i = 1.769327 rad = 101.37 deg. Archive RvCombined: c i = 80.96 deg (+34.7/-36.5), d i = 104.86 deg (+9.0/-10.6). Paper text: RvConstrained 'a0 = 99 uas, i = 85 deg and a0 = 535 uas, i = 121 deg ... irel = 45 deg ... 2.1 MJ and 3.8 MJ'; RvCombined 'i = 81 deg ... i = 104 deg ... irel = 108 deg ... 1.9 MJ and 3.9 MJ'; 'a word of caution ... the angular orbit size for ups And c is effectively below the systematic error floor for very bright stars'; RvCombined 'should also be considered with caution because the signal of the hot Jupiter ups And b was not fitted for'.",
+   "corrections": {
+    "RvConstrained inclinations": "the agents' 75.0 deg (c) and 101.4 deg (d) are what the archive holds; the paper's text prints 85 and 121 deg for the same solution, with the same a0 values. Paper and archive disagree with each other, by 10 and 20 deg; the RvCombined numbers agree between the two",
+    "formal errors": "the RvConstrained errors of +/-0.2 deg on c are not credible for a 99 uas signal the paper itself puts below the systematic floor"
+   },
+   "distance_ly": 43.9,
+   "on_file_check": "planets.csv rows for ups And c and d exist (built-in system drawn from Deitrick et al. 2015 / McArthur et al. 2010: i = 8 and 24 deg).",
+   "strength": "Gaia Collaboration result with explicit cautions; contradicts HST/FGS (McArthur et al. 2010) on the inclinations, agrees that the pair is mutually inclined",
+   "notes": "The robust statement is qualitative: both outer planets are far from face-on, with true masses near msini (about 2 and 4 MJup, not 14 and 10). No single pair of DR4 inclinations is safe to draw from yet: d ranges over 100-121 deg and c over 75-85 deg across the paper and archive, and irel over 45-108 deg. Agent B's citation of Lammers et al. (2612.06296) was not opened here."
+  }
+ ],
+ "not_reached": [
+  "SIMBAD TAP (simbad.cds.unistra.fr/simbad/sim-tap/sync) returned 404 'Page unavailable' on the one attempt; parallaxes were taken from Gaia DR3/DR4, the papers and the NASA archive instead.",
+  "exoplanet.eu per-planet pages for TOI-4642 b, TOI-5735 b and TOI-2540 c: only the catalogue CSV was read, which names no publication, so the basis of their 'Confirmed' status is unknown.",
+  "Collier et al. 2026 (NASA's reference for TOI-2540 b): not found on arXiv by title/abstract search.",
+  "Seifahrt et al. 2005 (LHS 5166 B) and Gizis et al. 2001 (GJ 1048 B): abstracts only; the body numbers were not read.",
+  "Griffin 1987 (HD 8997 = EO Psc as a known 11 d SB2), Destriez et al. 2026 (arXiv:2610.31006), Lammers et al. 2026 (arXiv:2612.06296), Perez-Rodrigo & Rebollido 2026: cited by agents, not opened by this verifier.",
+  "Gaia DR4 rv_constrained_single_systems for HIP 79431 (agent B's 2.75 MJup): not re-pulled; the Gaia TAP was returning intermittent 503s.",
+  "HD 126053's imaged T-dwarf companion (exoplanet.eu 'HD 126053 b', 2012): noticed, not verified at source."
+ ]
+}

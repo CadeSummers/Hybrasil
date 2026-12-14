@@ -1,0 +1,1067 @@
+{
+ "agent": "G",
+ "scope": "Stars of the 427 planet-host systems: new or refuted stellar companions, new or improved binary orbits, and star / brown-dwarf reclassifications since early October 2026",
+ "sources_pulled": [
+  {
+   "what": "Gaia DR4 archive: table and column lists (tap_schema)",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 0
+  },
+  {
+   "what": "gaiadr4.dr3_neighbourhood for the 459 Gaia DR3 ids on Systems + Multi-stars (454 matched, 418 as probable matches)",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 479
+  },
+  {
+   "what": "gaiadr4.nss_two_body_orbit",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 45
+  },
+  {
+   "what": "gaiadr4.nss_multiple_orbits",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 10
+  },
+  {
+   "what": "gaiadr4.nss_acceleration_astro",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 52
+  },
+  {
+   "what": "gaiadr4.nss_non_linear_spectro and gaiadr4.nss_vim_fl (no rows for our stars)",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 0
+  },
+  {
+   "what": "gaiadr4.nss_masses",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 43
+  },
+  {
+   "what": "gaiadr4.nss_resolved_pair (18 as primary, 9 as secondary)",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 27
+  },
+  {
+   "what": "gaiadr4.nss_multiplicity",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 43
+  },
+  {
+   "what": "gaiadr4.gbms_multiples (26 as source_id1, 35 as source_id2)",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 61
+  },
+  {
+   "what": "gaiadr4.gaia_exoplanet_candidates (read for stellar flags only)",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 39
+  },
+  {
+   "what": "gaiadr4.gaia_source for the hosts and every partner source",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 511
+  },
+  {
+   "what": "gaiadr4.nearest_stars_dynamics, whole table (359 objects x 3 models; 76 of our hosts)",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 1077
+  },
+  {
+   "what": "Multiple Star Catalog, version of 19 June 2026 (newer than the Dec 2023 VizieR copy the October audit used); 42 MSC systems lie within 200 arcsec of a host, 3 of them new ids",
+   "url": "https://www.ctio.noirlab.edu/~atokovin/stars/newmsc-20260619.tar.gz",
+   "pulled": "2026-12-13",
+   "rows": 15749
+  },
+  {
+   "what": "arXiv API, 13 queries, submitted 20 Sep to 13 Dec 2026 (Gaia DR4 binaries, planet-host companions, speckle, wide binaries, multiplicity, common proper motion, spectroscopic and visual binaries)",
+   "url": "http://export.arxiv.org/api/query",
+   "pulled": "2026-12-13",
+   "rows": 150
+  },
+  {
+   "what": "arXiv full text (HTML), searched for every host alias: 2612.03619, 2610.31006, 2612.06171, 2612.03650, 2612.03434, 2611.31057, 2611.35711, 2611.24533, 2611.28969, 2612.02820, 2611.19048, 2612.15874, 2611.35279",
+   "url": "https://arxiv.org/html/",
+   "pulled": "2026-12-13",
+   "rows": 13
+  }
+ ],
+ "findings": [
+  {
+   "object": "EO Psc B (SB2 secondary of HD 8997)",
+   "host": "EO Psc",
+   "aliases": [
+    "HD 8997",
+    "HIP 6917",
+    "WDS J01291+2143"
+   ],
+   "distance_ly": 75.95,
+   "action": "add",
+   "from_tab": null,
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": 10.98357,
+    "a_au": 0.121,
+    "e": 0.0412,
+    "mass": 0.89,
+    "mass_unit_and_type": "M_sun, DR4 nss_masses m2 (16-84%: 0.40-2.08); primary m1 1.08 (0.49-2.54)",
+    "radius_rearth": null,
+    "method": "Gaia DR4 AstroSpectroSB2 (astrometry + double-lined RVS)"
+   },
+   "tier": "n/a",
+   "what_changed": "Systems: Stars in system 1 -> 2. DR4 gives a double-lined astrometric+spectroscopic orbit for the host itself: P 10.98357 +/- 0.00012 d, e 0.0412 +/- 0.0023, i 133.96 +/- 8.25 deg, K1 39.07 +/- 5.42 km/s, flux ratio 0.37. There is no row for the pair on Multi-stars.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_two_body_orbit + nss_masses, queried 2026-12-13 by source_id 288781167053300480",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "a_au 0.121 is DERIVED here (Kepler III on the DR4 period and m1+m2 = 1.97 M_sun; the DR4 masses are loose, so roughly 0.10-0.13 au). The pair is not new to the literature: Griffin 1987 (Observatory 107, 194, \"Paper 76: HD 8997\") reported an 11-day double-lined binary, K1 V + K6 V -- seen only as a search-result abstract, NOT opened; SB9 could not be queried (CDS down). The October star-count audit missed it because it used the MSC (3+ stars only) and Gaia resolved pairs. The file already notes \"WDS double J01291+2143A\"; that visual entry was not checked (WDS unreachable)."
+  },
+  {
+   "object": "EO Psc b",
+   "host": "EO Psc",
+   "aliases": [],
+   "distance_ly": 75.95,
+   "action": "move",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Rejected",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "RUWE-only astrometric flag (Kiefer et al. 2025)"
+   },
+   "tier": "unlikely",
+   "what_changed": "On file as an ambiguous RUWE-only candidate (minimum 11 MJup at 1.97 au, RUWE 3.00). DR4 shows the host is a 10.98 d SB2 with a ~0.9 M_sun secondary whose photocentre orbit (a0 0.93 mas) is what inflated RUWE: the candidate is the stellar companion, not a planet.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_two_body_orbit, queried 2026-12-13 by source_id 288781167053300480 (AstroSpectroSB2, significance 15.2)",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "DR4 gaia_source gives no single-star RUWE for this source any more. Reason for Rejected: the signal is the host binary's own orbit."
+  },
+  {
+   "object": "HD 109647 B (Gaia DR4 1568610571482928128)",
+   "host": "HD 109647",
+   "aliases": [
+    "DO CVn"
+   ],
+   "distance_ly": 85.42,
+   "action": "add",
+   "from_tab": null,
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": null,
+    "a_au": 27.0,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "no mass published; G 12.18 against 8.28 for A (delta G 3.9), BP-RP 2.97: a mid-M dwarf",
+    "radius_rearth": null,
+    "method": "Gaia DR4 resolved pair at a common parallax (gaia_source + nss_multiplicity)"
+   },
+   "tier": "n/a",
+   "what_changed": "Systems: Stars in system 1 -> 2. DR4 gives the 1.04 arcsec neighbour its first parallax, 38.553 +/- 0.139 mas against the host's 38.249 +/- 0.030: it is at the host's distance (27 au projected; Separation type projected). In DR3 the same source id had a position and G magnitude only, no parallax or proper motion.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.gaia_source + nss_multiplicity, queried 2026-12-13 by source_id 1568610571482444032 / 1568610571482928128; DR3 comparison from gaiadr3.gaia_source",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Parallaxes differ by 2.1 sigma. Proper motions (90.9, +20.0) vs (111.9, -20.4) mas/yr differ by 45 mas/yr = 5.6 km/s, which is inside the ~6.3 km/s circular relative speed of a ~1.2 M_sun pair at 27 au, so it reads as orbital motion (my arithmetic). Secondary RUWE 9.9; host RUWE rose from 1.31 (DR3) to 2.70 (DR4). No paper on the pair was found; WDS could not be checked. 27 au = 1.04 arcsec x 26.1 pc, computed here."
+  },
+  {
+   "object": "HD 109647 b",
+   "host": "HD 109647",
+   "aliases": [],
+   "distance_ly": 85.42,
+   "action": "no_change_notable",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": 2,
+    "mass_unit_and_type": "MJup, lower limit from an RV trend (Grandjean et al. 2021), as on file",
+    "radius_rearth": null,
+    "method": "RV trend"
+   },
+   "tier": "ambiguous",
+   "what_changed": "The candidate is only a linear RV trend (17 m/s/yr on file). DR4 now shows a stellar companion at 27 au projected, which can supply a trend of that size several times over, so the trend is more likely the star than a planet.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.gaia_source, queried 2026-12-13 by source_id 1568610571482928128",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "My arithmetic, not published: a 0.35 M_sun star at 27 au accelerates the host by up to ~90 m/s/yr along the line of sight. Owner to decide whether the row moves to Rejected (trend explained by the stellar companion) or stays ambiguous with a note."
+  },
+  {
+   "object": "HD 127506 B",
+   "host": "HD 127506",
+   "aliases": [],
+   "distance_ly": 73.48,
+   "action": "add",
+   "from_tab": null,
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 2661.9,
+    "a_au": 3.42,
+    "e": 0.6876,
+    "mass": 50.3,
+    "mass_unit_and_type": "MJup, true mass (DR4 nss_masses m2 0.04805 M_sun, 16-84%: 0.04500-0.05118; m1 0.705 from isochrone)",
+    "radius_rearth": null,
+    "method": "Gaia DR4 AstroSpectroSB1"
+   },
+   "tier": "n/a",
+   "what_changed": "A brown dwarf (a planet by the workbook rule) that is on no tab: only HD 127506 b (P 65.78 d) is on file. DR4: P 2661.9 +/- 39.8 d, e 0.6876 +/- 0.0064, i 131.80 +/- 0.38 deg, K1 0.916 +/- 0.054 km/s, photocentre a0 9.27 mas, significance 67.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_two_body_orbit + nss_masses, queried 2026-12-13 by source_id 1480314599451475712",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Substellar, so agent B's territory; reported because it surfaced in the stellar pass. a_au 3.42 DERIVED here (Kepler III, M1+M2 = 0.753 M_sun). A long-period brown-dwarf companion to this star is in the older RV literature; that literature was not opened this session. Stars in system stays 1."
+  },
+  {
+   "object": "HD 23439 Bb",
+   "host": "HD 23439 A",
+   "aliases": [],
+   "distance_ly": 77.83,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": 48.6323,
+    "a_au": 0.238,
+    "e": 0.6665,
+    "mass": 0.1085,
+    "mass_unit_and_type": "M_sun, true mass (DR4 nss_masses m2, 16-84%: 0.1062-0.1109; m1 0.649)",
+    "radius_rearth": null,
+    "method": "Gaia DR4 AstroSpectroSB1"
+   },
+   "tier": "n/a",
+   "what_changed": "Mass 0.12 (SB1 minimum) -> 0.1085 true mass; e 0.6614 -> 0.6665 +/- 0.0074; inclination none -> 97.47 +/- 0.74 deg; a 0.249 -> 0.238 au; Ba mass 0.75 -> 0.649 (DR4 isochrone). P 48.63231 +/- 0.00845 d.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_two_body_orbit + nss_masses, queried 2026-12-13 by source_id 231113740685855616",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Bb stays a star (0.1085 M_sun is above the hydrogen-burning limit). a_au DERIVED here from the DR4 period and masses. Node 39.98 deg, omega 282.42 deg."
+  },
+  {
+   "object": "GJ 376 Bb",
+   "host": "HD 86728",
+   "aliases": [
+    "GJ 376 B"
+   ],
+   "distance_ly": 48.66,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": 937.8,
+    "a_au": 1.1,
+    "e": 0.512,
+    "mass": null,
+    "mass_unit_and_type": "M_sun: DR4 bounds only, m2 between 0.0096 and 0.163 (m1 0.111)",
+    "radius_rearth": null,
+    "method": "Gaia DR4 astrometric orbit (OrbitalAlternative)"
+   },
+   "tier": "n/a",
+   "what_changed": "On file as a suspected companion on an ASSUMED orbit (3.0 au, e 0, 0.1 M_sun, hollow). DR4 gives GJ 376 B a measured astrometric orbit: P 937.8 +/- 13.2 d, e 0.512 +/- 0.081, i 53.9 +/- 7.9 deg, photocentre a0 5.56 +/- 0.34 mas, significance 16.5. Separation type assumed -> semi-major axis ~1.1 au (0.93-1.21 au across the mass range).",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_two_body_orbit + nss_masses, queried 2026-12-13 by source_id 746545859566712832",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Solution type OrbitalAlternative (DR4's second-tier orbit set), flag A in nss_masses. Star or brown dwarf is open: DR4 brackets 10 MJup to 0.16 M_sun, and \"Searching for substellar companion candidates with Gaia. V\" (arXiv:2610.31006, Table 5, CNS5 2458) labels GJ 376 B \"BD cand\". If it is a brown dwarf it moves to a planet tab and HD 86728 drops to 2 stars. a_au DERIVED here."
+  },
+  {
+   "object": "GJ 4113 B",
+   "host": "Gaia DR3 2052469973468984192",
+   "aliases": [],
+   "distance_ly": 56.65,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": 210.569,
+    "a_au": 0.587,
+    "e": 0.4238,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Gaia DR4 astrometric orbit (Orbital)"
+   },
+   "tier": "n/a",
+   "what_changed": "Orbit refreshed from DR3 to DR4 (66 months of data): P 209.3157 -> 210.569 +/- 0.329 d; e 0.4698 -> 0.4238 +/- 0.047; a 0.584 -> 0.587 au; inclination 146.12 deg; photocentre a0 1.095 mas; significance 23.5.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_two_body_orbit, queried 2026-12-13 by source_id 2052469973468984192",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "a_au DERIVED here: Kepler III on the DR4 period with the masses already on file. DR4's exoplanet-candidate table tags this source \"SB2\" (Gaia-ASOI-0005)."
+  },
+  {
+   "object": "APM 89 B",
+   "host": "Gaia DR3 5486916932205092352",
+   "aliases": [],
+   "distance_ly": 55.7,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": 256.097,
+    "a_au": 0.586,
+    "e": 0.1115,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Gaia DR4 astrometric orbit (Orbital)"
+   },
+   "tier": "n/a",
+   "what_changed": "Orbit refreshed from DR3 to DR4 (66 months of data): P 254.9 (Vrijmoet 2026, as quoted on file) -> 256.097 +/- 0.452 d; e 0.1373 -> 0.1115 +/- 0.0394; a 0.584 -> 0.586 au; inclination 25.27 deg; photocentre a0 1.039 mas; significance 36.7.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_two_body_orbit, queried 2026-12-13 by source_id 5486916932205092352",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "a_au DERIVED here: Kepler III on the DR4 period with the masses already on file. "
+  },
+  {
+   "object": "GJ 773 Bb",
+   "host": "Gaia DR3 4188996885011268608",
+   "aliases": [],
+   "distance_ly": 58.06,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": 411.06,
+    "a_au": 0.683,
+    "e": 0.0549,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Gaia DR4 astrometric orbit (Orbital)"
+   },
+   "tier": "n/a",
+   "what_changed": "Orbit refreshed from DR3 to DR4 (66 months of data): P 406.36 -> 411.06 +/- 2.4 d; e 0.1625 -> 0.0549 +/- 0.0792; a 0.678 -> 0.683 au; inclination 99.46 deg; photocentre a0 1.141 mas; significance 19.5.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_two_body_orbit, queried 2026-12-13 by source_id 4188996885011268608",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "a_au DERIVED here: Kepler III on the DR4 period with the masses already on file. DR4's exoplanet-candidate table tags this source \"SB2\" (Gaia-ASOI-0002). The eccentricity is now consistent with zero."
+  },
+  {
+   "object": "Gl 725 B",
+   "host": "Gl 725 A",
+   "aliases": [],
+   "distance_ly": 11.49,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": 425882,
+    "a_au": 93.7,
+    "e": 0.4,
+    "mass": 0.278,
+    "mass_unit_and_type": "M_sun, dynamical from the orbit fit (m_A 0.326 +/- 0.057, m_B 0.278 +/- 0.048)",
+    "radius_rearth": null,
+    "method": "Gaia DR4 epoch astrometry, Keplerian fit of a resolved pair"
+   },
+   "tier": "n/a",
+   "what_changed": "On file: 40.73 au projected, no e. New full orbit: P 1166 +/- 53 yr, a 26.6 +/- 1.3 arcsec = 93.7 au, e 0.400 +/- 0.074, i 73.0 +/- 1.6 deg. Separation type projected -> semi-major axis.",
+   "source": {
+    "cite": "Gaia Collaboration 2026, \"Gaia Data Release 4: High-accuracy dynamics of the nearest stars\", Tables 7-8",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/html/2612.03619v1"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "a_au = a(arcsec) / barycentric parallax (283.832 mas), computed here. P and T0 were held fixed at the values of Izmailov & Khovritchev 2025; the other elements were fitted to DR4 epoch astrometry alone. "
+  },
+  {
+   "object": "GJ 15 B",
+   "host": "GJ 15 A",
+   "aliases": [],
+   "distance_ly": 11.62,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": 388991,
+    "a_au": 87.5,
+    "e": 0.734,
+    "mass": 0.168,
+    "mass_unit_and_type": "M_sun, dynamical from the orbit fit (m_A 0.424 +/- 0.033, m_B 0.168 +/- 0.014)",
+    "radius_rearth": null,
+    "method": "Gaia DR4 epoch astrometry, Keplerian fit of a resolved pair"
+   },
+   "tier": "n/a",
+   "what_changed": "On file: 122.368 au projected, no e. New full orbit: P 1065 +/- 26 yr, a 24.58 +/- 0.50 arcsec = 87.5 au, e 0.734 +/- 0.020, i 36.3 +/- 3.1 deg. Separation type projected -> semi-major axis.",
+   "source": {
+    "cite": "Gaia Collaboration 2026, \"Gaia Data Release 4: High-accuracy dynamics of the nearest stars\", Tables 7-8",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/html/2612.03619v1"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "a_au = a(arcsec) / barycentric parallax (280.766 mas), computed here. P and T0 were held fixed at the values of Izmailov & Khovritchev 2025; the other elements were fitted to DR4 epoch astrometry alone. "
+  },
+  {
+   "object": "GJ 896 B (EQ Peg B)",
+   "host": "GJ 896 A",
+   "aliases": [],
+   "distance_ly": 20.42,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": 83299,
+    "a_au": 30.19,
+    "e": 0.197,
+    "mass": 0.1849,
+    "mass_unit_and_type": "M_sun, dynamical from the orbit fit (m_A 0.3440 +/- 0.0053, m_B 0.1849 +/- 0.0052)",
+    "radius_rearth": null,
+    "method": "Gaia DR4 epoch astrometry, Keplerian fit of a resolved pair"
+   },
+   "tier": "n/a",
+   "what_changed": "On file: 33.7 au projected, no e. New full orbit: P 228.061 +/- 0.006 yr, a 4.825 +/- 0.007 arcsec = 30.19 au, e 0.1970 +/- 0.0025, i 135.90 +/- 0.18 deg. Separation type projected -> semi-major axis.",
+   "source": {
+    "cite": "Gaia Collaboration 2026, \"Gaia Data Release 4: High-accuracy dynamics of the nearest stars\", Tables 7-8",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/html/2612.03619v1"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "a_au = a(arcsec) / barycentric parallax (159.835 mas), computed here. P and T0 were held fixed at the values of Curiel et al. 2022; the other elements were fitted to DR4 epoch astrometry alone. The workbook stored only a Gaia DR3 projected separation for this pair."
+  },
+  {
+   "object": "GJ 338 B",
+   "host": "GJ 338 A",
+   "aliases": [],
+   "distance_ly": 20.65,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": 341144,
+    "a_au": 122.5,
+    "e": 0.301,
+    "mass": 1.04,
+    "mass_unit_and_type": "M_sun, dynamical from the orbit fit (m_A 1.07 +/- 0.19, m_B 1.04 +/- 0.19)",
+    "radius_rearth": null,
+    "method": "Gaia DR4 epoch astrometry, Keplerian fit of a resolved pair"
+   },
+   "tier": "n/a",
+   "what_changed": "On file: 108.15 au projected, no e. New full orbit: P 934 +/- 71 yr, a 19.35 +/- 0.61 arcsec = 122.5 au, e 0.301 +/- 0.085, i 48.2 +/- 2.8 deg. Separation type projected -> semi-major axis.",
+   "source": {
+    "cite": "Gaia Collaboration 2026, \"Gaia Data Release 4: High-accuracy dynamics of the nearest stars\", Tables 7-8",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/html/2612.03619v1"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "a_au = a(arcsec) / barycentric parallax (157.921 mas), computed here. P, T0 and the mass ratio were held fixed (period from Knapp 2020); the other elements were fitted to DR4 epoch astrometry alone. The fitted dynamical masses (1.07 + 1.04) are far above the photometric ones in the same paper's Table 7 (0.630 + 0.609): with P fixed at 934 yr the mass sum is unreliable. Keep the masses on file; take a, e and i with caution."
+  },
+  {
+   "object": "GJ 257 B (CD-44 3045 AB)",
+   "host": "GJ 257 A",
+   "aliases": [],
+   "distance_ly": 26.23,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": 38351,
+    "a_au": 20.0,
+    "e": 0.2,
+    "mass": 0.32,
+    "mass_unit_and_type": "M_sun, dynamical from the orbit fit (m_A 0.41 +/- 0.35, m_B 0.32 +/- 0.27)",
+    "radius_rearth": null,
+    "method": "Gaia DR4 epoch astrometry, Keplerian fit of a resolved pair"
+   },
+   "tier": "n/a",
+   "what_changed": "On file: 19.25 au projected, no e, B mass blank. New full orbit: P 105 +/- 34 yr, a 2.49 +/- 0.44 arcsec = 20.0 au, e 0.20 +/- 0.20, i 109.1 +/- 1.3 deg. Separation type projected -> semi-major axis.",
+   "source": {
+    "cite": "Gaia Collaboration 2026, \"Gaia Data Release 4: High-accuracy dynamics of the nearest stars\", Tables 7-8",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/html/2612.03619v1"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "a_au = a(arcsec) / barycentric parallax (124.549 mas), computed here. T0 and the mass ratio were held fixed (Zirm 2003); the other elements were fitted to DR4 epoch astrometry alone. Table 7 photometric masses: 0.365 and 0.282. DR4 nss_masses (PAIR_M1) gives 0.2549 and 0.2514, and nss_resolved_pair a total of 0.487 M_sun at 20.15 au separation (ResolvedPairJerk). NB the paper calls Gaia 5559035514779971456 \"A\", which is the star the workbook calls GJ 257 B: the A/B labels are swapped relative to the file."
+  },
+  {
+   "object": "TOI-2267 B",
+   "host": "TOI-2267 A",
+   "aliases": [],
+   "distance_ly": 73.54,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": null,
+    "a_au": 8.55,
+    "e": null,
+    "mass": 0.1186,
+    "mass_unit_and_type": "M_sun, DR4 nss_masses PAIR_M1 m2 (16-84%: 0.1074-0.1309); m1 0.1891 (0.1744-0.2054)",
+    "radius_rearth": null,
+    "method": "Gaia DR4 resolved pair with acceleration"
+   },
+   "tier": "n/a",
+   "what_changed": "Separation 8.9 au projected (Zuniga-Fernandez 2025) -> 8.548 au (DR4 ResolvedPairAcceleration: 392.10 mas at parallax 45.873 mas); masses on file 0.171 / 0.0989 against DR4's 0.189 / 0.119; total mass from the pair solution 0.257 M_sun, mass fraction 0.386.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_resolved_pair + nss_masses, queried 2026-12-13 by source_id 571488283986129792 / 571488283986129664",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Still a separation at epoch, not a semi-major axis. DR4 GBMS chance-alignment probability 0.0. Both stars have RUWE above 11 as single sources."
+  },
+  {
+   "object": "GJ 3222 B",
+   "host": "GJ 3222",
+   "aliases": [],
+   "distance_ly": 57.67,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": null,
+    "a_au": 47.06,
+    "e": null,
+    "mass": 0.789,
+    "mass_unit_and_type": "M_sun, DR4 nss_masses PAIR_M1 m2 (16-84%: 0.743-0.838); m1 0.887",
+    "radius_rearth": null,
+    "method": "Gaia DR4 resolved pair with acceleration"
+   },
+   "tier": "n/a",
+   "what_changed": "B mass on file 0.48 M_sun (derived); DR4 dynamical value 0.789 M_sun, total 1.650 M_sun, mass fraction 0.472, separation 47.06 au (2658.3 mas; file 45.9 au projected). Curvature of the relative motion is detected at 31.6 sigma.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_resolved_pair + nss_masses, queried 2026-12-13 by source_id 4852870701505115904 / 4852870701504645504",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "A 0.79 M_sun dwarf should be far brighter than G 10.23 (3.5 mag below the K0 primary), and B's own RUWE is 3.9. Either the DR4 pair mass is off or B is itself an unresolved pair (or hides a white dwarf), which would make GJ 3222 a triple. No paper found."
+  },
+  {
+   "object": "GJ 237 A / GJ 237 B",
+   "host": "GJ 237",
+   "aliases": [],
+   "distance_ly": 77.54,
+   "action": "update",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": null,
+    "a_au": 78.68,
+    "e": null,
+    "mass": 0.431,
+    "mass_unit_and_type": "M_sun, DR4 nss_masses PAIR_M1: brighter star 0.557 (0.550-0.564), fainter star 0.431 (0.393-0.472)",
+    "radius_rearth": null,
+    "method": "Gaia DR4 resolved pair with acceleration"
+   },
+   "tier": "n/a",
+   "what_changed": "Masses on file 0.612 (A) and 0.574 (B, the candidate host) -> 0.557 and 0.431; total 1.051 M_sun; separation 79.2 -> 78.68 au (3300.5 mas), still projected.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_resolved_pair + nss_masses, queried 2026-12-13 by source_id 5568872394338114560 / 5568872398635858816",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Both components also carry DR4 acceleration solutions (significance 21 and 27): the mutual orbit is seen."
+  },
+  {
+   "object": "HD 151613 Ab",
+   "host": "HD 151613",
+   "aliases": [],
+   "distance_ly": 87.38,
+   "action": "update",
+   "from_tab": "Systems",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": 8.4,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "no mass given",
+    "radius_rearth": null,
+    "method": "TESS eclipses (Prsa et al. 2022), as listed in MSC 2026"
+   },
+   "tier": "ambiguous",
+   "what_changed": "Stars in system 2 -> 3 if accepted. The June 2026 MSC adds system 16453+5647 (absent from the Dec 2023 version the audit used) as a triple: A,B, the 3.79 yr astrometric/SB pair already on file, plus Aa,Ab, an eclipsing pair with P 8.40 d.",
+   "source": {
+    "cite": "Tokovinin, Multiple Star Catalog, version of 19 June 2026 (sys.tsv, orb.tsv, notes.tsv; WDS 16453+5647); the update is described in arXiv:2612.15874",
+    "arxiv": "2612.15874",
+    "doi": "",
+    "url": "https://www.ctio.noirlab.edu/~atokovin/stars/newmsc-20260619.tar.gz"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "MSC's own note: \"DR3: RUWE=7.5. Only 2 spekle resolutions, bogus? TESS: eclipsing P=8.40d\" and \"Prsa et al. TESS EB catalog P=8.40d no amplitude given\". The file's CTOI candidate (P 22.705 d, depth 1072 ppm) may come from the same light curve. DR4 has no NSS orbit for this source (RUWE 20.3). By the 4 Oct rule a doubtful MSC companion would be drawn hollow."
+  },
+  {
+   "object": "AT Mic A + AT Mic B",
+   "host": "AU Mic",
+   "aliases": [],
+   "distance_ly": 31.71,
+   "action": "no_change_notable",
+   "from_tab": "Systems",
+   "to_tab": "Systems",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Gaia DR4 10 pc catalogue (nearest_stars_dynamics.multiplicity)"
+   },
+   "tier": "n/a",
+   "what_changed": "DR4's Nearest Stars Dynamics table files AU Mic, AT Mic A and AT Mic B under one system number with multiplicity 3; the workbook keeps AU Mic at 1 star (owner's decision of 4 Oct 2026; MSC \"too wide\"). The same paper gives AT Mic AB an orbit: P 154 +/- 12 yr, a 2.70 +/- 0.10 arcsec, e 0.598 +/- 0.012, masses 0.396 + 0.396.",
+   "source": {
+    "cite": "Gaia Collaboration 2026, \"Gaia Data Release 4: High-accuracy dynamics of the nearest stars\", Tables 7-8",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/html/2612.03619v1"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "The DR4 grouping follows the system numbering of Reyle et al. 2021 rather than a new binding test, so it does not by itself overturn the decision. The table was also queried directly (gaiadr4.nearest_stars_dynamics: 359 objects, 76 of our hosts); no other host's multiplicity there disagrees with the file except GJ 229 (2, counting the brown dwarf)."
+  },
+  {
+   "object": "HD 10647 Ba (WT 50)",
+   "host": "HD 10647",
+   "aliases": [],
+   "distance_ly": 56.54,
+   "action": "no_change_notable",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": null,
+    "a_au": 37586,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Gaia DR4 GBMS multiples table"
+   },
+   "tier": "n/a",
+   "what_changed": "File says \"binding uncertain at 37,000 AU\". DR4's bottom-of-the-main-sequence multiples table lists the pair with chance-alignment probability 0.0059 and log binding energy 40.77; DR4 RVs 26.60 (Ba) and 27.60 km/s (A), parallaxes 57.301 and 57.531 mas.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.gbms_multiples + gaia_source, queried 2026-12-13 by source_id 4912898156569562624 / 4912580642524184960",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Supports keeping the companion. The 0.23 mas parallax difference is ~0.07 pc (14,000 au) in depth, comparable to the projected separation. The archive describes column r_ratio as \"Chance alignment probability\"."
+  },
+  {
+   "object": "iot Hyi B; HD 75302 B",
+   "host": "iot Hyi; HD 75302",
+   "aliases": [],
+   "distance_ly": 95.19,
+   "action": "no_change_notable",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Gaia DR4 GBMS multiples table"
+   },
+   "tier": "n/a",
+   "what_changed": "DR4 chance-alignment probabilities for two wide pairs on file: iot Hyi B 0.46 (8078 au projected; proper motions differ by 2.4 mas/yr, RVs 14.23 and 14.01 km/s), HD 75302 B 0.067 (4837 au; RVs 11.52 and 10.07 km/s). Every other wide pair of ours in that table is below 1e-3.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.gbms_multiples, queried 2026-12-13 by source_id group ids 3793390 and 3792726",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "iot Hyi B at 0.46 is near a coin toss by DR4's own metric even though parallax, proper motion and RV all agree; worth a note on the row rather than removal. distance_ly is iot Hyi's; HD 75302 is 98.92 ly."
+  },
+  {
+   "object": "background stars near nine hosts",
+   "host": "GJ 422; PM J20223+3217; L 98-59; LAWD 37; TOI-6714; TOI-4552; TOI-1256; GJ 682; HD 180617",
+   "aliases": [],
+   "distance_ly": null,
+   "action": "no_change_notable",
+   "from_tab": null,
+   "to_tab": "Systems",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Gaia DR4 parallaxes of neighbours within 4 arcsec"
+   },
+   "tier": "n/a",
+   "what_changed": "DR4 lists close pairs (nss_multiplicity, and \"Diverse\" nss_resolved_pair solutions) for these hosts, but every neighbour has a parallax under 2.1 mas: chance alignments, no change to any star count.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_multiplicity + nss_resolved_pair + gaia_source, queried 2026-12-13 by source_id",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Useful when a \"companion\" shows in an image: GJ 422 has two (2.1 and 3.6 arcsec), PM J20223+3217 one at 2.7, L 98-59 one at 2.2 (G 19.9), LAWD 37 one at 3.4, TOI-4552 one at 0.8 (G 19.1, parallax 2.1 +/- 0.9 mas), TOI-6714 one at 1.8, TOI-1256 one at 3.5, GJ 682 one at 2.4, HD 180617 one at 3.6. Listing: G_raw/dr4_partner_sources_listing.txt."
+  },
+  {
+   "object": "HD 216520 neighbour (Gaia DR4 2299942278202959744)",
+   "host": "HD 216520",
+   "aliases": [],
+   "distance_ly": 63.77,
+   "action": "no_change_notable",
+   "from_tab": null,
+   "to_tab": "Systems",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Gaia DR4 gaia_source"
+   },
+   "tier": "ambiguous",
+   "what_changed": "DR4 has a G 13.66 source 1.86 arcsec from the host with a large proper motion, (-105, +45) mas/yr against the host's (-152, +117), but an unusable solution: parallax 3.7 +/- 8.5 mas, RUWE 383, 15 matched transits against the host's 88. Not counted.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.gaia_source + nss_multiplicity, queried 2026-12-13 by source_id 2299942278201276288 / 2299942278202959744",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "Either a real M-dwarf companion near 36 au caught in a few scans, or a spurious detection beside the G 7.3 primary. The host has two RV planets and RUWE 1.05. Needs an AO or speckle image; none found."
+  },
+  {
+   "object": "TIC 77634567 (unseen companion)",
+   "host": "TIC 77634567",
+   "aliases": [],
+   "distance_ly": 99.69,
+   "action": "no_change_notable",
+   "from_tab": null,
+   "to_tab": "Systems",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Gaia DR4 astrometric acceleration (nss_acceleration_astro, JerkColour)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "The candidate host has a DR4 acceleration solution at significance 37.7 (-0.398 mas/yr^2 in RA, +0.073 in Dec) and RUWE 1.81 (1.33 in DR3): something massive orbits it. No orbit and no published companion.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_acceleration_astro + gaia_source, queried 2026-12-13 by source_id 140178528428298368",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "My arithmetic, not published: the acceleration needs about 3e-4 M_sun per au^2 of projected separation, i.e. ~0.03 M_sun at 10 au or ~0.13 M_sun at 20 au: a brown dwarf or a low-mass star. Bears on the 4.12 d transit candidate (already FPP 58%)."
+  },
+  {
+   "object": "GJ 1157 wide neighbour (Gaia DR4 6143501502007380608)",
+   "host": "GJ 1157",
+   "aliases": [],
+   "distance_ly": 51.73,
+   "action": "no_change_notable",
+   "from_tab": null,
+   "to_tab": "Systems",
+   "values": {
+    "period_d": null,
+    "a_au": 87717,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Gaia DR4 GBMS multiples table"
+   },
+   "tier": "unlikely",
+   "what_changed": "DR4's GBMS table pairs GJ 1157 with a G 13.8 star 5602 arcsec (87,700 au projected) away, chance-alignment probability 0.0, log binding energy 39.55. Not counted.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.gbms_multiples + gaia_source, queried 2026-12-13 by source_id 6131272458806020736 / 6143501502007380608",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "I read it as unbound: parallaxes 62.933 and 63.869 mas (0.23 pc apart in depth), proper motions differing by ~104 mas/yr (~8 km/s), RVs 9.10 and 3.47 km/s. Possibly a co-moving pair. Junk partners (G ~21, parallax errors above 8 mas) are listed in the same table for PM J20223+3217, TOI-6981 and GJ 682 and were ignored."
+  },
+  {
+   "object": "HIP 79431 B",
+   "host": "HIP 79431",
+   "aliases": [],
+   "distance_ly": 47.4,
+   "action": "update",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 109.919,
+    "a_au": 0.358,
+    "e": 0.332,
+    "mass": 31.3,
+    "mass_unit_and_type": "MJup, true mass (+8.5/-9.7); i 176.3 (+0.8/-1.6) deg",
+    "radius_rearth": null,
+    "method": "RV + Hipparcos-Gaia astrometry, joint fit"
+   },
+   "tier": "n/a",
+   "what_changed": "On file as HIP 79431 b, 2.10 MJup m sin i, P 111.7 d. A joint RV+astrometry fit finds a nearly face-on orbit and a true mass of 31.3 MJup: a brown dwarf (still a planet-tab row by the workbook rule), which the authors rename HIP 79431 B.",
+   "source": {
+    "cite": "\"Dawn of the Gaia Era: Revisiting Cold Jupiters Orbiting M Dwarfs with Astrometry+Doppler Data Joint Analysis\", arXiv:2611.31057 (23 Nov 2026), Sect. V.11 and the Appendix C parameter table",
+    "arxiv": "2611.31057",
+    "doi": "",
+    "url": "https://arxiv.org/html/2611.31057v1"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Substellar: agent B's scope, reported as found. Author list not captured. arXiv:2610.31006 (Sect. 5) reads the same star differently: two companions, with a 80-400 MJup face-on b \"less likely\". DR4 itself has only a weak 15.2 d orbit (significance 5.2) that matches neither. The same paper gives first true masses for GJ 328 b, GJ 649 b, GJ 849 b and c, and GJ 9066 c."
+  },
+  {
+   "object": "HD 361 b",
+   "host": "HD 361",
+   "aliases": [],
+   "distance_ly": 89.07,
+   "action": "add",
+   "from_tab": null,
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 7400,
+    "a_au": null,
+    "e": 0.07,
+    "mass": 3.76,
+    "mass_unit_and_type": "MJup, true mass (+0.44/-0.30); P 20.26 (+0.65/-0.62) yr; e 0.07 (+0.04/-0.03)",
+    "radius_rearth": null,
+    "method": "RV + Hipparcos / Gaia DR2-DR3 astrometry"
+   },
+   "tier": "n/a",
+   "what_changed": "New long-period giant planet around a host that is on file only for a single-transit CTOI. Independent support: DR4 gives HD 361 an acceleration solution at significance 9.9.",
+   "source": {
+    "cite": "\"Long-period Giant Companions to HD 361, HD 196068, and HD 203432: Joint RV and Astrometric Constraints\", arXiv:2611.35711, abstract",
+    "arxiv": "2611.35711",
+    "doi": "",
+    "url": "https://arxiv.org/html/2611.35711v1"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Substellar: another agent's scope, reported as found. Values are from the abstract; the paper's tables were not read and the author list not captured. period_d = 20.26 yr x 365.25. HD 196068 and HD 203432 (same paper) are not on file; their distances were not checked."
+  },
+  {
+   "object": "substellar signals in M-dwarf hosts (Gaia excess noise + proper-motion anomaly)",
+   "host": "LHS 1140; L 98-59; GJ 367; GJ 553.1; HN Lib; Ross 508; Wolf 1069; GJ 1265; HIP 79431; L 363-38; GJ 3779; GJ 4274",
+   "aliases": [],
+   "distance_ly": null,
+   "action": "no_change_notable",
+   "from_tab": null,
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "GaiaPMEX (Gaia astrometric excess + proper-motion anomaly) with RV and imaging limits"
+   },
+   "tier": "ambiguous",
+   "what_changed": "Table 5 of the 15 pc M-dwarf survey marks nine of our hosts \"New BD/GP\" (LHS 1140, L 98-59, GJ 367, GJ 553.1, HN Lib, Ross 508, Wolf 1069, GJ 1265, HIP 79431) and two \"GP cand\" (L 363-38, GJ 3779): unseen substellar companions inferred from astrometry. None of our single hosts is newly called a stellar binary there. Separately the DR4 10 pc paper (arXiv:2612.03619, Sect. 5.5 and Table 9) reports a probable long-period massive planet round L 788-34 = GJ 4274.",
+   "source": {
+    "cite": "\"Searching for substellar companion candidates with Gaia. V. M dwarfs within 15 pc studied with absolute astrometry, radial velocities, and direct imaging\", arXiv:2610.31006, Table 5 (Appendix J)",
+    "arxiv": "2610.31006",
+    "doi": "",
+    "url": "https://arxiv.org/html/2610.31006v1"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "For agent B. These are mass-separation loci, not orbits; per-star values are in the paper's figures and were not extracted. For GJ 4274 the Table 9 row reads P 5152 +/- 2251 d and 1.9 +/- 1.5 (circular fit), but I did not confirm the column units, so take the numbers from the paper. Stars labelled \"Binary\" in Table 5 are all already multiple on file (GJ 15 A, GJ 257, GJ 338 B, GJ 412 A, Ross 458, GJ 680, Gl 725 A, GJ 896 A; HD 147379 B \"Ecc. Binary\")."
+  },
+  {
+   "object": "CD-35 2722 B; G 196-3 B",
+   "host": "CD-35 2722; G 196-3",
+   "aliases": [],
+   "distance_ly": 73.03,
+   "action": "no_change_notable",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Gaia DR4 gaia_source / GBMS multiples"
+   },
+   "tier": "n/a",
+   "what_changed": "Both brown-dwarf companions (planet-tab rows) now have their own DR4 astrometry at the host's distance: CD-35 2722 B parallax 46.59 +/- 0.61 mas (host 44.654), 2.94 arcsec = 66 au; G 196-3 B parallax 46.07 +/- 0.40 mas (host 45.798), 16.07 arcsec = 349 au, GBMS chance-alignment probability 4e-10.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.gaia_source + gbms_multiples + nss_multiplicity, queried 2026-12-13 by source_id",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Substellar; no star-count change. CD-35 2722 B's parallax is 3.2 sigma from the host's (G 19.2 beside a G 10.2 star). distance_ly is CD-35 2722's; G 196-3 is 71.07 ly."
+  },
+  {
+   "object": "HIP 86221 B; GJ 86 B",
+   "host": "HIP 86221; GJ 86",
+   "aliases": [],
+   "distance_ly": 96.18,
+   "action": "no_change_notable",
+   "from_tab": "Multi-stars",
+   "to_tab": "Multi-stars",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": "Gaia DR4 resolved pairs with acceleration / jerk"
+   },
+   "tier": "n/a",
+   "what_changed": "DR4 dynamical cross-checks of two pairs that already have orbits on file. HIP 86221 AB: total mass 1.385 M_sun, mass fraction 0.480, separation 10.56 au at epoch (file: 0.79 + 0.64, a 8.55 au, ORB6). GJ 86 AB: total 1.319 M_sun, mass fraction 0.259, separation 28.70 au at epoch (file: 0.80 + 0.5425, a 23.7 au, Zeng 2022). Both agree with the file to a few percent in total mass.",
+   "source": {
+    "cite": "Gaia DR4 (released 2 Dec 2026; Gaia Collaboration 2026, arXiv:2612.06191), table(s) gaiadr4.nss_resolved_pair, queried 2026-12-13 by source_id 4595441941017392256 and 4937000898856156288",
+    "arxiv": "2612.06191",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "HIP 86221 A also has a 1.49 d OrbitalAlternative solution at significance 4.8, and GJ 3138, HD 217107 and HIP 79431 have similar short-period solutions below 5.5 sigma; all treated as spurious. distance_ly is HIP 86221's."
+  }
+ ],
+ "beyond_100ly": [],
+ "not_reached": [
+  "CDS (VizieR TAP and asu-tsv, SIMBAD TAP): every request returned a \"Page unavailable - CDS\" page or timed out on 13 Dec 2026. SB9 and the WDS were therefore NOT queried, and no SIMBAD alias checks were made.",
+  "USNO (crf.usno.navy.mil): no response. ORB6 and the WDS master file were NOT queried, so there is no check for ORB6 orbits added since the 23 Sep 2026 retrieval.",
+  "SB9 home site (sb9.astro.ulb.ac.be): no response.",
+  "NASA ADS: the abstract URL redirects to scixplorer.org and was not followed; Griffin 1987 (HD 8997 = EO Psc as an SB2) was seen only as a search-result abstract.",
+  "No wide-binary or common-proper-motion catalogue built on Gaia DR4 was found on arXiv up to 13 Dec 2026. DR4's own GBMS multiples table was used instead; it only covers pairs with a faint (M_G > 9.5) member. I did not run a fresh El-Badry-style co-moving search of DR4 gaia_source round all 427 hosts.",
+  "12 Systems rows and 76 Multi-stars rows carry no Gaia DR3 source_id and were not matched to DR4 (bright stars, unresolved or unseen companions).",
+  "36 Gaia DR3 ids had no \"probable match\" in gaiadr4.dr3_neighbourhood (mostly bright or fast-moving stars); their nearest DR4 neighbours were queried anyway, but an NSS row could have been missed for them.",
+  "arXiv API returned HTTP 429 on the first two attempts; the queries that ran were capped at 60 results each. A speckle or AO survey paper whose abstract lacks the searched words will have been missed. Papers 2612.06171, 2612.03650 and 2612.03434 were searched for host names in their text, but their machine-readable tables (CDS) could not be fetched.",
+  "Gaia DR4 epoch astrometry was not fitted; only the published NSS solutions were read."
+ ],
+ "judgement_calls": [
+  "EO Psc: add the SB2 secondary to Multi-stars and send EO Psc b to Rejected? The orbit is DR4's (high significance) and the pair was already in the 1987 literature; DR4's masses are loose (0.49-2.5 and 0.40-2.1 M_sun), so Griffin's K1 V + K6 V types would be a better basis once SB9 is reachable.",
+  "HD 109647: count the 1.04 arcsec DR4 source as a second star (parallax agrees at 2 sigma; RUWE 9.9)? And is the RV-trend candidate HD 109647 b then that star?",
+  "GJ 376 Bb: DR4 replaces the assumed orbit with a measured one (P 938 d) but leaves the mass between 10 MJup and 0.16 M_sun, and one paper calls it a brown-dwarf candidate. Star (Multi-stars, now solid) or planet tab?",
+  "HD 127506 B (50 MJup, P 2662 d): add to Planets as a brown dwarf; overlaps agent B.",
+  "GJ 338 AB: the DR4 fit's dynamical masses (1.07 + 1.04) contradict the photometric ones (0.63 + 0.61). Take a, e and i only, flagged, or leave the row projected?",
+  "GJ 3222 B: DR4 pair mass 0.79 M_sun for a G 10.2 star. Carry it, or treat it as a hint that B is itself double?",
+  "GJ 257: the DR4 paper swaps the A and B labels relative to the workbook; which star is the candidate host should be re-checked before any mass is written.",
+  "HD 151613: accept MSC 2026's eclipsing inner pair (2 -> 3 stars, hollow)? MSC itself doubts the outer speckle pair.",
+  "AU Mic: DR4's 10 pc catalogue counts AU Mic + AT Mic AB as one triple; the 4 Oct decision keeps it single.",
+  "iot Hyi B: DR4 puts the chance-alignment probability at 0.46. Keep with a note?",
+  "DR4 orbits of type OrbitalAlternative are a second-tier set; I used them only where an independent orbit already existed, GJ 376 B being the exception."
+ ]
+}

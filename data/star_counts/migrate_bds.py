@@ -588,6 +588,8 @@ def add_rows(title, items, props, log):
     gs.invalidate_cache(SID)
     t2 = Tab(title, "Exomoon" if title == EX else "Planet")
     upd, notes, orange = {}, {}, []
+    sy_t = Tab(SY, "System / Host")                  # the lookup follows the Systems tab as it is now, not as
+    d_col, sy_end = letter(sy_t.col["Distance (ly)"]), sy_t.last_data_row()   # it was when this was written
     for k, (m, spec, orange_h, notes_h, facts) in enumerate(items):
         r = last + 1 + k
         if title == EX:
@@ -595,8 +597,8 @@ def add_rows(title, items, props, log):
         for h in t2.h:
             if str(t2.formula(r, h)).startswith("="):
                 if h == "Distance (ly)" and title in (PN, UN):
-                    upd[t2.a1(h, r)] = ("=ARRAY_CONSTRAIN(ARRAYFORMULA(IFERROR(INDEX('Systems within 100 ly'!$C$2:"
-                                        f"$C$428,MATCH($B{r},'Systems within 100 ly'!$A$2:$A$428,0)),"
+                    upd[t2.a1(h, r)] = (f"=ARRAY_CONSTRAIN(ARRAYFORMULA(IFERROR(INDEX('Systems within 100 ly'!${d_col}$2:"
+                                        f"${d_col}${sy_end},MATCH($B{r},'Systems within 100 ly'!$A$2:$A${sy_end},0)),"
                                         f"{letter(t2.col['Catalogue distance (ly)'])}{r})), 1, 1)")
                 continue
             upd[t2.a1(h, r)] = spec.get(h, "")

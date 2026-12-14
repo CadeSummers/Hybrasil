@@ -1,0 +1,1266 @@
+{
+ "agent": "D",
+ "scope": "The 178 Unconfirmed rows (candidates within 100 ly): status changes since 20 Sep 2026, the three TODO items, and new candidates",
+ "sources_pulled": [
+  {
+   "what": "arXiv API listing, astro-ph.EP and astro-ph.SR, submitted 2026-09-10 to 2026-12-10, with abstracts; grepped for all 158 Unconfirmed hosts and their aliases",
+   "url": "https://export.arxiv.org/api/query",
+   "pulled": "2026-12-13",
+   "rows": 2397
+  },
+  {
+   "what": "Tschudi M-dwarf transit survey repository: tag v1.0 (the paper's tables, incl. the 11 flagged candidates) and main v2.0 (revision tables; ExoFOP TOI snapshot of 2026-12-02)",
+   "url": "https://gitlab.com/yohanntschudi/mdwarf-transit-survey",
+   "pulled": "2026-12-13",
+   "rows": 8175
+  },
+  {
+   "what": "Gaia DR4 gaiadr4.gaia_exoplanet_candidates (whole table)",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 9595
+  },
+  {
+   "what": "Gaia DR4 gaiadr4.nearest_stars_dynamics (whole table)",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 1077
+  },
+  {
+   "what": "Gaia DR4 dr3_neighbourhood cross-match of 146 Unconfirmed-host DR3 ids; NSS orbit, acceleration, mass, validation and spurious_signal tables for Van Maanen 2, GD 140, LAWD 37, G 80-21, GJ 65 A",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 153
+  },
+  {
+   "what": "Kervella et al. 2022 PMa catalogue (J/A+A/657/A7/tablea1), Kervella 2019, Hipparcos 2007: rows for the three white dwarfs and G 80-21",
+   "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+   "pulled": "2026-12-13",
+   "rows": 4
+  },
+  {
+   "what": "Brandt 2021 HGCA EDR3 (author's FITS; the VizieR copy was unreachable)",
+   "url": "https://raw.githubusercontent.com/t-brandt/orvara/master/HGCA_vEDR3.fits",
+   "pulled": "2026-12-13",
+   "rows": 4
+  },
+  {
+   "what": "arXiv e-print TeX sources read: 2607.23781, 2609.37597, 2609.32893, 2609.32097, 2611.26774, 2610.31006, 2611.35711, 2611.31057, 2612.03619, 2611.26667, 2611.20785, 2609.24870 (2611.40213 and 2611.21758 grepped only)",
+   "url": "https://arxiv.org/e-print/",
+   "pulled": "2026-12-13",
+   "rows": 14
+  }
+ ],
+ "findings": [
+  {
+   "object": "TOI-6981 b",
+   "host": "TOI-6981",
+   "aliases": [
+    "TOI-6981.01"
+   ],
+   "distance_ly": 82.61,
+   "action": "move",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 60.778853,
+    "a_au": null,
+    "e": null,
+    "mass": 6.84,
+    "mass_unit_and_type": "M_earth, PREDICTED from a mass-radius relation (not measured)",
+    "radius_rearth": 2.51,
+    "method": "transit (TESS + ground), statistical validation"
+   },
+   "tier": "n/a",
+   "what_changed": "Statistically validated (FPP and NFPP <= 4.2e-5, ground-based transit detection). The true period is 60.778853 d, the n=7 alias of the 425.45 d on the row; the quoted mass is a Chen & Kipping mass-radius estimate, not a measurement.",
+   "source": {
+    "cite": "Scott et al. 2026, MNRAS accepted",
+    "arxiv": "2609.37597",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2609.37597"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Paper: P = 60.778853 (+0.000055/-0.000077) d, Rp = 2.51 +/- 0.11 Re, Teq 175 K, S = 0.22 +/- 0.04 S_earth, host M4, 0.296 Msun, 25.47 pc. a is not quoted directly; (R*+Rb)/a = 0.00760. ExoFOP (2 Dec 2026 snapshot) still lists PC at 425.45 d. The mass should not be written as measured."
+  },
+  {
+   "object": "TOI-4353 candidate P=2.93d",
+   "host": "TOI-4353",
+   "aliases": [
+    "TOI-4353.02 (author's label)",
+    "TIC 176797879"
+   ],
+   "distance_ly": 81.81,
+   "action": "move",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Rejected",
+   "values": {
+    "period_d": 2.927759,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": null,
+    "method": "transit (TESS)"
+   },
+   "tier": "unlikely",
+   "what_changed": "Dropped by its own author: the v2.0 revision of the survey cuts the new-candidate list from 13 to 8 and TOI-4353.02 (2.927759 d) is no longer in the ephemeris or candidate tables; the host's only remaining non-TOI signals are 3.464 d (fails the uniqueness test, bad fit) and 69.2 d.",
+   "source": {
+    "cite": "Tschudi, mdwarf-transit-survey repository v2.0 (revision tables dated 2026-11, runs to 2026-12-09; Zenodo doi:10.5281/zenodo.25040999); paper arXiv:2607.23781v3 (submitted)",
+    "arxiv": "2607.23781",
+    "doi": "10.5281/zenodo.25040999",
+    "url": "https://gitlab.com/yohanntschudi/mdwarf-transit-survey"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "The revised manuscript is not on arXiv yet (v3 of 3 Aug 2026 still lists the candidate); evidence is the public repository tables (D_raw/tschudi_v2/). The owner may prefer to wait for the published revision."
+  },
+  {
+   "object": "HD 168009 candidate P=61.3d",
+   "host": "HD 168009",
+   "aliases": [],
+   "distance_ly": 76.0,
+   "action": "move",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Rejected",
+   "values": {
+    "period_d": 61.3,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": null,
+    "method": "RV"
+   },
+   "tier": "unlikely",
+   "what_changed": "NEID Earth Twin Survey: 'there is no evidence for the 21 d and 61 d signals that were present in the archival data, suggesting that these are inconsistent with the higher precision NEID RVs and thus likely to be either transient or spurious'.",
+   "source": {
+    "cite": "Gupta et al. 2026, 'NEID Earth Twin Survey VI'",
+    "arxiv": "2609.32097",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2609.32097"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Same paper recovers HD 168009 b (P = 15.1437 d, m sin i = 8.61 Me; already on Planets) and reports a 27.76 d signal it tentatively attributes to rotation: not proposed as a candidate. Check that the row's 61.3 d (it cites a Table 3 with K = 2.62 m/s) is the archival signal meant here before moving."
+  },
+  {
+   "object": "GJ 9404 b",
+   "host": "GJ 9404",
+   "aliases": [],
+   "distance_ly": 77.9,
+   "action": "move",
+   "from_tab": "Planets",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 13.4586,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": null,
+    "method": "RV"
+   },
+   "tier": "ambiguous",
+   "what_changed": "Re-analysis of the same 54 HARPS-N RVs with multi-dimensional Gaussian-process activity modelling: 'All planet-bearing GP models are disfavoured: Delta lnZ <= -0.4, regardless of the kernel'. Title: 'Stellar activity demotes GJ 9404 b to a planetary candidate'.",
+   "source": {
+    "cite": "Stefanov et al. 2026, RNAAS accepted",
+    "arxiv": "2611.26667",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2611.26667"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Per the owner's ruling that a contested confirmed planet moves to Unconfirmed ambiguous. Strictly a Planets-tab row: flag for the Planets agent too."
+  },
+  {
+   "object": "Van Maanen 2 b",
+   "host": "Van Maanen 2",
+   "aliases": [
+    "Wolf 28",
+    "HIP 3829",
+    "Gaia DR3/DR4 2552928187080872832",
+    "Gaia-ASOI-07932"
+   ],
+   "distance_ly": 14.07,
+   "action": "update",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 6.238435,
+    "a_au": null,
+    "e": 0.685,
+    "mass": 10.2,
+    "mass_unit_and_type": "MJup, LOWER limit (nss_masses m2_lower 0.00977 Msun; m2_upper 0.857 Msun)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4 NSS orbital solution)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "The PMa the row rests on is not real evidence. (1) Brandt 2021 HGCA chi2 = 1620.7 is almost entirely the non-linear (perspective) correction computed with radial_velocity = 263.0 +/- 4.9 km/s (nonlinear_dpmra/dec = -1.909/+4.135 mas/yr against a Gaia-HG difference of +2.054/-4.437); Kervella 2022 used RV 15 +/- 20 km/s and gets S/N 2.07. (2) Gaia DR4's nearest-stars table gives a Hipparcos-Gaia DR4 PMa of 0.20 +/- 0.22 mas/yr, S/N 0.87-0.95. BUT Gaia DR4 itself lists the star as astrometric exoplanet candidate Gaia-ASOI-07932 (nss_multiple_orbits, OrbitalAlternativeJerk): P = 6.23843 +/- 0.00063 d, e = 0.68 +/- 0.15, photocentre a0 = 0.266 +/- 0.050 mas, i = 99.6 deg, significance 5.3, m2 >= 0.00977 Msun (about 10.2 MJup) for m1 = 0.65 Msun. Recommend replacing the 0.7 MJup at 5 au PMa locus with the DR4 candidate, tier ambiguous.",
+   "source": {
+    "cite": "Gaia DR4 archive tables gaiadr4.nss_multiple_orbits, nss_masses, gaia_exoplanet_candidates, nearest_stars_dynamics (queried 2026-12-13); Gaia Collaboration, Sozzetti et al. 2026 (arXiv:2612.15775); Kervella et al. 2022 A&A 657 A7; Brandt 2021 ApJS 254 42",
+    "arxiv": "2612.15775",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Answers TODO item 2. The two catalogues are Kervella, Arenou & Thevenin 2022 (VizieR J/A+A/657/A7) and Brandt 2021 HGCA EDR3; they disagree because of the RV fed to the perspective-acceleration term (reading the 263 km/s as the white dwarf's gravitationally redshifted line velocity is my inference, not a paper's statement). DR4 flags to weigh: validation dBIC against the single-harmonic model is 4.06 (marginal), periodogram log10 FAP -5.8; a 6.24 d, e = 0.68 orbit for a 10+ MJup body about 0.06 au from a white dwarf is physically surprising and is not reconciled here with earlier infrared searches; the nearest-stars paper (2612.03619) does not list Wolf 28 among its photocentric-orbit detections (its constant-acceleration fit has S/N 4.07). The catalogue paper's text could not be read (arXiv source is PDF-only). Alternative if the owner prefers: move the PMa row to Rejected and add the DR4 candidate as a fresh ambiguous row. Raw: D_raw/gaia_dr4/wd_g8021_dr4_nss.json, D_raw/pma/."
+  },
+  {
+   "object": "HIP 79431 b",
+   "host": "HIP 79431",
+   "aliases": [
+    "HIP 79431 B",
+    "LP 804-27",
+    "CNS5 3975"
+   ],
+   "distance_ly": 47.4,
+   "action": "update",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 109.919,
+    "a_au": 0.358,
+    "e": 0.332,
+    "mass": 31.3,
+    "mass_unit_and_type": "MJup, true mass (RV + absolute astrometry)",
+    "radius_rearth": null,
+    "method": "RV + astrometry"
+   },
+   "tier": "n/a",
+   "what_changed": "True mass measured from RV + Hipparcos-Gaia astrometry: 31.3 (+8.5/-9.7) MJup on a nearly face-on orbit (i = 176.3 deg), P = 109.919 d, a = 0.358 au, e = 0.332; the authors reclassify it as a brown dwarf ('HIP 79431B'). By the project rule a brown dwarf stays a planet-tab row; update the mass and mass type.",
+   "source": {
+    "cite": "Xuan et al. 2026",
+    "arxiv": "2611.31057",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2611.31057"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Conflicts with Destriez et al. 2026 (2610.31006), who argue b cannot explain both astrometric signals and prefer a second companion (next finding). The same paper gives first true masses for GJ 328 b, GJ 649 b, GJ 849 b/c and GJ 9066 c: for the Planets agent."
+  },
+  {
+   "object": "HIP 79431 c",
+   "host": "HIP 79431",
+   "aliases": [
+    "LP 804-27",
+    "CNS5 3975"
+   ],
+   "distance_ly": 47.4,
+   "action": "update",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": null,
+    "a_au": "2.5-4 (with RV+DI limits); 2.5-30 (astrometry only)",
+    "e": null,
+    "mass": "4-20",
+    "mass_unit_and_type": "MJup, true-mass range",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia RUWE + Hipparcos-Gaia PMa) + RV/imaging limits"
+   },
+   "tier": "ambiguous",
+   "what_changed": "Independent astrometric support for an outer companion: the Gaia + PMa analysis concludes there are two companions orbiting HIP 79431; the new companion's allowed range is a = 2.5-30 au, 4.5-80 MJup (astrometry only), or a = 2.5-4 au, 4-20 MJup once RV and imaging limits are applied (i = 90 deg assumed). The row has a = 8.5 au, about 11 MJup.",
+   "source": {
+    "cite": "Destriez, Lagrange et al. 2026, 'Searching for substellar companions with Gaia V. M dwarfs within 15 pc', A&A accepted",
+    "arxiv": "2610.31006",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2610.31006"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Xuan et al. (2611.31057) instead put the astrometric signal on b as a 31 MJup face-on brown dwarf. The two readings are not reconciled; keep ambiguous."
+  },
+  {
+   "object": "61 Cyg b",
+   "host": "61 Cyg",
+   "aliases": [],
+   "distance_ly": 11.4,
+   "action": "update",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": null,
+    "a_au": 8,
+    "e": null,
+    "mass": 8,
+    "mass_unit_and_type": "MJup, true mass, approximately 8 +/- 3",
+    "radius_rearth": null,
+    "method": "astrometric acceleration + RUWE/RV/imaging limits"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New constraints from absolute astrometry + Gaia RUWE + MMT imaging + nearly four decades of RVs (incl. new NEID) + stability: all data are compatible with an approximately (8 +/- 3) MJup companion in an approximately (8 +/- 3) au orbit; 'It cannot be determined which component of the binary the candidate orbits'. The row has 10 MJup, no semi-major axis, host 61 Cyg B.",
+   "source": {
+    "cite": "Sanghi et al. 2026, 'Worlds Next Door V'",
+    "arxiv": "2609.32893",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2609.32893"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "The host should be recorded as undetermined (A or B). The Gaia DR4 nearest-stars paper (2612.03619) notes larger residual dispersion for A (0.43 mas) than B (0.26 mas), a weak hint towards A."
+  },
+  {
+   "object": "HD 107146 candidate (PMa, a 2.5-20 au)",
+   "host": "HD 107146",
+   "aliases": [
+    "HD 107146 b"
+   ],
+   "distance_ly": 89.59,
+   "action": "update",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": null,
+    "a_au": "2-10 (bulk 2-5)",
+    "e": null,
+    "mass": "2-6",
+    "mass_unit_and_type": "MJup, true-mass range",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia + PMa) + RV/imaging limits"
+   },
+   "tier": "ambiguous",
+   "what_changed": "Ranges tightened: the companion 'is a 2-6 MJ planet orbiting between 2 and 10 au, with the bulk of the sma solutions between 2-5 au' (inclination assumed equal to the disc's, 18-22 deg, e < 0.3; dropping the assumptions changes little). The row has 2.5-8 MJup at 2.5-20 au. The paper calls it HD 107146 b.",
+   "source": {
+    "cite": "Lagrange et al. 2026, 'Searching for substellar companions with Gaia IV', A&A accepted",
+    "arxiv": "2611.26774",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2611.26774"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Still no orbit; it stays a range. Whether a paper naming it 'b' warrants strong is an owner call."
+  },
+  {
+   "object": "Proxima Cen c",
+   "host": "Proxima Cen",
+   "aliases": [
+    "GJ 551 c"
+   ],
+   "distance_ly": 4.25,
+   "action": "update",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 2106,
+    "a_au": 1.6,
+    "e": null,
+    "mass": 5.2,
+    "mass_unit_and_type": "M_earth, true mass from astrometry (0.016 +/- 0.012 MJup; about 1.3 sigma)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4 epoch astrometry)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "The Gaia DR4 nearest-stars paper reports a tentative photocentric orbit for Proxima: P = 2106 +/- 730 d, dark-companion mass 0.016 +/- 0.012 MJup (about 5 Me), a = 1.60 +/- 0.38 au, i = 73 +/- 8 deg, described as compatible with the candidate Proxima c. Row: P 1900 d, a 1.48 au, 5.8 Me (Msini).",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Supporting but weak (mass about 1.3 sigma, period +/- 35%). I would not change the tier or the row's values on this alone; record it as supporting evidence. Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics."
+  },
+  {
+   "object": "GJ 65 b",
+   "host": "GJ 65",
+   "aliases": [
+    "GJ 65 A",
+    "Gaia-ASOI-08077"
+   ],
+   "distance_ly": 8.87,
+   "action": "update",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 1312,
+    "a_au": null,
+    "e": 0.33,
+    "mass": 42,
+    "mass_unit_and_type": "M_earth, true mass from Gaia DR4 nss_masses (0.000127 Msun)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4 NSS)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "Gaia DR4 lists GJ 65 A (source 5140693571158739840) as astrometric candidate Gaia-ASOI-08077 (OrbitalAlternativeJerk): P = 1312 +/- 100 d, e = 0.33 +/- 0.12, a0 = 0.47 +/- 0.17 mas, significance 2.7, m2 = 1.27e-4 Msun (about 0.13 MJup, 42 Me) for m1 = 0.115 Msun. That is a different period from the row's 156 d GRAVITY candidate. Separately, the nearest-stars paper fits Gaia + GRAVITY and notes slightly higher scatter on B (0.20 vs 0.16 mas), a weak hint that the GRAVITY candidate orbits B.",
+   "source": {
+    "cite": "Gaia DR4 archive gaiadr4.nss_multiple_orbits / nss_masses / gaia_exoplanet_candidates (queried 2026-12-13); Gaia Collaboration, Kervella et al. 2026 (arXiv:2612.03619)",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "Low significance (2.7) on a close binary whose DR4 spurious_signal row shows a very large scan-angle signal (astro_scanangle_red_chi2 about 1.5e5): probably contaminated by the companion star. Not proposed as a new row; a note on the existing one. The nearest-stars paper quotes 136 +/- 1 d and 36 +/- 7 Me for the GRAVITY candidate where the row has 156 d: unresolved (possibly a typo in that paper)."
+  },
+  {
+   "object": "LAWD 37 b",
+   "host": "LAWD 37",
+   "aliases": [
+    "HIP 57367",
+    "Gaia DR3 5332606522595645952"
+   ],
+   "distance_ly": 15.12,
+   "action": "update",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": null,
+    "method": "astrometry (PMa / acceleration)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "The anomaly survives Gaia DR4 and strengthens: Hipparcos-Gaia DR4 PMa 0.453 +/- 0.094 mas/yr (S/N 4.8-5.4) and a constant-acceleration fit with tangential-acceleration S/N 8.1 in gaiadr4.nearest_stars_dynamics. No orbit; not in the paper's photocentric-orbit list; not in gaia_exoplanet_candidates or the NSS orbit tables.",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Supports keeping the row; row values (0.6 MJup at an assumed 5 au) unchanged. By the PMa-only ruling it stays ambiguous."
+  },
+  {
+   "object": "TOI-4353.01",
+   "host": "TOI-4353",
+   "aliases": [
+    "TIC 176797879"
+   ],
+   "distance_ly": 81.81,
+   "action": "update",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 39.89909,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": null,
+    "method": "transit (TESS)"
+   },
+   "tier": "strong",
+   "what_changed": "The 39.8991 d period written on 27 Sep is now supported by six events through Sector 108 (epochs 0, 18, 63, 64, 71, 72); P = 39.89909 d. The last two arrive early by 138 and 155 min (TTVs or a small period error). Aligned-fold false-positive probability 5.6-7.2%, nearby-FPP 0 (was 64%). ExoFOP on 2 Dec 2026 still lists 718.18 d.",
+   "source": {
+    "cite": "Tschudi, mdwarf-transit-survey repository v2.0 (revision tables dated 2026-11, runs to 2026-12-09; Zenodo doi:10.5281/zenodo.25040999); paper arXiv:2607.23781v3 (submitted)",
+    "arxiv": "2607.23781",
+    "doi": "10.5281/zenodo.25040999",
+    "url": "https://gitlab.com/yohanntschudi/mdwarf-transit-survey"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Repository tables only (event_fits_2026-11.csv, s108_events_pdcsap.csv, aligned_fold_fpp.csv in D_raw/tschudi_v2/). The tier is my suggestion; not validated (FPP above the usual 1% threshold)."
+  },
+  {
+   "object": "TOI-6284 candidate P=5.24d",
+   "host": "TOI-6284",
+   "aliases": [
+    "TOI-6284.02 (author's label, not an ExoFOP TOI)"
+   ],
+   "distance_ly": 68.69,
+   "action": "update",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 5.244551,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": 0.877,
+    "method": "transit (TESS)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "Survives the v2.0 revision as TOI-6284.02 with revised values: P = 5.244551 d, Rp = 0.877 (+0.058/-0.060) Re, depth 350 ppm, SDE 21.72. The row has P 5.244499, 0.89 Re, 298 ppm.",
+   "source": {
+    "cite": "Tschudi, mdwarf-transit-survey repository v2.0 (revision tables dated 2026-11, runs to 2026-12-09; Zenodo doi:10.5281/zenodo.25040999); paper arXiv:2607.23781v3 (submitted)",
+    "arxiv": "2607.23781",
+    "doi": "10.5281/zenodo.25040999",
+    "url": "https://gitlab.com/yohanntschudi/mdwarf-transit-survey"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "object": "TOI-6284 candidate P=7.35d",
+   "host": "TOI-6284",
+   "aliases": [
+    "TOI-6284.03 (author's label)"
+   ],
+   "distance_ly": 68.69,
+   "action": "update",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 7.349289,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": 0.987,
+    "method": "transit (TESS)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "Survives the v2.0 revision as TOI-6284.03 with revised values: P = 7.349289 d, Rp = 0.987 +/- 0.066 Re, depth 474 ppm, SDE 26.75. The row has P 7.349312, 1.04 Re.",
+   "source": {
+    "cite": "Tschudi, mdwarf-transit-survey repository v2.0 (revision tables dated 2026-11, runs to 2026-12-09; Zenodo doi:10.5281/zenodo.25040999); paper arXiv:2607.23781v3 (submitted)",
+    "arxiv": "2607.23781",
+    "doi": "10.5281/zenodo.25040999",
+    "url": "https://gitlab.com/yohanntschudi/mdwarf-transit-survey"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "object": "TOI-5735.01",
+   "host": "TOI-5735",
+   "aliases": [
+    "TOI-5735 b"
+   ],
+   "distance_ly": 74.78,
+   "action": "update",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 2.120816,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": 0.84,
+    "method": "transit (TESS), statistical validation"
+   },
+   "tier": "strong",
+   "what_changed": "Listed among the statistically validated planets as 'TOI-5735 b' (P = 2.120816 d, Rp = 0.84 +/- 0.15 Re) by the Ariel validation study, which also notes that Hord et al. 2024 had flagged it a false positive; Tschudi v2.0 independently recovers it as a likely planet.",
+   "source": {
+    "cite": "Piccinini et al. 2026, statistical validation of TESS candidates for Ariel",
+    "arxiv": "2611.20785",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2611.20785"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "A move to Planets is the alternative; I hold it at Unconfirmed/strong because the literature is split (Hord 2024 FP against this validation) and the validation is statistical only. Owner call."
+  },
+  {
+   "object": "GD 140 b",
+   "host": "GD 140",
+   "aliases": [
+    "HIP 56662",
+    "Gaia DR3 4019458647338779648"
+   ],
+   "distance_ly": 51.18,
+   "action": "no_change_notable",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": null,
+    "method": "astrometry (PMa)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "TODO item 2: not settled. Kervella 2022: PMa (0.219 +/- 0.088, -0.424 +/- 0.102) mas/yr, S/N 3.54, binary flag set. Brandt 2021 HGCA: chi2 = 4.22 (2 dof, about 1.5 sigma), Gaia-HG difference (0.160 +/- 0.105, -0.214 +/- 0.109). The gap is HGCA's cross-calibration and error inflation, not the RV term (negligible here). Gaia DR4: no row in nss_two_body_orbit, nss_acceleration_astro, nss_multiple_orbits, nss_masses or gaia_exoplanet_candidates; at 15.7 pc it is outside the 10 pc nearest-stars table, so no DR4-based PMa exists yet.",
+   "source": {
+    "cite": "Kervella et al. 2022 A&A 657 A7 (VizieR J/A+A/657/A7/tablea1); Brandt 2021 ApJS 254 42 (HGCA_vEDR3.fits); Gaia DR4 archive (queried 2026-12-13)",
+    "arxiv": "",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Recommendation: stays ambiguous. The absence of a DR4 acceleration or orbit solution is mild evidence against, but a wide companion need not produce one in Gaia's baseline. The Hipparcos solution is poor for this faint star (F2 = 5.27)."
+  },
+  {
+   "object": "G 80-21 b",
+   "host": "G 80-21",
+   "aliases": [
+    "HIP 17695",
+    "Gaia DR3 3250328209054347264"
+   ],
+   "distance_ly": 54.88,
+   "action": "no_change_notable",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": null,
+    "a_au": 1.0,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": null,
+    "method": "astrometry (Gaia RUWE) + RV limits"
+   },
+   "tier": "ambiguous",
+   "what_changed": "TODO item 3: no orbit has been fitted. No arXiv astro-ph.EP/SR paper from 10 Sep to 10 Dec 2026 names G 80-21 / HIP 17695; Lagrange IV (2611.26774) does not treat it; at 16.8 pc it is outside Destriez et al. (15 pc) and the 10 pc Gaia nearest-stars table; Gaia DR4 has no row for it in nss_two_body_orbit, nss_acceleration_astro, nss_multiple_orbits, nss_masses or gaia_exoplanet_candidates. The 1.0 au placeholder stands.",
+   "source": {
+    "cite": "Gaia DR4 archive (queried 2026-12-13); arXiv listing search; Kervella et al. 2022 (PMa S/N 1.74, RUWE 1.52); Brandt 2021 HGCA (chi2 1.82)",
+    "arxiv": "",
+    "doi": "",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "DR4 not listing it as an astrometric candidate, although Gaia is the detection basis in Lagrange 2025, is itself a mild negative. Its DR4 spurious_signal row shows a photometric scan-angle chi2 of 127."
+  },
+  {
+   "object": "TOI-4642.01",
+   "host": "TOI-4642",
+   "aliases": [],
+   "distance_ly": 76.84,
+   "action": "no_change_notable",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 3.6022377,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": null,
+    "method": "transit (TESS)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "Weakened: the independent survey recovers it only at the half-period alias (1.801077 d), classes it AMBIGUOUS, and it fails the uniqueness false-alarm test. ExoFOP still PC.",
+   "source": {
+    "cite": "Tschudi, mdwarf-transit-survey repository v2.0 (revision tables dated 2026-11, runs to 2026-12-09; Zenodo doi:10.5281/zenodo.25040999); paper arXiv:2607.23781v3 (submitted)",
+    "arxiv": "2607.23781",
+    "doi": "10.5281/zenodo.25040999",
+    "url": "https://gitlab.com/yohanntschudi/mdwarf-transit-survey"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "Also in v2.0: TOI-7049.01 not recovered (red-noise penalty); TOI-2142.01 'below noise floor'; TOI-5974.01 AMBIGUOUS; TOI-4506.01 not analyzable; TOI-6284.01, 5735.01, 6599.01, 6245.01 recovered as planet candidates; TOI-5507.01 planet candidate with a hierarchical-EB caution. None is flagged FP/EB."
+  },
+  {
+   "object": "TOI-5974.01",
+   "host": "TOI-5974",
+   "aliases": [],
+   "distance_ly": 83.76,
+   "action": "no_change_notable",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 1.7266943,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": null,
+    "method": "transit (TESS)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "Classed as a false positive by the TRICERATOPS-based Ariel validation study (table row 5974.01, P 1.7266943 d, result FP; S/N 8.6). The authors caution that their FP sample includes low-S/N targets (this is one) and that four of their FPs are confirmed planets. Tschudi v2.0 calls it AMBIGUOUS. ExoFOP still PC.",
+   "source": {
+    "cite": "Piccinini et al. 2026, statistical validation of TESS candidates for Ariel",
+    "arxiv": "2611.20785",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2611.20785"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Owner call: two independent analyses now doubt it, so a move to Rejected is defensible, but the tool's FP label at S/N 8.6 is not a refutation. Same paper: TOI-2142.01, 6245.01, 6284.01, 6599.01 = 'Other' (planet scenario most probable, not validated); TOI-5507.01 = ambiguous result (RUWE 1.62)."
+  },
+  {
+   "object": "TOI-6008.02",
+   "host": "TOI-6008",
+   "aliases": [
+    "TIC 286201103"
+   ],
+   "distance_ly": 75.34,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 7.220122,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": 0.97,
+    "method": "transit (TESS)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New transit candidate from the M-dwarf survey's revised list of eight: P = 7.220122 d, Rp = 0.970 (+0.083/-0.089) Re, depth 1645 ppm, SDE 15.17, passes the survey's vetting. The host already has TOI-6008 b on Planets.",
+   "source": {
+    "cite": "Tschudi, mdwarf-transit-survey repository v2.0 (revision tables dated 2026-11, runs to 2026-12-09; Zenodo doi:10.5281/zenodo.25040999); paper arXiv:2607.23781v3 (submitted)",
+    "arxiv": "2607.23781",
+    "doi": "10.5281/zenodo.25040999",
+    "url": "https://gitlab.com/yohanntschudi/mdwarf-transit-survey"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Author's label, not an ExoFOP TOI. Single-team detection in an unpublished revision: ambiguous."
+  },
+  {
+   "object": "HD 361 b",
+   "host": "HD 361",
+   "aliases": [],
+   "distance_ly": 89.07,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 7400,
+    "a_au": 7.35,
+    "e": 0.07,
+    "mass": 3.76,
+    "mass_unit_and_type": "MJup, true mass (RV + absolute astrometry)",
+    "radius_rearth": null,
+    "method": "RV + astrometry"
+   },
+   "tier": "n/a",
+   "what_changed": "New long-period giant from RV + Hipparcos-Gaia astrometry: P = 20.26 (+0.65/-0.62) yr, true mass 3.76 (+0.44/-0.30) MJup, a = 7.35 au, e = 0.07. The host already has a single-transit CTOI row on Unconfirmed (a different, small object).",
+   "source": {
+    "cite": "Wu et al. 2026",
+    "arxiv": "2611.35711",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2611.35711"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "period_d is 20.26 yr x 365.25 = 7400 d (my arithmetic). The paper gives about 27.3 pc (89.0 ly). Published as a planet, so proposed for Planets rather than Unconfirmed; pass to the Planets agent."
+  },
+  {
+   "object": "AD Leo candidate (P 763 d)",
+   "host": "AD Leo",
+   "aliases": [
+    "GJ 388"
+   ],
+   "distance_ly": 16.19,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "763 +/- 40",
+    "a_au": "1.237 +/- 0.054",
+    "e": 0,
+    "mass": "0.226 +/- 0.049",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (M3 host at 4.96 pc): dark companion 0.226 +/- 0.049 MJup, P = 763 +/- 40 d, a = 1.237 +/- 0.054 au (circular fit). Unrelated to the old 2.23 d rotation-induced claim.",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "EGGR 41 candidate",
+   "host": "EGGR 41",
+   "aliases": [
+    "GJ 3306",
+    "Gaia DR4 3186021141200137472"
+   ],
+   "distance_ly": 30.66,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "403 +/- 12",
+    "a_au": "0.907 +/- 0.019",
+    "e": 0,
+    "mass": "0.38 +/- 0.13",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (DQ8 white dwarf host at 9.40 pc): dark companion 0.38 +/- 0.13 MJup, P = 403 +/- 12 d, a = 0.907 +/- 0.019 au (circular fit). A giant-planet candidate round a white dwarf within 10 pc.",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "Wolf 489 candidate",
+   "host": "Wolf 489",
+   "aliases": [
+    "GJ 518"
+   ],
+   "distance_ly": 27.21,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "about 7737",
+    "a_au": "6.1 +/- 6.2",
+    "e": 0,
+    "mass": "about 1.0",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (DA white dwarf host at 8.34 pc): dark companion about 1.0 MJup, P = about 7737 d, a = 6.1 +/- 6.2 au (circular fit). Long-period, only partly covered by Gaia; values are indicative.",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "L 143-23 candidate",
+   "host": "L 143-23",
+   "aliases": [
+    "GJ 3618"
+   ],
+   "distance_ly": 15.77,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "443 +/- 10",
+    "a_au": "0.540 +/- 0.012",
+    "e": 0,
+    "mass": "0.057 +/- 0.010",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (M5.5 host at 4.83 pc): dark companion 0.057 +/- 0.010 MJup, P = 443 +/- 10 d, a = 0.540 +/- 0.012 au (circular fit). ",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "G 254-29 candidate",
+   "host": "G 254-29",
+   "aliases": [
+    "GJ 445"
+   ],
+   "distance_ly": 17.14,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "467 +/- 16",
+    "a_au": "0.741 +/- 0.025",
+    "e": 0,
+    "mass": "0.081 +/- 0.023",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (M4e host at 5.25 pc): dark companion 0.081 +/- 0.023 MJup, P = 467 +/- 16 d, a = 0.741 +/- 0.025 au (circular fit). Independently flagged by Destriez et al. 2026 (arXiv:2610.31006; CNS5 2891: a 0.4-1.5 au, 0.2-0.5 MJup).",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "LP 368-128 candidate",
+   "host": "LP 368-128",
+   "aliases": [],
+   "distance_ly": 20.73,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "1623 +/- 72",
+    "a_au": "1.236 +/- 0.049",
+    "e": 0,
+    "mass": "0.127 +/- 0.010",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (M6.5 host at 6.36 pc): dark companion 0.127 +/- 0.010 MJup, P = 1623 +/- 72 d, a = 1.236 +/- 0.049 au (circular fit). ",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "GJ 4274 candidate (outer giant)",
+   "host": "GJ 4274",
+   "aliases": [
+    "L 788-34"
+   ],
+   "distance_ly": 23.6,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "5152 +/- 2251",
+    "a_au": "3.28 +/- 0.99",
+    "e": 0,
+    "mass": "0.77 +/- 0.64",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (M4.5e host at 7.24 pc): dark companion 0.77 +/- 0.64 MJup, P = 5152 +/- 2251 d, a = 3.28 +/- 0.99 au (circular fit). The host already has GJ 4274 b and c on Planets; the paper says the Gaia signal 'implies the probable presence of an additional massive planet on a long-period orbit'.",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "G 258-33 candidate",
+   "host": "G 258-33",
+   "aliases": [
+    "GJ 4053"
+   ],
+   "distance_ly": 24.93,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "1818 +/- 418",
+    "a_au": "1.50 +/- 0.25",
+    "e": 0,
+    "mass": "0.037 +/- 0.010",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (M4.5 host at 7.64 pc): dark companion 0.037 +/- 0.010 MJup, P = 1818 +/- 418 d, a = 1.50 +/- 0.25 au (circular fit). ",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "GJ 4248 candidate (astrometric, P 142 d)",
+   "host": "GJ 4248",
+   "aliases": [
+    "L 499-56",
+    "Gaia DR4 6575069780231675264"
+   ],
+   "distance_ly": 25.02,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "142.4 +/- 1.3",
+    "a_au": "0.3393 +/- 0.0055",
+    "e": 0,
+    "mass": "0.435 +/- 0.073",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (M3 host at 7.67 pc): dark companion 0.435 +/- 0.073 MJup, P = 142.4 +/- 1.3 d, a = 0.3393 +/- 0.0055 au (circular fit). The host already has a single-transit CTOI row (CTOI 197736350.01, Rp 1.81 Re) on Unconfirmed: a different object; this companion is a giant.",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "V374 Peg candidate",
+   "host": "V374 Peg",
+   "aliases": [
+    "GJ 4247"
+   ],
+   "distance_ly": 29.68,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "461 +/- 10",
+    "a_au": "0.767 +/- 0.019",
+    "e": 0,
+    "mass": "0.261 +/- 0.050",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (M3.5e host at 9.10 pc): dark companion 0.261 +/- 0.050 MJup, P = 461 +/- 10 d, a = 0.767 +/- 0.019 au (circular fit). ",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "L 35-12 candidate",
+   "host": "L 35-12",
+   "aliases": [
+    "GJ 1123"
+   ],
+   "distance_ly": 31.04,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "62.71 +/- 0.22",
+    "a_au": "0.1879 +/- 0.0024",
+    "e": 0,
+    "mass": "0.83 +/- 0.26",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (M4.5 host at 9.52 pc): dark companion 0.83 +/- 0.26 MJup, P = 62.71 +/- 0.22 d, a = 0.1879 +/- 0.0024 au (circular fit). ",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "PM J20502-3424 candidate",
+   "host": "PM J20502-3424",
+   "aliases": [],
+   "distance_ly": 31.34,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "773 +/- 32",
+    "a_au": "0.918 +/- 0.034",
+    "e": 0,
+    "mass": "0.113 +/- 0.027",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (M5e host at 9.61 pc): dark companion 0.113 +/- 0.027 MJup, P = 773 +/- 32 d, a = 0.918 +/- 0.034 au (circular fit). ",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "LP 655-48 candidate",
+   "host": "LP 655-48",
+   "aliases": [],
+   "distance_ly": 31.8,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": "1158 +/- 17",
+    "a_au": "0.963 +/- 0.019",
+    "e": 0,
+    "mass": "0.456 +/- 0.026",
+    "mass_unit_and_type": "MJup, true mass (astrometric, dark-companion assumption, circular orbit)",
+    "radius_rearth": null,
+    "method": "astrometry (Gaia DR4)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New astrometric candidate from Gaia DR4 epoch astrometry (M6e host at 9.75 pc): dark companion 0.456 +/- 0.026 MJup, P = 1158 +/- 17 d, a = 0.963 +/- 0.019 au (circular fit). ",
+   "source": {
+    "cite": "Gaia Collaboration, Kervella et al. 2026, 'Gaia Data Release 4: dynamics of the nearest stars', A&A in press",
+    "arxiv": "2612.03619",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2612.03619"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Table 'photorbits' of the paper (circular-orbit photocentric fits, dark-companion mass); TeX source read; parsed copy in D_raw/gaia_dr4/nsd_photocentric_orbits_table.json. Host distance from gaiadr4.nearest_stars_dynamics. Not in the pack's planets, unconfirmed or rejected tabs by name or Gliese alias."
+  },
+  {
+   "object": "Destriez et al. 2026: eight best-bounded new M-dwarf companions within 15 pc (one finding for the set)",
+   "host": "HD 225213; CD-31 909; CD-23 9765; G 254-29; Wolf 1478; Ross 863; CD-26 16501; G 65-49",
+   "aliases": [],
+   "distance_ly": null,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": null,
+    "method": "astrometry (Gaia RUWE + Hipparcos-Gaia PMa) with RV/imaging limits"
+   },
+   "tier": "ambiguous",
+   "what_changed": "The paper reports 35 new substellar companions and 77 further candidates among 582 M dwarfs within 15 pc (all inside 100 ly by construction). Its table of 32 gives allowed ranges only. The eight with planetary-mass, sub-2.5-au ranges (astrometry-only columns; a_min-a_max in au, M_min-M_max in MJup): HD 225213 0.6-1.5, 0.3-1; CD-31 909 0.5-1.5, 1-4; CD-23 9765 0.6-1.5, 0.7-1.7; G 254-29 0.4-1.5, 0.2-0.5; Wolf 1478 0.6-1.8, 0.4-1.5; Ross 863 0.5-2, 0.8-3; CD-26 16501 0.7-1.7, 1-3; G 65-49 0.2-1.7, 1-10.",
+   "source": {
+    "cite": "Destriez, Lagrange et al. 2026, 'Searching for substellar companions with Gaia V. M dwarfs within 15 pc', A&A accepted",
+    "arxiv": "2610.31006",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2610.31006"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "Not broken into per-object findings: ranges only, no orbits, and per-star distances and aliases were not individually verified (SIMBAD down). Table saved as D_raw/destriez2026_new_companions_table.tex.txt. The other 24 rows reach 50-90 MJup and tens of au. By the ruling these would be ambiguous PMa/RUWE-only rows; the owner decides whether a sweep of 32 (or 109) weak rows is wanted. None of these hosts was alias-matched against the pack beyond G 254-29."
+  },
+  {
+   "object": "TOI-741.02",
+   "host": "GJ 341",
+   "aliases": [
+    "TOI-741"
+   ],
+   "distance_ly": 34.1,
+   "action": "add",
+   "from_tab": "",
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 2.426603,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": null,
+    "radius_rearth": 0.483,
+    "method": "transit (TESS)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "Very shallow signal in the survey's v2.0 tables: P = 2.426603 d, Rp = 0.483 Re, depth 83 ppm, SDE 21.55. The author files it under 'open', not in the list of eight candidates.",
+   "source": {
+    "cite": "Tschudi, mdwarf-transit-survey repository v2.0 (revision tables dated 2026-11, runs to 2026-12-09; Zenodo doi:10.5281/zenodo.25040999); paper arXiv:2607.23781v3 (submitted)",
+    "arxiv": "2607.23781",
+    "doi": "10.5281/zenodo.25040999",
+    "url": "https://gitlab.com/yohanntschudi/mdwarf-transit-survey"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "low",
+   "notes": "Judgement call: I lean against adding it until the author promotes it. The host has GJ 341 b on Planets."
+  }
+ ],
+ "beyond_100ly": [
+  "Tschudi v2.0 new candidates beyond 100 ly: TOI-4556.02 (36.7 pc), TOI-4342.03 (61.5 pc), TOI-4572.03 (61.7 pc), TOI-6000.02 (75.8 pc), TOI-6758.02 (72.9 pc)",
+  "TIC 402710280 candidate, 66.8 pc (arXiv:2610.26056)",
+  "HD 50554 (arXiv:2612.07086); HR 8799 fifth-companion claim (arXiv:2609.20996)",
+  "Lagrange IV (arXiv:2611.26774): HD 106906 inner 3-20 MJup companion at about 3-10 au; HD 146897 brown dwarf; indications for BD+45 598, HD 120326, TWA 7",
+  "Wu et al. (arXiv:2611.35711): HD 196068 b (39.9 pc), HD 203432 (35.1 pc)"
+ ],
+ "not_reached": [
+  "CDS was down all session (SIMBAD TAP, VizieR Strasbourg, cdsarc): aliases could not be resolved through SIMBAD; matching used the pack's own names, Gliese numbers and Gaia ids. Brandt 2021 values come from the author's GitHub FITS, not VizieR.",
+  "ADS was not searched (no token): coverage rests on the arXiv listing. 138 of 158 hosts had no arXiv hit in the window; those rows were not checked individually beyond that match.",
+  "The within-100-ly cut of gaiadr4.gaia_exoplanet_candidates (9595 rows; needs parallaxes from gaia_source) was not completed: the archive returned 503s and timeouts on joins and IN-lists, and a batch job had produced nothing when this was written. Only the Unconfirmed hosts were cross-matched (4 hits: Van Maanen 2, GJ 65 A, and transit entries for the known systems TOI-2443 and HD 101581). New DR4 astrometric candidates between 10 pc and 30.7 pc are therefore NOT covered here.",
+  "Gaia DR4 candidate-catalogue paper arXiv:2612.15775: the arXiv source is PDF-only; text not read.",
+  "Gaia nearest-stars machine-readable tables on Zenodo (10.5281/zenodo.23489011) not fetched; values are from the paper's TeX table and the archive table.",
+  "Tschudi's revised manuscript (v2.0) is not public; findings rest on the repository tables.",
+  "GJ 4276 c: Nixon et al. (arXiv:2610.07181) seen in abstract only (leave-one-out cross-validation prefers one eccentric planet over two); no finding written. Treat as unverified.",
+  "GJ 3090 d: Carteret et al. (arXiv:2609.24870) still call it a candidate; nothing new.",
+  "NEMESIS II (arXiv:2611.21758) and Esparza-Borges et al. (arXiv:2611.40213) not read for within-100-ly candidates; the latter does not name the two Gaia-DR3-id rows.",
+  "ExoFOP CTOI rows, the NASA Exoplanet Archive and exoplanet.eu were not queried live; TOI dispositions come from the repository's 2 Dec 2026 ExoFOP snapshot (all Unconfirmed TOIs still PC; TOI-2540.02 and TOI-6714.01 APC).",
+  "White-dwarf JWST candidates (WD 0644+025, WD 2105-820, WD 2149+021, G 161-71) and the brown-dwarf binary rows: no arXiv abstract hit; not checked further.",
+  "Gl 725 A has no Gaia DR4 match in dr3_neighbourhood; five hosts have no Gaia id in the pack.",
+  "Destriez et al.'s 77-candidate list and per-star limits for known-planet hosts were not extracted."
+ ],
+ "judgement_calls": [
+  "TODO 1 (Tschudi 2026): the 11 flagged candidates are TOI-785.01, 789.02, 864.01, 1738.01, 4567.02, 5775.01, 6408.01, 7281.01, 5311.01, 5575.01, 6524.01 (v1.0 funnel_recovered_union.csv: 6 FALSE_POSITIVE, 4 LIKELY_EB, 1 ALIAS_FALSE_POSITIVE). None is on Unconfirmed or on any other pack tab: nothing to move. (TOI-789.02 was later validated as TOI-789 d, arXiv:2609.22945.)",
+  "Van Maanen 2 b: written as an update (re-base on the Gaia DR4 candidate, ambiguous) rather than a move to Rejected, because DR4 removes the PMa but publishes a separate orbital candidate for the same star. The 263 km/s explanation of the HGCA chi2 is my inference from the catalogue's own columns.",
+  "GJ 774 transit candidate (arXiv:2610.28575, 12.86 pc, P 4.225 d) was withdrawn by arXiv under its generative-AI policy: not proposed.",
+  "HD 126053 b (NEID, arXiv:2609.32097, P 10.91 d) is a newly published planet within 100 ly but not an Unconfirmed matter: left to the Planets agent.",
+  "delta Pav: the Gaia DR4 379.9 d 'orbit' is listed as spurious by the nearest-stars paper (as for tau Cet, beta Hyi); it says nothing about del Pav b, whose row is an RV trend.",
+  "The nearest-stars paper's detection list does not include Wolf 359, Ross 154, GJ 411, GJ 887, GJ 273, Teegarden's Star, GJ 588, GJ 784, GJ 300 or GJ 433 (absence from the list; per-star mass limits were not extracted), so their rows are unchanged.",
+  "Tiers on the Gaia nearest-stars adds are ambiguous although the paper calls these orbits robust: single-instrument astrometry, circular fits, a dark-companion assumption, and the paper itself cites a predicted false-positive rate near 50% for M-dwarf astrometric planets (mitigated within 10 pc). Another agent may also have covered Gaia DR4: de-duplicate.",
+  "The companion paper behind the TIC 417927999 and TIC 77634567 rows is now published (A&A 710, A352, doi:10.1051/0004-6361/202659754; arXiv:2603.10247v2): citation update only, values not re-read.",
+  "Rows with nothing new: 178 minus 18 existing Unconfirmed rows named in findings = 160."
+ ]
+}

@@ -23,7 +23,7 @@ from tests.test_web_app import _library
 GJ_773_B = "Gaia DR3 4188996885011268608"
 GJ_4113 = "Gaia DR3 2052469973468984192"
 APM_89 = "Gaia DR3 5486916932205092352"
-PAIRS = ("HIP 55507", "GJ 680", GJ_773_B, GJ_4113, APM_89)
+PAIRS = ("HIP 55507", "GJ 680", GJ_773_B, GJ_4113, APM_89, "EO Psc")   # EO Psc: Gaia DR4 SB2, 13 Dec 2026
 
 
 @pytest.fixture(scope="module")
@@ -95,7 +95,7 @@ class TestTheSystem:
             assert build_star_system(catalog, host).bodies[0].display_name == name
 
     @pytest.mark.parametrize("host, companion, days, a_au", [
-        (GJ_4113, "GJ 4113 B", 209.3157, 0.584),     # Gaia DR3's period, Kepler III on the inferred masses
+        (GJ_4113, "GJ 4113 B", 210.569, 0.587),      # Gaia DR4's period (13 Dec 2026), Kepler III on the inferred masses
         (APM_89, "APM 89 B", 0.69778 * 365.25, 0.584)])   # Vrijmoet et al. 2026, Table 4
     def test_a_pair_turns_in_its_published_period(self, catalog, host, companion, days, a_au):
         b = next(b for b in build_star_system(catalog, host).bodies if b.name == companion)

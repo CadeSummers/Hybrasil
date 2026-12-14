@@ -1,0 +1,668 @@
+{
+ "agent": "A",
+ "scope": "NASA Exoplanet Archive (pscomppars, ps, TOI) diffed by name, alias, Gaia id and position against the Planets, Unconfirmed and Rejected tabs",
+ "sources_pulled": [
+  {
+   "what": "pscomppars, sy_dist <= 30.67 pc or sy_plx >= 32.6 mas or both blank (A_raw/pscomppars_30pc.csv)",
+   "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select * from pscomppars where sy_dist<=30.67 or sy_plx>=32.6 or (sy_dist is null and sy_plx is null)&format=csv",
+   "pulled": "2026-12-13",
+   "rows": 569
+  },
+  {
+   "what": "ps, same filter (A_raw/ps_30pc.csv)",
+   "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select * from ps where sy_dist<=30.67 or sy_plx>=32.6 or (sy_dist is null and sy_plx is null)&format=csv",
+   "pulled": "2026-12-13",
+   "rows": 2451
+  },
+  {
+   "what": "toi, whole table, release 2026-12-08 (A_raw/toi_all.csv); 131 rows within 30.67 pc, 224 with no distance",
+   "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select * from toi&format=csv",
+   "pulled": "2026-12-13",
+   "rows": 8183
+  },
+  {
+   "what": "pscomppars names and distances, every planet (A_raw/pscomppars_names_all.csv), to see whether a planet on file had left the archive",
+   "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select pl_name,hostname,sy_dist,sy_plx,pl_controv_flag,disc_year,disc_refname,pl_pubdate,hd_name,hip_name,tic_id,gaia_dr2_id from pscomppars&format=csv",
+   "pulled": "2026-12-13",
+   "rows": 6477
+  },
+  {
+   "what": "TIC rows for the 219 hosts of the distance-less TOIs (A_raw/tic_null_dist.json)",
+   "url": "https://mast.stsci.edu/api/v0/invoke (Mast.Catalogs.Filtered.Tic)",
+   "pulled": "2026-12-13",
+   "rows": 219
+  },
+  {
+   "what": "Gaia DR2 parallaxes for the 162 of those with no TIC parallax (A_raw/gaia_dr2_null_dist.csv)",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 162
+  },
+  {
+   "what": "Gaia DR3 parallaxes for the new hosts (A_raw/gaia_dr3_new_hosts.csv, gaia_dr3_toi7931_cd352722.csv)",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "pulled": "2026-12-13",
+   "rows": 8
+  }
+ ],
+ "findings": [
+  {
+   "object": "TOI-4616 b",
+   "host": "TOI-4616",
+   "aliases": [
+    "TOI-4616.01",
+    "LP 466-156",
+    "TIC 258796169",
+    "Gaia DR3 2777125789169639296"
+   ],
+   "distance_ly": 91.85,
+   "action": "new_system",
+   "from_tab": null,
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 1.55382,
+    "a_au": null,
+    "e": 0.0,
+    "mass": null,
+    "mass_unit_and_type": "none measured (archive M-R estimate 1.98 M-earth, calculated)",
+    "radius_rearth": 1.22,
+    "method": "Transit (TESS), statistically validated"
+   },
+   "tier": "n/a",
+   "what_changed": "On no tab and host not in Systems. Archive ps default row released 2026-10-08 (Lang et al. 2026); TOI-4616.01 has been TFOPWG CP since 2026-03-12.",
+   "source": {
+    "cite": "Lang (F. Zong Lang) et al. 2026, MNRAS (archive bibcode 2026MNRAS.tmp.1622L)",
+    "arxiv": "2603.10905",
+    "doi": "10.48550/arXiv.2603.10905",
+    "url": "https://arxiv.org/abs/2603.10905"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Abstract: 28.10 +/- 0.07 pc, R 1.22 R-earth, P 1.55 d, M4 dwarf, TRICERATOPS FPP 0.0135 (threshold 0.015). Gaia DR3 parallax 35.5096 +/- 0.030 mas (fetched from the Gaia archive) = 28.16 pc. Archive: e 0 (fixed), no semi-major axis; host M4+/-0.5, Teff 3150 K, 0.1881 M-sun, log L -2.431. RA 14.81809, Dec +13.86082. The 23 Sep TOI pull already held 4616.01 as CP at 28.10 pc; it was not carried to a tab then. MNRAS volume/page (553, 1610) seen only in a search snippet, not opened."
+  },
+  {
+   "object": "HIP 88962 b",
+   "host": "HIP 88962",
+   "aliases": [
+    "GJ 4042 b",
+    "GJ 4042",
+    "TIC 365259442",
+    "Gaia DR3 4150826170635895424"
+   ],
+   "distance_ly": 88.94,
+   "action": "new_system",
+   "from_tab": null,
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 7055.0,
+    "a_au": 6.15,
+    "e": 0.718,
+    "mass": 4.83,
+    "mass_unit_and_type": "M-Jup, true mass (RV + Hipparcos-Gaia astrometry); Msini about 5 M-Jup",
+    "radius_rearth": null,
+    "method": "Radial velocity (Magellan PFS) + astrometry"
+   },
+   "tier": "n/a",
+   "what_changed": "New planet, on no tab, host not in Systems. Archive ps default row released 2026-12-03.",
+   "source": {
+    "cite": "Boss et al. 2026, arXiv e-print (submitted 11 Nov 2026)",
+    "arxiv": "2611.16032",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2611.16032"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Paper Table 1 (read from arxiv.org/html/2611.16032): P 7055 +688/-481 d, K 94.9 m/s, e 0.718 +0.032/-0.029, i 91 +22/-23 deg, omega 348.4, Omega 210 +36/-33, a 6.15 +0.46/-0.39 au, m 4.83 +0.63/-0.51 M-Jup; host K7V 0.62 M-sun, 27.3 pc. Gaia DR3 parallax 36.6704 +/- 0.013 mas = 27.27 pc. Caveats in the paper: 16 yr baseline for a 19 yr orbit, excess RV scatter (activity or a second planet; a 4.11 d signal is not claimed), a quadratic-trend model gives P 17726 d. Preprint only, not yet refereed as far as the arXiv page shows. Has measured i and Omega: usable orbital angles."
+  },
+  {
+   "object": "TOI-6981 b",
+   "host": "TOI-6981",
+   "aliases": [
+    "TOI-6981.01",
+    "TIC 443823169",
+    "Gaia DR3 3147904852637255424"
+   ],
+   "distance_ly": 82.61,
+   "action": "move",
+   "from_tab": "Unconfirmed",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 60.778853,
+    "a_au": 0.1997,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "none measured (paper M-R estimate 6.84 +/- 0.52 M-earth)",
+    "radius_rearth": 2.51,
+    "method": "Transit (TESS + ground), statistically validated"
+   },
+   "tier": "n/a",
+   "what_changed": "Validated, and the period is not the TOI's: on file P 425.4507 d, a 0.718 au, R 2.076 -> P 60.778853 d (the 7th alias), a 0.1997 au, R 2.51 +/- 0.11. Archive ps default row released 2026-12-03; the TOI table still says PC.",
+   "source": {
+    "cite": "Scott et al. 2026, 'TOI-6981 b: a transiting sub-Neptune at the water ice line', arXiv e-print (v2 4 Nov 2026)",
+    "arxiv": "2609.37597",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2609.37597"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Read from arxiv.org/html/2609.37597: 25.47 +/- 0.05 pc (parallax 39.48 mas; Gaia archive gives 39.4798), FPP and NFPP <= 4.2e-5, host M4, 0.296 M-sun, 3215 K, Teq about 175 K. ECCENTRICITY: the paper gives only a 95% upper limit e <= 0.58; the archive stores 0.58 as if it were a value. Do not enter 0.58 as the eccentricity. The on-file solvent band and flux (computed at 0.718 au) change with the new a."
+  },
+  {
+   "object": "G 268-110 b",
+   "host": "G 268-110",
+   "aliases": [
+    "GJ 1028 b",
+    "GJ 1028",
+    "Karmn J01048-181",
+    "TIC 471016687",
+    "Gaia DR3 2358022227591374336"
+   ],
+   "distance_ly": 31.89,
+   "action": "new_system",
+   "from_tab": null,
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 1.43263,
+    "a_au": 0.01283,
+    "e": 0.0,
+    "mass": 1.52,
+    "mass_unit_and_type": "M-earth, Msini",
+    "radius_rearth": null,
+    "method": "Radial velocity (CARMENES)"
+   },
+   "tier": "n/a",
+   "what_changed": "In the archive since 2025-04-16 but with no sy_dist and no sy_plx, so a distance-filtered pull never returned it. On no tab, host not in Systems. Its siblings from the same paper (G 192-15 b, c and G 261-6 b) are on Planets.",
+   "source": {
+    "cite": "Kaminski et al. 2025, A&A 696, A101 (archive bibcode 2025A&A...696A.101K)",
+    "arxiv": "2504.03364",
+    "doi": "",
+    "url": "https://arxiv.org/html/2504.03364v1"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Paper Table 3: P 1.432630 +0.000072/-0.000076 d, K 3.23 +/- 0.50 m/s, Msini 1.52 +/- 0.25 M-earth, a 0.01283 au, e fixed 0; host M5.0 V, 0.137 M-sun. The authors call it a planet but say the period is tentative because of strong aliasing. Distance is not in the part of the paper read; Gaia DR3 parallax 102.2827 +/- 0.036 mas (fetched) = 9.777 pc. RA 16.2302, Dec -18.1224."
+  },
+  {
+   "object": "SPECULOOS-3 b",
+   "host": "SPECULOOS-3",
+   "aliases": [
+    "LSPM J2049+3336 b (alias from memory of the discovery paper, not re-read)",
+    "TIC 230741378",
+    "Gaia DR3 1869054868256849920"
+   ],
+   "distance_ly": 54.63,
+   "action": "new_system",
+   "from_tab": null,
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 0.71912603,
+    "a_au": 0.00733,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "none measured (archive M-R estimate 0.894 M-earth, calculated)",
+    "radius_rearth": 0.977,
+    "method": "Transit (SPECULOOS)"
+   },
+   "tier": "n/a",
+   "what_changed": "In the archive since 2024-05-21 with no sy_dist and no sy_plx, so a distance-filtered pull never returned it. On no tab; 'SPECULOOS' appears in the pack only on Multi-stars, for another star.",
+   "source": {
+    "cite": "Gillon et al. 2024, Nature Astronomy 8, 865",
+    "arxiv": "2406.00794",
+    "doi": "10.1038/s41550-024-02271-2",
+    "url": "https://arxiv.org/abs/2406.00794"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Abstract: about 16.8 pc, M6.5 dwarf, 17 h orbit. Archive row: P 0.71912603 d, a 0.00733 au, R 0.977 R-earth, i 89.44 deg, host Teff 2800 K, 0.1009 M-sun, log L -3.078. Gaia DR3 parallax 59.7005 +/- 0.043 mas (fetched) = 16.75 pc. RA 312.36323, Dec +33.61233."
+  },
+  {
+   "object": "TOI-7931.01",
+   "host": "TOI-7931",
+   "aliases": [
+    "TIC 140282940",
+    "2MASS J05404867-3323162",
+    "TYC 7060-00934-1",
+    "Gaia DR3 2900977287185258880"
+   ],
+   "distance_ly": 83.98,
+   "action": "new_system",
+   "from_tab": null,
+   "to_tab": "Unconfirmed",
+   "values": {
+    "period_d": 1.7906453,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": 0.904,
+    "method": "Transit (TESS)"
+   },
+   "tier": "ambiguous",
+   "what_changed": "New TOI, created 2026-11-06, TFOPWG disposition PC. The only TOI within 30.67 pc created since the 23 Sep pull.",
+   "source": {
+    "cite": "NASA Exoplanet Archive TOI table, row updated 2026-11-07; ExoFOP-TESS target page",
+    "arxiv": "",
+    "doi": "",
+    "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=140282940"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "DISTANCE DISAGREES: the TOI table (TIC) gives 30.648 pc = 99.96 ly; Gaia DR3 parallax 38.836 +/- 0.128 mas (fetched) = 25.75 pc = 83.98 ly, used here. The parallax error is large for G = 10.25, which hints at an unresolved companion. Host Teff 3710 K, R 0.609 R-sun, Tmag 9.21; depth 244 ppm, duration 0.73 h. ExoFOP shows no observing notes yet. Tier is my suggestion: a fresh, shallow, unvetted PC. RA 85.20316, Dec -33.38739."
+  },
+  {
+   "object": "HD 21749 c",
+   "host": "GJ 143",
+   "aliases": [
+    "GJ 143 c",
+    "TOI-186.02",
+    "TOI-186 c"
+   ],
+   "distance_ly": 53.2,
+   "action": "update",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 7.789787,
+    "a_au": 0.0691,
+    "e": 0.25,
+    "mass": 1.43,
+    "mass_unit_and_type": "M-earth, best fit only 1.8 sigma; 3-sigma upper limit 3.83",
+    "radius_rearth": 0.984,
+    "method": "Transit + RV (ESPRESSO)"
+   },
+   "tier": "n/a",
+   "what_changed": "Mass on file 3.7 M-earth (Dragomir 2019, an upper limit) -> 1.43 +/- 0.80 (3-sigma limit < 3.83); e blank -> 0.25 +0.20/-0.13; R 0.897 -> 0.984 +/- 0.038. Archive default row released 2026-11-05.",
+   "source": {
+    "cite": "Hobson et al. 2026, A&A 711, A198",
+    "arxiv": "2605.27002",
+    "doi": "10.1051/0004-6361/202659915",
+    "url": "https://arxiv.org/html/2605.27002"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Paper Table 2 (read on arXiv HTML; the A&A PDF returned 403). The authors say they do not reach a 3-sigma mass: the mass should be labelled an upper limit, not a measurement. a 0.0691 au is the archive row's, not seen in the paper text read. Distance from the archive's 16.32 pc."
+  },
+  {
+   "object": "GJ 143 b",
+   "host": "GJ 143",
+   "aliases": [
+    "HD 21749 b",
+    "TOI-186.01",
+    "TOI-186 b"
+   ],
+   "distance_ly": 53.2,
+   "action": "update",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 35.613442,
+    "a_au": 0.1904,
+    "e": 0.122,
+    "mass": 25.9,
+    "mass_unit_and_type": "M-earth, true mass",
+    "radius_rearth": 2.809,
+    "method": "Transit + RV (ESPRESSO)"
+   },
+   "tier": "n/a",
+   "what_changed": "Mass 22.7 -> 25.9 +/- 1.3 M-earth (+14%); e 0.188 -> 0.122 +/- 0.022; R 2.61 -> 2.809 +/- 0.062. Archive default row released 2026-11-05.",
+   "source": {
+    "cite": "Hobson et al. 2026, A&A 711, A198",
+    "arxiv": "2605.27002",
+    "doi": "10.1051/0004-6361/202659915",
+    "url": "https://arxiv.org/html/2605.27002"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Paper Table 2 gives 25.94 +/- 1.3 M-earth; the archive rounds to 25.9. a 0.1904 au is the archive row's."
+  },
+  {
+   "object": "pi Men d",
+   "host": "HD 39091",
+   "aliases": [
+    "HD 39091 d"
+   ],
+   "distance_ly": 59.6,
+   "action": "update",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 123.1,
+    "a_au": null,
+    "e": 0.41,
+    "mass": null,
+    "mass_unit_and_type": "13.4 <= M < 20 M-earth (range, no best fit); on file Msini 13.38",
+    "radius_rearth": null,
+    "method": "Radial velocity"
+   },
+   "tier": "n/a",
+   "what_changed": "P 124.64 -> 123.1 +/- 0.2 d; e 0.22 -> 0.41 +/- 0.05. Archive default row released 2026-11-19.",
+   "source": {
+    "cite": "Larsen et al. 2026, AJ 172, 159",
+    "arxiv": "2607.12088",
+    "doi": "",
+    "url": "https://arxiv.org/html/2607.12088"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Paper Table 3, three-planet model. The authors still describe pi Men d as tentative ('consistent with the existence of pi Men d', more data required), and their e used an informative conjunction prior. A later paper found by search and NOT opened (arXiv:2609.06682, 'An Outer Giant Excites and Constrains the Orbit of pi Mensae d') discusses this e; agents on the literature side may have it. The archive row has no semi-major axis; on file 0.506 au."
+  },
+  {
+   "object": "pi Men c",
+   "host": "HD 39091",
+   "aliases": [
+    "HD 39091 c",
+    "TOI-144.01"
+   ],
+   "distance_ly": 59.6,
+   "action": "update",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 6.267823,
+    "a_au": 0.069,
+    "e": 0.03,
+    "mass": 3.5,
+    "mass_unit_and_type": "M-earth, true mass",
+    "radius_rearth": 2.107,
+    "method": "Transit + RV"
+   },
+   "tier": "n/a",
+   "what_changed": "Mass blank on file -> 3.50 +/- 0.25 M-earth; e 0 -> 0.03 +0.04/-0.02. Archive default row released 2026-11-19.",
+   "source": {
+    "cite": "Larsen et al. 2026, AJ 172, 159",
+    "arxiv": "2607.12088",
+    "doi": "",
+    "url": "https://arxiv.org/html/2607.12088"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Paper Table 3 (K 1.16 +/- 0.08 m/s). The 0.069 au is from prior work quoted in the paper's Table 1. Same paper for HD 39091 b: P 2088.7 +/- 0.4 d, e 0.6400 +/- 0.0007 (on file 2093.07, 0.637: under 1%, no action); the archive composite mass for b is now 12.4 M-Jup (3941 M-earth, Piccinini et al. 2026, released 2026-06-04) against 4481 on file, a 12% difference that predates this pass."
+  },
+  {
+   "object": "HD 48948 b, c, d",
+   "host": "HD 48948",
+   "aliases": [],
+   "distance_ly": 55.1,
+   "action": "update",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": "7.34013 / 38.06 / 151.92 (unchanged)",
+    "a_au": "0.0652 / 0.1951 / 0.4894 (unchanged)",
+    "e": "0.055 / 0.11 / 0.13",
+    "mass": "5.43 / 6.33 / 10.05",
+    "mass_unit_and_type": "M-earth, Msini",
+    "radius_rearth": null,
+    "method": "Radial velocity (HARPS-N)"
+   },
+   "tier": "n/a",
+   "what_changed": "The archive's default rows now cite the authors' correction (bibcode 2024MNRAS.534.2410D, released 2026-11-19). On file: Msini 4.88 / 7.27 / 10.59 and e 0.055 / 0.55 / 0.055 -> Msini 5.43 +/- 0.30 / 6.33 +/- 1.60 / 10.05 +/- 2.27 and e 0.055 / 0.11 +/- 0.08 / 0.13 +/- 0.11. The e = 0.55 on file for c is the largest change.",
+   "source": {
+    "cite": "Dalal et al. 2024, 'Correction to: ...HD 48948...', MNRAS 534, 2410 (erratum to MNRAS 531, 4464)",
+    "arxiv": "",
+    "doi": "",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync (ps rows for HD 48948; erratum itself not opened)"
+   },
+   "verified": false,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Values are the archive's ps rows. The erratum's existence and that it corrects Table 3 come from a search result; the one copy found (research.usq.edu.au) returned HTTP 405 and the ADS page rendered empty, so the corrected table was not read. Distance from the archive's 16.90 pc."
+  },
+  {
+   "object": "HD 219134 b, c, d, f",
+   "host": "HD 219134",
+   "aliases": [],
+   "distance_ly": 21.3,
+   "action": "update",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": "3.092926 / 6.76458 / 46.859 / 22.717",
+    "a_au": "0.03754 / 0.06322 / 0.2294 / 0.14163",
+    "e": "0 / 0.062 / 0.138 / 0.148",
+    "mass": "4.608 / 4.244 / >15.784 / >7.117",
+    "mass_unit_and_type": "M-earth; true for b and c, Msini for d and f",
+    "radius_rearth": "1.554 / 1.465 / none / none",
+    "method": "Transit + RV; stellar parameters revised by asteroseismology"
+   },
+   "tier": "n/a",
+   "what_changed": "All changes are under 10% (a new stellar mass and radius rescale everything): e.g. b mass 4.74 -> 4.608, R 1.602 -> 1.554; d Msini 16.17 -> 15.784, a 0.237 -> 0.2294. Listed for one trap: the archive now shows radii for d (1.554) and f (1.262). Do NOT fill them in.",
+   "source": {
+    "cite": "Betrisey et al. 2026, A&A 715, A224",
+    "arxiv": "2610.13200",
+    "doi": "",
+    "url": "https://arxiv.org/html/2610.13200"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Paper Table 5 (read on arXiv HTML): the d and f 'radii' are LOWER LIMITS computed for a pure-iron composition (after Gillon et al. 2017); neither planet transits. The archive stores them as plain values. The paper counts four planets as robustly confirmed (b, c, d, h); the archive flags f and g controversial. Distance from the archive's 6.53 pc."
+  },
+  {
+   "object": "TOI-4324 b",
+   "host": "TOI-4324",
+   "aliases": [
+    "TOI-4324.01"
+   ],
+   "distance_ly": 55.6,
+   "action": "update",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 6.2509291,
+    "a_au": null,
+    "e": 0.0,
+    "mass": null,
+    "mass_unit_and_type": "none measured (archive M-R estimate 2.04 M-earth)",
+    "radius_rearth": 1.23,
+    "method": "Transit (TESS), statistically validated"
+   },
+   "tier": "n/a",
+   "what_changed": "Radius on file 0.937 R-earth -> 1.23 +/- 0.06 (Collier et al. 2026; the archive's default row arrived 2026-10-08, after the row was written on 27 Sep). The same 0.937285 sits on file for TOI-6662 b (where it is right), TOI-2427 c, HD 3651 B and Gliese 48 b: it looks like a copied default rather than each planet's own value.",
+   "source": {
+    "cite": "Collier et al. 2026, arXiv e-print",
+    "arxiv": "2608.21560",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2608.21560"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Abstract opened (64 newly validated planets, 0.94 to 7.83 R-earth); the per-planet radius is the archive's ps row for this paper, not read from the paper's Table 3. The TOI table's own radius is 1.13. Distance from the archive's 17.04 pc."
+  },
+  {
+   "object": "TOI-2540 b",
+   "host": "TOI-2540",
+   "aliases": [
+    "TOI-2540.01"
+   ],
+   "distance_ly": 62.4,
+   "action": "update",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": 12.718739,
+    "a_au": null,
+    "e": 0.0,
+    "mass": null,
+    "mass_unit_and_type": "none measured (archive M-R estimate 5.86 M-earth)",
+    "radius_rearth": 2.29,
+    "method": "Transit (TESS), statistically validated"
+   },
+   "tier": "n/a",
+   "what_changed": "Radius on file 2.592 R-earth (the TOI table's) -> 2.29 +/- 0.26 (Collier et al. 2026, archive default row released 2026-10-08): -12%.",
+   "source": {
+    "cite": "Collier et al. 2026, arXiv e-print",
+    "arxiv": "2608.21560",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2608.21560"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "Per-planet radius is the archive's ps row for this paper, not read from the paper's table. The other two Collier planets on file need nothing: TOI-5961 b 1.313 -> 1.38 (5%), TOI-6662 b 0.937 -> 0.94. All four on-file notes say 'Not yet in NASA pscomppars'; they are in it now."
+  },
+  {
+   "object": "TOI-1801 b and HD 8326 b",
+   "host": "TOI-1801 / HD 8326",
+   "aliases": [],
+   "distance_ly": 100.07,
+   "action": "no_change_notable",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": ""
+   },
+   "tier": "n/a",
+   "what_changed": "Both are on Planets at 100.76 and 100.16 ly, just over the workbook's limit. The archive puts them at 30.6796 pc (plx 32.5678 mas, 100.06 ly) and 30.6862 pc (plx 32.5591 mas, 100.08 ly): beyond 100 ly on either figure.",
+   "source": {
+    "cite": "NASA Exoplanet Archive pscomppars, pulled 2026-12-13",
+    "arxiv": "",
+    "doi": "",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": "Not new. Raised because rule 2 says nothing beyond 100 ly is proposed, and these two are already in."
+  },
+  {
+   "object": "Archive pl_controv_flag = 1 on 14 Planets-tab rows",
+   "host": "tau Cet, HD 219134, HD 20794, AU Mic, rho CrB, HD 40307, GJ 667 C, nu Oct, GJ 15 A",
+   "aliases": [],
+   "distance_ly": null,
+   "action": "no_change_notable",
+   "from_tab": "Planets",
+   "to_tab": "Planets",
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": ""
+   },
+   "tier": "n/a",
+   "what_changed": "Flagged controversial by the archive and on Planets as confirmed: tau Cet f, g, h; HD 219134 f, g; HD 20794 e; AU Mic e; rho CrB b; HD 40307 g; GJ 667 C e, f, g; nu Oct A b; GJ 15 A b. Only the last two carry a 'CONTESTED, KEPT CONFIRMED' note on file.",
+   "source": {
+    "cite": "NASA Exoplanet Archive pscomppars, pulled 2026-12-13",
+    "arxiv": "",
+    "doi": "",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "The archive keeps no history of the flag and no 26 Sep copy of pscomppars is in the repository, so I cannot say which, if any, were flagged since then. None has a ps row released after 26 Sep except HD 219134 f (Betrisey 2026, which does not dispute it). Also flagged and already off Planets: HD 140901 b, BD-06 1339 b, DE CVn b, RR Cae b, HD 147513 b, alf Tau b (Unconfirmed); Kapteyn c, GJ 229 b, GJ 229 A c (Rejected)."
+  },
+  {
+   "object": "Archive planets that are on Unconfirmed or Rejected",
+   "host": "various",
+   "aliases": [],
+   "distance_ly": null,
+   "action": "no_change_notable",
+   "from_tab": null,
+   "to_tab": null,
+   "values": {
+    "period_d": null,
+    "a_au": null,
+    "e": null,
+    "mass": null,
+    "mass_unit_and_type": "",
+    "radius_rearth": null,
+    "method": ""
+   },
+   "tier": "n/a",
+   "what_changed": "Listed by the archive as planets with pl_controv_flag = 0, but held back on file: 61 Vir d, GJ 180 c, GJ 433 c, GJ 160.2 b, HD 1461 c, DENIS-P J082303.1-491201 b, CFBDSIR J145829+101343 b, WISEP J121756.91+162640.2 A b, CWISEP J193518.59-154620.3 b (Unconfirmed); GJ 96 b, GJ 682 b, GJ 682 c, HIP 48714 b, GJ 680 b, HIP 55507 b (Rejected). None has a new ps row since 26 Sep: nothing changed, the two lists simply still disagree.",
+   "source": {
+    "cite": "NASA Exoplanet Archive pscomppars and ps, pulled 2026-12-13",
+    "arxiv": "",
+    "doi": "",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "high",
+   "notes": ""
+  },
+  {
+   "object": "Luhman 16 b and WISE J033605.05-014350.4 b",
+   "host": "Luhman 16 / WISE J033605.05-014350.4",
+   "aliases": [
+    "Luhman 16 B",
+    "WISE 1049-5319 B",
+    "WISE J0336-0143 B"
+   ],
+   "distance_ly": 6.5,
+   "action": "no_change_notable",
+   "from_tab": null,
+   "to_tab": "Planets",
+   "values": {
+    "period_d": "9697 +/- 1790 (Luhman 16 B) / 2560 +/- 730 (W0336 B)",
+    "a_au": "3.52 / 0.97",
+    "e": "0.344 / none",
+    "mass": "29.4 / 8.25",
+    "mass_unit_and_type": "M-Jup, true or model mass, as the archive gives it",
+    "radius_rearth": null,
+    "method": "Imaging"
+   },
+   "tier": "n/a",
+   "what_changed": "Two brown-dwarf pairs with no star, which the archive lists as planets (rows from 2024 and 2023) with no distance, so earlier distance-filtered pulls missed them. Neither is on a planet tab or in Systems. Luhman 16 is about 6.5 ly away (from memory, see notes), WISE J0336-0143 about 10 pc (33 ly).",
+   "source": {
+    "cite": "Calissendorff et al. 2023, ApJL 947, L30 (W0336); Bedin et al. 2024, AN 345, e30158 and Garcia et al. 2017, ApJ 846, 97 (Luhman 16; archive rows only)",
+    "arxiv": "2303.16923",
+    "doi": "10.3847/2041-8213/acc86d",
+    "url": "https://www.arxiv.org/abs/2303.16923"
+   },
+   "verified": true,
+   "from_wikipedia": false,
+   "confidence": "medium",
+   "notes": "W0336 abstract opened: 84 mas = about 1 au at the 10 pc Spitzer parallax distance, companion 4 to 12.5 M-Jup round a 7.5 to 20 M-Jup primary, period 5 to 9 yr. The Luhman 16 papers were NOT opened: values are the archive's ps rows; the 6.5 ly is FROM MEMORY, not looked up in this session (the archive has no distance and Gaia DR3 no usable parallax for it); check before use. Under the workbook's rule both members of each pair are planets and there is no host star: whether such a system belongs in the workbook at all is the owner's call."
+  }
+ ],
+ "beyond_100ly": [
+  "Nothing new and notable just outside the limit turned up in this diff: the pull was limited to 30.67 pc by design. TOI-1801 b (100.06 ly) and HD 8326 b (100.08 ly) are on file and beyond the limit; see the finding.",
+  "The archive's 28 rows with neither distance nor parallax were checked one by one: apart from G 268-110 b, SPECULOOS-3 b, Luhman 16 b, WISE J0336 b and CD-35 2722 B b they are far (Kepler-17xx/18xx/19xx, OGLE microlensing, M62H b, PSR B1620-26 b, MXB 1658-298 b, V2376 Ori b, CFHTWIR-Oph 98 b, 2MASS J11011926-7732383 b, TOI-3540 A b, TOI-2977 b) by what kind of object they are; their distances were not looked up."
+ ],
+ "not_reached": [
+  "SIMBAD TAP (simbad.cds.unistra.fr/simbad/sim-tap/sync) returned a CDS 'page unavailable' 404: aliases of the new hosts come from the papers and ExoFOP, not from SIMBAD.",
+  "arXiv API (export.arxiv.org) returned HTTP 429 then empty results: papers were found by web search and opened on arxiv.org instead.",
+  "ADS abstract pages redirect to scixplorer.org and render empty to a non-browser client: no ADS page was read. Bibcodes are the archive's.",
+  "A&A PDF of Hobson et al. 2026 (403) and the copy of the Dalal et al. 2024 erratum (405): Hobson was read on arXiv HTML; the erratum was not read (finding marked verified: false).",
+  "Hoy et al. 2026 (Nature): the ESO copy of the paper downloaded (A_raw/hoy2026_eso2610a.pdf) but no PDF text tool is installed; only the ESO release page was read. No finding rests on it: the object is already on Exomoons.",
+  "The archive publishes no change log for pl_controv_flag and no list of removed planets through TAP; retractions were looked for only as planets on file that are no longer in pscomppars (none) and as flags.",
+  "Six distance-less TOI hosts have no Gaia id in the TIC (TIC 158561566, 92359852, 258777134, 374908020, 68035558, 274193763; four are marked ARTIFACT): their distances were not established. TOI-7939.01 (created 2026-12-04, no disposition, no stellar distance) was not followed up."
+ ],
+ "judgement_calls": [
+  "Counts: 569 archive planets within the limit (or with no distance) against the Planets tab (581 rows in the pack, a few of them the constants block at the foot of the sheet). No planet on the Planets tab has left the archive. The on-file rows the archive does not have are the eight Solar System planets, GJ 523 b, Gliese 48 b and the brown dwarfs moved in under the star/planet rule; three more are there under candidate names (TOI-4527.01, TOI-5388.01, TOI-836.01 for TOI-4527 01, TOI-5388 b, TOI-836 c).",
+  "TOI table: all 131 TOIs within 30.67 pc except 4616.01 and 7931.01 match a row on file, and no stored TFOPWG disposition has changed since 23 Sep. TOI-6981.01 is still PC in the TOI table although the archive now lists TOI-6981 b as confirmed.",
+  "Three confirmed planets were missed by every earlier pull because the archive gives their hosts no distance (G 268-110 b, SPECULOOS-3 b) or because nobody carried a CP TOI across (TOI-4616 b). A distance filter on the archive should always add 'or sy_dist is null'.",
+  "TOI-6981 b: the archive stores the paper's 95% upper limit (e <= 0.58) as the eccentricity. Enter blank, or the limit as a note?",
+  "HD 21749 c: the new 'mass' is a 1.8-sigma best fit with a 3-sigma upper limit of 3.83 M-earth. On file is 3.7, itself an old upper limit. Store 1.43, or a limit?",
+  "pi Men d is still described as tentative by Larsen et al. 2026; it is on Planets as confirmed. Keep?",
+  "HD 219134 d and f: the archive's new radii are pure-iron lower limits for non-transiting planets. Recommend leaving the radius cells empty.",
+  "TOI-7931: 99.96 ly by the TIC distance, 83.98 ly by Gaia DR3. In either case inside the limit, but the two should not differ this much; the Gaia parallax error (0.13 mas) suggests a companion.",
+  "TOI-1801 b and HD 8326 b are on Planets at 100.76 and 100.16 ly, over the 100 ly line. Keep or drop?",
+  "Luhman 16 AB and WISE J0336-0143 AB: brown-dwarf pairs with no star. The archive counts the secondaries as planets. Does a starless pair of 'planets' get a Systems row?",
+  "Twelve archive-controversial planets are on Planets as confirmed with no note (tau Cet f, g, h; HD 219134 f, g; HD 20794 e; AU Mic e; rho CrB b; HD 40307 g; GJ 667 C e, f, g). I did not research them: whether each flag is new cannot be told from the archive.",
+  "Parameter drift older than this pass: 463 planets on file differ from today's pscomppars by more than 10% in some field or have a blank the archive fills, mostly because the row came from OEC (A_raw/param_diffs.json lists every one). Only those whose archive rows are new since 26 Sep are findings here. Among the rest, with 2026 references already in the archive in September: HD 181433 d (P 2172 -> 6896 d, a 3.0 -> 6.74 au, Standing et al. 2026), 55 Cnc d (P 5574 -> 4799 d, Moutou et al. 2026), TOI-198 b (a 0.1 -> 0.0675 au), HD 39194 b, c, d (a +13%), HD 114386 b (mass +28%), bet Pic b (P 7665 -> 8682 d, Sutlieff et al. 2026). None of those papers was opened.",
+  "The radius 0.937285 R-earth appears on file for TOI-4324 b, TOI-2427 c, HD 3651 B and Gliese 48 b as well as TOI-6662 b: for the first four it does not look like the planet's own value."
+ ]
+}
