@@ -300,7 +300,7 @@ Nearest Pulsars and Magnetars view (`docs/architecture/pulsars.md`).
 | File | What it is |
 | --- | --- |
 | `pulsars_catalogued_partial`, `pulsars_candidates`, `magnetars_confirmed`, `magnetars_candidates`, `magnetar_like_pulsars`, `magnetar_flare_event_candidates` (`.csv` and `.json`) | The owner's research: 57 nearby pulsars from a secondary catalogue, 72 pulsar candidates, 27 magnetars, 13 candidates, 2 magnetar-like pulsars, 6 extragalactic flare events. Renamed to match their contents (`validation.md`, "The files as they arrived"). |
-| `SOURCES.md`, `CALCULATIONS.md`, `Magnetar_Research_Readme.md`, `user_magnetosphere.svg` | The owner's notes: sources, the formulas and field dictionary, an empty readme, a schematic. |
+| `SOURCES.md`, `CALCULATIONS.md`, `Magnetar_Research_Readme.md`, `user_magnetosphere.svg` | The owner's notes: sources, the formulas and field dictionary, the package's readme (it arrived empty; the text came on 14 Dec 2026), a schematic. |
 | `calculations.py`, `test_calculations.py` | The formulas of `CALCULATIONS.md`, rewritten because the owner's module did not arrive, and the owner's test of them. |
 | `atnf.py` | Reads ATNF's `psrcat.db` without psrcat and reproduces its best-distance rule, naming the basis. |
 | `research.py` | Checks the owner's files against the catalogues and writes `list.json`. |
