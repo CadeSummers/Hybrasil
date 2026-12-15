@@ -22,7 +22,7 @@ note, and so on. They were moved here under the name their contents match:
 | `SOURCES.md` | `CALCULATIONS.md` (the name `SOURCES.md` itself gives it) |
 | `magnetar_flare_event_candidates.json` | `user_magnetosphere.svg` |
 | `requirements.txt` | `test_calculations.py` (an SPDX header added) |
-| `Magnetar_Research_Readme.md` | the same; it arrived empty |
+| `Magnetar_Research_Readme.md` | the same; it arrived empty, and the owner supplied its text on 14 Dec 2026 |
 
 Each CSV and JSON pair lists the same names in the same order. **Four things did not arrive at
 all**: the contents of `build_snapshot.py`, `fetch_catalogs.py` and `requirements.txt`, and
