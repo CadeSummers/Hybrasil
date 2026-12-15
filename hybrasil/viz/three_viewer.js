@@ -23,6 +23,17 @@ const LABELS = window.SA3_LABELS || {};
 const KINDS = window.SA3_KINDS || {};   // System Type per system, file page only
 const API = window.SA3_API || null;
 const INDEX_URL = window.SA3_INDEX_URL || (API && `${API}/systems`);
+// Embedded: the map inside something else, most of all the panel an AI
+// assistant shows it in (web/mcp_panel.py).  ?embed=1 on the site is the same
+// layout.  One system, so no intro, no opening picture, no way to another
+// system and no Suggest Changes; the phone's layout whatever the size; the
+// credit stays, with a way out to the full map.  SA3_PANEL is the panel's
+// bridge to its host, there only in a panel.  docs/architecture/mcp.md.
+const PANEL = window.SA3_PANEL || null;
+const ABOUT_SITE = (window.SA3_ABOUT && window.SA3_ABOUT.site) || null;
+const EMBED = !!PANEL || !!window.SA3_EMBED || /(^|[?&])embed=1(&|$)/.test(location.search);
+// Where a relative scene URL is relative to: the page, or the site a panel was built for.
+const BASE = window.SA3_BASE || null;
 let INDEX = [];                     // every system the system dropdown can find
 let CATALOG_TITLE = '';             // the workbook version the scenes were built from
 const FLY_MS = 700;           // double-click and Orient camera flights
@@ -520,6 +531,7 @@ function build(key) {
   if (v) recomputeBands(v.P, v.A, v.G);
   ui.sync();
   keepSystem(key);
+  linkSystem(key);
 }
 
 // ── Animation ───────────────────────────────────────────────────────────────
@@ -2834,7 +2846,7 @@ const ui = (() => {
   const suggestBtn = btn('✎  Suggest Changes', () => openSuggest({}, suggestBtn));
   suggestBtn.title = 'Suggest a correction or an addition: a system, its objects, what should change, and your sources';
   suggestBtn.setAttribute('aria-haspopup', 'dialog');
-  if (!SUGGEST_URL || !SG) suggestBtn.style.display = 'none';
+  if (!SUGGEST_URL || !SG || EMBED) suggestBtn.style.display = 'none';
   bar.insertBefore(suggestBtn, sysWrap);   // the first row's right end, not a row of its own
 
   const sgDialog = makeDialog('form', 'sa3-sg-title');
@@ -3073,6 +3085,24 @@ const ui = (() => {
     display: ABOUT ? 'block' : 'none' });
   credits.append(skyCredit, authorCredit);
   root.appendChild(credits);
+  // Embedded, the credit is also the way out to the whole map, on the system shown.
+  if (EMBED && ABOUT) {
+    authorCredit.style.display = 'none';
+    const out = document.createElement('a');
+    out.id = 'sa3-open-full';
+    out.textContent = `Hybrasil · created by ${ABOUT.author.name} · open the full map ↗`;
+    out.target = '_blank';
+    out.rel = 'noopener';
+    Object.assign(out.style, { marginLeft: 'auto', flex: 'none', whiteSpace: 'nowrap', pointerEvents: 'auto',
+      color: '#aabbee', textDecoration: 'underline', cursor: 'pointer', fontSize: '11px' });
+    out.addEventListener('click', (ev) => {
+      out.href = fullMapUrl();
+      // A panel cannot open a window itself: its host does it.
+      if (PANEL) { ev.preventDefault(); PANEL.openLink(out.href); }
+    });
+    out.href = ABOUT.site;
+    credits.append(out);
+  }
   const toastEl = document.createElement('div');
   Object.assign(toastEl.style, { position: 'absolute', top: '48px', left: '50%',
     transform: 'translateX(-50%)', background: '#111130', border: '1px solid #333366',
@@ -3557,8 +3587,9 @@ const ui = (() => {
     // Last: the bar's height depends on the text just written into it.
     layout();
   }
-  COMPACT.addEventListener('change', (e) => setCompact(e.matches));
-  if (COMPACT.matches) setCompact(true, false);
+  COMPACT.addEventListener('change', (e) => setCompact(e.matches || EMBED));
+  if (COMPACT.matches || EMBED) setCompact(true, false);
+  if (EMBED) sysWrap.style.display = 'none';     // one system: no featured row, no More Modeled Systems
 
 
   return {
@@ -3717,6 +3748,7 @@ window.__SA3 = {
   open: (id) => openSystem(id),
   music: () => music.state(), setMusic: (on) => music.setOn(on), pickTrack: (key) => music.pick(key),
   musicElement: () => music.element(),
+  linked: () => linkedTo,
 };
 
 // ── Opening systems ─────────────────────────────────────────────────────────
@@ -3757,7 +3789,8 @@ async function openSystem(id) {
     }
     ui.toast(`Loading ${name}…`, false);
     try {
-      const r = await fetch((entry && entry.url) || `${API}/systems/${encodeURIComponent(id)}`);
+      const from = (entry && entry.url) || `${API}/systems/${encodeURIComponent(id)}`;
+      const r = await fetch(BASE ? new URL(from, BASE) : from);
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || r.statusText);
       // A view's entries stay with its scene; a system's go in the page's table (infoFor).
@@ -3842,8 +3875,57 @@ function randomSystem() {
   return pool.length ? pool[pool.length - 1].id : null;
 }
 
+// ── Links ───────────────────────────────────────────────────────────────────
+// ?system=<slug> opens the map on one system or view, with no intro and no
+// random pick (the page's inline script has already let the intro go).  The
+// slug is the index entry's (web/links.py); an id, a name or an alias is taken
+// too, so a link typed by hand works.  &body=<name> frames one body, as a
+// search for it would, and &bands=1 switches the bands on, as the Bands button
+// would.  The address follows the reader from system to system (linkSystem), so
+// what is in the address bar is always a link to what is on screen.
+// docs/architecture/web-app.md, "Links".
+const LINK = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
+let linkedTo = null;            // the system the link opened, while its &body and &bands still apply
+// In a panel the link is what the assistant's tool call asked for, not the address.
+let panelTarget = null;
+const linkValue = (k) => (panelTarget ? (panelTarget[k] === true ? '1' : String(panelTarget[k] || ''))
+  : (LINK.get(k) || ''));
+function fullMapUrl() {
+  const e = INDEX.find((x) => x.id === current);
+  const site = (ABOUT_SITE || location.origin).replace(/\/$/, '');
+  return `${site}/?system=${encodeURIComponent((e && e.slug) || current || '')}`;
+}
+function linkedSystem() {
+  const want = linkValue('system').trim();
+  if (!want) return null;
+  const low = want.toLowerCase();
+  const same = (s) => String(s || '').toLowerCase() === low;
+  const e = INDEX.find((x) => x.slug === low) || INDEX.find((x) => same(x.id))
+    || INDEX.find((x) => same(x.name)) || INDEX.find((x) => (x.aliases || []).some(same));
+  if (e) return e.id;
+  return Object.keys(SYSTEMS).find(same) || null;
+}
+function linkSystem(key) {
+  if (!API || PANEL) return;    // a file page has one address; a panel's is its host's
+  const e = INDEX.find((x) => x.id === key);
+  try {
+    const u = new URL(location.href);
+    if (key !== linkedTo) { u.searchParams.delete('body'); u.searchParams.delete('bands'); }
+    u.searchParams.set('system', (e && e.slug) || key);
+    history.replaceState(history.state, '', u);
+  } catch (err) { /* a sandboxed frame: the address stays as it is */ }
+}
+// What the link asked for beyond the system, once it is on screen.
+function applyLink() {
+  const body = linkValue('body').trim();
+  if (/^(1|on|true)$/i.test(linkValue('bands'))) setBands(true);
+  if (body) search(body);
+}
+
 function startingSystem() {
   const known = (id) => !!id && (!!SYSTEMS[id] || INDEX.some((e) => e.id === id));
+  linkedTo = linkedSystem();
+  if (linkedTo) return linkedTo;
   const pick = window.SA3_ARRIVED ? randomSystem() : keptSystem();
   if (known(pick)) return pick;
   const first = window.SA3_INITIAL;
@@ -3956,7 +4038,7 @@ let openingEl = null, openingNoteEl = null, openingToken = 0, booting = true;
 function openingAllowed() {
   const o = sys && sys.opening;
   if (!o || !OPENINGS || !OPENINGS[o.image] || !OPENINGS[o.image].slides.length) return false;
-  if (!optionalOn(o.set) || INTRO_OFF) return false;
+  if (EMBED || !optionalOn(o.set) || INTRO_OFF) return false;
   try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false; } catch (e) { /* no matchMedia */ }
   return true;
 }
@@ -4142,6 +4224,15 @@ window.__SA3.opening = () => ({ ...opening });
 requestAnimationFrame(loop);
 (async () => {
   await loadIndex();
+  // A panel waits to be told which system its tool call was for, then follows any later call.
+  if (PANEL) {
+    panelTarget = await PANEL.wanted(8000);
+    PANEL.onTarget = async (t) => {
+      panelTarget = t;
+      linkedTo = linkedSystem();
+      if (linkedTo && await openSystem(linkedTo)) applyLink();
+    };
+  }
   const start = startingSystem();
   let opened = start ? await openSystem(start) : false;
   // A random catalog system that failed to load: the usual first system.
@@ -4149,6 +4240,8 @@ requestAnimationFrame(loop);
   if (!opened && start !== first && (SYSTEMS[first] || INDEX.some((e) => e.id === first))) {
     opened = await openSystem(first);
   }
+  if (opened && linkedTo && current === linkedTo) applyLink();
+  else linkedTo = null;
   booting = false;
   window.__SA3.ready = true;
   if (window.SA3_ARRIVED && opened) await arrive();

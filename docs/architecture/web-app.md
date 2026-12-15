@@ -20,7 +20,11 @@ needs: the page never cares whether it came from `localhost`.
 | `GET /` | the viewer shell: `SA3_SYSTEMS = {}`, `SA3_API = "/api"`, the solvent table |
 | `GET /api/systems` | `{systems: [...], catalog: {available, title, error}}`: every searchable system |
 | `GET /api/systems/<id>` | `{id, name, scene, body_info}` for one system; 404 if unknown |
+| `GET /api/facts/<slug>.json` | one system's facts, or a view's summary (`web/facts.py`, `docs/architecture/mcp.md`) |
+| `GET /api/facts/<slug>/<n>.json` | one object of a view |
 | `GET /llms.txt` | the canonical home, licences, citations and where to propose changes (`web/discovery.py`) |
+
+Every index entry carries its `slug` (`web/links.py`) and its `facts_url`.
 
 An id is a featured key (`55-cancri`), a featured view's key
 (`nearby-star-motion`, listed after the built-ins with `view: true` and built by
@@ -214,6 +218,28 @@ not assumed, and never exceeds 60% of the window.
 - **The file-based page** (`--output html`, or the default browser view)
   holds only the featured systems. There the dropdown's search covers the
   systems in the file, and the Planetary list says `--serve` opens the rest.
+
+## Links
+
+`?system=<slug>` opens the map on one system or view (`three_viewer.js`,
+"Links"; `web/links.py` makes the slug).
+
+- **What it takes:** the entry's `slug` (`catalog-tau-cet`, `nearest-galaxies`),
+  else its id, its name or one of its aliases, case ignored (`linkedSystem()`).
+  A value that matches nothing is let go, and the page opens as it would have.
+- **No intro, no random pick:** the page's inline script lets the intro go when
+  the address has `system=`, and `startingSystem()` asks `linkedSystem()` first.
+- **`&body=<name>`** frames one body through `search()`, as typing it in the
+  search box would. **`&bands=1`** switches the bands on through `setBands(true)`,
+  as the Bands button would: the same flat discs, and
+  `test_app_a_link_frames_a_body_and_switches_the_bands_on` checks they are.
+- **The address follows the reader** (`linkSystem()`, called by `build()`):
+  `history.replaceState` rewrites `system=` to the slug of what is on screen, and
+  drops `body` and `bands` once the reader leaves the linked system. So the
+  address bar is always a link to what is shown. Not on a file page, which has
+  one address, nor in a panel.
+- **`&embed=1`** is the embedded layout, the one the MCP panel uses
+  (`docs/architecture/mcp.md`, "The panel").
 
 ## Intro
 
@@ -429,6 +455,12 @@ Hybrasil. Neither of the project's own licences reaches it.
 The hosted app is the API written out as files, so no server and no Google
 credential is ever online (Cloudflare Pages, with GitHub Pages as the
 fallback).
+
+Beside each scene it writes the system's facts file (`api/facts/`), and for
+machines `llms-full.txt` (every system and its link), `sitemap.xml`, and the two
+files the MCP server reads (`api/mcp.json`, `api/mcp-panel.json`). `/mcp` itself
+is `functions/mcp.js`, a Cloudflare function, so the GitHub Pages fallback has
+the data and the links but no connector. See `docs/architecture/mcp.md`.
 
 ```bash
 HYBRASIL_DATA_SOURCE=snapshot python -m hybrasil.cli --build-site site

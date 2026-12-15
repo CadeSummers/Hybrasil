@@ -2523,6 +2523,89 @@ def app(page, app_url):
     assert not errors, f"page errors: {errors}"
 
 
+# ── Links: ?system=<slug> (docs/architecture/web-app.md, "Links") ───────────
+
+def _follow(page, url, width=1400, height=850):
+    """Arrive by a link, as a visitor does: no ?intro=0."""
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.set_viewport_size({"width": width, "height": height})
+    page.goto(url)
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    page.evaluate(_THREE_HELPERS)
+    return errors
+
+
+def test_app_a_link_opens_its_system_with_no_intro_and_no_random_pick(page, app_url):
+    errors = _follow(page, app_url + "?system=catalog-test-a")
+    # No intro, though this is an arrival; the slug, not a random body of a random system.
+    state = page.evaluate("() => ({key: window.__SA3.key, linked: window.__SA3.linked(), "
+                          "intro: window.__SA3.intro(), el: !!document.getElementById('sa3-intro')})")
+    assert state["key"] == state["linked"] == "catalog:Test A"
+    assert state["intro"]["arrived"] is False and state["intro"]["state"] == "off" and not state["el"]
+    assert page.evaluate("location.search") == "?system=catalog-test-a"
+    assert not errors, errors
+
+
+def test_app_a_link_takes_an_id_a_name_or_an_alias_and_an_unknown_one_is_let_go(page, app_url):
+    for query, key in (("?system=catalog%3ATest+A", "catalog:Test A"), ("?system=test+a", "catalog:Test A"),
+                       ("?system=Toliman", "alpha-centauri"), ("?system=TRAPPIST-1", "trappist-1")):
+        errors = _follow(page, app_url + query)
+        assert page.evaluate("window.__SA3.key") == key, query
+        # The address is rewritten to the slug: what is copied from it is the canonical link.
+        slug = page.evaluate("k => window.__SA3.index().find((e) => e.id === k).slug", key)
+        assert page.evaluate("new URLSearchParams(location.search).get('system')") == slug
+        assert not errors, errors
+    # A link to nothing opens what the page would have opened anyway (here, what the tab was last on).
+    errors = _follow(page, app_url + "?system=no-such-system&intro=0")
+    assert page.evaluate("window.__SA3.linked()") is None and page.evaluate("window.__SA3.key") == "trappist-1"
+    assert not errors, errors
+
+
+def test_app_the_address_follows_the_reader_from_system_to_system(app):
+    assert app.evaluate("location.search") == "?intro=0&system=solar"
+    app.evaluate("() => window.__SA3.open('catalog:Test A')")
+    app.wait_for_function("window.__SA3.key === 'catalog:Test A'")
+    assert app.evaluate("location.search") == "?intro=0&system=catalog-test-a"
+    app.get_by_role("button", name="TRAPPIST-1", exact=True).click()
+    app.wait_for_function("window.__SA3.key === 'trappist-1'")
+    assert app.evaluate("new URLSearchParams(location.search).get('system')") == "trappist-1"
+
+
+def test_app_a_link_frames_a_body_and_switches_the_bands_on(page, app_url):
+    errors = _follow(page, app_url + "?system=alpha-centauri&body=Alpha+Centauri+B&bands=1")
+    page.wait_for_function("!window.__SA3.flying()")
+    assert page.evaluate("window.__SA3.bandState()") == "On"
+    # The band rule: a band switched on by a link is the flat disc the Bands button draws.
+    report = page.evaluate("() => window.__t3.report()")
+    shown = [r for r in report if r["solvent"] and r["visible"]]
+    assert len(shown) > 12 and all(r["visible"] for r in report if r["solvent"] and r["hasRing"])
+    for r in report:
+        assert r["isMesh"] and not r["isPoints"] and not r["isLine"] and r["dev"] < 1e-6, r
+        assert r["hasRing"] or not r["visible"], r
+    # Framed, as a search for it would: the camera's target is the star.
+    assert page.evaluate("""() => { const b = window.__SA3.bodies().find((x) => x.data.name === 'Alpha Centauri B');
+        return b.obj.getWorldPosition(new b.obj.position.constructor()).distanceTo(window.__SA3.controls.target); }""") < 1e-6
+    # Leaving drops what applied only to that system; the bands stay as the reader left them.
+    page.evaluate("() => window.__SA3.open('trappist-1')")
+    page.wait_for_function("window.__SA3.key === 'trappist-1'")
+    assert page.evaluate("location.search") == "?system=trappist-1"
+    assert not errors, errors
+
+
+def test_app_embedded_it_is_one_system_in_the_phones_layout(page, app_url):
+    errors = _follow(page, app_url + "?system=trappist-1&embed=1")
+    state = page.evaluate("""() => ({key: window.__SA3.key, arrived: window.__SA3.intro().arrived,
+        others: [...document.querySelectorAll('button')].filter((b) => b.offsetParent
+                 && /Featured|More Modeled|Suggest Changes/.test(b.textContent)).length,
+        out: document.getElementById('sa3-open-full').href,
+        credit: document.getElementById('sa3-open-full').textContent})""")
+    assert state["key"] == "trappist-1" and state["arrived"] is False and state["others"] == 0
+    assert "Cade Summers" in state["credit"]
+    page.click("#sa3-open-full", modifiers=["Alt"], no_wait_after=True, trial=True)   # it is there to be clicked
+    assert not errors, errors
+
+
 # ── The intro (docs/architecture/web-app.md, "Intro") ───────────────────────
 
 def _arrive(page, url, width=1400, height=850):
@@ -3344,7 +3427,7 @@ def padded_app_url():
 
     lib = _library()
     lib._index = lib.index() + [
-        {"id": f"{CATALOG_PREFIX}Pad {i:02d}", "name": f"Pad {i:02d}", "featured": False,
+        {"id": f"{CATALOG_PREFIX}Pad {i:02d}", "slug": f"catalog-pad-{i:02d}", "name": f"Pad {i:02d}", "featured": False,
          "aliases": [], "planets": [], "n_planets": 2 + i % 5,
          "distance_ly": 30.0 + i, "stellar_class": "K0 V"}
         for i in range(20)

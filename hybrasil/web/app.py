@@ -61,6 +61,8 @@ from ..viz.three_viewer import (INTRO_DIR, INTRO_URL, MUSIC_DIR, MUSIC_URL, OPEN
                                 SKY_FILE, SKY_URL, build_app_html, intro_config, intro_files, music_config,
                                 music_files, opening_files, openings_config, figure_to_scene)
 from . import discovery, suggestions
+from .facts import FACTS_DIR, system_facts, view_facts
+from .links import slugs
 
 
 class SystemLibrary:
@@ -97,6 +99,7 @@ class SystemLibrary:
         self._galactic_tried = False
         self._index: Optional[list[dict]] = None
         self._scenes: dict[str, dict] = {}
+        self._systems: dict[str, tuple] = {}
         self._lock = threading.Lock()
 
     # ── the catalog ─────────────────────────────────────────────────────────
@@ -262,13 +265,34 @@ class SystemLibrary:
         # every star, planet and moon on file.  A Stellar Motion entry has none.
         for e in entries:
             e.setdefault("n_bodies", 0)
+        # The slug a link names it by, ?system=<slug>, and its files are named by (links.py).
+        named = slugs([e["id"] for e in entries])
+        for e in entries:
+            e["slug"] = named[e["id"]]
         self._index = entries
         return entries
+
+    def entry(self, system_id: str) -> Optional[dict]:
+        """The index entry of an id, or of a slug."""
+        for e in self.index():
+            if e["id"] == system_id or e["slug"] == system_id:
+                return e
+        return None
 
     def known(self, system_id: str) -> bool:
         return any(e["id"] == system_id for e in self.index())
 
     # ── one system ──────────────────────────────────────────────────────────
+    def _system(self, system_id: str):
+        """(system, span in days), built once: the scene and the facts file read the same one."""
+        with self._lock:
+            hit = self._systems.get(system_id)
+        if hit is None:
+            hit = self._build_system(system_id)
+            with self._lock:
+                hit = self._systems.setdefault(system_id, hit)
+        return hit
+
     def _build_system(self, system_id: str):
         if system_id == SGR_A_ID:
             system = build_sgr_a_system(self.galactic())
@@ -302,7 +326,7 @@ class SystemLibrary:
             with self._lock:
                 self._scenes.setdefault(system_id, payload)
             return payload
-        system, span = self._build_system(system_id)
+        system, span = self._system(system_id)
         fig = build_figure(system, self.t_start, self.t_start + span,
                            frames=self.frames,
                            frame_duration_ms=self.frame_duration_ms)
@@ -317,7 +341,25 @@ class SystemLibrary:
         return payload
 
 
+    def facts(self, system_id: str, site: Optional[str] = None) -> tuple[dict, list[dict]]:
+        """A system's facts file, and a view's objects (facts.py): what it is, without the drawing.
+
+        `system_id` is an id or a slug.  The second value is empty for a star
+        system, whose bodies are all in the first.
+        """
+        entry = self.entry(system_id)
+        if entry is None:
+            raise KeyError(system_id)
+        payload = self.scene(entry["id"])
+        if entry.get("view"):
+            return view_facts(entry, entry["slug"], payload, site,
+                              slug_of={e["id"]: e["slug"] for e in self.index()})
+        system, _ = self._system(entry["id"])
+        return system_facts(entry, entry["slug"], system, payload["body_info"], site), []
+
+
 SUGGEST_URL = "/api/suggestions"
+FACTS_URL = f"/api/{FACTS_DIR}/"
 
 
 def _catalog_or_snapshot(kwargs: dict):
@@ -481,8 +523,26 @@ def make_handler(library: SystemLibrary, shell_html: str):
                 _send_file(self, music[path], "audio/mpeg")
                 return
             if path == "/api/systems":
-                _json(self, HTTPStatus.OK, {"systems": library.index(),
-                                            "catalog": library.catalog_status()})
+                _json(self, HTTPStatus.OK, {
+                    "systems": [dict(e, facts_url=f"{FACTS_URL}{e['slug']}.json") for e in library.index()],
+                    "catalog": library.catalog_status()})
+                return
+            if path.startswith(FACTS_URL):
+                # /api/facts/<slug>.json, and a view's /api/facts/<slug>/<n>.json: the static site's files.
+                parts = unquote(path[len(FACTS_URL):]).removesuffix(".json").split("/")
+                try:
+                    summary, objects = library.facts(parts[0])
+                    if len(parts) == 1:
+                        _json(self, HTTPStatus.OK, summary)
+                    elif len(parts) == 2 and parts[1].isdigit() and int(parts[1]) < len(objects):
+                        _json(self, HTTPStatus.OK, objects[int(parts[1])])
+                    else:
+                        raise KeyError(path)
+                except KeyError:
+                    _json(self, HTTPStatus.NOT_FOUND, {"error": f"no facts at '{path}'"})
+                except Exception as e:                 # a build that failed
+                    _json(self, HTTPStatus.INTERNAL_SERVER_ERROR,
+                          {"error": f"could not build '{parts[0]}': {e}"})
                 return
             if path.startswith("/api/systems/"):
                 system_id = unquote(path[len("/api/systems/"):])
