@@ -687,12 +687,18 @@ class TestRejectedCandidates:
         assert not any(n.lower().replace(" ", "") == "testaz" for n in names)
 
     def test_unlikely_candidate_is_not_drawn(self):
-        # A row tiered `unlikely` left on a live tab is rejected too.
+        # A row tiered `unlikely` left on a live tab is not drawn either. It is kept as a candidate,
+        # marked apart from the Rejected candidates tab's rows, which alone mean refuted.
         cat = _rejected_catalog(extra_planets=[
             _planet("Test A y", "Test A", period=5.0, sma=0.05, tier="unlikely")])
         system = build_star_system(cat, "Test A")
         assert "Test A y" not in [b.name for b in system.bodies]
         assert "Test A y" in cat.rejected_in("Test A")
+        assert [r.unlikely for r in cat.rejected.values() if r.name == "Test A y"] == [True]
+
+    def test_a_rejected_tab_row_is_not_marked_unlikely(self):
+        cat = _rejected_catalog(_planet("Test A z", "Test A") + ["refuted"])
+        assert [r.unlikely for r in cat.rejected.values()] == [False]
 
     def test_a_host_with_only_rejected_candidates_is_not_listed(self):
         cat = _rejected_catalog(_planet("Ghost b", "Ghost", period=5.0, sma=0.05)

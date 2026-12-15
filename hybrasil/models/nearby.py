@@ -38,6 +38,11 @@ class NearbyStar:
     # no system to open.  The view draws it ringed in red, behind the Known button's last step.
     rejected: list[tuple[str, str]] = field(default_factory=list)
     refuted: bool = False
+    # Its candidates tiered `unlikely` on a planet tab, by name: kept as candidates, never drawn, and never
+    # what makes a system refuted (the owner, 15 Dec 2026).  `undrawn` is a system with nothing else to
+    # show: an ordinary star in the view, with no system to open.
+    unlikely: list[str] = field(default_factory=list)
+    undrawn: bool = False
     kinematics_source: str = ""
     is_sun: bool = False
     # A system of the Planetless 4+ Stars tab rather than the Systems tab: offered behind the view's

@@ -96,7 +96,7 @@ buttons (✚ High Star Count Systems, ✚ All Known Systems within 100 ly).
   | High Star Count Systems | `planetless` | the Planetless 4+ Stars tab's 80 systems and the Systems tab's 5 star pairs with no planet, ringed white |
   | All Known Systems within 100 ly | `known` | the purple cloud |
   | Unconfirmed Systems (Gaia DR3 only) | `known-unconfirmed` | the aquamarine cloud |
-  | Refuted Systems | `refuted` | the 12 refuted systems, ringed red |
+  | Refuted Systems | `refuted` | the 13 refuted systems, ringed red |
 
 - **All** is the last row. It ticks every box; clicked while every box is
   ticked, it clears them. It reads ticked only while all four are.
@@ -192,10 +192,19 @@ place: 12 of 426 on the 26 Nov 2026 snapshot, Kapteyn's star among them. It
 has no planet on file (`Catalog.hosts()`) and is no system of stars
 (`Catalog.star_systems()`), so there is no system to open. Since 25 Nov 2026 the view keeps it, apart from the rest:
 
+**A candidate tiered `unlikely` refutes nothing** (the owner, 15 Dec 2026). Refuted is for a
+system whose every candidate is on the Rejected candidates tab. A row tiered `unlikely` on a
+planet tab is kept as a candidate: still never drawn, but its star is not refuted while it has
+one. `NearbyStar.unlikely` names them, and `undrawn` marks a star with nothing else to show
+(17 on the 13 Dec 2026 snapshot, all Gaia DR4 candidates, Van Maanen 2 among them with one
+candidate rejected and one unlikely). Such a star is an ordinary star of the view, drawn by
+default with no ring. Its panel has an "Unlikely candidates" row and a greyed "Go to system"
+over `UNDRAWN_NOTE`, since there is no system to open.
+
 - **The rule is derived, never a list.** `nearby_stars()` fills
   `NearbyStar.rejected` with the (name, reason) of every rejected candidate
   filed under the system's stars, and sets `refuted` where there is at least
-  one, no planet left and no page of stars to open. A workbook change moves a star in or out.
+  one, no planet left, no candidate tiered `unlikely` and no page of stars to open. A workbook change moves a star in or out.
 - **Hidden until asked for.** Its marker keeps its class colour inside a red
   ring (`REFUTED_RING`), in the legend group "Exoplanet system refuted", and is
   tagged `meta={"optional": REFUTED_SET}`. It is drawn only while Systems

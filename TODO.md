@@ -56,9 +56,10 @@ the markdown.
   J07003664+3157266, GJ 1001 BC, DENIS J082303.1-491201, 2MASS J20360316+1051295, GJ 3517),
   since a brown dwarf is a planet and cannot be a host row, and G 245-25 (100.12 ly). Decide
   how a planet round a starless brown dwarf is filed, with Luhman 16 and WISE J0336.
-- **A system whose only candidate is tiered `unlikely` reads as refuted** in Nearby Stellar
-  Motion (30 refuted systems now, 12 before: 17 are new Gaia hosts). That is the existing rule
-  doing what it says; decide whether an unlikely Gaia candidate should count as refuted.
+- [x] **A candidate tiered `unlikely` refutes nothing** (the owner, 15 Dec 2026): refuted is for
+  a system whose every candidate is on Rejected candidates. The 17 Gaia DR4 hosts are ordinary
+  stars in Nearby Stellar Motion again, their candidates kept, listed in the panel and not drawn
+  (13 refuted systems, 507 drawn by default).
 - **EO Psc has no radial velocity on file**, so the new star pair has no motion arrow.
 - **20 new host rows have no luminosity** (white dwarfs, late M dwarfs): no band is drawn there.
 

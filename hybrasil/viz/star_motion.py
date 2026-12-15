@@ -109,6 +109,9 @@ REFUTED_LABEL = "Refuted Systems"
 REFUTED_GROUP = "Exoplanet system refuted"
 REFUTED_RING = "#FF4444"
 REFUTED_NOTE = "Exoplanet system recently refuted"
+# A system whose only candidates are tiered `unlikely` (NearbyStar.undrawn): an ordinary star, not refuted,
+# with no system to open.
+UNDRAWN_NOTE = "Its only candidate is tiered unlikely, and is not drawn"
 
 # Every other catalogued object within 100 ly (the Known within 100ly tab's unplotted rows).  They
 # are not classified yet, so all are one purple, smaller than any classified star; thousands of them
@@ -384,7 +387,8 @@ def build_star_motion_figure(stars: list[NearbyStar], source: str = "",
     taken = {s.name for s in placed}
     extra = [s for s in planetless if s.has_position and s.name not in taken]
     # A Systems-tab system of stars with no planet (and not refuted, which is its own set) joins them.
-    pairs = [s for s in placed if config.planet_hosts_only and not s.is_sun and not s.refuted and not s.planets]
+    pairs = [s for s in placed if config.planet_hosts_only and not s.is_sun and not s.refuted and not s.planets
+             and not s.undrawn]
     placed = [s for s in placed if s not in pairs]
     extra = pairs + extra
     for s in extra:
@@ -601,6 +605,8 @@ def star_rows(s: NearbyStar) -> list[list]:
     if s.rejected:
         rows.append(["Rejected candidates", "; ".join(_rejected_text(n, why) for n, why in s.rejected),
                      "on the Rejected candidates tab; not drawn"])
+    if s.unlikely:
+        rows.append(["Unlikely candidates", "; ".join(s.unlikely), "tiered unlikely, not refuted; not drawn"])
     if s.kinematics_source and not s.is_sun:
         rows.append(["Kinematics source", s.kinematics_source, ""])
     return rows
@@ -624,6 +630,8 @@ def star_motion_info(stars: list[NearbyStar], config: MotionView = NEARBY) -> di
         if s.refuted:
             # No system to open: the panel greys the button out and says why (band_kit.js).
             entry["goto_note"] = REFUTED_NOTE
+        elif s.undrawn:
+            entry["goto_note"] = UNDRAWN_NOTE
         elif config.goto:
             if config.goto(s):
                 entry["goto"] = config.goto(s)
