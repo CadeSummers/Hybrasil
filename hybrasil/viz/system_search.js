@@ -107,7 +107,7 @@
   function allowedTypos(len) { return len <= 4 ? 1 : (len <= 8 ? 2 : 3); }
 
   // How well one name matches the query, 0-100, and which tier it came from.
-  function scoreForms(q, k) {
+  function scoreForms(q, k, noTypos) {
     var best = 0, tier = null, pairs = [[q.raw, k.raw], [q.exp, k.exp],
                                         [q.raw, k.exp], [q.exp, k.raw]];
     function take(s, t) { if (s > best) { best = s; tier = t; } }
@@ -128,7 +128,7 @@
     }
     // Typos.  Compared with the whole name and with its first len(query)
     // letters, so a mistyped *start* of a long name still matches mid-typing.
-    if (best < 60) {
+    if (best < 60 && !noTypos) {
       for (var f = 0; f < pairs.length; f++) {
         var a = pairs[f][0], b = pairs[f][1];
         if (!a || a.length < 3 || !b) continue;
@@ -158,8 +158,11 @@
 
   // The best `limit` entries for `query`, best first, each as
   // {entry, score, tier, via}: `via` is the alias or planet name that matched
-  // when it was not the entry's own name.
-  function rank(index, query, limit) {
+  // when it was not the entry's own name.  `opts.typos === false` leaves the
+  // typo tier out: it is most of the cost, and the MCP server (web/mcp_core.js)
+  // has 10 ms a request, so it asks for typos only where nothing else matched.
+  function rank(index, query, limit, opts) {
+    var noTypos = !!opts && opts.typos === false;
     var q = forms(query);
     if (!q.raw) return [];
     var hits = [];
@@ -167,7 +170,7 @@
       var e = index[i], best = {score: 0};
       var fs = entryForms(e);
       for (var j = 0; j < fs.length; j++) {
-        var r = scoreForms(q, fs[j].f), s = r.score * fs[j].weight;
+        var r = scoreForms(q, fs[j].f, noTypos), s = r.score * fs[j].weight;
         if (s > best.score) {
           best = {score: s, tier: r.tier,
                   via: fs[j].label === e.name ? null : fs[j].label};

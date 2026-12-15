@@ -135,7 +135,10 @@ _INTRO_CSS = """
 _INTRO_PICK = """
 (function () {
   var el = document.getElementById('sa3-intro'), cfg = window.SA3_INTRO;
-  var arrived = false, off = /(^|[?&])intro=0(&|$)/.test(location.search), still = false;
+  // No intro with ?intro=0, nor on a link to one system (?system=, three_viewer.js "Links").
+  var arrived = false, still = false;
+  var off = /(^|[?&])intro=0(&|$)/.test(location.search) || /[?&]system=[^&]/.test(location.search)
+    || /(^|[?&])embed=1(&|$)/.test(location.search) || !!window.SA3_EMBED;
   try {
     var nav = performance.getEntriesByType('navigation')[0];
     arrived = nav ? nav.type === 'navigate' : !sessionStorage.getItem('sa3.system');
@@ -585,7 +588,7 @@ def build_html(figures: dict, initial: str, labels: Optional[dict] = None,
 
 
 def build_app_html(initial: str, extra_js: str = "", api_base: str = "/api",
-                   index_url: Optional[str] = None, sky: str = SKY_URL,
+                   index_url: Optional[str] = None, sky: Optional[str] = SKY_URL,
                    suggest_url: Optional[str] = None,
                    turnstile_sitekey: Optional[str] = None, head: str = "",
                    intro: Optional[dict] = None, openings: Optional[dict] = None) -> str:
