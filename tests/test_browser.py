@@ -1753,14 +1753,15 @@ _REFUTED = """() => { const S = window.__SA3, r = S.bodies().filter(b => b.data.
 
 
 def test_three_a_refuted_system_shows_only_when_its_box_is_ticked(three):
-    # Thirty Systems-tab stars (twelve before 13 Dec 2026) had every planet rejected or tiered unlikely and have no companion star to open.  They stay in the view, ringed in red, but hidden
+    # Thirteen Systems-tab stars had every planet rejected and have no companion star to open (a candidate
+    # tiered unlikely refutes nothing: the owner, 15 Dec 2026).  They stay in the view, ringed in red, but hidden
     # until Systems Modeled's Refuted Systems box is ticked; the panel greys out "Go to system" and says why in red.
     _open_view(three)
     _systems_modeled(three)
     btn = three.locator("button[data-optional=refuted]")
     legend = three.locator("label", has_text="Exoplanet system refuted")
     r = three.evaluate(_REFUTED)
-    assert r["n"] == 30 and r["shown"] == 0 and r["arrows"] == 0 and legend.count() == 0
+    assert r["n"] == 13 and r["shown"] == 0 and r["arrows"] == 0 and legend.count() == 0
     assert r["kapteyn"]["edge"] == "#FF4444" and r["kapteyn"]["fill"] == "#FF4A3A"       # an M dwarf, ringed red
     # No other box shows them.
     for key in ("planetless", "known", "known-unconfirmed"):
@@ -1768,13 +1769,13 @@ def test_three_a_refuted_system_shows_only_when_its_box_is_ticked(three):
         r = three.evaluate(_REFUTED)
         assert r["shown"] == 0 and r["arrows"] == 0 and legend.count() == 0, key
         three.locator(f"button[data-optional='{key}']").click()
-    # Ticked: the thirty and their arrows, no cloud, every ordinary star still there.
+    # Ticked: the thirteen and their arrows, no cloud, every ordinary star still there.
     btn.click()
     r = three.evaluate(_REFUTED)
     assert btn.inner_text().endswith("Refuted Systems") and r["mode"] == "on" and _ticked(three, "refuted")
-    assert r["shown"] == 30 and r["arrows"] == r["nArrows"] > 5 and r["clouds"] == 0
+    assert r["shown"] == 13 and r["arrows"] == r["nArrows"] > 5 and r["clouds"] == 0
     assert r["restShown"] == r["rest"] > 300
-    assert legend.count() == 1 and "(30)" in legend.inner_text()
+    assert legend.count() == 1 and "(13)" in legend.inner_text()
     # Its legend row hides them and their arrows, as a class row does.
     legend.locator("input").uncheck()
     r = three.evaluate(_REFUTED)
@@ -1817,7 +1818,7 @@ def test_three_a_refuted_system_shows_only_when_its_box_is_ticked(three):
     assert not _ticked(three, "refuted") and three.evaluate(_REFUTED)["shown"] == 0
     assert three.evaluate("() => window.__SA3.search('Kapteyn')")
     r = three.evaluate(_REFUTED)
-    assert _ticked(three, "refuted") and r["shown"] == 30
+    assert _ticked(three, "refuted") and r["shown"] == 13
 
 
 def test_three_systems_modeled_is_a_dropdown_of_tick_boxes(three):
@@ -1845,7 +1846,7 @@ def test_three_systems_modeled_is_a_dropdown_of_tick_boxes(three):
     assert base.is_disabled() and base.get_attribute("aria-checked") == "true" and base.inner_text().startswith("☑")
     assert three.evaluate(state, keys) == dict.fromkeys(keys, False) and every.get_attribute("aria-checked") == "false"
     default = three.evaluate("() => window.__SA3.bodies().filter(b => b.obj.visible).length")
-    assert default == 491                       # the 490 systems with a planet or a candidate, and the Sun
+    assert default == 508                       # the 507 systems with a planet or a candidate, and the Sun
 
     # Each box is its own: the two clouds no longer share a button.
     row("known").click()
@@ -1861,7 +1862,7 @@ def test_three_systems_modeled_is_a_dropdown_of_tick_boxes(three):
     every.click()
     assert three.evaluate(state, keys) == dict.fromkeys(keys, True)
     assert every.get_attribute("aria-checked") == "true" and all(_ticked(three, k) for k in keys)
-    assert three.evaluate("() => window.__SA3.bodies().filter(b => b.obj.visible).length") == default + 86 + 30
+    assert three.evaluate("() => window.__SA3.bodies().filter(b => b.obj.visible).length") == default + 86 + 13
     row("refuted").click()
     assert every.get_attribute("aria-checked") == "false" and not _ticked(three, "refuted")
     every.click()
