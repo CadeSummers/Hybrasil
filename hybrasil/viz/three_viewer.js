@@ -2873,6 +2873,15 @@ const ui = (() => {
     out.href = ABOUT.site;
     credits.append(out);
   }
+  // Nor can any other link in a panel: the info panel's sources, the About text.
+  if (PANEL) {
+    document.addEventListener('click', (ev) => {
+      const a = ev.target && ev.target.closest && ev.target.closest('a[href]');
+      if (!a || a.id === 'sa3-open-full' || !/^https?:$/.test(a.protocol)) return;
+      ev.preventDefault();
+      PANEL.openLink(a.href);
+    }, true);
+  }
   const toastEl = document.createElement('div');
   Object.assign(toastEl.style, { position: 'absolute', top: '48px', left: '50%',
     transform: 'translateX(-50%)', background: '#111130', border: '1px solid #333366',
@@ -3594,7 +3603,7 @@ if (window.SABandKit && window.SABandKit.setInfoGoto) {
 }
 // Its "Suggest Changes" button: the form, with that body as the object.
 if (window.SABandKit && window.SABandKit.setInfoClose) window.SABandKit.setInfoClose(true);
-if (window.SA3_SUGGEST_URL && window.SABandKit && window.SABandKit.setInfoSuggest) {
+if (window.SA3_SUGGEST_URL && !EMBED && window.SABandKit && window.SABandKit.setInfoSuggest) {
   window.SABandKit.setInfoSuggest({ go: (name) => ui.suggest({ object: name }) });
 }
 
@@ -3661,7 +3670,8 @@ const linkValue = (k) => (panelTarget ? (panelTarget[k] === true ? '1' : String(
 function fullMapUrl() {
   const e = INDEX.find((x) => x.id === current);
   const site = (ABOUT_SITE || location.origin).replace(/\/$/, '');
-  return `${site}/?system=${encodeURIComponent((e && e.slug) || current || '')}`;
+  const on = (e && e.slug) || current;
+  return on ? `${site}/?system=${encodeURIComponent(on)}` : `${site}/`;
 }
 function linkedSystem() {
   const want = linkValue('system').trim();
@@ -3986,17 +3996,62 @@ async function playOpening() {
 
 window.__SA3.opening = () => ({ ...opening });
 
+// ── In a panel ──────────────────────────────────────────────────────────────
+// A panel shows the system its tool call named or says why it cannot.  It never
+// falls back to another system, as the site does: that would be a map of the Sun's
+// planets under a question about Sirius.
+let panelCalls = 0;
+function panelNotice(text) {
+  let el = document.getElementById('sa3-panel-notice');
+  if (!text) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'sa3-panel-notice';
+    el.setAttribute('role', 'status');
+    // Over the whole map: what is under it is not what was asked for.
+    Object.assign(el.style, { position: 'fixed', inset: '0', zIndex: 10000, display: 'flex',
+      flexDirection: 'column', gap: '10px', alignItems: 'center', justifyContent: 'center', padding: '24px', boxSizing: 'border-box',
+      textAlign: 'center', background: '#05050f', color: '#ccccee', font: '14px/1.5 sans-serif' });
+    document.body.appendChild(el);
+  }
+  el.textContent = text;
+  const site = document.createElement('a');     // its click goes to the host, as every link's does here
+  site.href = ABOUT_SITE || 'https://hybrasil.app';
+  site.textContent = 'Open Hybrasil ↗';
+  site.style.color = '#aabbee';
+  el.appendChild(site);
+}
+async function openPanelTarget(t) {
+  const call = ++panelCalls;        // only the latest call may speak: an overtaken load also ends false
+  panelTarget = t;
+  linkedTo = t && !t.failed ? linkedSystem() : null;
+  if (!linkedTo) {
+    const asked = t && t.system;
+    panelNotice(!INDEX.length ? 'The Hybrasil map could not be loaded.'
+      : t && t.failed ? 'There is no map to show: the system asked for was not found on the Hybrasil map.'
+        : asked ? `“${asked}” is not on the Hybrasil map.` : 'No system was named for the map to show.');
+    return;
+  }
+  const entry = INDEX.find((e) => e.id === linkedTo);
+  const opened = await openSystem(linkedTo);
+  if (call !== panelCalls) return;
+  if (!opened) { panelNotice(`The map of ${entry ? entry.name : linkedTo} could not be loaded.`); return; }
+  panelNotice(null);
+  applyLink();
+}
+
 requestAnimationFrame(loop);
 (async () => {
   await loadIndex();
   // A panel waits to be told which system its tool call was for, then follows any later call.
   if (PANEL) {
-    panelTarget = await PANEL.wanted(8000);
-    PANEL.onTarget = async (t) => {
-      panelTarget = t;
-      linkedTo = linkedSystem();
-      if (linkedTo && await openSystem(linkedTo)) applyLink();
-    };
+    const first = PANEL.wanted(8000);
+    PANEL.onTarget = openPanelTarget;
+    await openPanelTarget(await first);
+    booting = false;
+    window.__SA3.ready = true;
+    closeIntro(null);
+    return;
   }
   const start = startingSystem();
   let opened = start ? await openSystem(start) : false;

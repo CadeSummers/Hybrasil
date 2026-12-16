@@ -173,9 +173,10 @@ async function index(read) {
 const link = (a, slug, body, bands) => `${a.site}/?system=${encodeURIComponent(slug)}`
   + (body ? `&body=${encodeURIComponent(body)}` : '') + (bands ? '&bands=1' : '');
 
-function brief(a, e, via) {
+function brief(a, e, via, approximate) {
   const out = { name: e.name, slug: e.slug, kind: e.kind, url: link(a, e.slug) };
   if (via) out.matched_on = via;
+  if (approximate) out.approximate = true;      // a spelling guess: perhaps not what was asked for
   if (typeof e.distance_ly === 'number') out.distance_ly = e.distance_ly;
   if (e.stellar_class) out.stellar_class = e.stellar_class;
   if (e.planets && e.planets.length) out.planets = e.planets;
@@ -187,9 +188,15 @@ function brief(a, e, via) {
 // 10 ms of CPU: its typo tier is most of the cost, so it runs only where
 // nothing matched as typed, and then only over names with a word that starts
 // as the query does.  (A typo in the very first letter is the price.)
+// "Gliese 581" and "GJ 581" are one star, and the map writes it either way.
 export function search(pool, query, limit) {
   const hits = SEARCH.rank(pool, query, limit, { typos: false });
   if (hits.length) return hits;
+  const other = /^\s*(gliese|gl|gj)(?=[\s\d])/i.exec(query);
+  if (other) {
+    const swapped = SEARCH.rank(pool, query.replace(other[0], /gj/i.test(other[0]) ? 'Gliese' : 'GJ'), limit, { typos: false });
+    if (swapped.length) return swapped;
+  }
   const f = SEARCH.forms(query);
   const firsts = new Set([f.raw[0], f.exp[0]].filter(Boolean));
   if (!firsts.size || f.raw.length < 3) return [];
@@ -198,15 +205,37 @@ export function search(pool, query, limit) {
   return SEARCH.rank(near, query, limit);
 }
 
-// A system by slug, id or exact name; else the best search hit.
+const guess = (hit) => hit.tier === 'typo';
+
+// The one system a name means, or { close }: the nearest names, for the caller
+// to offer.  A search always finds something, so its best hit is not an answer:
+// "Altair" is one typo tier away from Capella.  Taken: a slug, id or name; a
+// name, alias or planet written another way ("tau Ceti"); whole words of just
+// one entry's own name ("trappist").  Not words of an alias: "Rigel" is one of
+// Alpha Centauri's, "Rigel Kentaurus", and another star.
 function resolve(systems, want) {
   const w = String(want || '').trim(), low = w.toLowerCase();
   if (!w) return null;
   const same = (s) => String(s || '').toLowerCase() === low;
   const e = systems.find((x) => x.slug === low) || systems.find((x) => same(x.id)) || systems.find((x) => same(x.name));
   if (e) return { entry: e };
-  const hit = search(systems, w, 1)[0];
-  return hit ? { entry: hit.entry, via: hit.via } : null;
+  const hits = search(systems, w, systems.length);
+  const exact = hits.find((h) => h.tier === 'exact');
+  if (exact) return { entry: exact.entry, via: exact.via };
+  const words = SEARCH.tokens(w);
+  const whole = hits.filter((h) => !guess(h)
+    && words.every((t) => SEARCH.tokens(h.entry.name).includes(t)));
+  if (whole.length === 1) return { entry: whole[0].entry, via: whole[0].entry.name };
+  return { close: hits.slice(0, 3).map((h) => h.entry) };
+}
+function systemOf(systems, want) {
+  const hit = resolve(systems, want);
+  if (hit && hit.entry) return hit;
+  const close = (hit && hit.close) || [];
+  throw new ToolError(`'${want}' is not the name of a system or view on the map. `
+    + (close.length ? `Nearest names, which may be other stars: ${close.map((e) => `${e.name} (${e.slug})`).join(', ')}. `
+      + 'If one of them is what was meant, ask for it by that slug; if not, say the map does not have it. ' : 'Try find_system. ')
+    + 'A single star, galaxy, burst, black hole or pulsar is found with find_object.');
 }
 
 // ── The tools ───────────────────────────────────────────────────────────────
@@ -236,6 +265,9 @@ function known(args, names) {
   return args;
 }
 
+const APPROXIMATE = 'Nothing matches as typed: these are the nearest spellings and may be other objects altogether. '
+  + 'Check the name before answering from one.';
+
 const TOOLS = {
   async find_system(args, read) {
     const { query, kind, limit } = known(args, ['query', 'kind', 'limit']);
@@ -244,7 +276,8 @@ const TOOLS = {
     const hits = search(k ? systems.filter((e) => e.kind === k) : systems, q, n);
     return {
       query: q, n_matches: hits.length,
-      matches: hits.map((h) => brief(a, h.entry, h.via)),
+      matches: hits.map((h) => brief(a, h.entry, h.via, guess(h))),
+      ...(hits.some(guess) ? { note: APPROXIMATE } : {}),
       ...(hits.length ? {} : { hint: 'No system or view by that name. For a galaxy, burst, black hole, pulsar or a '
         + 'single star, try find_object; list_systems lists everything.' }),
       credit: a.credit.notice,
@@ -277,8 +310,7 @@ const TOOLS = {
     const { system } = known(args, ['system']);
     const want = str(system, 'system', { required: true });
     const [a, systems] = [await about(read), await index(read)];
-    const hit = resolve(systems, want);
-    if (!hit) throw new ToolError(`No system or view matches '${want}'. Try find_system.`);
+    const hit = systemOf(systems, want);
     const facts = await read(`api/facts/${hit.entry.slug}.json`);
     if (!facts) throw new RpcError(E.internal, `the facts of '${hit.entry.slug}' are missing from the site`);
     return { ...(hit.via ? { matched_on: hit.via } : {}), ...facts, credit: a.credit.notice };
@@ -291,7 +323,7 @@ const TOOLS = {
     let views = systems.filter((e) => e.view);
     if (v) {
       const hit = resolve(views, v);
-      if (!hit) throw new ToolError(`No view matches '${v}'. The views: ${views.map((e) => e.slug).join(', ')}.`);
+      if (!hit || !hit.entry) throw new ToolError(`No view matches '${v}'. The views: ${views.map((e) => e.slug).join(', ')}.`);
       views = [hit.entry];
     }
     const summaries = await Promise.all(views.map((e) => read(`api/facts/${e.slug}.json`)));
@@ -305,6 +337,7 @@ const TOOLS = {
       objects: full.filter(Boolean).map(({ credit, ...o }) => o),
       other_matches: hits.slice(n).map((h) => ({ name: h.entry.name, view: h.entry.view.slug,
                                                  url: link(a, h.entry.view.slug, h.entry.name) })),
+      ...(hits.some(guess) ? { approximate: true, note: APPROXIMATE } : {}),
       ...(hits.length ? {} : { hint: 'No object by that name in the views. A star system or a planet is found with find_system.' }),
       credit: a.credit.notice,
     };
@@ -315,10 +348,9 @@ const TOOLS = {
     const want = str(system, 'system', { required: true }), b = str(body, 'body');
     if (bands !== undefined && bands !== null && typeof bands !== 'boolean') throw new ToolError("'bands' must be true or false");
     const [a, systems] = [await about(read), await index(read)];
-    const hit = resolve(systems, want);
-    if (!hit) throw new ToolError(`No system or view matches '${want}'. Try find_system.`);
-    const e = hit.entry;
+    const hit = systemOf(systems, want), e = hit.entry;
     return {
+      ...(hit.via ? { matched_on: hit.via } : {}),
       name: e.name, slug: e.slug, kind: e.kind,
       ...(b ? { body: b } : {}), ...(bands ? { bands: true } : {}),
       url: link(a, e.slug, b, bands),
@@ -386,7 +418,9 @@ async function readResource(params, read, legacy) {
     if (!facts) throw missing();
     return json(facts);
   }
-  if (a.panel_uri && uri === a.panel_uri) {
+  // Any build's address gets today's page: a client may hold a tool list, and so a
+  // panel address, from before a deploy.
+  if (a.panel_uri && /^ui:\/\/hybrasil\/viewer-[a-z0-9]+\.html$/.test(uri)) {
     const p = await read('api/mcp-panel.json');
     if (!p || typeof p.html !== 'string') throw missing();
     return [{ uri, mimeType: UI_MIME, text: p.html, _meta: { ui: p.ui || {} } }];

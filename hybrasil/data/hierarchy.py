@@ -57,6 +57,9 @@ class NodeRow:
     # a subsystem's barycentre
     barycentre_from: Optional[str] = None
     barycentre_offset_au: Optional[float] = None
+    # which of the orbit's elements nothing measured (KeplerianElements.assumed, .projected)
+    assumed: tuple[str, ...] = ()
+    projected: bool = False
 
 
 @dataclass
@@ -85,7 +88,8 @@ def relative_orbit(row: NodeRow) -> KeplerianElements:
     return KeplerianElements(
         semi_major_axis=row.a_au, eccentricity=row.e, inclination=row.inclination_deg,
         longitude_of_ascending_node=row.node_deg, argument_of_periapsis=omega,
-        mean_anomaly_at_epoch=0.0, epoch=row.periastron_jd, period=row.period_d)
+        mean_anomaly_at_epoch=0.0, epoch=row.periastron_jd, period=row.period_d,
+        assumed=row.assumed, projected=row.projected)
 
 
 def _scaled(el: KeplerianElements, a_au: float, flip: bool) -> KeplerianElements:

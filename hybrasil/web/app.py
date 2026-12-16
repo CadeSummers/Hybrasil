@@ -355,7 +355,8 @@ class SystemLibrary:
             return view_facts(entry, entry["slug"], payload, site,
                               slug_of={e["id"]: e["slug"] for e in self.index()})
         system, _ = self._system(entry["id"])
-        return system_facts(entry, entry["slug"], system, payload["body_info"], site), []
+        return system_facts(entry, entry["slug"], system, payload["body_info"], site,
+                            pressure_bar=self.bands.pressure_bar), []
 
 
 SUGGEST_URL = "/api/suggestions"

@@ -2417,6 +2417,12 @@ def test_app_embedded_it_is_one_system_in_the_phones_layout(page, app_url):
     assert state["key"] == "trappist-1" and state["arrived"] is False and state["others"] == 0
     assert "Cade Summers" in state["credit"]
     page.click("#sa3-open-full", modifiers=["Alt"], no_wait_after=True, trial=True)   # it is there to be clicked
+    # Nor does a body's panel offer Suggest Changes, as it does on the site.
+    page.evaluate("() => window.SABandKit.showInfo ? window.SABandKit.showInfo('TRAPPIST-1e') : window.__SA3.search('TRAPPIST-1e')")
+    panel = page.locator("#_sa_info_panel")
+    panel.wait_for(state="visible")
+    assert "TRAPPIST-1e" in panel.inner_text()
+    assert panel.get_by_role("button", name="Suggest Changes").count() == 0
     assert not errors, errors
 
 

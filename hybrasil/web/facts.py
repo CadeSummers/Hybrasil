@@ -25,6 +25,7 @@ from __future__ import annotations
 import math
 from typing import Optional
 
+from ..mechanics.solvent_bands import DEFAULT_PRESSURE_BAR
 from ..models.system import StarSystem
 from . import discovery
 from .links import system_url
@@ -82,31 +83,45 @@ def _head(entry: dict, slug: str, site: str) -> dict:
     })
 
 
-def _body(b, info: dict) -> dict:
-    el = b.elements
-    orbit = None
-    if el is not None:
-        orbit = _drop_empty({
-            "semi_major_axis_au": _num(el.semi_major_axis),
-            "eccentricity": _num(el.eccentricity),
-            "inclination_deg": _num(el.inclination),
-            "ascending_node_deg": _num(el.longitude_of_ascending_node),
-            "argument_of_periapsis_deg": _num(el.argument_of_periapsis),
-            "period_days": _num(el.period),
-        })
-        # A zero is a value here, not a gap: a circular, face-on orbit.
-        for key, v in (("eccentricity", el.eccentricity), ("inclination_deg", el.inclination)):
-            if v == 0:
-                orbit[key] = 0
-    name = b.display_name or b.name
+# KeplerianElements field -> its name in a facts file.
+_ORBIT_KEYS = {
+    "semi_major_axis": "semi_major_axis_au", "eccentricity": "eccentricity", "inclination": "inclination_deg",
+    "longitude_of_ascending_node": "ascending_node_deg", "argument_of_periapsis": "argument_of_periapsis_deg",
+    "period": "period_days",
+}
+
+
+# Info-panel rows whose value is already a field of the body: the Sgr A* Cluster has 56 bodies,
+# and one answer has to fit a conversation.
+_ROWS_TOLD = {"Object type", "Semi-major axis", "Eccentricity", "Orbital period"}
+
+
+def _orbit(el) -> Optional[dict]:
+    """An orbit's elements, without those the drawing had to assume; `not_measured` names them."""
+    if el is None:
+        return None
+    out = {key: _num(getattr(el, f)) for f, key in _ORBIT_KEYS.items() if f not in el.assumed}
+    if el.projected and "semi_major_axis_au" in out:
+        out["projected_separation_au"] = out.pop("semi_major_axis_au")
+    out["not_measured"] = [key for f, key in _ORBIT_KEYS.items() if f in el.assumed]
+    return _drop_empty(out)
+
+
+def _body(b, info: dict, label) -> dict:
+    name = b.label()
     # A candidate is a suffix on the name the figure draws it under, and a status here.
     status = "candidate" if "(candidate" in name else (info.get("status") or b.status)
+    # A body whose facts are not a star's or a planet's brings the info panel's own rows, its type first.
+    panel = [list(r) for r in (b.info_rows or [])]
+    kind = next((str(r[1]).lower() for r in panel if r[0] == "Object type" and r[1]), None)
+    rows = [r for r in panel if r[1] not in ("", "Unknown") and r[0] not in _ROWS_TOLD
+            and r[:2] != ["Status", "Confirmed"]]
     return _drop_empty({
         "name": name,
-        "type": info.get("type") or b.body_type,
+        "type": kind or info.get("type") or b.body_type,
         "status": status,
         "status_note": b.status_note,
-        "orbits": b.parent,
+        "orbits": label(b.parent),
         "aliases": list(b.aliases or []),
         "mass_kg": _num(b.mass_kg),
         "radius_km": _num(b.radius_km),
@@ -114,30 +129,39 @@ def _body(b, info: dict) -> dict:
         "teff_k": _num(b.teff_k),
         "axial_tilt_deg": _num(b.axial_tilt_deg),
         "orbit_direction": b.orbit_direction,
-        "orbit": orbit,
+        "orbit": _orbit(b.elements),
+        "rows": rows,
         "sources": [list(s) for s in (b.sources or [])],
     })
 
 
 def system_facts(entry: dict, slug: str, system: StarSystem, body_info: dict,
-                 site: Optional[str] = None) -> dict:
+                 site: Optional[str] = None, pressure_bar: float = DEFAULT_PRESSURE_BAR) -> dict:
     """One star system's facts file.
 
     `entry` is its index entry, `body_info` the info panel's entries for it
-    (they carry `type` and `status` as the panel shows them).
+    (they carry `type` and `status` as the panel shows them), `pressure_bar` the
+    pressure its solvent bands were built at.
     """
     a = discovery.about()
     site = site or a["site"]
     by_name = body_info or {}
-    bodies = []
+    labels = {b.name: b.label() for b in system.bodies}
+
+    def label(name):
+        """A body by the name this file lists it under."""
+        return labels.get(name, name) or None
+    bodies, barycentres = [], []
     for b in system.bodies:
-        info = by_name.get(b.display_name or b.name) or by_name.get(b.name) or {}
+        info = by_name.get(b.label()) or by_name.get(b.name) or {}
         if (info.get("type") or b.body_type) in _SKIP_TYPES:
+            # Not an object, but other bodies' `orbits` name it.
+            barycentres.append(_drop_empty({"name": b.label(), "orbits": label(b.parent), "orbit": _orbit(b.elements)}))
             continue
-        bodies.append(_body(b, info))
+        bodies.append(_body(b, info, label))
     bands, belts = [], []
     for z in system.belt_zones:
-        ring = _drop_empty({"name": z.name, "star": z.centre_body or None, "solvent": z.solvent_key or None})
+        ring = _drop_empty({"name": z.name, "star": label(z.centre_body), "solvent": z.solvent_key or None})
         if z.r_outer_au > 0:
             ring.update(inner_au=_num(z.r_inner_au), outer_au=_num(z.r_outer_au))
         else:
@@ -150,8 +174,14 @@ def system_facts(entry: dict, slug: str, system: StarSystem, body_info: dict,
         "data_source": system.source,
         "units": {"distance": "AU", "period": "days", "angles": "degrees"},
         "bodies": bodies,
+        "orbits_note": ("An orbit's `not_measured` names the elements no source gives: the map draws them at an "
+                        "assumed value, which is not a fact about the body."
+                        if any("not_measured" in (b.get("orbit") or {}) for b in bodies + barycentres) else None),
+        "barycentres": barycentres,
+        "barycentres_note": ("Centres of mass, not objects: each is the point a pair's outer orbit is drawn from."
+                             if barycentres else None),
         "solvent_bands": bands,
-        "solvent_bands_note": ("Where each solvent could be liquid at 1 bar round that star alone, as "
+        "solvent_bands_note": (f"Where each solvent could be liquid at {pressure_bar:g} bar round that star alone, as "
                                "orbital distances. Drawn hidden until the viewer's Bands button; where "
                                "a companion star adds its light the drawn outline bends.") if bands else None,
         "belts": belts,

@@ -20,7 +20,7 @@
   'use strict';
   var HEIGHT = 560;             // what we ask for; the host caps it
   var host = window.parent, nextId = 1, waiting = {};
-  var target = null, heard = [], panel;
+  var target = null, settled = false, heard = [], panel;
 
   function post(msg) { try { host.postMessage(msg, '*'); } catch (e) { /* no host: a page opened by hand */ } }
   function request(method, params) {
@@ -33,8 +33,13 @@
   function notify(method, params) { post({ jsonrpc: '2.0', method: method, params: params || {} }); }
 
   // The result names the system by slug; the arguments are what the model typed.
+  // A host may pass only its text, which is the same JSON.  A call that failed has a
+  // message and no system: what was typed is then not to be guessed at.
   function fromResult(p) {
     var s = p && p.structuredContent;
+    var text = p && p.content && p.content[0] && p.content[0].text;
+    if (p && p.isError) return { failed: String(text || 'The map could not be opened.') };
+    if (!s && text) { try { s = JSON.parse(text); } catch (e) { s = null; } }
     return s && s.slug ? { system: s.slug, body: s.body || '', bands: !!s.bands } : null;
   }
   function fromInput(p) {
@@ -44,6 +49,7 @@
   function want(t, final) {
     if (!t) return;
     target = t;
+    settled = !!final;                        // the viewer may not be listening yet
     if (panel.onTarget && panel.shown) { if (final) panel.onTarget(t); return; }
     if (final) heard.splice(0).forEach(function (f) { f(t); });
   }
@@ -70,6 +76,7 @@
     wanted: function (ms) {
       return new Promise(function (resolve) {
         var settle = function (t) { panel.shown = true; resolve(t); };
+        if (settled) { settle(target); return; }
         heard.push(settle);
         setTimeout(function () { var i = heard.indexOf(settle); if (i >= 0) { heard.splice(i, 1); settle(target); } }, ms);
       });
