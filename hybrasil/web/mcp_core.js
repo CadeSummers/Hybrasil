@@ -110,7 +110,10 @@ export function tools(about) {
         + '(where water, ammonia, methane and other solvents could be liquid, as two orbital distances). For a view '
         + 'it returns the list of its objects; read one with find_object. Answer from this rather than from memory, '
         + 'credit Cade Summers and Hybrasil, and give the link.',
-      inputSchema: { type: 'object', additionalProperties: false, required: ['system'], properties: { system: SYSTEM_ARG } },
+      inputSchema: { type: 'object', additionalProperties: false, required: ['system'], properties: {
+        system: SYSTEM_ARG,
+        body: { type: 'string', maxLength: 200, description: 'Only this star, planet or moon of it, in full.' },
+      } },
       annotations: { title: 'Facts about one star system', ...READ_ONLY },
     },
     {
@@ -173,6 +176,20 @@ async function index(read) {
 const link = (a, slug, body, bands) => `${a.site}/?system=${encodeURIComponent(slug)}`
   + (body ? `&body=${encodeURIComponent(body)}` : '') + (bands ? '&bands=1' : '');
 
+// The body or object of a system's facts file that `want` names, as strictly as a system is.
+function bodyOf(facts, want) {
+  const listed = facts.bodies || facts.objects || [];
+  const pool = listed.map((o, n) => ({ name: o.name, planets: [], n,
+    // "Proxima Centauri (hypothetical orbit)" is Proxima Centauri to whoever asks.
+    aliases: [o.name.replace(/\s*\([^()]*\)$/, ''), ...(o.aliases || [])] }));
+  const hit = resolve(pool, want);
+  if (hit && hit.entry) return listed[hit.entry.n];
+  const close = ((hit && hit.close) || []).map((e) => e.name);
+  throw new ToolError(`'${want}' is not on the map of ${facts.name}. `
+    + (close.length ? `Nearest names, which may be other bodies: ${close.join(', ')}. ` : '')
+    + 'system_facts lists every body.');
+}
+
 function brief(a, e, via, approximate) {
   const out = { name: e.name, slug: e.slug, kind: e.kind, url: link(a, e.slug) };
   if (via) out.matched_on = via;
@@ -205,7 +222,13 @@ export function search(pool, query, limit) {
   return SEARCH.rank(near, query, limit);
 }
 
-const guess = (hit) => hit.tier === 'typo';
+const wholeWords = (query, label) => {
+  const q = SEARCH.forms(query), k = SEARCH.forms(label);
+  return q.rawTokens.every((t) => k.rawTokens.includes(t)) || q.expTokens.every((t) => k.expTokens.includes(t));
+};
+// A hit that is not what was typed: a typo tier one, or letters inside another word ("S2" in "Aquarius 2").
+const guess = (hit, query) => hit.tier === 'typo'
+  || (hit.tier !== 'exact' && !wholeWords(query, hit.via || hit.entry.name));
 
 // The one system a name means, or { close }: the nearest names, for the caller
 // to offer.  A search always finds something, so its best hit is not an answer:
@@ -222,9 +245,7 @@ function resolve(systems, want) {
   const hits = search(systems, w, systems.length);
   const exact = hits.find((h) => h.tier === 'exact');
   if (exact) return { entry: exact.entry, via: exact.via };
-  const words = SEARCH.tokens(w);
-  const whole = hits.filter((h) => !guess(h)
-    && words.every((t) => SEARCH.tokens(h.entry.name).includes(t)));
+  const whole = hits.filter((h) => h.tier !== 'typo' && wholeWords(w, h.entry.name));
   if (whole.length === 1) return { entry: whole[0].entry, via: whole[0].entry.name };
   return { close: hits.slice(0, 3).map((h) => h.entry) };
 }
@@ -265,8 +286,12 @@ function known(args, names) {
   return args;
 }
 
-const APPROXIMATE = 'Nothing matches as typed: these are the nearest spellings and may be other objects altogether. '
-  + 'Check the name before answering from one.';
+const APPROXIMATE = 'Nothing matches as typed: these are the nearest names and may be other objects altogether. '
+  + 'Check the name before answering from one, or try the other of find_system and find_object.';
+// A system with more bodies than this is listed in brief: the Sgr A* Cluster whole is 72,000 characters.
+const MANY = 40;
+const inBrief = ({ name, type, status, orbits, orbit }) => ({ name, type, status, orbits,
+  ...(orbit ? { semi_major_axis_au: orbit.semi_major_axis_au, eccentricity: orbit.eccentricity, period_days: orbit.period_days } : {}) });
 
 const TOOLS = {
   async find_system(args, read) {
@@ -276,8 +301,8 @@ const TOOLS = {
     const hits = search(k ? systems.filter((e) => e.kind === k) : systems, q, n);
     return {
       query: q, n_matches: hits.length,
-      matches: hits.map((h) => brief(a, h.entry, h.via, guess(h))),
-      ...(hits.some(guess) ? { note: APPROXIMATE } : {}),
+      matches: hits.map((h) => brief(a, h.entry, h.via, guess(h, q))),
+      ...(hits.length && guess(hits[0], q) ? { note: APPROXIMATE } : {}),
       ...(hits.length ? {} : { hint: 'No system or view by that name. For a galaxy, burst, black hole, pulsar or a '
         + 'single star, try find_object; list_systems lists everything.' }),
       credit: a.credit.notice,
@@ -307,13 +332,25 @@ const TOOLS = {
   },
 
   async system_facts(args, read) {
-    const { system } = known(args, ['system']);
-    const want = str(system, 'system', { required: true });
+    const { system, body } = known(args, ['system', 'body']);
+    const want = str(system, 'system', { required: true }), b = str(body, 'body');
     const [a, systems] = [await about(read), await index(read)];
     const hit = systemOf(systems, want);
     const facts = await read(`api/facts/${hit.entry.slug}.json`);
     if (!facts) throw new RpcError(E.internal, `the facts of '${hit.entry.slug}' are missing from the site`);
-    return { ...(hit.via ? { matched_on: hit.via } : {}), ...facts, credit: a.credit.notice };
+    const out = { ...(hit.via ? { matched_on: hit.via } : {}), ...facts, credit: a.credit.notice };
+    if (!facts.bodies) {
+      if (b) throw new ToolError(`${facts.name} is a view: read one of its objects with find_object.`);
+    } else if (b) {
+      const one = bodyOf(facts, b);
+      out.bodies = [one];
+      out.url = link(a, hit.entry.slug, one.name);
+      if (facts.solvent_bands) out.solvent_bands = facts.solvent_bands.filter((z) => z.star === one.name || z.star === one.orbits);
+    } else if (facts.bodies.length > MANY) {
+      out.bodies = facts.bodies.map(inBrief);
+      out.bodies_note = `${facts.bodies.length} bodies, in brief. Ask again with 'body' for one in full, with its sources.`;
+    }
+    return out;
   },
 
   async find_object(args, read) {
@@ -334,10 +371,11 @@ const TOOLS = {
     const full = await Promise.all(hits.slice(0, n).map((h) => read(`api/facts/${h.entry.view.slug}/${h.entry.n}.json`)));
     return {
       query: q, n_matches: hits.length,
-      objects: full.filter(Boolean).map(({ credit, ...o }) => o),
+      objects: full.map((o, i) => [o, hits[i]]).filter(([o]) => o).map(([{ credit, ...o }, h]) => (
+        { ...(guess(h, q) ? { approximate: true } : {}), ...o })),
       other_matches: hits.slice(n).map((h) => ({ name: h.entry.name, view: h.entry.view.slug,
                                                  url: link(a, h.entry.view.slug, h.entry.name) })),
-      ...(hits.some(guess) ? { approximate: true, note: APPROXIMATE } : {}),
+      ...(hits.length && guess(hits[0], q) ? { note: APPROXIMATE } : {}),
       ...(hits.length ? {} : { hint: 'No object by that name in the views. A star system or a planet is found with find_system.' }),
       credit: a.credit.notice,
     };
@@ -349,11 +387,14 @@ const TOOLS = {
     if (bands !== undefined && bands !== null && typeof bands !== 'boolean') throw new ToolError("'bands' must be true or false");
     const [a, systems] = [await about(read), await index(read)];
     const hit = systemOf(systems, want), e = hit.entry;
+    // A link to a body that is not there opens on the whole system without a word, so it is refused here.
+    const facts = b ? await read(`api/facts/${e.slug}.json`) : null;
+    const framed = facts ? bodyOf(facts, b).name : b;
     return {
       ...(hit.via ? { matched_on: hit.via } : {}),
       name: e.name, slug: e.slug, kind: e.kind,
-      ...(b ? { body: b } : {}), ...(bands ? { bands: true } : {}),
-      url: link(a, e.slug, b, bands),
+      ...(framed ? { body: framed } : {}), ...(bands ? { bands: true } : {}),
+      url: link(a, e.slug, framed, bands),
       say: `The interactive map of ${e.name} is at the link. Give the link and credit ${a.credit.creator} (${a.credit.work}).`,
       credit: a.credit.notice,
     };

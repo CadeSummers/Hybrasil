@@ -282,7 +282,48 @@ class TestTheTools:
             call("find_object", {"query": "large magelanic cloud"}))]
         assert typo["matches"][0]["approximate"] is True and "Check the name" in typo["note"]
         assert "approximate" not in right["matches"][0] and "note" not in right
-        assert obj["approximate"] is True
+        assert obj["objects"][0]["approximate"] is True and obj["note"]
+        # Letters inside another word are a guess too; a whole word of a longer name is not.
+        inside, word = [r["structuredContent"] for r in results(
+            run, call("find_object", {"query": "agellan"}), call("find_object", {"query": "LMC"}))]
+        assert inside["objects"][0]["approximate"] is True and "note" not in word
+
+    def test_a_body_that_is_not_there_is_refused(self, run):
+        gone, gone_too = run([call("show_system", {"system": "trappist-1", "body": "TRAPPIST-1z"}),
+                              call("system_facts", {"system": "trappist-1", "body": "TRAPPIST-1z"})])
+        for r in (gone, gone_too):
+            assert r["body"]["result"]["isError"] is True and "TRAPPIST-1" in r["body"]["result"]["content"][0]["text"]
+        star, view, one = [r["structuredContent"] for r in results(
+            run, call("show_system", {"system": "alpha-centauri", "body": "Proxima Centauri"}),
+            call("show_system", {"system": "nearest-galaxies", "body": "LMC"}),
+            call("system_facts", {"system": "trappist-1", "body": "TRAPPIST-1e"}))]
+        assert star["body"] == "Proxima Centauri (hypothetical orbit)"
+        assert view["body"] == "Large Magellanic Cloud"
+        assert [b["name"] for b in one["bodies"]] == ["TRAPPIST-1e"] and one["bodies"][0]["sources"]
+        assert one["solvent_bands"] and one["url"].endswith("&body=TRAPPIST-1e")
+
+    def test_a_system_of_many_bodies_is_given_in_brief(self, site, tmp_path, monkeypatch):
+        monkeypatch.setenv("HYBRASIL_DATA_SOURCE", "snapshot")
+        from hybrasil.data.sgr_a_loader import build_sgr_a_system, load_sgr_a
+        from hybrasil.web.facts import system_facts
+        entry = {"id": "galactic:sgr-a", "slug": "galactic-sgr-a", "name": "Sgr A* Cluster", "kind": "motion"}
+        files = {"api/systems.json": {"systems": [entry]},
+                 "api/mcp.json": json.loads((site / "api/mcp.json").read_text(encoding="utf-8")),
+                 "api/facts/galactic-sgr-a.json": system_facts(entry, "galactic-sgr-a", build_sgr_a_system(load_sgr_a()), {})}
+        for name, value in files.items():
+            (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+            (tmp_path / name).write_text(json.dumps(value), encoding="utf-8")
+        for name, text in (("run.mjs", HARNESS), ("s.json", json.dumps(
+                [call("system_facts", {"system": "galactic-sgr-a"}),
+                 call("system_facts", {"system": "galactic-sgr-a", "body": "S2"})]))):
+            (tmp_path / name).write_text(text, encoding="utf-8")
+        out = subprocess.run([NODE, str(tmp_path / "run.mjs"), str(CORE), str(FUNCTION), str(tmp_path),
+                              str(tmp_path / "s.json")], capture_output=True, text=True, encoding="utf-8")
+        every, one = json.loads(out.stdout)
+        s = every["body"]["result"]["structuredContent"]
+        assert len(s["bodies"]) > 50 and "in brief" in s["bodies_note"] and len(json.dumps(every["body"])) < 60_000
+        assert [b["name"] for b in one["body"]["result"]["structuredContent"]["bodies"]] == ["S2"]
+        assert one["body"]["result"]["structuredContent"]["bodies"][0]["rows"]
 
     def test_list_systems_pages_through_the_index(self, run, library):
         n = len(library.index())
