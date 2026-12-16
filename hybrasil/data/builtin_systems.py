@@ -13,7 +13,7 @@ Sources:
 
 import math
 
-from ..models.elements import KeplerianElements
+from ..models.elements import KeplerianElements, ORIENTATION, SHAPE
 from ..models.body import OrbitalBody
 from ..models.system import StarSystem, BeltZone
 from ..mechanics.orientation import (TOWARD_EARTH,
@@ -528,7 +528,8 @@ def _trappist1(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=89.728, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=336.86,
                         mean_anomaly_at_epoch=_m_at_j2000(2457257.55044, 1.510826, 0.00622, 336.86),
-                        epoch=J2000, period=1.510826)),
+                        epoch=J2000, period=1.510826,
+                        assumed=("longitude_of_ascending_node",))),
 
         OrbitalBody(name="TRAPPIST-1c", body_type="planet", parent="TRAPPIST-1",
                     radius_km=6989.0, mass_kg=7.81e24, color="#EE6633",
@@ -538,7 +539,8 @@ def _trappist1(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=89.778, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=282.45,
                         mean_anomaly_at_epoch=_m_at_j2000(2457258.58728, 2.421937, 0.00654, 282.45),
-                        epoch=J2000, period=2.421937)),
+                        epoch=J2000, period=2.421937,
+                        assumed=("longitude_of_ascending_node",))),
 
         OrbitalBody(name="TRAPPIST-1d", body_type="planet", parent="TRAPPIST-1",
                     radius_km=5020.0, mass_kg=2.32e24, color="#FFAA44",
@@ -548,7 +550,8 @@ def _trappist1(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=89.896, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=351.27,
                         mean_anomaly_at_epoch=_m_at_j2000(2457257.06768, 4.049219, 0.00837, 351.27),
-                        epoch=J2000, period=4.049219)),
+                        epoch=J2000, period=4.049219,
+                        assumed=("longitude_of_ascending_node",))),
 
         OrbitalBody(name="TRAPPIST-1e", body_type="planet", parent="TRAPPIST-1",
                     radius_km=5861.0, mass_kg=4.13e24, color="#44BB66",
@@ -558,7 +561,8 @@ def _trappist1(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=89.793, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=108.37,
                         mean_anomaly_at_epoch=_m_at_j2000(2457257.82771, 6.101013, 0.00510, 108.37),
-                        epoch=J2000, period=6.101013)),
+                        epoch=J2000, period=6.101013,
+                        assumed=("longitude_of_ascending_node",))),
 
         OrbitalBody(name="TRAPPIST-1f", body_type="planet", parent="TRAPPIST-1",
                     radius_km=6658.0, mass_kg=6.21e24, color="#4488CC",
@@ -568,7 +572,8 @@ def _trappist1(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=89.740, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=8.81,
                         mean_anomaly_at_epoch=_m_at_j2000(2457257.07426, 9.207540, 0.01007, 8.81),
-                        epoch=J2000, period=9.207540)),
+                        epoch=J2000, period=9.207540,
+                        assumed=("longitude_of_ascending_node",))),
 
         OrbitalBody(name="TRAPPIST-1g", body_type="planet", parent="TRAPPIST-1",
                     radius_km=7193.0, mass_kg=7.89e24, color="#8844BB",
@@ -578,7 +583,8 @@ def _trappist1(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=89.742, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=191.34,
                         mean_anomaly_at_epoch=_m_at_j2000(2457257.71462, 12.352446, 0.00208, 191.34),
-                        epoch=J2000, period=12.352446)),
+                        epoch=J2000, period=12.352446,
+                        assumed=("longitude_of_ascending_node",))),
 
         OrbitalBody(name="TRAPPIST-1h", body_type="planet", parent="TRAPPIST-1",
                     radius_km=4810.0, mass_kg=1.95e24, color="#AA66DD",
@@ -588,7 +594,8 @@ def _trappist1(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=89.805, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=338.92,
                         mean_anomaly_at_epoch=_m_at_j2000(2457249.60676, 18.772866, 0.00567, 338.92),
-                        epoch=J2000, period=18.772866)),
+                        epoch=J2000, period=18.772866,
+                        assumed=("longitude_of_ascending_node",))),
     ]
     return StarSystem(
         name="TRAPPIST-1",
@@ -664,7 +671,8 @@ def _alpha_centauri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         semi_major_axis=1.1, eccentricity=0.0,
                         inclination=0.0, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=0.0, mean_anomaly_at_epoch=0.0,
-                        epoch=J2000, period=401.8)),
+                        epoch=J2000, period=401.8,
+                        assumed=SHAPE + ("period",), projected=True)),
 
         # Proxima Centauri — best-estimate orbit from Kervella et al. 2017.
         # SMA 8,700 AU, e=0.50 → aphelion ~13,050 AU (consistent with current ~13,000 AU separation).
@@ -703,7 +711,8 @@ def _alpha_centauri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=0.0, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=0.0,
                         mean_anomaly_at_epoch=_m_at_j2000(2460548.59, 11.18465, 0.0, 0.0),
-                        epoch=J2000, period=11.18465)),
+                        epoch=J2000, period=11.18465,
+                        assumed=SHAPE)),
 
         # Proxima d — confirmed, RV detection (Faria et al. 2022).
         # Minimum mass ~0.26 M_Earth; interior to Proxima b.
@@ -717,7 +726,8 @@ def _alpha_centauri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=0.0, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=0.0,
                         mean_anomaly_at_epoch=_m_at_j2000(2460557.55, 5.12338, 0.0, 0.0),
-                        epoch=J2000, period=5.12338)),
+                        epoch=J2000, period=5.12338,
+                        assumed=SHAPE)),
 
         # Proxima c — candidate, disputed (Damasso et al. 2020).
         # Super-Earth at 1.48 AU, at least 5.8 M_Earth; not confirmed by independent groups.
@@ -732,7 +742,8 @@ def _alpha_centauri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         semi_major_axis=1.48, eccentricity=0.0,
                         inclination=0.0, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=0.0, mean_anomaly_at_epoch=90.0,
-                        epoch=J2000, period=1900.0)),
+                        epoch=J2000, period=1900.0,
+                        assumed=SHAPE)),
     ]
     return StarSystem(
         name="Alpha Centauri",
@@ -796,7 +807,8 @@ def _proxima_centauri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=0.0, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=0.0,
                         mean_anomaly_at_epoch=_m_at_j2000(2460548.59, 11.18465, 0.0, 0.0),
-                        epoch=J2000, period=11.18465)),
+                        epoch=J2000, period=11.18465,
+                        assumed=SHAPE)),
 
         OrbitalBody(name="Proxima Centauri d", body_type="planet",
                     parent="Proxima Centauri",
@@ -808,7 +820,8 @@ def _proxima_centauri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=0.0, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=0.0,
                         mean_anomaly_at_epoch=_m_at_j2000(2460557.55, 5.12338, 0.0, 0.0),
-                        epoch=J2000, period=5.12338)),
+                        epoch=J2000, period=5.12338,
+                        assumed=SHAPE)),
 
         OrbitalBody(name="Proxima Centauri c", body_type="planet",
                     parent="Proxima Centauri",
@@ -821,7 +834,8 @@ def _proxima_centauri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         semi_major_axis=1.48, eccentricity=0.0,
                         inclination=0.0, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=0.0, mean_anomaly_at_epoch=90.0,
-                        epoch=J2000, period=1900.0)),
+                        epoch=J2000, period=1900.0,
+                        assumed=SHAPE)),
     ]
     return StarSystem(
         name="Proxima Centauri",
@@ -960,7 +974,8 @@ def _upsilon_andromedae(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=0.0, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=0.0,
                         mean_anomaly_at_epoch=_PA_UPS_AND_B,
-                        epoch=_J2016, period=6.24498e6)),
+                        epoch=_J2016, period=6.24498e6,
+                        assumed=SHAPE + ("period",), projected=True)),
     ]
     return StarSystem(
         name="Upsilon Andromedae",
@@ -1113,7 +1128,8 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         longitude_of_ascending_node=_NODE_55CNC_A,
                         argument_of_periapsis=86.0,
                         mean_anomaly_at_epoch=_m_at_j2000(2455733.0060, 0.73654737, 0.05, 86.0),
-                        epoch=J2000, period=0.73654737)),
+                        epoch=J2000, period=0.73654737,
+                        assumed=("longitude_of_ascending_node",))),
 
         OrbitalBody(name="55 Cancri b", body_type="planet",
                     parent="55 Cancri A", display_name="55 Cnc b (Galileo)",
@@ -1125,7 +1141,8 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         longitude_of_ascending_node=_NODE_55CNC_A,
                         argument_of_periapsis=-21.5,
                         mean_anomaly_at_epoch=_m_at_j2000(2455495.587, 14.6516, 0.0, -21.5),
-                        epoch=J2000, period=14.6516)),
+                        epoch=J2000, period=14.6516,
+                        assumed=("inclination", "longitude_of_ascending_node"))),
 
         OrbitalBody(name="55 Cancri c", body_type="planet",
                     parent="55 Cancri A", display_name="55 Cnc c (Brahe)",
@@ -1137,7 +1154,8 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         longitude_of_ascending_node=_NODE_55CNC_A,
                         argument_of_periapsis=2.4,
                         mean_anomaly_at_epoch=_m_at_j2000(2455492.02, 44.3989, 0.03, 2.4),
-                        epoch=J2000, period=44.3989)),
+                        epoch=J2000, period=44.3989,
+                        assumed=("inclination", "longitude_of_ascending_node"))),
 
         OrbitalBody(name="55 Cancri f", body_type="planet",
                     parent="55 Cancri A", display_name="55 Cnc f (Harriot)",
@@ -1149,7 +1167,8 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         longitude_of_ascending_node=_NODE_55CNC_A,
                         argument_of_periapsis=-97.6,
                         mean_anomaly_at_epoch=_m_at_j2000(2455491.5, 259.88, 0.08, -97.6),
-                        epoch=J2000, period=259.88)),
+                        epoch=J2000, period=259.88,
+                        assumed=("inclination", "longitude_of_ascending_node"))),
 
         OrbitalBody(name="55 Cancri d", body_type="planet",
                     parent="55 Cancri A", display_name="55 Cnc d (Lipperhey)",
@@ -1183,7 +1202,8 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         longitude_of_ascending_node=_NODE_55CNC_A,
                         argument_of_periapsis=-95.11,
                         mean_anomaly_at_epoch=256.105,
-                        epoch=J2000, period=3827.1)),
+                        epoch=J2000, period=3827.1,
+                        assumed=("inclination", "longitude_of_ascending_node"))),
 
         # 55 Cnc B -- an M4.5 V common-proper-motion companion 84.8 arcsec from
         # A, 1068 AU in projection at 12.59 pc.  Its orbit is the lofti_gaia
@@ -1226,7 +1246,8 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         longitude_of_ascending_node=_NODE_55CNC_B,
                         argument_of_periapsis=90.0,
                         mean_anomaly_at_epoch=0.0,
-                        epoch=2455495.7, period=6.7994)),
+                        epoch=2455495.7, period=6.7994,
+                        assumed=ORIENTATION)),
 
         # The paper puts B's habitable zone at 0.055-0.14 AU and c near its
         # outer edge, hence green.
@@ -1240,7 +1261,8 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         longitude_of_ascending_node=_NODE_55CNC_B,
                         argument_of_periapsis=90.0,
                         mean_anomaly_at_epoch=0.0,
-                        epoch=2455491.8, period=33.747)),
+                        epoch=2455491.8, period=33.747,
+                        assumed=ORIENTATION)),
     ]
     return StarSystem(
         name="55 Cancri",
@@ -1318,7 +1340,7 @@ _CASTOR_ROWS = [
     NodeRow("alf Gem Cb", "star", mass_sun=0.6, luminosity_sun=0.0733, teff_k=3820,
             separation_from="alf Gem Ca", a_au=0.01813, e=0.0, period_d=0.814282212,
             inclination_deg=86.29, node_deg=0.0, omega_deg=90.0, periastron_jd=2449345.112327,
-            omega_refers_to="primary (Ca)"),
+            omega_refers_to="primary (Ca)", assumed=("longitude_of_ascending_node",)),
 ]
 # Castor Cc, the candidate brown dwarf round YY Gem: a planet.  a, e, P and the
 # mass are cells of its Unconfirmed row; i, node, omega and T are in that row's
@@ -1326,7 +1348,8 @@ _CASTOR_ROWS = [
 _CASTOR_CC = NodeRow("alf Gem Cc", "star", mass_sun=0.05,
                      separation_from="alf Gem Cab", a_au=15.40084, e=0.11, period_d=19785.0,
                      inclination_deg=86.29, node_deg=0.0, omega_deg=37.6, periastron_jd=2454805.0,
-                     omega_refers_to="primary (Cab)")
+                     omega_refers_to="primary (Cab)",
+                     assumed=("inclination", "longitude_of_ascending_node"))
 # The host row's position and distance: 'RA (deg, ICRS)', 'Dec (deg, ICRS)',
 # 'Distance (ly)' (the Torres 2022 orbital parallax, 66.36 mas).
 _SKY_CASTOR = (113.650002, 31.888639, 49.15)

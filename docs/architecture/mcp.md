@@ -125,15 +125,25 @@ what the system *is*, a few kilobytes:
 - **A star system** (`system_facts()`): `bodies`, each with its type, status,
   what it orbits, mass, radius, luminosity, its orbit (AU, days, degrees) and its
   sources; `solvent_bands`, each the two orbital distances round one star, or
-  `liquid: false` where the solvent has no liquid phase at 1 bar; the description;
-  the link; the credit. A barycentre is left out. It is read from the same
+  `liquid: false` where the solvent has no liquid phase at the pressure the bands
+  were built at, which the note states; the description; the link; the credit.
+  `orbits` and `star` give the name the file itself lists. A barycentre is not a
+  body: they are in `barycentres`, because other bodies' `orbits` name them. A body
+  with info-panel rows of its own (the Sgr A* Cluster's) brings them as `rows`, and
+  its type from them. It is read from the same
   `StarSystem` the scene was drawn from (`SystemLibrary._system()`), so the two
   cannot disagree.
 - **A view** (`view_facts()`): a summary with the name of every object, and one
   file an object, holding what the info panel says about it as `[label, value,
   note]` rows. One file each because of the 10 ms above: Nearby Stellar Motion's
   objects are a megabyte together.
-- **Rules:** a missing value is left out, never written as null or 0. Every file
+- **Rules:** a missing value is left out, never written as null or 0. That includes
+  what the drawing had to make up: a loader names those elements in
+  `KeplerianElements.assumed`, the facts file leaves them out and lists them in the
+  orbit's `not_measured`. A pair with no orbit has `projected_separation_au` in place
+  of a semi-major axis (`KeplerianElements.projected`). **A new loader or built-in
+  that fills in an element must mark it.** Not caught: an eccentricity of 0 that
+  `data/four_plus_stars/infer.py` gave a close pair with a published orbit. Every file
   carries `credit` (author, ORCID, licence, citation, notice); the data is CC BY-SA
   4.0, which requires it.
 
@@ -163,6 +173,11 @@ what the system *is*, a few kilobytes:
   and correct; an unknown tool is a protocol error.
 - **Resources:** `hybrasil://about`, `hybrasil://index`, the template
   `hybrasil://system/{slug}`, and the panel.
+- **A search hit is not an answer.** `resolve()` takes a slug, an id, a name, alias
+  or planet (in either spelling), or whole words of just one entry's own name.
+  Anything looser is an `isError` result that offers the nearest names: "Altair" used
+  to come back as Capella. `find_system` and `find_object` mark a typo-tier match
+  `approximate`.
 - **Search** is `system_search.js`'s ranking, the More Modeled Systems box's. Its
   typo tier is most of its cost (8 to 46 ms over the views' 1,438 names), so
   `search()` asks for it only when nothing matched as typed, and then only over
@@ -178,17 +193,24 @@ what the system *is*, a few kilobytes:
 `show_system` carries `_meta.ui.resourceUri`, a `ui://hybrasil/viewer-<hash>.html`
 resource: the web app's own viewer page in its embedded layout
 (`mcp_panel.panel_html()`), every URL absolute, with `mcp_panel.js` ahead of the
-viewer. The hash is of the page, because a host caches a panel by its URI.
+viewer. The hash is of the page, because a host caches a panel by its URI. The server
+answers any `viewer-<hash>` with today's page, for a client whose tool list is older
+than the last deploy.
 
 - **Embedded layout** (`EMBED` in `three_viewer.js`; `?embed=1` on the site is the
   same): the phone's layout at any size, no intro, no opening picture, no featured
-  row, no More Modeled Systems, no Suggest Changes. The credit becomes "Hybrasil ·
+  row, no More Modeled Systems, no Suggest Changes (the info panel's button included). The credit becomes "Hybrasil ·
   created by … · open the full map", which in a panel asks the host to open the
-  link (`ui/open-link`).
+  link (`ui/open-link`). Every other web link in a panel goes the same way, the info
+  panel's sources among them.
 - **Which system:** the panel waits for `ui/notifications/tool-result` and opens
   `structuredContent.slug` (`PANEL.wanted()`, then `linkedSystem()` and
   `applyLink()`, the link's own path). After eight seconds without one it uses
-  the tool's arguments.
+  the tool's arguments. A result that came before the viewer was listening is used at
+  once.
+- **When it cannot:** a failed call, a name that is not on the map or a scene that
+  will not load puts up a notice (`openPanelTarget()`) and opens nothing. It never
+  falls back to another system, as the site does.
 - **What it may load:** `ui.csp` declares the site (`connectDomains`, and
   `resourceDomains` for the sky) and `cdn.jsdelivr.net` (three.js). `_headers`
   sends `Access-Control-Allow-Origin: *` on `api/` and `sky/` for it.

@@ -17,6 +17,7 @@ import json
 import shutil
 import subprocess
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -249,6 +250,40 @@ class TestTheTools:
         assert {**file, "credit": NOTICE} == by_slug
         assert by_name["slug"] == "solar" and any(b["name"] == "Earth" for b in by_name["bodies"])
 
+    def test_a_name_that_is_not_on_the_map_is_never_answered_for_another(self, run):
+        # Each of these is a typo away from something that is there.
+        out = run([call(tool, {"system": name}) for tool in ("system_facts", "show_system")
+                   for name in ("trapist", "Solar Sistem", "Nearest Galaxy", "Rigil")])
+        for r in out:
+            res = r["body"]["result"]
+            assert res["isError"] is True and "structuredContent" not in res
+            assert "not the name of a system" in res["content"][0]["text"]
+        assert "TRAPPIST-1 (trappist-1)" in out[0]["body"]["result"]["content"][0]["text"]
+        # Written another way, one of its planets, or whole words of one name only: still an answer, and marked.
+        for asked, slug in (("trappist", "trappist-1"), ("TRAPPIST-1e", "trappist-1"), ("galaxies", "nearest-galaxies")):
+            r, = results(run, call("show_system", {"system": asked}))
+            assert r["structuredContent"]["slug"] == slug and r["structuredContent"]["matched_on"]
+        # Words that fit several are offered, not chosen between.
+        many, = run([call("show_system", {"system": "nearest"})])
+        assert many["body"]["result"]["isError"] is True
+
+    def test_gliese_and_gj_are_one_catalog(self, tmp_path):
+        js = tmp_path / "s.mjs"
+        js.write_text("const { search } = await import(" + json.dumps(CORE.as_uri()) + ");"
+                      "const pool = [{name: 'GJ 581'}, {name: 'Gliese 12'}];"
+                      "console.log(JSON.stringify(['Gliese 581', 'GJ 12', 'Gl 581'].map((q) => "
+                      "{ const h = search(pool, q, 5)[0]; return [h.entry.name, h.tier]; })));", encoding="utf-8")
+        out = subprocess.run([NODE, str(js)], capture_output=True, text=True, encoding="utf-8")
+        assert json.loads(out.stdout) == [["GJ 581", "exact"], ["Gliese 12", "exact"], ["GJ 581", "exact"]], out.stderr
+
+    def test_a_spelling_guess_is_marked_as_one(self, run):
+        typo, right, obj = [r["structuredContent"] for r in results(
+            run, call("find_system", {"query": "trapist"}), call("find_system", {"query": "trappist"}),
+            call("find_object", {"query": "large magelanic cloud"}))]
+        assert typo["matches"][0]["approximate"] is True and "Check the name" in typo["note"]
+        assert "approximate" not in right["matches"][0] and "note" not in right
+        assert obj["approximate"] is True
+
     def test_list_systems_pages_through_the_index(self, run, library):
         n = len(library.index())
         first, planetary = [r["structuredContent"] for r in results(run, call("list_systems"),
@@ -321,6 +356,14 @@ class TestResources:
         assert c["_meta"]["ui"]["csp"] == {"connectDomains": ["https://hybrasil.app"],
                                            "resourceDomains": ["https://hybrasil.app", "https://cdn.jsdelivr.net"]}
 
+    def test_a_panel_address_from_before_a_deploy_still_opens(self, run, site):
+        p = json.loads((site / "api/mcp-panel.json").read_text(encoding="utf-8"))
+        old = "ui://hybrasil/viewer-0123456789.html"
+        res, = results(run, modern("resources/read", {"uri": old}))
+        assert res["contents"][0]["uri"] == old and res["contents"][0]["text"] == p["html"]
+        bad, = run([modern("resources/read", {"uri": "ui://hybrasil/other.html"})])
+        assert bad["body"]["error"]["code"] == -32602
+
     def test_a_missing_resource_is_an_error_in_each_eras_code(self, run):
         new, old, odd = run([modern("resources/read", {"uri": "hybrasil://system/no-such"}),
                              legacy("resources/read", {"uri": "hybrasil://system/no-such"}),
@@ -372,7 +415,8 @@ window.addEventListener('message', (ev) => {
   }
   if (m.method === 'ui/notifications/initialized') {
     send({jsonrpc: '2.0', method: 'ui/notifications/tool-input', params: {arguments: window.TOOL.arguments}});
-    setTimeout(() => send({jsonrpc: '2.0', method: 'ui/notifications/tool-result', params: window.TOOL.result}), 200);
+    const result = () => send({jsonrpc: '2.0', method: 'ui/notifications/tool-result', params: window.TOOL.result});
+    if (window.TOOL.delay === 0) result(); else setTimeout(result, 200);
   }
   if (m.method === 'ui/notifications/size-changed') window.size = m.params;
   if (m.method === 'ui/open-link') { window.opened = m.params.url; send({jsonrpc: '2.0', id: m.id, result: {}}); }
@@ -473,4 +517,64 @@ def test_the_panel_frames_the_body_asked_for_and_offers_no_other_system(page, pa
         suggest: [...document.querySelectorAll('button')].filter((b) => b.offsetParent && /Suggest Changes/.test(b.textContent)).length,
         info: document.body.innerText.includes('TRAPPIST-1e')})""")
     assert shown == {"featured": 0, "suggest": 0, "info": True}
+    assert not errors, errors
+
+
+@pytest.mark.browser
+def test_the_panel_does_not_wait_for_a_result_it_already_has(page, panel_host):
+    url, _ = panel_host
+    # The host answers at once and the index is slow: the result is there before the viewer listens.
+    page.route("**/api/systems.json", lambda route: (time.sleep(1.5), route.continue_()))
+    page.add_init_script("""const t0 = performance.now(); window.waited = null;
+        const t = setInterval(() => { if (window.__SA3 && window.__SA3.key) { window.waited = performance.now() - t0;
+          clearInterval(t); } }, 20);""")
+    tool = {"delay": 0, "arguments": {"system": "trappist-1"},
+            "result": {"content": [], "structuredContent": {"slug": "trappist-1"}}}
+    frame, errors = _open_panel(page, url, tool)
+    assert frame.evaluate("window.__SA3.key") == "trappist-1"
+    assert 1500 < frame.evaluate("window.waited") < 8000        # not the eight-second wait
+    assert not errors, errors
+
+
+@pytest.mark.browser
+@pytest.mark.parametrize("result, says", [
+    ({"isError": True, "content": [{"type": "text", "text": "'Sirius' is not the name of a system"}]}, "not found"),
+    ({"content": []}, "Sirius"),
+])
+def test_the_panel_never_shows_another_system_for_one_it_lacks(page, panel_host, result, says):
+    url, _ = panel_host
+    frame, errors = _open_panel(page, url, {"arguments": {"system": "Sirius"}, "result": result})
+    notice = frame.locator("#sa3-panel-notice")
+    assert notice.is_visible() and says in notice.inner_text()
+    assert not frame.evaluate("window.__SA3.key")
+    # A later call for a system that is there clears it.
+    page.evaluate("""() => document.getElementById('v').contentWindow.postMessage({jsonrpc: '2.0',
+        method: 'ui/notifications/tool-result', params: {structuredContent: {slug: 'trappist-1'}}}, '*')""")
+    frame.wait_for_function("() => window.__SA3.key === 'trappist-1'")
+    frame.wait_for_function("() => !document.getElementById('sa3-panel-notice')")
+    assert not errors, errors
+
+
+@pytest.mark.browser
+def test_the_panel_says_so_when_a_scene_will_not_load(page, panel_host):
+    url, _ = panel_host
+    page.route("**/api/systems/trappist-1.json", lambda route: route.abort())
+    frame, _ = _open_panel(page, url, {"arguments": {"system": "trappist-1"},
+                                       "result": {"content": [], "structuredContent": {"slug": "trappist-1"}}})
+    assert "could not be loaded" in frame.locator("#sa3-panel-notice").inner_text()
+    assert not frame.evaluate("window.__SA3.key")
+
+
+@pytest.mark.browser
+def test_a_source_in_the_panel_opens_through_the_host(page, panel_host):
+    url, _ = panel_host
+    tool = {"arguments": {"system": "trappist-1", "body": "TRAPPIST-1e"},
+            "result": {"content": [], "structuredContent": {"slug": "trappist-1", "body": "TRAPPIST-1e"}}}
+    frame, errors = _open_panel(page, url, tool)
+    source = frame.locator("#_sa_info_panel a[target=_blank]").first
+    source.wait_for(state="visible")
+    href = source.evaluate("a => a.href")
+    source.evaluate("a => a.click()")
+    page.wait_for_function("() => !!window.opened")
+    assert page.evaluate("window.opened") == href
     assert not errors, errors

@@ -40,7 +40,7 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from . import object_sources
-from ..models.elements import KeplerianElements
+from ..models.elements import KeplerianElements, ORIENTATION, SHAPE
 from ..models.body import OrbitalBody
 from ..models.system import StarSystem
 from ..mechanics.orientation import (Z_AXIS, band_plane, partner_plane, plane_basis, reversed_orbit,
@@ -972,6 +972,10 @@ def _companion_elements(star: StarRecord, own_mass_sun: Optional[float],
         mean_anomaly_at_epoch=_phase_deg(star.component),
         epoch=J2000,
         period=derive_period_days(a, total_sun * M_SUN_KG),
+        assumed=(ORIENTATION + (("eccentricity",) if star.orbit_eccentricity is None else ())
+                 if star.has_solved_orbit else
+                 SHAPE + ("period",) + (("semi_major_axis",) if star.has_assumed_separation else ())),
+        projected=not star.has_solved_orbit and not star.has_assumed_separation,
     )
 
 
@@ -1226,6 +1230,7 @@ def _planet_body(rec: PlanetRecord, parent: str, star_mass_sun: Optional[float],
             mean_anomaly_at_epoch=_phase_deg(rec.name),
             epoch=J2000,
             period=p,
+            assumed=SHAPE if rec.eccentricity is None else ORIENTATION,
         ),
     )
     # Retrograde against its companion or siblings: tilted by the measured mutual inclination from the
@@ -1233,6 +1238,8 @@ def _planet_body(rec: PlanetRecord, parent: str, star_mass_sun: Optional[float],
     # (Against the star's spin it is the star's axis that turns -- _spin_axes.)
     if reversed_orbit(body):
         body.elements.inclination = rec.direction_angle_deg or 180.0
+        if rec.direction_angle_deg:
+            body.elements.assumed = tuple(k for k in body.elements.assumed if k != "inclination")
     return body
 
 
@@ -1338,6 +1345,7 @@ def _moon_body(rec: MoonRecord, planet: OrbitalBody, base_sources: list,
             mean_anomaly_at_epoch=_phase_deg(rec.name),
             epoch=J2000,
             period=p,
+            assumed=SHAPE if rec.eccentricity is None else ORIENTATION,
         ),
     )
 

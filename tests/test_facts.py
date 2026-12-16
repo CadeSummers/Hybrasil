@@ -16,7 +16,7 @@ import pytest
 
 from hybrasil.web import discovery
 from hybrasil.web.app import make_server
-from hybrasil.web.facts import credit
+from hybrasil.web.facts import credit, system_facts
 from hybrasil.web.links import slug, slugs, system_url
 from hybrasil.web.static_site import MCP_FILE, MCP_PANEL_FILE, SITEMAP_FILE, build_site
 from tests.test_static_site import small_library
@@ -85,7 +85,8 @@ class TestSystemFacts:
     def test_a_band_is_two_radii_round_its_star(self, library):
         facts, _ = library.facts("alpha-centauri")
         water = [b for b in facts["solvent_bands"] if b["solvent"] == "water"]
-        assert {b["star"] for b in water} == {"Alpha Centauri A", "Alpha Centauri B", "Proxima Centauri"}
+        assert {b["star"] for b in water} == {"Alpha Centauri A", "Alpha Centauri B",
+                                              "Proxima Centauri (hypothetical orbit)"}
         drawn = [b for b in facts["solvent_bands"] if "inner_au" in b]
         assert len(drawn) > 12 and all(0 < b["inner_au"] < b["outer_au"] for b in drawn)
         # Carbon dioxide has no liquid phase at 1 bar: said so, never given as a ring of radius 0.
@@ -103,6 +104,70 @@ class TestSystemFacts:
         assert by["Proxima Centauri b"]["status"] == "confirmed"
         castor, _ = library.facts("castor")
         assert castor["bodies"] and not any(b["type"] == "barycentre" for b in castor["bodies"])
+
+    def test_every_name_in_orbits_and_star_is_listed(self, library):
+        for e in library.index():
+            if e.get("view"):
+                continue
+            facts, _ = library.facts(e["id"])
+            stars = {b["name"] for b in facts["bodies"]}
+            names = stars | {b["name"] for b in facts.get("barycentres", [])}
+            for b in facts["bodies"] + facts.get("barycentres", []):
+                assert b.get("orbits") is None or b["orbits"] in names, (e["id"], b["name"], b["orbits"])
+            assert all(z["star"] in stars for z in facts.get("solvent_bands", [])), e["id"]
+        castor, _ = library.facts("castor")
+        assert len(castor["barycentres"]) == 4 and "not objects" in castor["barycentres_note"]
+
+    def test_an_assumed_element_is_named_and_never_given(self, library):
+        by = {b["name"]: b["orbit"] for b in library.facts("alpha-centauri")[0]["bodies"] if "orbit" in b}
+        b = by["Proxima Centauri b"]
+        assert b["semi_major_axis_au"] and b["period_days"] and "eccentricity" not in b and "inclination_deg" not in b
+        assert b["not_measured"] == ["eccentricity", "inclination_deg", "ascending_node_deg", "argument_of_periapsis_deg"]
+        # A binary whose orbit is measured keeps all of it; one detection's distance is a projected separation.
+        assert by["Alpha Centauri B"]["inclination_deg"] == 79.2 and "not_measured" not in by["Alpha Centauri B"]
+        assert by["Alpha Centauri Ab (candidate)"]["projected_separation_au"] == 1.1
+        assert "semi_major_axis_au" not in by["Alpha Centauri Ab (candidate)"]
+        # A transit gives an inclination and no node.  Earth's zeros are the ecliptic's definition, so they stay.
+        e = next(x for x in library.facts("trappist-1")[0]["bodies"] if x["name"] == "TRAPPIST-1e")["orbit"]
+        assert e["inclination_deg"] > 89 and e["not_measured"] == ["ascending_node_deg"]
+        earth = next(x for x in library.facts("solar")[0]["bodies"] if x["name"] == "Earth")["orbit"]
+        assert earth["inclination_deg"] == 0 and "not_measured" not in earth
+        # The catalog has no angle columns at all.
+        facts, _ = library.facts("catalog:Test A")
+        for body in facts["bodies"]:
+            if "orbit" in body:
+                assert not {"inclination_deg", "ascending_node_deg", "argument_of_periapsis_deg"} & set(body["orbit"])
+        assert "not_measured" in facts["orbits_note"]
+
+    def test_the_galactic_centre_is_a_black_hole_and_its_stars_bring_their_panel_rows(self, monkeypatch):
+        monkeypatch.setenv("HYBRASIL_DATA_SOURCE", "snapshot")
+        from hybrasil.data.sgr_a_loader import build_sgr_a_system, load_sgr_a
+        facts = system_facts({"id": "galactic:sgr-a", "name": "Sgr A* Cluster"}, "galactic-sgr-a",
+                             build_sgr_a_system(load_sgr_a()), {})
+        by = {b["name"]: b for b in facts["bodies"]}
+        hole = by["Sgr A* (supermassive black hole)"]
+        assert hole["type"] == "supermassive black hole" and any(r[0] == "Distance from the Sun" for r in hole["rows"])
+        s2 = {r[0]: r[1] for r in by["S2"]["rows"]}
+        assert by["S2"]["type"] == "star" and by["S2"]["orbits"] == hole["name"]
+        assert s2["Stellar class"] and s2["Pericentre"] and s2["Orbit source"]
+        assert any("GRAVITY does not see it" in r[2] for r in by["S62 (disputed)"]["rows"])
+        assert not any(r[1] in ("", "Unknown") for b in facts["bodies"] for r in b.get("rows", []))
+        # The largest facts file there is.  Claude stops at about 150,000 characters of one answer.
+        assert len(json.dumps(facts, separators=(",", ":"))) < 75_000
+
+    def test_the_tabs_inferred_orbits_are_known_for_what_they_are(self, monkeypatch):
+        monkeypatch.setenv("HYBRASIL_DATA_SOURCE", "snapshot")
+        from hybrasil.data.planetless_loader import load_planetless
+        rows = [r for ps in load_planetless()[0].values() for r in ps.rows if r.separation_from]
+        wide = [r for r in rows if r.projected]
+        assert len(wide) > 100 and all("period" in r.assumed and "semi_major_axis" not in r.assumed for r in wide)
+        assert any("semi_major_axis" in r.assumed for r in rows) and any(not r.assumed for r in rows)
+
+    def test_the_bands_note_says_the_pressure_they_were_built_at(self):
+        from hybrasil.mechanics.solvent_bands import SolventChoice
+        lib = small_library()
+        lib.bands = SolventChoice.parse("water", pressure_bar=50)
+        assert "at 50 bar" in lib.facts("solar")[0]["solvent_bands_note"]
 
     def test_it_names_its_author_and_its_licence(self, library):
         a = discovery.about()
