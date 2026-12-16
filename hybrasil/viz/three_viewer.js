@@ -3697,7 +3697,10 @@ function linkSystem(key) {
 function applyLink() {
   const body = linkValue('body').trim();
   if (/^(1|on|true)$/i.test(linkValue('bands'))) setBands(true);
-  if (body) search(body);
+  if (!body) return;
+  // The name as written first: a search takes "ups And B", a star, for "ups And b", its neighbour's planet.
+  const b = bodies.find((x) => x.data.name === body);
+  if (b) frameBody(b); else search(body);
 }
 
 function startingSystem() {

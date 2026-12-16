@@ -2407,6 +2407,14 @@ def test_app_a_link_frames_a_body_and_switches_the_bands_on(page, app_url):
     assert not errors, errors
 
 
+def test_app_a_link_tells_a_star_from_the_planet_its_capital_makes_it(page, app_url):
+    errors = _follow(page, app_url + "?system=upsilon-andromedae&body=ups%20And%20B")
+    page.wait_for_function("!window.__SA3.flying()")
+    title = page.locator("#_sa_info_panel").inner_text()
+    assert "ups And B" in title and "ups And b" not in title
+    assert not errors, errors
+
+
 def test_app_embedded_it_is_one_system_in_the_phones_layout(page, app_url):
     errors = _follow(page, app_url + "?system=trappist-1&embed=1")
     state = page.evaluate("""() => ({key: window.__SA3.key, arrived: window.__SA3.intro().arrived,
