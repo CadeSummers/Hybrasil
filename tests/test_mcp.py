@@ -302,6 +302,21 @@ class TestTheTools:
         assert [b["name"] for b in one["bodies"]] == ["TRAPPIST-1e"] and one["bodies"][0]["sources"]
         assert one["solvent_bands"] and one["url"].endswith("&body=TRAPPIST-1e")
 
+    def test_a_planet_and_a_star_that_differ_by_a_capital_are_two(self, run):
+        asked = ("ups And b", "ups And B", "Upsilon Andromedae b", "Upsilon Andromedae B")
+        got = [r["structuredContent"]["bodies"][0] for r in results(
+            run, *(call("system_facts", {"system": "upsilon-andromedae", "body": n}) for n in asked))]
+        assert [(b["name"], b["type"]) for b in got] == [("ups And b", "planet"), ("ups And B", "star")] * 2
+
+    def test_a_moon_has_its_stars_bands_and_a_belt_can_be_shown(self, run, site):
+        moon, cc, belt = [r["structuredContent"] for r in results(
+            run, call("system_facts", {"system": "solar", "body": "Europa"}),
+            call("system_facts", {"system": "castor", "body": "Castor Cc"}),
+            call("show_system", {"system": "solar", "body": "Kuiper Belt"}))]
+        assert moon["solvent_bands"] and {z["star"] for z in moon["solvent_bands"]} == {"Sun"}
+        assert cc["solvent_bands"]
+        assert "Kuiper" in belt["body"]
+
     def test_a_system_of_many_bodies_is_given_in_brief(self, site, tmp_path, monkeypatch):
         monkeypatch.setenv("HYBRASIL_DATA_SOURCE", "snapshot")
         from hybrasil.data.sgr_a_loader import build_sgr_a_system, load_sgr_a

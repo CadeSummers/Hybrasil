@@ -177,12 +177,22 @@ const link = (a, slug, body, bands) => `${a.site}/?system=${encodeURIComponent(s
   + (body ? `&body=${encodeURIComponent(body)}` : '') + (bands ? '&bands=1' : '');
 
 // The body or object of a system's facts file that `want` names, as strictly as a system is.
-function bodyOf(facts, want) {
-  const listed = facts.bodies || facts.objects || [];
+// Case counts where it is all that differs: "ups And b" is a planet and "ups And B" a star.
+// `more` are other things the map frames by name, its belts and bands.
+function bodyOf(facts, want, more = []) {
+  const listed = [...(facts.bodies || facts.objects || []), ...more];
   const pool = listed.map((o, n) => ({ name: o.name, planets: [], n,
     // "Proxima Centauri (hypothetical orbit)" is Proxima Centauri to whoever asks.
     aliases: [o.name.replace(/\s*\([^()]*\)$/, ''), ...(o.aliases || [])] }));
-  const hit = resolve(pool, want);
+  const names = (e) => [e.name, ...e.aliases];
+  const written = pool.find((e) => names(e).includes(want));
+  if (written) return listed[written.n];
+  // Every body this is another spelling of; of those, the one whose last letter is as typed.
+  const last = (s) => s.trim().split(/\s+/).pop();
+  const same = search(pool, want, pool.length).filter((h) => h.tier === 'exact').map((h) => h.entry);
+  const cased = same.length > 1 ? same.filter((e) => names(e).some((x) => last(x) === last(want))) : same;
+  if (cased.length === 1) return listed[cased[0].n];
+  const hit = same.length > 1 ? { close: same } : resolve(pool, want);
   if (hit && hit.entry) return listed[hit.entry.n];
   const close = ((hit && hit.close) || []).map((e) => e.name);
   throw new ToolError(`'${want}' is not on the map of ${facts.name}. `
@@ -345,7 +355,16 @@ const TOOLS = {
       const one = bodyOf(facts, b);
       out.bodies = [one];
       out.url = link(a, hit.entry.slug, one.name);
-      if (facts.solvent_bands) out.solvent_bands = facts.solvent_bands.filter((z) => z.star === one.name || z.star === one.orbits);
+      // The bands round it or round what it goes round, up the chain; all of them where that is a
+      // barycentre's, which has none of its own.
+      const up = new Set([one.name]);
+      const all = [...facts.bodies, ...(facts.barycentres || [])];
+      for (let x = one; x && x.orbits && !up.has(x.orbits); x = all.find((y) => y.name === x.orbits)) {
+        up.add(x.orbits);
+        if (facts.bodies.some((y) => y.name === x.orbits && y.type === 'star')) break;
+      }
+      const own = (facts.solvent_bands || []).filter((z) => up.has(z.star));
+      if (own.length) out.solvent_bands = own;
     } else if (facts.bodies.length > MANY) {
       out.bodies = facts.bodies.map(inBrief);
       out.bodies_note = `${facts.bodies.length} bodies, in brief. Ask again with 'body' for one in full, with its sources.`;
@@ -389,7 +408,7 @@ const TOOLS = {
     const hit = systemOf(systems, want), e = hit.entry;
     // A link to a body that is not there opens on the whole system without a word, so it is refused here.
     const facts = b ? await read(`api/facts/${e.slug}.json`) : null;
-    const framed = facts ? bodyOf(facts, b).name : b;
+    const framed = facts ? bodyOf(facts, b, [...(facts.belts || []), ...(facts.solvent_bands || [])]).name : b;
     return {
       ...(hit.via ? { matched_on: hit.via } : {}),
       name: e.name, slug: e.slug, kind: e.kind,
