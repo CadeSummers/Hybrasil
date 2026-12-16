@@ -972,9 +972,11 @@ def _companion_elements(star: StarRecord, own_mass_sun: Optional[float],
         mean_anomaly_at_epoch=_phase_deg(star.component),
         epoch=J2000,
         period=derive_period_days(a, total_sun * M_SUN_KG),
-        assumed=(ORIENTATION + (("eccentricity",) if star.orbit_eccentricity is None else ())
+        # The period is always Kepler's here, on masses that may be missing.
+        assumed=("period",) + (
+                 ORIENTATION + (("eccentricity",) if star.orbit_eccentricity is None else ())
                  if star.has_solved_orbit else
-                 SHAPE + ("period",) + (("semi_major_axis",) if star.has_assumed_separation else ())),
+                 SHAPE + (("semi_major_axis",) if star.has_assumed_separation else ())),
         projected=not star.has_solved_orbit and not star.has_assumed_separation,
     )
 
@@ -1238,8 +1240,6 @@ def _planet_body(rec: PlanetRecord, parent: str, star_mass_sun: Optional[float],
     # (Against the star's spin it is the star's axis that turns -- _spin_axes.)
     if reversed_orbit(body):
         body.elements.inclination = rec.direction_angle_deg or 180.0
-        if rec.direction_angle_deg:
-            body.elements.assumed = tuple(k for k in body.elements.assumed if k != "inclination")
     return body
 
 

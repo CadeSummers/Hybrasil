@@ -933,7 +933,8 @@ def _upsilon_andromedae(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=4.97, longitude_of_ascending_node=17.47,
                         argument_of_periapsis=48.39,
                         mean_anomaly_at_epoch=129.43,
-                        epoch=J2000, period=4.61694)),
+                        epoch=J2000, period=4.61694,
+                        assumed=("inclination", "longitude_of_ascending_node"))),
 
         OrbitalBody(name="Upsilon Andromedae c", body_type="planet",
                     parent="Upsilon Andromedae", display_name="ups And c",

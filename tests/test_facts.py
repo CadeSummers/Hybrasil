@@ -129,7 +129,13 @@ class TestSystemFacts:
         assert "semi_major_axis_au" not in by["Alpha Centauri Ab (candidate)"]
         # A transit gives an inclination and no node.  Earth's zeros are the ecliptic's definition, so they stay.
         e = next(x for x in library.facts("trappist-1")[0]["bodies"] if x["name"] == "TRAPPIST-1e")["orbit"]
-        assert e["inclination_deg"] > 89 and e["not_measured"] == ["ascending_node_deg"]
+        assert e["inclination_deg"] > 89 and e["not_measured"] == ["ascending_node_deg", "argument_of_periapsis_deg"]
+        # Planet b's plane round ups And is one stable trial, not an observation.
+        ups = {b["name"]: b for b in library.facts("upsilon-andromedae")[0]["bodies"]}
+        assert "inclination_deg" not in ups["ups And b"]["orbit"] and ups["ups And c"]["orbit"]["inclination_deg"] == 12.62
+        # A minimum mass says it is one.
+        prox = next(x for x in library.facts("proxima-centauri")[0]["bodies"] if x["name"] == "Proxima Centauri b")
+        assert "minimum mass" in prox["mass_note"]
         earth = next(x for x in library.facts("solar")[0]["bodies"] if x["name"] == "Earth")["orbit"]
         assert earth["inclination_deg"] == 0 and "not_measured" not in earth
         # The catalog has no angle columns at all.
@@ -162,6 +168,23 @@ class TestSystemFacts:
         wide = [r for r in rows if r.projected]
         assert len(wide) > 100 and all("period" in r.assumed and "semi_major_axis" not in r.assumed for r in wide)
         assert any("semi_major_axis" in r.assumed for r in rows) and any(not r.assumed for r in rows)
+        # A member's share of a projected separation is worked out from the masses: not a separation.
+        from hybrasil.data.hierarchy import _scaled, relative_orbit
+        rel = relative_orbit(wide[0])
+        part = _scaled(rel, rel.semi_major_axis / 3, flip=True)
+        assert not part.projected and "semi_major_axis" in part.assumed
+        assert _scaled(rel, rel.semi_major_axis, flip=True).projected
+
+    def test_a_mutual_inclination_is_not_called_an_inclination(self, monkeypatch):
+        monkeypatch.setenv("HYBRASIL_DATA_SOURCE", "snapshot")
+        from hybrasil.data.catalog_loader import build_star_system, parse_workbook
+        from hybrasil.data.snapshot import load_snapshot_workbook
+        catalog = parse_workbook(load_snapshot_workbook())
+        host = next(h for h in catalog.hosts() if h.lower().startswith("nu oct"))
+        facts = system_facts({"id": host, "name": host}, "x", build_star_system(catalog, host), {})
+        b = next(x for x in facts["bodies"] if x.get("orbit_direction"))
+        assert b["orbit"]["mutual_inclination_deg"] == 174 and "inclination_deg" not in b["orbit"]
+        assert "inclination_deg" in b["orbit"]["not_measured"]
 
     def test_the_bands_note_says_the_pressure_they_were_built_at(self):
         from hybrasil.mechanics.solvent_bands import SolventChoice

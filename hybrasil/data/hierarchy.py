@@ -28,6 +28,7 @@ Pure data transformation: no I/O, and nothing here knows which system it is buil
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field, replace
 from typing import Optional
 
@@ -94,6 +95,9 @@ def relative_orbit(row: NodeRow) -> KeplerianElements:
 
 def _scaled(el: KeplerianElements, a_au: float, flip: bool) -> KeplerianElements:
     """The same orbit, shrunk to a_au and, if flip, pointing the other way: r -> -r is omega + 180."""
+    if el.projected and not math.isclose(a_au, el.semi_major_axis):
+        # A share of a projected separation, by the masses: no longer something anyone measured.
+        el = replace(el, projected=False, assumed=el.assumed + ("semi_major_axis",))
     return replace(el, semi_major_axis=a_au,
                    argument_of_periapsis=(el.argument_of_periapsis + (180.0 if flip else 0.0)) % 360.0)
 

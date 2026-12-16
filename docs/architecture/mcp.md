@@ -141,7 +141,9 @@ what the system *is*, a few kilobytes:
   what the drawing had to make up: a loader names those elements in
   `KeplerianElements.assumed`, the facts file leaves them out and lists them in the
   orbit's `not_measured`. A pair with no orbit has `projected_separation_au` in place
-  of a semi-major axis (`KeplerianElements.projected`). **A new loader or built-in
+  of a semi-major axis (`KeplerianElements.projected`). An angle to a companion's
+  orbit is `mutual_inclination_deg`, and the info panel's notes on a mass, period or
+  tilt ("minimum mass") come along. **A new loader or built-in
   that fills in an element must mark it.** Not caught: an eccentricity of 0 that
   `data/four_plus_stars/infer.py` gave a close pair with a published orbit. Every file
   carries `credit` (author, ORCID, licence, citation, notice); the data is CC BY-SA
@@ -163,7 +165,7 @@ what the system *is*, a few kilobytes:
   |---|---|
   | `find_system(query, kind?, limit?)` | ranked systems and views, by star, planet or nickname |
   | `list_systems(kind?, cursor?)` | the index, 50 a page |
-  | `system_facts(system)` | the facts file, by slug or name |
+  | `system_facts(system, body?)` | the facts file, by slug or name; one body of it; over 40 bodies, in brief |
   | `find_object(query, view?, limit?)` | one object of a view, in full; other matches by name |
   | `show_system(system, body?, bands?)` | the link, and the panel |
 
@@ -176,8 +178,9 @@ what the system *is*, a few kilobytes:
 - **A search hit is not an answer.** `resolve()` takes a slug, an id, a name, alias
   or planet (in either spelling), or whole words of just one entry's own name.
   Anything looser is an `isError` result that offers the nearest names: "Altair" used
-  to come back as Capella. `find_system` and `find_object` mark a typo-tier match
-  `approximate`.
+  to come back as Capella. A `body` is held to the same rule (`bodyOf()`).
+  `find_system` and `find_object` mark a match `approximate` unless it is exact or
+  whole words of the name: "S2" is also letters of "Aquarius 2".
 - **Search** is `system_search.js`'s ranking, the More Modeled Systems box's. Its
   typo tier is most of its cost (8 to 46 ms over the views' 1,438 names), so
   `search()` asks for it only when nothing matched as typed, and then only over

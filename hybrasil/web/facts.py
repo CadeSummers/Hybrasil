@@ -25,6 +25,7 @@ from __future__ import annotations
 import math
 from typing import Optional
 
+from ..mechanics.orientation import reversed_orbit
 from ..mechanics.solvent_bands import DEFAULT_PRESSURE_BAR
 from ..models.system import StarSystem
 from . import discovery
@@ -109,6 +110,10 @@ def _orbit(el) -> Optional[dict]:
 
 def _body(b, info: dict, label) -> dict:
     name = b.label()
+    orbit = _orbit(b.elements)
+    if orbit and reversed_orbit(b) and b.elements.inclination != 180.0:
+        # The angle to the orbit its `orbit_direction` names (180 is "unmeasured"), not to the sky.
+        orbit["mutual_inclination_deg"] = _num(b.elements.inclination)
     # A candidate is a suffix on the name the figure draws it under, and a status here.
     status = "candidate" if "(candidate" in name else (info.get("status") or b.status)
     # A body whose facts are not a star's or a planet's brings the info panel's own rows, its type first.
@@ -124,12 +129,16 @@ def _body(b, info: dict, label) -> dict:
         "orbits": label(b.parent),
         "aliases": list(b.aliases or []),
         "mass_kg": _num(b.mass_kg),
+        # "minimum mass (sin i); true mass unknown": what the info panel says beside each number.
+        "mass_note": info.get("mass_note"),
+        "period_note": info.get("period_note"),
+        "tilt_note": info.get("tilt_note"),
         "radius_km": _num(b.radius_km),
         "luminosity_sun": _num(b.luminosity_sun),
         "teff_k": _num(b.teff_k),
         "axial_tilt_deg": _num(b.axial_tilt_deg),
         "orbit_direction": b.orbit_direction,
-        "orbit": _orbit(b.elements),
+        "orbit": orbit,
         "rows": rows,
         "sources": [list(s) for s in (b.sources or [])],
     })
