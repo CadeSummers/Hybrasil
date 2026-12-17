@@ -17,6 +17,7 @@ from ..models.system import StarSystem, BeltZone
 from ..mechanics.orientation import (TOWARD_EARTH,
                                      galactic_centre_distance_ly,
                                      galactic_centre_in_sky_frame)
+from . import object_sources
 from .hierarchy import Look, NodeRow, hierarchy_bodies, relative_orbit
 from ..mechanics.solvent_bands import SolventChoice, DEFAULT_CHOICE
 from ..mechanics.units import M_SUN_KG, T_SUN_K
@@ -93,9 +94,9 @@ _SRC_JPL_SSD  = ["JPL Solar System Dynamics",        "https://ssd.jpl.nasa.gov/"
 _SRC_JPL_SATS = ["JPL Satellite Physical Parameters", "https://ssd.jpl.nasa.gov/sats/phys_par/"]
 _SRC_IAU_POLE = ["IAU Working Group: Archinal et al. 2018", "https://doi.org/10.1007/s10569-017-9805-5"]
 _SRC_AGOL     = ["Agol et al. 2021, PSJ 2 1",        "https://doi.org/10.3847/PSJ/abd022"]
-_SRC_POURBAIX  = ["Pourbaix et al. 2002, A&A 382",    "https://doi.org/10.1051/0004-6361:20011605"]
+_SRC_POURBAIX  = ["Pourbaix et al. 2002, A&A 386, 280", "https://doi.org/10.1051/0004-6361:20020287"]
 _SRC_BATYGIN   = ["Batygin & Brown 2016, AJ 151",    "https://doi.org/10.3847/0004-6256/151/2/22"]
-_SRC_KERVELLA_2017 = ["Kervella et al. 2017, A&A 598", "https://doi.org/10.1051/0004-6361/201629201"]
+_SRC_KERVELLA_2017 = ["Kervella et al. 2017, A&A 598, L7", "https://doi.org/10.1051/0004-6361/201629930"]
 _SRC_ANGLADA_2016  = ["Anglada-Escudé et al. 2016, Nature 536", "https://doi.org/10.1038/nature19106"]
 _SRC_DAMASSO_2020  = ["Damasso et al. 2020, Science Advances 6", "https://doi.org/10.1126/sciadv.aax7467"]
 _SRC_FARIA_2022    = ["Faria et al. 2022, A&A 658",    "https://doi.org/10.1051/0004-6361/202142337"]
@@ -147,7 +148,7 @@ _SRC_BOURRIER  = ["Bourrier et al. 2018, A&A 619, A1",
 _SRC_VON_BRAUN = ["von Braun et al. 2011, ApJ 740, 49 (interferometric radius)",
                   "https://doi.org/10.1088/0004-637X/740/1/49"]
 _SRC_MUGRAUER  = ["Mugrauer et al. 2006, AN 327, 321 (55 Cnc B)",
-                  "https://doi.org/10.1002/asna.200510539"]
+                  "https://doi.org/10.1002/asna.200510528"]
 # The two planets of 55 Cnc B.  SPIRou radial velocities of the companion
 # alone, 69 visits from 2019 to 2025; both orbits fitted circular.
 _SRC_MOUTOU    = ["Moutou et al. 2026, A&A (SPIRou; 55 Cnc B b and c), Table 4",
@@ -371,9 +372,7 @@ def _solar_system(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
         OrbitalBody(name="Titan", body_type="moon", parent="Saturn",
                     radius_km=2574.7, color="#E8A840",
                     axial_tilt_deg=0.33,
-                    sources=[_SRC_JPL_SATS,
-                             ["NASA Titan Fact Sheet",
-                              "https://nssdc.gsfc.nasa.gov/planetary/factsheet/titanfact.html"]],
+                    sources=[_SRC_JPL_SATS],
                     elements=KeplerianElements(
                         semi_major_axis=0.008168, eccentricity=0.0288,
                         inclination=0.306, longitude_of_ascending_node=28.060,
@@ -403,9 +402,7 @@ def _solar_system(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
         OrbitalBody(name="Triton", body_type="moon", parent="Neptune",
                     radius_km=1353.4, color="#AABBCC",
                     axial_tilt_deg=None,   # complex: retrograde orbit, tilt ~130° to Neptune's equator
-                    sources=[_SRC_JPL_SATS,
-                             ["NASA Triton Fact Sheet",
-                              "https://nssdc.gsfc.nasa.gov/planetary/factsheet/tritonfact.html"]],
+                    sources=[_SRC_JPL_SATS],
                     elements=KeplerianElements(
                         semi_major_axis=0.002371, eccentricity=0.000016,
                         inclination=156.865, longitude_of_ascending_node=177.43,
@@ -1282,11 +1279,11 @@ _SRC_TORRES_2022 = ["Torres et al. 2022, ApJ 941, 8 (Castor A and B)",
 _SRC_TORRES_RIBAS_2002 = ["Torres & Ribas 2002, ApJ 567, 1140 (YY Gem)",
                           "https://arxiv.org/abs/astro-ph/0111167"]
 _SRC_WOLF_2018 = ["Wolf et al. 2018, A&A 620, A72 (Castor Cc)",
-                  "https://doi.org/10.1051/0004-6361/201833620"]
+                  "https://doi.org/10.1051/0004-6361/201833708"]
 _SRC_MSC = ["Tokovinin 2018, Multiple Star Catalog (VizieR J/ApJS/235/6)",
             "https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/ApJS/235/6"]
 _SRC_ORB6 = ["Matvienko, Kiyaeva & Orlov 2015, Astron. Lett. 41, 43 (via ORB6)",
-             "https://doi.org/10.1134/S1063773715010041"]
+             "https://doi.org/10.1134/S1063773715020048"]
 
 
 def _castor(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
@@ -1479,5 +1476,8 @@ def get_builtin_system(name: str,
     key, build = entry
     cached = (key, bands.cache_key)
     if cached not in _REGISTRY:
-        _REGISTRY[cached] = build(bands)
+        system = build(bands)
+        for b in system.bodies:
+            b.sources = object_sources.add(b.sources, b.name, f"builtin:{key}")
+        _REGISTRY[cached] = system
     return _REGISTRY[cached]

@@ -53,3 +53,6 @@ data/four_plus_stars/cat/tok2022_soar2021.txt
 # Raw pulls of the December 2026 research agents: fetched catalogue tables and paper texts (not ours to
 # redistribute; 570 MB). Their findings, with every source address, are the committed JSON beside them.
 /data/research_2026_12/agent_output/*_raw/
+
+# What the verification agents read: the snapshot again as CSV, rebuilt by data/verification_2026_12/make_pack.py
+/data/verification_2026_12/pack/

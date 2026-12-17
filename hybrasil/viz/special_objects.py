@@ -27,6 +27,7 @@ import math
 import time
 from typing import Optional
 
+from ..data import object_sources
 from ..mechanics.orientation import galactic_to_frame, galactic_unit
 from ..models.special_object import SpecialObject
 
@@ -185,7 +186,7 @@ class _Overlay:
         self.bodies.append(d)
         self.sets[key] = self.sets.get(key, 0) + 1
         r = math.sqrt(sum(c * c for c in pos))
-        self.info[name] = {"rows": info_rows(o, drawn), "sources": [[a, b] for a, b in o.links],
+        self.info[name] = {"rows": info_rows(o, drawn), "sources": object_sources.add(o.links, o.name, object_sources.SPECIAL),
                            "zoom_half": max(0.12 * r, self.half * 1e-3)}
         return name
 

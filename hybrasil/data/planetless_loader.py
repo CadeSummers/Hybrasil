@@ -29,6 +29,7 @@ from typing import Optional
 from ..mechanics.orientation import (TOWARD_EARTH, galactic_centre_distance_ly, galactic_centre_in_sky_frame)
 from ..mechanics.solvent_bands import DEFAULT_CHOICE, SolventChoice
 from ..models.system import StarSystem
+from . import object_sources
 from .catalog_loader import _moon_body, _planet_body, match_key, parse_workbook, split_names
 from .hierarchy import Look, NodeRow, hierarchy_bodies
 
@@ -202,6 +203,8 @@ def planetless_span_days(system: StarSystem) -> float:
 def build_planetless_system(ps: PlanetlessSystem, bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
     looks = {r.name: _look(ps, r) for r in ps.rows}
     bodies = hierarchy_bodies(ps.rows, origin=ps.origin, looks=looks)
+    for b in bodies:
+        b.sources = object_sources.add(b.sources, b.name, object_sources.PLANETLESS)
     n_stars = len(ps.stars)
     n_hypo = len(ps.hypothetical)
     host = next(r for r in ps.rows if r.name == ps.origin)
@@ -246,7 +249,7 @@ def _planets(ps: PlanetlessSystem) -> tuple[list, list, list]:
     planets, moons, unplaced = [], [], []
     for rec in ps.planets:
         parent = rec.planet_host if rec.planet_host in mass else ps.origin
-        body = _planet_body(rec, parent, mass[parent], [], "")
+        body = _planet_body(rec, parent, mass[parent], [], object_sources.DATASET_URL)
         if body is None:
             unplaced.append(rec.name)
             continue
@@ -254,7 +257,7 @@ def _planets(ps: PlanetlessSystem) -> tuple[list, list, list]:
         for m in ps.moons.get(match_key(rec.name), []):
             if m.is_rejected:
                 continue
-            mb = _moon_body(m, body, [], "")
+            mb = _moon_body(m, body, [], object_sources.DATASET_URL)
             if mb is not None:
                 moons.append(mb)
     return planets, moons, unplaced

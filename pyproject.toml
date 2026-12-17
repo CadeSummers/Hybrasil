@@ -66,6 +66,6 @@ include = ["hybrasil*"]
 # and web/opening are data
 # directories, not packages.
 [tool.setuptools.package-data]
-hybrasil = ["about.json", "viz/*.js", "viz/sky/*.jpg", "web/*.js", "web/*.json",
+hybrasil = ["about.json", "data/object_sources.json", "viz/*.js", "viz/sky/*.jpg", "web/*.js", "web/*.json",
             "web/intro/*.webp", "web/intro/*.json",
             "web/opening/*/*.webp", "web/opening/*/opening.json"]

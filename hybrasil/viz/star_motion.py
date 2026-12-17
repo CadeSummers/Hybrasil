@@ -25,7 +25,7 @@ from typing import Callable, Optional
 
 import plotly.graph_objects as go
 
-from ..data import star_sources
+from ..data import object_sources, star_sources
 from ..data.builtin_systems import system_id_for_host
 from ..data.catalog_loader import split_names
 from ..mechanics.orientation import galactic_unit
@@ -216,6 +216,8 @@ class MotionView:
     goto: Optional[Callable] = None
     extra_traces: tuple = ()
     meta: Optional[dict] = None
+    # The workbook tabs whose verified sources a star's panel lists.
+    source_tabs: tuple = (object_sources.SYSTEMS, object_sources.PLANETLESS)
 
 
 NEARBY = MotionView()
@@ -616,7 +618,7 @@ def star_motion_info(stars: list[NearbyStar], config: MotionView = NEARBY) -> di
             continue
         rows = star_rows(s)
         entry = {"rows": config.rows(s, rows) if config.rows else rows, "zoom_half": config.zoom_half(s),
-                 "sources": s.sources}
+                 "sources": object_sources.add(s.sources, s.name, *config.source_tabs)}
         if s.nickname:
             entry["aka"] = split_names(s.nickname)      # the view's search finds a star by these
         if s.refuted:

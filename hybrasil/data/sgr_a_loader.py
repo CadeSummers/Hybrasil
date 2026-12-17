@@ -36,6 +36,7 @@ from ..mechanics.orientation import TOWARD_EARTH
 from ..models.body import OrbitalBody
 from ..models.elements import KeplerianElements
 from ..models.system import StarSystem
+from . import object_sources
 from .star_sources import link, ref_link
 
 TAB = "Sgr A* S-stars"
@@ -305,7 +306,7 @@ def _refs(r: SRow) -> list:
             hit = ref_link(tok)
             if hit:
                 out.append([f"{what.strip()}: {hit[0]}" if what.strip() else hit[0], hit[1]])
-    return out
+    return object_sources.add(out, r.name, object_sources.SGR_A)
 
 
 def _star_rows(r: SRow, centre: SRow) -> list:

@@ -19,7 +19,7 @@ from typing import Optional
 
 import plotly.graph_objects as go
 
-from ..data import star_sources
+from ..data import object_sources, star_sources
 from ..data.builtin_systems import system_id_for_host
 from ..mechanics import galactic_orbits
 from ..mechanics.orientation import galactic_unit
@@ -736,8 +736,9 @@ def galaxies_info(galaxies: list[Galaxy], moving: Optional[set] = None, carried:
         entry = {"rows": galaxy_rows(g, n, (g.name in moving) if moving else None, g.name in (carried or ())),
                  # Close enough to see the outline, which is the galaxy at its true size.
                  "zoom_half": max(2.5 * (a or 0.0), 0.3),
-                 "sources": ([[f"SIMBAD {g.simbad_id}", star_sources.link("simbad", g.simbad_id)]]
-                             if g.simbad_id else [])}
+                 "sources": object_sources.add(
+                     [[f"SIMBAD {g.simbad_id}", star_sources.link("simbad", g.simbad_id)]] if g.simbad_id else [],
+                     g.name, object_sources.GALAXIES)}
         if g.other_names:
             entry["aka"] = list(g.other_names)
         out[g.name] = entry
