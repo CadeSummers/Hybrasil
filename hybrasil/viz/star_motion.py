@@ -126,7 +126,7 @@ UNCONFIRMED_KEY = "known-unconfirmed"
 UNCONFIRMED_LABEL = "Unconfirmed Systems (Gaia DR3 only)"
 UNCONFIRMED_GROUP = "Existence unconfirmed (Gaia DR3 only)"
 UNCONFIRMED_COLOUR = "#7FFFD4"                 # aquamarine
-UNCONFIRMED_SLUG = ("Existence unconfirmed", "Only cited in Gaia DR3")
+UNCONFIRMED_SLUG = ("Existence unconfirmed", "Rests on Gaia DR3 alone")
 # Stand-ins for a cloud point's own ids in its link templates; the viewer swaps each point's ids in.
 ID_SLOTS = {"gaia_id": "@GAIA@", "simbad_id": "@SIMBAD@", "cns5_id": "@CID@"}
 

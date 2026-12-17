@@ -11,6 +11,8 @@ Sources:
   Proxima Centauri: same sources as above; standalone focused system.
 """
 
+import math
+
 from ..models.elements import KeplerianElements
 from ..models.body import OrbitalBody
 from ..models.system import StarSystem, BeltZone
@@ -92,14 +94,21 @@ _POLE_PLUTO   = (-0.678,  0.625, -0.388)  # obliquity ≈ 112.8° (IAU pole alre
 # Each entry is [display_label, url] for rendering as a hyperlink.
 _SRC_JPL_SSD  = ["JPL Solar System Dynamics",        "https://ssd.jpl.nasa.gov/"]
 _SRC_JPL_SATS = ["JPL Satellite Physical Parameters", "https://ssd.jpl.nasa.gov/sats/phys_par/"]
+_SRC_HORIZONS = ["JPL Horizons, ecliptic elements at J2000", "https://ssd.jpl.nasa.gov/horizons/"]
+_SRC_BALAND   = ["Baland, Yseboodt & Van Hoolst 2012, Icarus 220, 435 (Ganymede's obliquity)",
+                 "https://arxiv.org/abs/1205.3628"]
 _SRC_IAU_POLE = ["IAU Working Group: Archinal et al. 2018", "https://doi.org/10.1007/s10569-017-9805-5"]
 _SRC_AGOL     = ["Agol et al. 2021, PSJ 2 1",        "https://doi.org/10.3847/PSJ/abd022"]
+_SRC_GRIMM    = ["Grimm et al. 2018, A&A 613, A68 (eccentricity, periapsis)",
+                 "https://doi.org/10.1051/0004-6361/201732233"]
 _SRC_POURBAIX  = ["Pourbaix et al. 2002, A&A 386, 280", "https://doi.org/10.1051/0004-6361:20020287"]
 _SRC_BATYGIN   = ["Batygin & Brown 2016, AJ 151",    "https://doi.org/10.3847/0004-6256/151/2/22"]
 _SRC_KERVELLA_2017 = ["Kervella et al. 2017, A&A 598, L7", "https://doi.org/10.1051/0004-6361/201629930"]
 _SRC_ANGLADA_2016  = ["Anglada-Escudé et al. 2016, Nature 536", "https://doi.org/10.1038/nature19106"]
 _SRC_DAMASSO_2020  = ["Damasso et al. 2020, Science Advances 6", "https://doi.org/10.1126/sciadv.aax7467"]
 _SRC_FARIA_2022    = ["Faria et al. 2022, A&A 658",    "https://doi.org/10.1051/0004-6361/202142337"]
+_SRC_SUAREZ_2025   = ["Suárez Mascareño et al. 2025, A&A 700, A11",
+                      "https://doi.org/10.1051/0004-6361/202553728"]
 _SRC_WAGNER_2021   = ["Wagner et al. 2021, Nat. Commun. 12", "https://doi.org/10.1038/s41467-021-21176-6"]
 # Upsilon Andromedae comes from the project catalog workbook rather than from a
 # paper read directly, so it cites what the workbook cites: the Open Exoplanet
@@ -177,11 +186,11 @@ def _nasa_fact(body: str) -> list:
 BODY_METADATA: dict[str, dict] = {
     # Reference-frame clarifications
     "Sun":       {"tilt_note": "relative to ecliptic"},
-    "Moon":      {"tilt_note": "relative to ecliptic"},
+    "Moon":      {"tilt_note": "relative to its orbit"},
     # Tidally-locked moons: tilts are very small and not precisely measured
     "Io":        {"tilt_note": "estimated; tidally locked"},
     "Europa":    {"tilt_note": "estimated; tidally locked"},
-    "Ganymede":  {"tilt_note": "estimated; tidally locked"},
+    "Ganymede":  {"tilt_note": "modelled, 0 to 0.067 (Baland et al. 2012); tidally locked"},
     "Callisto":  {"tilt_note": "estimated; tidally locked"},
     "Titan":     {"tilt_note": "estimated; tidally locked"},
     "Triton":    {"tilt_note": "unknown; complex retrograde orbit"},
@@ -189,7 +198,7 @@ BODY_METADATA: dict[str, dict] = {
     "Eris":      {"tilt_note": "poorly constrained"},
     # Planet Nine — all parameters are theoretical predictions, not observations
     "Planet Nine": {
-        "mass_note":     "predicted (Batygin & Brown 2016)",
+        "mass_note":     "predicted, 2016 nominal (Batygin & Brown 2016); 5-10 Earth masses in their 2019 review",
         "period_note":   "predicted; body unconfirmed",
         "velocity_note": "predicted; mean, computed",
         "tilt_note":     "unknown; body unconfirmed",
@@ -224,7 +233,7 @@ BODY_METADATA: dict[str, dict] = {
     },
     "Proxima Centauri c": {
         "mass_note":   "candidate; minimum mass estimate",
-        "period_note": "candidate; disputed",
+        "period_note": "candidate; disputed; position along the orbit arbitrary",
     },
     "Proxima Centauri d": {"mass_note": "minimum mass (sin i); very uncertain"},
     # TRAPPIST-1 planet masses derived from transit-timing variations
@@ -241,6 +250,18 @@ BODY_METADATA: dict[str, dict] = {
 def get_body_metadata(name: str) -> dict:
     """Return display-metadata notes for a built-in body, or empty dict."""
     return BODY_METADATA.get(name, {})
+
+
+def _m_at_j2000(conjunction_jd: float, period: float, e: float, omega_deg: float) -> float:
+    """Mean anomaly at J2000, degrees, of a planet in inferior conjunction (a transit, if it transits) at that time.
+
+    Conjunction is where omega + true anomaly = 90 deg, whatever the node or the side of 90 deg the
+    inclination is on.  Phases are computed here from the published times rather than typed in: five of
+    55 Cancri's were typed in wrong until December 2026.
+    """
+    nu = math.radians(90.0 - omega_deg)
+    ecc = 2.0 * math.atan2(math.sqrt(1 - e) * math.sin(nu / 2), math.sqrt(1 + e) * math.cos(nu / 2))
+    return (math.degrees(ecc - e * math.sin(ecc)) + 360.0 * (J2000 - conjunction_jd) / period) % 360.0
 
 
 def _solar_system(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
@@ -271,6 +292,7 @@ def _solar_system(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         argument_of_periapsis=54.884, mean_anomaly_at_epoch=50.416,
                         epoch=J2000, period=224.701)),
 
+        # M = mean longitude 100.464 - longitude of perihelion 102.937.
         OrbitalBody(name="Earth", body_type="planet", parent="Sun",
                     radius_km=6371.0, mass_kg=5.972e24, color="#4488FF", pole=_POLE_EARTH,
                     axial_tilt_deg=23.44,
@@ -278,7 +300,7 @@ def _solar_system(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                     elements=KeplerianElements(
                         semi_major_axis=1.00000, eccentricity=0.01671,
                         inclination=0.000, longitude_of_ascending_node=0.0,
-                        argument_of_periapsis=102.937, mean_anomaly_at_epoch=100.464,
+                        argument_of_periapsis=102.937, mean_anomaly_at_epoch=357.527,
                         epoch=J2000, period=365.256)),
 
         OrbitalBody(name="Moon", body_type="moon", parent="Earth",
@@ -288,8 +310,8 @@ def _solar_system(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                     elements=KeplerianElements(
                         semi_major_axis=0.00257, eccentricity=0.0549,
                         inclination=5.145, longitude_of_ascending_node=125.08,
-                        argument_of_periapsis=318.15, mean_anomaly_at_epoch=115.36,
-                        epoch=J2000, period=27.322)),
+                        argument_of_periapsis=318.15, mean_anomaly_at_epoch=135.27,
+                        epoch=J2000, period=27.321661)),
 
         OrbitalBody(name="Mars", body_type="planet", parent="Sun",
                     radius_km=3389.5, mass_kg=6.390e23, color="#CC4422", pole=_POLE_MARS,
@@ -311,53 +333,61 @@ def _solar_system(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         argument_of_periapsis=273.867, mean_anomaly_at_epoch=20.020,
                         epoch=J2000, period=4332.589)),
 
+        # The planets' moons.  Published mean elements are measured from each
+        # planet's equator or Laplace plane, but every orbit in this table is
+        # drawn in the ecliptic frame, so e, i, node, w and M here are the JPL
+        # Horizons ecliptic elements at J2000 (centred on the planet).  The
+        # axis and period stay JPL's mean ones: an osculating period is off by
+        # enough to drift the moon round its orbit, and so is a mean one rounded to three
+        # decimals: the periods are the NASA satellite fact sheets', in full.
         OrbitalBody(name="Io", body_type="moon", parent="Jupiter",
                     radius_km=1821.6, color="#E8D060",
                     axial_tilt_deg=0.05,
-                    sources=[_SRC_JPL_SATS,
+                    sources=[_SRC_HORIZONS, _SRC_JPL_SATS,
                              ["NASA Galilean Moon Fact Sheet",
                               "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"]],
                     elements=KeplerianElements(
-                        semi_major_axis=0.002819, eccentricity=0.0041,
-                        inclination=0.036, longitude_of_ascending_node=43.977,
-                        argument_of_periapsis=84.129, mean_anomaly_at_epoch=342.021,
-                        epoch=J2000, period=1.769)),
+                        semi_major_axis=0.002819, eccentricity=0.0047,
+                        inclination=2.213, longitude_of_ascending_node=336.852,
+                        argument_of_periapsis=66.165, mean_anomaly_at_epoch=335.153,
+                        epoch=J2000, period=1.769138)),
 
         OrbitalBody(name="Europa", body_type="moon", parent="Jupiter",
                     radius_km=1560.8, color="#C8A870",
                     axial_tilt_deg=0.10,
-                    sources=[_SRC_JPL_SATS,
+                    sources=[_SRC_HORIZONS, _SRC_JPL_SATS,
                              ["NASA Galilean Moon Fact Sheet",
                               "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"]],
                     elements=KeplerianElements(
-                        semi_major_axis=0.004486, eccentricity=0.0094,
-                        inclination=0.470, longitude_of_ascending_node=219.106,
-                        argument_of_periapsis=88.970, mean_anomaly_at_epoch=171.016,
-                        epoch=J2000, period=3.552)),
+                        semi_major_axis=0.004486, eccentricity=0.0098,
+                        inclination=1.791, longitude_of_ascending_node=332.629,
+                        argument_of_periapsis=254.647, mean_anomaly_at_epoch=345.411,
+                        epoch=J2000, period=3.551181)),
 
         OrbitalBody(name="Ganymede", body_type="moon", parent="Jupiter",
                     radius_km=2634.1, color="#9898A8",
-                    axial_tilt_deg=0.33,
-                    sources=[_SRC_JPL_SATS,
+                    axial_tilt_deg=0.03,
+                    sources=[_SRC_HORIZONS, _SRC_JPL_SATS,
                              ["NASA Galilean Moon Fact Sheet",
-                              "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"]],
+                              "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"],
+                             _SRC_BALAND],
                     elements=KeplerianElements(
-                        semi_major_axis=0.007155, eccentricity=0.0013,
-                        inclination=0.195, longitude_of_ascending_node=63.552,
-                        argument_of_periapsis=192.417, mean_anomaly_at_epoch=317.540,
-                        epoch=J2000, period=7.155)),
+                        semi_major_axis=0.007155, eccentricity=0.0015,
+                        inclination=2.214, longitude_of_ascending_node=343.173,
+                        argument_of_periapsis=319.808, mean_anomaly_at_epoch=277.049,
+                        epoch=J2000, period=7.154553)),
 
         OrbitalBody(name="Callisto", body_type="moon", parent="Jupiter",
                     radius_km=2410.3, color="#605850",
                     axial_tilt_deg=0.19,
-                    sources=[_SRC_JPL_SATS,
+                    sources=[_SRC_HORIZONS, _SRC_JPL_SATS,
                              ["NASA Galilean Moon Fact Sheet",
                               "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"]],
                     elements=KeplerianElements(
                         semi_major_axis=0.012585, eccentricity=0.0074,
-                        inclination=0.281, longitude_of_ascending_node=298.848,
-                        argument_of_periapsis=52.643, mean_anomaly_at_epoch=181.408,
-                        epoch=J2000, period=16.690)),
+                        inclination=2.017, longitude_of_ascending_node=337.943,
+                        argument_of_periapsis=16.127, mean_anomaly_at_epoch=85.119,
+                        epoch=J2000, period=16.689017)),
 
         OrbitalBody(name="Saturn", body_type="planet", parent="Sun",
                     radius_km=58232.0, mass_kg=5.683e26, color="#E8D080", pole=_POLE_SATURN,
@@ -372,12 +402,12 @@ def _solar_system(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
         OrbitalBody(name="Titan", body_type="moon", parent="Saturn",
                     radius_km=2574.7, color="#E8A840",
                     axial_tilt_deg=0.33,
-                    sources=[_SRC_JPL_SATS],
+                    sources=[_SRC_HORIZONS, _SRC_JPL_SATS],
                     elements=KeplerianElements(
-                        semi_major_axis=0.008168, eccentricity=0.0288,
-                        inclination=0.306, longitude_of_ascending_node=28.060,
-                        argument_of_periapsis=180.532, mean_anomaly_at_epoch=163.436,
-                        epoch=J2000, period=15.945)),
+                        semi_major_axis=0.008168, eccentricity=0.0286,
+                        inclination=27.718, longitude_of_ascending_node=169.239,
+                        argument_of_periapsis=164.409, mean_anomaly_at_epoch=163.436,
+                        epoch=J2000, period=15.945421)),
 
         OrbitalBody(name="Uranus", body_type="planet", parent="Sun",
                     radius_km=25362.0, mass_kg=8.681e25, color="#88DDEE", pole=_POLE_URANUS,
@@ -402,16 +432,16 @@ def _solar_system(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
         OrbitalBody(name="Triton", body_type="moon", parent="Neptune",
                     radius_km=1353.4, color="#AABBCC",
                     axial_tilt_deg=None,   # complex: retrograde orbit, tilt ~130° to Neptune's equator
-                    sources=[_SRC_JPL_SATS],
+                    sources=[_SRC_HORIZONS, _SRC_JPL_SATS],
                     elements=KeplerianElements(
-                        semi_major_axis=0.002371, eccentricity=0.000016,
-                        inclination=156.865, longitude_of_ascending_node=177.43,
-                        argument_of_periapsis=0.0, mean_anomaly_at_epoch=352.26,
-                        epoch=J2000, period=5.877)),
+                        semi_major_axis=0.002371, eccentricity=0.000146,
+                        inclination=130.261, longitude_of_ascending_node=215.859,
+                        argument_of_periapsis=91.171, mean_anomaly_at_epoch=343.461,
+                        epoch=J2000, period=5.876854)),
 
         OrbitalBody(name="Pluto", body_type="asteroid", parent="Sun",
                     radius_km=1188.3, color="#BB9977", pole=_POLE_PLUTO,
-                    axial_tilt_deg=122.53,
+                    axial_tilt_deg=119.51,
                     sources=[_nasa_fact("Pluto"),
                              ["JPL Small-Body Database",
                               "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=134340"]],
@@ -421,6 +451,7 @@ def _solar_system(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         argument_of_periapsis=113.834, mean_anomaly_at_epoch=14.530,
                         epoch=J2000, period=90560.0)),
 
+        # Horizons osculating elements at J2000; the period is Kepler III on that axis.
         OrbitalBody(name="Eris", body_type="asteroid", parent="Sun",
                     radius_km=1163.0, color="#CCCCBB",
                     axial_tilt_deg=None,   # poorly constrained
@@ -429,18 +460,20 @@ def _solar_system(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                              ["Brown & Schaller 2007, Science 316",
                               "https://doi.org/10.1126/science.1139415"]],
                     elements=KeplerianElements(
-                        semi_major_axis=67.864, eccentricity=0.44177,
-                        inclination=44.040, longitude_of_ascending_node=35.951,
-                        argument_of_periapsis=151.639, mean_anomaly_at_epoch=198.177,
-                        epoch=J2000, period=204199.0)),
+                        semi_major_axis=68.14, eccentricity=0.4325,
+                        inclination=43.74, longitude_of_ascending_node=36.13,
+                        argument_of_periapsis=150.84, mean_anomaly_at_epoch=194.29,
+                        epoch=J2000, period=205450.0)),
 
         # Hypothetical Planet Nine — orbital elements are predicted, not observed.
         # Best-fit parameters from Batygin & Brown 2016 (AJ 151).
-        # Mass, radius, and position are unconstrained; shown here as a representative orbit.
+        # This is their 2016 nominal orbit and 10 Earth masses; the 2019 review revises it to
+        # 5-10 Earth masses, a 400-800 AU, e 0.2-0.5, i 15-25 deg.  Radius and position are
+        # unconstrained.
         OrbitalBody(name="Planet Nine", body_type="planet", parent="Sun",
                     display_name="Planet Nine (hypothetical)",
                     status="hypothetical",
-                    radius_km=15000.0, mass_kg=4.5e25, color="#7799BB",
+                    radius_km=15000.0, mass_kg=5.97e25, color="#7799BB",
                     axial_tilt_deg=None,
                     sources=[_SRC_BATYGIN,
                              ["Batygin et al. 2019, PhR 805",
@@ -466,12 +499,16 @@ def _solar_system(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
 
 
 def _trappist1(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
-    """TRAPPIST-1 system. Elements from Agol et al. 2021.
+    """TRAPPIST-1 system. Axes, inclinations, periods, transit times and radii from Agol et al. 2021.
+
+    Eccentricities and arguments of periapsis are Grimm et al. 2018, Table 3.  Each phase is computed from
+    Agol's transit time t0 (Table 2, September 2015) with a constant period, so it ignores the transit-timing
+    variations; the planets' positions relative to each other are the real ones to within an hour or two.
 
     Planet masses are median estimates from transit-timing variations (Agol et al. 2021,
     Table 3).  Axial tilts are unknown for all bodies.
     """
-    _src = [_SRC_AGOL,
+    _src = [_SRC_AGOL, _SRC_GRIMM,
             ["Gillon et al. 2017, Nature 542", "https://doi.org/10.1038/nature21360"]]
     bodies = [
         OrbitalBody(name="TRAPPIST-1", body_type="star",
@@ -484,72 +521,80 @@ def _trappist1(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                               "https://doi.org/10.1038/nature21360"]]),
 
         OrbitalBody(name="TRAPPIST-1b", body_type="planet", parent="TRAPPIST-1",
-                    radius_km=7200.0, mass_kg=8.21e24, color="#DD4444",
+                    radius_km=7110.0, mass_kg=8.21e24, color="#DD4444",
                     axial_tilt_deg=None, sources=_src,
                     elements=KeplerianElements(
                         semi_major_axis=0.01154, eccentricity=0.00622,
                         inclination=89.728, longitude_of_ascending_node=0.0,
-                        argument_of_periapsis=336.86, mean_anomaly_at_epoch=0.0,
-                        epoch=J2000, period=1.51088)),
+                        argument_of_periapsis=336.86,
+                        mean_anomaly_at_epoch=_m_at_j2000(2457257.55044, 1.510826, 0.00622, 336.86),
+                        epoch=J2000, period=1.510826)),
 
         OrbitalBody(name="TRAPPIST-1c", body_type="planet", parent="TRAPPIST-1",
-                    radius_km=7620.0, mass_kg=7.81e24, color="#EE6633",
+                    radius_km=6989.0, mass_kg=7.81e24, color="#EE6633",
                     axial_tilt_deg=None, sources=_src,
                     elements=KeplerianElements(
                         semi_major_axis=0.01580, eccentricity=0.00654,
                         inclination=89.778, longitude_of_ascending_node=0.0,
-                        argument_of_periapsis=282.41, mean_anomaly_at_epoch=0.0,
-                        epoch=J2000, period=2.42179)),
+                        argument_of_periapsis=282.45,
+                        mean_anomaly_at_epoch=_m_at_j2000(2457258.58728, 2.421937, 0.00654, 282.45),
+                        epoch=J2000, period=2.421937)),
 
         OrbitalBody(name="TRAPPIST-1d", body_type="planet", parent="TRAPPIST-1",
-                    radius_km=5350.0, mass_kg=2.32e24, color="#FFAA44",
+                    radius_km=5020.0, mass_kg=2.32e24, color="#FFAA44",
                     axial_tilt_deg=None, sources=_src,
                     elements=KeplerianElements(
                         semi_major_axis=0.02227, eccentricity=0.00837,
                         inclination=89.896, longitude_of_ascending_node=0.0,
-                        argument_of_periapsis=180.0, mean_anomaly_at_epoch=0.0,
-                        epoch=J2000, period=4.04982)),
+                        argument_of_periapsis=351.27,
+                        mean_anomaly_at_epoch=_m_at_j2000(2457257.06768, 4.049219, 0.00837, 351.27),
+                        epoch=J2000, period=4.049219)),
 
         OrbitalBody(name="TRAPPIST-1e", body_type="planet", parent="TRAPPIST-1",
-                    radius_km=5790.0, mass_kg=4.13e24, color="#44BB66",
+                    radius_km=5861.0, mass_kg=4.13e24, color="#44BB66",
                     axial_tilt_deg=None, sources=_src,
                     elements=KeplerianElements(
                         semi_major_axis=0.02925, eccentricity=0.00510,
                         inclination=89.793, longitude_of_ascending_node=0.0,
-                        argument_of_periapsis=180.0, mean_anomaly_at_epoch=0.0,
-                        epoch=J2000, period=6.09957)),
+                        argument_of_periapsis=108.37,
+                        mean_anomaly_at_epoch=_m_at_j2000(2457257.82771, 6.101013, 0.00510, 108.37),
+                        epoch=J2000, period=6.101013)),
 
         OrbitalBody(name="TRAPPIST-1f", body_type="planet", parent="TRAPPIST-1",
-                    radius_km=6710.0, mass_kg=6.21e24, color="#4488CC",
+                    radius_km=6658.0, mass_kg=6.21e24, color="#4488CC",
                     axial_tilt_deg=None, sources=_src,
                     elements=KeplerianElements(
                         semi_major_axis=0.03849, eccentricity=0.01007,
                         inclination=89.740, longitude_of_ascending_node=0.0,
-                        argument_of_periapsis=180.0, mean_anomaly_at_epoch=0.0,
-                        epoch=J2000, period=9.20669)),
+                        argument_of_periapsis=8.81,
+                        mean_anomaly_at_epoch=_m_at_j2000(2457257.07426, 9.207540, 0.01007, 8.81),
+                        epoch=J2000, period=9.207540)),
 
         OrbitalBody(name="TRAPPIST-1g", body_type="planet", parent="TRAPPIST-1",
-                    radius_km=7660.0, mass_kg=7.89e24, color="#8844BB",
+                    radius_km=7193.0, mass_kg=7.89e24, color="#8844BB",
                     axial_tilt_deg=None, sources=_src,
                     elements=KeplerianElements(
                         semi_major_axis=0.04683, eccentricity=0.00208,
                         inclination=89.742, longitude_of_ascending_node=0.0,
-                        argument_of_periapsis=180.0, mean_anomaly_at_epoch=0.0,
-                        epoch=J2000, period=12.35294)),
+                        argument_of_periapsis=191.34,
+                        mean_anomaly_at_epoch=_m_at_j2000(2457257.71462, 12.352446, 0.00208, 191.34),
+                        epoch=J2000, period=12.352446)),
 
         OrbitalBody(name="TRAPPIST-1h", body_type="planet", parent="TRAPPIST-1",
-                    radius_km=5680.0, mass_kg=1.95e24, color="#AA66DD",
+                    radius_km=4810.0, mass_kg=1.95e24, color="#AA66DD",
                     axial_tilt_deg=None, sources=_src,
                     elements=KeplerianElements(
                         semi_major_axis=0.06189, eccentricity=0.00567,
                         inclination=89.805, longitude_of_ascending_node=0.0,
-                        argument_of_periapsis=180.0, mean_anomaly_at_epoch=0.0,
-                        epoch=J2000, period=18.76730)),
+                        argument_of_periapsis=338.92,
+                        mean_anomaly_at_epoch=_m_at_j2000(2457249.60676, 18.772866, 0.00567, 338.92),
+                        epoch=J2000, period=18.772866)),
     ]
     return StarSystem(
         name="TRAPPIST-1",
         description="Seven Earth-sized planets around the ultracool red dwarf TRAPPIST-1. "
-                    "Elements from Agol et al. 2021. "
+                    "Orbits and radii from Agol et al. 2021, eccentricities from Grimm et al. "
+                    "2018; the phases come from the measured transit times. "
                     + bands.note(_L_TRAPPIST_1, bodies, "TRAPPIST-1",
                                  _T_TRAPPIST_1),
         bodies=bodies,
@@ -600,18 +645,19 @@ def _alpha_centauri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                     sources=[_SRC_POURBAIX, _src_hip],
                     elements=KeplerianElements(
                         semi_major_axis=23.4, eccentricity=0.5179,
-                        inclination=79.20, longitude_of_ascending_node=204.87,
+                        inclination=79.20, longitude_of_ascending_node=204.85,
                         argument_of_periapsis=231.65, mean_anomaly_at_epoch=200.1,
                         epoch=J2000, period=29186.8)),
 
         # Alpha Centauri Ab — candidate detected in thermal mid-IR by Wagner et al. 2021.
         # Single-epoch detection at ~1.1 AU from Alpha Cen A; not independently confirmed.
+        # Radius: the middle of the 3.3-11 Earth radii its brightness implies.  Phase and plane are placeholders.
         # Period derived from Kepler's third law (M_A = 1.1 M_sun, a = 1.1 AU → P ≈ 401.8 d).
         OrbitalBody(name="Alpha Centauri Ab", body_type="planet",
                     parent="Alpha Centauri A",
                     display_name="Alpha Centauri Ab (candidate)",
                     status="hypothetical",
-                    radius_km=18000.0, color="#CC88FF",
+                    radius_km=38000.0, color="#CC88FF",
                     axial_tilt_deg=None,
                     sources=[_SRC_WAGNER_2021],
                     elements=KeplerianElements(
@@ -641,46 +687,52 @@ def _alpha_centauri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         argument_of_periapsis=72.0, mean_anomaly_at_epoch=175.0,
                         epoch=J2000, period=199800000.0)),
 
+        # Proxima's planets: no inclination is known, so each is drawn flat.  None transits, so no radius is
+        # measured either: the radii are ESTIMATES, Chen & Kipping 2017's mass-radius relation (R = 1.008 M^0.279
+        # below 2.04 Earth masses, 0.808 M^0.589 above) on the minimum mass.  b's and d's phases are computed from
+        # their published conjunction times; c's is arbitrary.
         # Proxima b — confirmed, RV detection (Anglada-Escudé et al. 2016).
-        # Minimum mass ~1.27 M_Earth; inclination unknown, e~0 assumed.
+        # Minimum mass 1.055 M_Earth, circular (Suárez Mascareño et al. 2025).
         OrbitalBody(name="Proxima Centauri b", body_type="planet",
                     parent="Proxima Centauri",
-                    radius_km=7160.0, mass_kg=7.58e24, color="#88BBFF",
+                    radius_km=6520.0, mass_kg=6.30e24, color="#88BBFF",
                     axial_tilt_deg=None,
-                    sources=[_SRC_ANGLADA_2016],
+                    sources=[_SRC_SUAREZ_2025, _SRC_ANGLADA_2016],
                     elements=KeplerianElements(
-                        semi_major_axis=0.04856, eccentricity=0.0,
+                        semi_major_axis=0.04848, eccentricity=0.0,
                         inclination=0.0, longitude_of_ascending_node=0.0,
-                        argument_of_periapsis=0.0, mean_anomaly_at_epoch=0.0,
-                        epoch=J2000, period=11.2186)),
+                        argument_of_periapsis=0.0,
+                        mean_anomaly_at_epoch=_m_at_j2000(2460548.59, 11.18465, 0.0, 0.0),
+                        epoch=J2000, period=11.18465)),
 
         # Proxima d — confirmed, RV detection (Faria et al. 2022).
         # Minimum mass ~0.26 M_Earth; interior to Proxima b.
         OrbitalBody(name="Proxima Centauri d", body_type="planet",
                     parent="Proxima Centauri",
-                    radius_km=4500.0, mass_kg=1.553e24, color="#AAFFCC",
+                    radius_km=4410.0, mass_kg=1.553e24, color="#AAFFCC",
                     axial_tilt_deg=None,
-                    sources=[_SRC_FARIA_2022],
+                    sources=[_SRC_SUAREZ_2025, _SRC_FARIA_2022],
                     elements=KeplerianElements(
-                        semi_major_axis=0.029, eccentricity=0.0,
+                        semi_major_axis=0.02881, eccentricity=0.0,
                         inclination=0.0, longitude_of_ascending_node=0.0,
-                        argument_of_periapsis=0.0, mean_anomaly_at_epoch=45.0,
-                        epoch=J2000, period=5.15)),
+                        argument_of_periapsis=0.0,
+                        mean_anomaly_at_epoch=_m_at_j2000(2460557.55, 5.12338, 0.0, 0.0),
+                        epoch=J2000, period=5.12338)),
 
         # Proxima c — candidate, disputed (Damasso et al. 2020).
-        # Super-Earth at ~1.49 AU; not confirmed by independent groups.
+        # Super-Earth at 1.48 AU, at least 5.8 M_Earth; not confirmed by independent groups.
         OrbitalBody(name="Proxima Centauri c", body_type="planet",
                     parent="Proxima Centauri",
                     display_name="Proxima Centauri c (candidate)",
                     status="hypothetical",
-                    radius_km=13000.0, mass_kg=4.18e25, color="#FFDDAA",
+                    radius_km=14500.0, mass_kg=3.46e25, color="#FFDDAA",
                     axial_tilt_deg=None,
                     sources=[_SRC_DAMASSO_2020],
                     elements=KeplerianElements(
-                        semi_major_axis=1.489, eccentricity=0.0,
+                        semi_major_axis=1.48, eccentricity=0.0,
                         inclination=0.0, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=0.0, mean_anomaly_at_epoch=90.0,
-                        epoch=J2000, period=1928.0)),
+                        epoch=J2000, period=1900.0)),
     ]
     return StarSystem(
         name="Alpha Centauri",
@@ -720,6 +772,9 @@ def _proxima_centauri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
       - Proxima b  (confirmed, Anglada-Escudé et al. 2016)
       - Proxima d  (confirmed, Faria et al. 2022)
       - Proxima c  (candidate, Damasso et al. 2020)
+
+    The planets are the rows of _alpha_centauri(), where their estimated radii
+    and their phases are explained.
     """
     bodies = [
         OrbitalBody(name="Proxima Centauri", body_type="star",
@@ -733,38 +788,40 @@ def _proxima_centauri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
 
         OrbitalBody(name="Proxima Centauri b", body_type="planet",
                     parent="Proxima Centauri",
-                    radius_km=7160.0, mass_kg=7.58e24, color="#88BBFF",
+                    radius_km=6520.0, mass_kg=6.30e24, color="#88BBFF",
                     axial_tilt_deg=None,
-                    sources=[_SRC_ANGLADA_2016],
+                    sources=[_SRC_SUAREZ_2025, _SRC_ANGLADA_2016],
                     elements=KeplerianElements(
-                        semi_major_axis=0.04856, eccentricity=0.0,
+                        semi_major_axis=0.04848, eccentricity=0.0,
                         inclination=0.0, longitude_of_ascending_node=0.0,
-                        argument_of_periapsis=0.0, mean_anomaly_at_epoch=0.0,
-                        epoch=J2000, period=11.2186)),
+                        argument_of_periapsis=0.0,
+                        mean_anomaly_at_epoch=_m_at_j2000(2460548.59, 11.18465, 0.0, 0.0),
+                        epoch=J2000, period=11.18465)),
 
         OrbitalBody(name="Proxima Centauri d", body_type="planet",
                     parent="Proxima Centauri",
-                    radius_km=4500.0, mass_kg=1.553e24, color="#AAFFCC",
+                    radius_km=4410.0, mass_kg=1.553e24, color="#AAFFCC",
                     axial_tilt_deg=None,
-                    sources=[_SRC_FARIA_2022],
+                    sources=[_SRC_SUAREZ_2025, _SRC_FARIA_2022],
                     elements=KeplerianElements(
-                        semi_major_axis=0.029, eccentricity=0.0,
+                        semi_major_axis=0.02881, eccentricity=0.0,
                         inclination=0.0, longitude_of_ascending_node=0.0,
-                        argument_of_periapsis=0.0, mean_anomaly_at_epoch=45.0,
-                        epoch=J2000, period=5.15)),
+                        argument_of_periapsis=0.0,
+                        mean_anomaly_at_epoch=_m_at_j2000(2460557.55, 5.12338, 0.0, 0.0),
+                        epoch=J2000, period=5.12338)),
 
         OrbitalBody(name="Proxima Centauri c", body_type="planet",
                     parent="Proxima Centauri",
                     display_name="Proxima Centauri c (candidate)",
                     status="hypothetical",
-                    radius_km=13000.0, mass_kg=4.18e25, color="#FFDDAA",
+                    radius_km=14500.0, mass_kg=3.46e25, color="#FFDDAA",
                     axial_tilt_deg=None,
                     sources=[_SRC_DAMASSO_2020],
                     elements=KeplerianElements(
-                        semi_major_axis=1.489, eccentricity=0.0,
+                        semi_major_axis=1.48, eccentricity=0.0,
                         inclination=0.0, longitude_of_ascending_node=0.0,
                         argument_of_periapsis=0.0, mean_anomaly_at_epoch=90.0,
-                        epoch=J2000, period=1928.0)),
+                        epoch=J2000, period=1900.0)),
     ]
     return StarSystem(
         name="Proxima Centauri",
@@ -1048,14 +1105,14 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
         # inclination is on, so these phases hold in the rotated plane.
         OrbitalBody(name="55 Cancri e", body_type="planet",
                     parent="55 Cancri A", display_name="55 Cnc e (Janssen)",
-                    radius_km=12191.0, mass_kg=4.7718e25, color=_HZ_CLOSER,
+                    radius_km=11946.0, mass_kg=4.7718e25, color=_HZ_CLOSER,
                     axial_tilt_deg=None, sources=_src,
                     elements=KeplerianElements(
                         semi_major_axis=0.01544, eccentricity=0.05,
                         inclination=_I_55CNC_A,
                         longitude_of_ascending_node=_NODE_55CNC_A,
                         argument_of_periapsis=86.0,
-                        mean_anomaly_at_epoch=258.046,
+                        mean_anomaly_at_epoch=_m_at_j2000(2455733.0060, 0.73654737, 0.05, 86.0),
                         epoch=J2000, period=0.73654737)),
 
         OrbitalBody(name="55 Cancri b", body_type="planet",
@@ -1067,7 +1124,7 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=_I_55CNC_A,
                         longitude_of_ascending_node=_NODE_55CNC_A,
                         argument_of_periapsis=-21.5,
-                        mean_anomaly_at_epoch=28.063,
+                        mean_anomaly_at_epoch=_m_at_j2000(2455495.587, 14.6516, 0.0, -21.5),
                         epoch=J2000, period=14.6516)),
 
         OrbitalBody(name="55 Cancri c", body_type="planet",
@@ -1079,7 +1136,7 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=_I_55CNC_A,
                         longitude_of_ascending_node=_NODE_55CNC_A,
                         argument_of_periapsis=2.4,
-                        mean_anomaly_at_epoch=65.062,
+                        mean_anomaly_at_epoch=_m_at_j2000(2455492.02, 44.3989, 0.03, 2.4),
                         epoch=J2000, period=44.3989)),
 
         OrbitalBody(name="55 Cancri f", body_type="planet",
@@ -1091,7 +1148,7 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=_I_55CNC_A,
                         longitude_of_ascending_node=_NODE_55CNC_A,
                         argument_of_periapsis=-97.6,
-                        mean_anomaly_at_epoch=339.244,
+                        mean_anomaly_at_epoch=_m_at_j2000(2455491.5, 259.88, 0.08, -97.6),
                         epoch=J2000, period=259.88)),
 
         OrbitalBody(name="55 Cancri d", body_type="planet",
@@ -1103,7 +1160,7 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                         inclination=_I_55CNC_D,
                         longitude_of_ascending_node=_NODE_55CNC_A,
                         argument_of_periapsis=-69.1,
-                        mean_anomaly_at_epoch=193.153,
+                        mean_anomaly_at_epoch=_m_at_j2000(2456669.3, 5574.2, 0.13, -69.1),
                         epoch=J2000, period=5574.2)),
 
         # 55 Cnc g -- UNCONFIRMED.  Moutou et al. 2025, Table 8, the sixth
@@ -1222,7 +1279,7 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
         solar_system_direction=TOWARD_EARTH,
         galactic_center_direction=galactic_centre_in_sky_frame(*_SKY_55_CNC),
         sky_frame_radec=_SKY_55_CNC[:2],
-        distance_to_galactic_center_ly=26673.0,
+        distance_to_galactic_center_ly=galactic_centre_distance_ly(*_SKY_55_CNC),
     )
 
 # Castor, row for row as the "Planetless 4+ Stars" tab holds it (workbook
@@ -1230,7 +1287,7 @@ def _55_cancri(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
 # the tab's own 'Star (component)'; tests/test_castor.py reads the snapshot in
 # data/ and fails on any that has drifted.  To change one, change the sheet.
 # The brown dwarf Cc is a planet since 7 Oct 2026 (docs/hybrasil-instructions.md
-# section 6): its row is on the Planets tab, and the subsystem C it made with
+# section 6): its row is on the Unconfirmed tab, and the subsystem C it made with
 # Cab is gone -- Cab carries C's orbit round AB.
 _CASTOR_ROWS = [
     NodeRow("alf Gem Aa", "star", mass_sun=2.37, luminosity_sun=33.1, teff_k=9420),
@@ -1264,8 +1321,8 @@ _CASTOR_ROWS = [
             omega_refers_to="primary (Ca)"),
 ]
 # Castor Cc, the candidate brown dwarf round YY Gem: a planet.  a, e, P and the
-# mass are cells of its Planets row; i, node, omega and T are in that row's
-# flags text, the Planets tab having no columns for them.
+# mass are cells of its Unconfirmed row; i, node, omega and T are in that row's
+# flags text, the planet tabs having no columns for them.
 _CASTOR_CC = NodeRow("alf Gem Cc", "star", mass_sun=0.05,
                      separation_from="alf Gem Cab", a_au=15.40084, e=0.11, period_d=19785.0,
                      inclination_deg=86.29, node_deg=0.0, omega_deg=37.6, periastron_jd=2454805.0,
@@ -1338,7 +1395,7 @@ def _castor(bands: SolventChoice = DEFAULT_CHOICE) -> StarSystem:
                     "barycentres, shown as small hollow rings. The node of YY Gem, and the tilt "
                     "and node of the brown dwarf's orbit, are not measured: all are assumed. "
                     "Every value comes from the workbook's Planetless 4+ Stars tab, and the brown "
-                    "dwarf's from its Planets tab. Each star "
+                    "dwarf's from its Unconfirmed tab. Each star "
                     "carries its own solvent bands, each counting the light of all six stars: "
                     "round a close pair they merge into one ring about both. "
                     + bands.note(33.1, bodies, "Castor Aa", 9420),

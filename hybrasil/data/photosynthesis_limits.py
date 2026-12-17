@@ -53,8 +53,9 @@ class Organism:
 EARTH_FULL_SUN_PAR: float = 2000.0
 
 # Ordered from the most light-hungry to the least, which is the order the
-# rings run outward and the legend lists them.  The tab's Example species and
-# Source columns name each value's organism and paper; the two flagged rows
+# tab has; drawn_limits() sorts by the growth limit itself, where filmy ferns
+# (1.45) now come just after cyanobacteria (1.5).  The tab's Example
+# species and Source columns name each value's organism and paper; the two flagged rows
 # (sea-ice algae, deep coralline red algae) carry a published doubt that they
 # live mainly on light, kept and noted there.
 ORGANISMS: tuple[Organism, ...] = (
@@ -62,7 +63,7 @@ ORGANISMS: tuple[Organism, ...] = (
     Organism("C3 crops", "Rice (Oryza sativa)", 1000, 16.9, None),
     Organism("Shade-tolerant understory herbs", "Wood sorrel (Oxalis acetosella); cave flora", 92.5, 5.55, 0.35),
     Organism("Mosses", "39 mosses; 10 Hawaiian mosses; Amblystegium serpens", 583, 5.4, 4.29),
-    Organism("Filmy ferns", "Trichomanes speciosum; Hymenoglossum cruentum", 30, 3.9, 0.1),
+    Organism("Filmy ferns", "Trichomanes speciosum; Hymenoglossum cruentum", 30, 1.45, 0.1),
     Organism("Low-light cyanobacteria", "Prochlorococcus low-light strains", 13.9, 1.5, None),
     Organism("Kelp", "Laminaria hyperborea; L. solidungula", 20, 1, 0.285),
     Organism("Marine diatoms", "Thalassiosira pseudonana; Phaeodactylum tricornutum", 89.5, 1, None),
@@ -80,10 +81,10 @@ def par_fraction(par_umol: Optional[float]) -> Optional[float]:
 
 
 def drawn_limits() -> list[tuple[Organism, float]]:
-    """(organism, fraction of Earth's PAR) for every organism with a growth limit."""
+    """(organism, fraction of Earth's PAR) for every organism with a growth limit, from the most light to the least."""
     out = []
     for o in ORGANISMS:
         f = par_fraction(o.level(DRAWN_LEVEL))
         if f is not None:
             out.append((o, f))
-    return out
+    return sorted(out, key=lambda of: -of[1])

@@ -668,7 +668,9 @@ view (`hybrasil/viz/black_holes.py`, `docs/architecture/black-holes.md`).
 - [x] **The owner's changes to the view** (5 Dec 2026): it opens at true distances, as the other views do;
   Andromeda's distance is a sphere under Even more features; Galaxies, Bursts and Black Holes share one
   System Type, Other.
-- [x] **The confirmed tab stays at 110 rows** (the owner, 5 Dec 2026).
+- [x] **The confirmed tab stays at 110 rows** (the owner, 5 Dec 2026). Superseded 17 Dec 2026: nine nuclei came off
+  it, 101 rows (`data/corrections_2026_12/`).
+- [ ] **Gaia DR4's 23 new black holes** (the owner, 17 Dec 2026: yes, as separate work): research each and add it.
 - [x] **G1 in M31 and the globular clusters** (the owner, 5 Dec 2026): a cluster with a published, unconfirmed
   claim is a Disputed candidate on the candidates tab, out to the farthest black hole on either tab. Thirteen
   added, drawn as hollow diamonds; twelve since NGC 6397 was ruled refuted the same day.
@@ -711,7 +713,7 @@ view (`hybrasil/viz/black_holes.py`, `docs/architecture/black-holes.md`).
     Omega Centauri's 8,700 Msun, a conditional fit of a paper that concludes with an upper limit, at 47
     Tucanae's distance; M15's log M 2.70, which matches nothing read; M62's second citation, not a detection.
     - What to check: the rows the tabs take from it, against the papers it cites. NGC 4486B (16.5 Mpc, log M
-      8.60, Saglia et al. 2016) and the eight gas-kinematic nuclei (NGC 7331, NGC 4203, NGC 5005, NGC 4143,
+      8.60, Saglia et al. 2016) and the eight gas-kinematic nuclei, upper limits only and undrawn since 17 Dec 2026 (NGC 7331, NGC 4203, NGC 5005, NGC 4143,
       NGC 4278, NGC 3992, NGC 3953, NGC 4698; Beifiori et al. 2012) rest on it alone, and neither paper has been
       opened (see "Sources never opened" below). Six of the owner's rows take their values from it too, and the
       others its method and position (`validation.md`, "The 6 van den Bosch rows").
@@ -724,7 +726,7 @@ view (`hybrasil/viz/black_holes.py`, `docs/architecture/black-holes.md`).
     - [x] **Omega Centauri: disputed or confirmed?** Stays disputed (the owner, 5 Dec 2026). Listed as a Disputed candidate. It is the strongest of the
       thirteen: Häberle et al. 2024's fast stars give a lower limit of 8,200 Suns, but Bañares-Hernández et al.
       2025's pulsar timing gives an upper limit of 6,000, and nothing found reconciles them. Confirming it moves
-      the row to the confirmed tab, which the owner has ruled stays at 110.
+      the row to the confirmed tab.
     - [x] **NGC 6397: disputed or refuted?** Refuted, and off the tab (the owner, 5 Dec 2026). It was
       listed, on "unless confirmed", though later work finds the dark mass spread out (remnants, not one black
       hole).
@@ -762,7 +764,7 @@ The owner's research was checked and written as two tabs on 5 Dec 2026
 drawn that day by the Nearest Pulsars and Magnetars view (`hybrasil/viz/pulsars.py`,
 `docs/architecture/pulsars.md`).
 
-- [x] **The two tabs**: 100 Nearest Pulsars (102 ranked rows) and Magnetars (35, 28 with a published distance).
+- [x] **The two tabs**: 100 Nearest Pulsars (100 ranked rows since 17 Dec 2026) and Magnetars (35, 28 with a published distance).
 - [x] **A loader, a view and a `pulsars` kind under Other**: model and assumed distances and candidates
   hollow, shape by kind, arrows for proper motion, a line for each model distance's range.
 - [x] **The Voyager pulsar map and the Golden Record opening** (7 Dec 2026): a third tab, Voyager Pulsar Map

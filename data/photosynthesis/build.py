@@ -101,9 +101,9 @@ ORGANISMS = [
              src="Johnson et al. 2000, New Phytologist 148:423, p. 427, Fig. 3", conf="High",
              note="Hymenoglossum cruentum 24.6, Hymenophyllum dentatum 40.5 (Parra et al. 2015, PLoS ONE, "
                   "doi:10.1371/journal.pone.0145475, Table 2)."),
-        dict(par=3.9, sp="Hymenoglossum cruentum", cond="Lab, 15 C, 390 ppm CO2; light compensation",
+        dict(par=1.45, sp="Hymenoglossum cruentum", cond="Lab, 15 C, 390 ppm CO2; light compensation",
              src="Parra et al. 2015, PLoS ONE, doi:10.1371/journal.pone.0145475, Table 2", conf="High",
-             note="T. speciosum c. 2-5 at 20 C, estimated below 1 at in-situ cave temperatures (Johnson et al. "
+             note="3.9 here until 17 Dec 2026 was not H. cruentum's figure. T. speciosum c. 2-5 at 20 C, estimated below 1 at in-situ cave temperatures (Johnson et al. "
                   "2000, pp. 427, 429)."),
         dict(par=0.1, sp="Killarney fern (Trichomanes speciosum), gametophyte",
              cond="Field, UK; below 1 for ~85% of daylight hours, often ~0.1; '<0.01% of full sunlight'",
@@ -420,7 +420,7 @@ def legend_lines():
         "wood sorrel, which still gains at 0.3%; kelp grows at about 1 umol (0.05%).",
         "  9.5 AU, ~1.1%, absolute limit for macroalgae and mosses: CONTRADICTED. Mosses compensate down to 0.27%; "
         "kelps reach 0.18% at their depth limit.",
-        "  19.2 AU, ~0.27%, impossible for complex life: CONTRADICTED. Filmy ferns still gain at 3.9 umol (0.2%); "
+        "  19.2 AU, ~0.27%, impossible for complex life: CONTRADICTED. Filmy ferns still gain at 1.45 umol (0.07%); "
         "cave flowering plants grow at 0.35 umol (0.02%); a fern gametophyte persists below 0.01%.",
         "  80-100 AU, ~0.01%, absolute limit for single-celled extremophiles: PARTLY. About right for growth in "
         "culture (green sulfur bacteria at 0.25 umol, ~89 AU) and under sea ice (0.17, ~108 AU), but not absolute: "

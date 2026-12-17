@@ -23,6 +23,10 @@ TABS = {
     "candidate": (CANDIDATE_TAB, "candidate", "owner's sheet rank"),
 }
 
+# Rows kept on the candidates tab as a record of a claim, with no rank and not drawn (17 Dec 2026):
+# the orbit Gaia DR4 measured leaves no room for the object, or the paper gives only a ceiling on a mass.
+NOT_DRAWN = ("Contradicted by Gaia DR4", "Upper limit only")
+
 
 def black_hole_table(workbook: dict, tab: str) -> Optional[Table]:
     """A black hole tab, found by its headers as every tab is, or None when the workbook has none."""
@@ -31,7 +35,7 @@ def black_hole_table(workbook: dict, tab: str) -> Optional[Table]:
 
 
 def parse_black_holes(workbook: dict, tab: str) -> list[BlackHole]:
-    """One black hole per row of the tab, nearest first; an empty list with no such tab."""
+    """One black hole per row of the tab still claimed (not `NOT_DRAWN`), nearest first; empty with no such tab."""
     table = black_hole_table(workbook, tab)
     if table is None:
         return []
@@ -43,7 +47,7 @@ def parse_black_holes(workbook: dict, tab: str) -> list[BlackHole]:
     out = []
     for row in table.rows:
         name = table.text(row, name_col)
-        if not name:
+        if not name or (table.text(row, "status") or "") in NOT_DRAWN:
             continue
         out.append(BlackHole(
             name=name, tab=tab, rank=whole(row, "distance rank"), status=table.text(row, "status"),

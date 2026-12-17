@@ -19,6 +19,7 @@ from hybrasil.data.pulsars_loader import MAGNETAR_TAB, PULSAR_TAB, load_neutron_
 from hybrasil.views import FEATURED_VIEWS, LISTED_VIEWS, build_view, system_kind
 from hybrasil.viz import pulsars as ps
 from hybrasil.viz.three_viewer import figure_to_scene
+from tests.corrections import corrected
 
 # The view on its own: what the special objects add is pinned in test_special_objects_view.py.
 pytestmark = pytest.mark.usefixtures("without_special_objects")
@@ -65,8 +66,8 @@ def _pts(line):
 # ── the tabs ────────────────────────────────────────────────────────────────
 
 def test_the_two_tabs_load_ranked_nearest_first(stars):
-    assert {k: len(v) for k, v in stars.items()} == {"pulsar": 102, "magnetar": 35, "map": 14}
-    assert [s.rank for s in stars["pulsar"]] == list(range(1, 103))
+    assert {k: len(v) for k, v in stars.items()} == {"pulsar": 100, "magnetar": 35, "map": 14}
+    assert [s.rank for s in stars["pulsar"]] == list(range(1, 101))
     ranked = [s for s in stars["magnetar"] if s.rank is not None]
     assert [s.rank for s in ranked] == list(range(1, 29)) and stars["magnetar"][:28] == ranked
     for rows in (stars["pulsar"], ranked):
@@ -80,7 +81,7 @@ def test_the_two_tabs_load_ranked_nearest_first(stars):
 def test_the_tabs_are_what_the_writer_wrote(stars):
     plans = {p["tab"]: p for p in json.loads(PLAN.read_text(encoding="utf-8"))}
     for key, tab, kind in (("pulsar", PULSAR_TAB, "Class"), ("magnetar", MAGNETAR_TAB, "Status")):
-        plan = plans[tab]
+        plan = corrected(plans[tab])
         col = {h: i for i, h in enumerate(plan["headers"])}
         assert [s.name for s in stars[key]] == [r[0] for r in plan["rows"]]
         for s, r in zip(stars[key], plan["rows"]):
@@ -101,7 +102,7 @@ def test_every_row_is_where_its_direction_and_distance_put_it(stars):
 
 def test_three_quarters_of_the_pulsar_distances_are_a_models(stars):
     model = [s for s in stars["pulsar"] if s.model_distance]
-    assert len(model) == 77 and {s.confidence for s in stars["pulsar"]} == {"measured", "model"}
+    assert len(model) == 75 and {s.confidence for s in stars["pulsar"]} == {"measured", "model"}
     # The nearest thirteen are all model values: the first measured distance is rank 14.
     assert [s.rank for s in stars["pulsar"] if not s.model_distance][0] == 14
     assert all(not s.solid for s in model)
@@ -205,12 +206,12 @@ def test_the_scene_is_in_kly_about_the_sun(built, stars):
     assert scene["half"] == pytest.approx(far * ps.KLY_PER_LY * ps.MARGIN)
     assert scene["half"] * 60 < 1e6                      # inside the camera's fixed depth range
     assert _body(scene, "Solar System")["pos"] == [0.0, 0.0, 0.0]
-    # 102 pulsars, 35 magnetars, the Sun, and the 11 Voyager map pulsars beyond the nearest hundred.
-    assert len(scene["bodies"]) == 138 + 11
+    # 100 pulsars, 35 magnetars, the Sun, and the 11 Voyager map pulsars beyond the nearest hundred.
+    assert len(scene["bodies"]) == 136 + 11
     assert not scene.get("drift") and not scene.get("pulses") and not scene.get("motionFrames")
     title = fig.layout.title.text
     # An assumed distance never enters a count: 28 magnetars, not 35.
-    assert "102 pulsars" in title and "28 magnetars" in title and "25 distances measured" in title
+    assert "100 pulsars" in title and "28 magnetars" in title and "25 distances measured" in title
     assert "nearest known" in title
 
 
@@ -229,7 +230,7 @@ def test_hollow_means_a_model_distance_a_candidate_or_an_assumed_distance(built,
             assert body["edge"] == ps.group_of(s)[1] and body["size"] >= ps.RING_SIZE and body["border"] > 0
         else:
             assert body["fill"] == ps.group_of(s)[1] and body["edge"] is None
-    assert sum(1 for b in scene["bodies"] if b["fill"] is None) == 77 + 2 + 7 + 3     # and three map pulsars
+    assert sum(1 for b in scene["bodies"] if b["fill"] is None) == 75 + 2 + 7 + 3     # and three map pulsars
     # A millisecond pulsar is the smaller disc.
     assert _body(scene, "PSR J0437-4715")["size"] < _body(scene, "PSR J0633+1746")["size"]
 
@@ -243,7 +244,7 @@ def test_the_legend_groups_say_which_markers_are_hollow(built):
                     "Magnetar candidates (hollow)", "Magnetars at an assumed distance (hollow)",
                     "Voyager map pulsars: measured distance", "Voyager map pulsars: model distance (hollow)"]
     count = lambda title: sum(1 for b in scene["bodies"] if b.get("groupTitle") == title)
-    assert [count(t) for t in seen] == [19, 53, 6, 17, 7, 24, 2, 2, 7, 8, 3]
+    assert [count(t) for t in seen] == [19, 52, 6, 16, 7, 24, 2, 2, 7, 8, 3]
     for b in scene["bodies"]:
         if b.get("groupTitle"):
             assert ("(hollow)" in b["groupTitle"]) == (b["fill"] is None), b["name"]
@@ -272,14 +273,14 @@ def test_every_switch_is_off_to_begin_with(built):
     assert [ln["label"] for ln in spheres] == ["1,000 light years", "10,000 light years", "100,000 light years"]
     assert [bool(ln.get("compressOnly")) for ln in spheres] == [False, False, True]
     sight = [ln for ln in scene["lines"] if ln.get("optional") == ps.LINES_SET]
-    assert len(sight) == 137 and all(ln["owner"] for ln in sight)
+    assert len(sight) == 135 and all(ln["owner"] for ln in sight)
 
 
 def test_a_model_range_runs_along_the_sightline_between_the_two_models(built, stars):
     _, _, scene = built
     lines = {ln["owner"]: ln for ln in scene["lines"] if ln.get("optional") == ps.RANGE_SET}
     model = [s for s in stars["pulsar"] if s.model_distance and s.dm_ne2001_kpc is not None]
-    assert set(lines) == {s.name for s in model} and len(model) == 76
+    assert set(lines) == {s.name for s in model} and len(model) == 74
     for s in model:
         a, b = _pts(lines[s.name])
         marker = _body(scene, s.name)["pos"]
@@ -329,7 +330,7 @@ def test_the_panel_says_what_a_distance_is_worth(built):
     _, info, _ = built
     rows = {r[0]: r for r in info["PSR J0437-4715"]["rows"]}
     assert rows["Kind"][1] == "Millisecond pulsar" and rows["Kind"][2] == ""
-    assert rows["Distance rank"][1] == "14 of 102" and rows["Distance"][1] == "511 light years"
+    assert rows["Distance rank"][1] == "14 of 100" and rows["Distance"][1] == "511 light years"
     assert rows["Distance confidence"][1] == "measured" and "proxy" in rows["Magnetic field"][2]
     assert rows["Speed across the sky"][1] == "105 km/s" and "not" not in rows["Speed across the sky"][1]
     assert "relative to the Sun" in rows["Speed across the sky"][2]

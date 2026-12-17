@@ -12,12 +12,16 @@ from pathlib import Path
 
 import pytest
 
-from hybrasil.data.black_holes_loader import CANDIDATE_TAB, CONFIRMED_TAB, load_black_holes, parse_black_holes
+from hybrasil.data.black_holes_loader import (CANDIDATE_TAB, CONFIRMED_TAB, NOT_DRAWN, black_hole_table,
+                                              load_black_holes, parse_black_holes)
+from hybrasil.data.snapshot import load_snapshot_workbook
 from hybrasil.views import FEATURED_VIEWS, LISTED_VIEWS, build_view, system_kind
 from hybrasil.viz import black_holes as bh
 from hybrasil.viz.three_viewer import figure_to_scene
+from tests.corrections import corrected
 
 KEY = "nearest-black-holes"
+M63 = "M63 (NGC 5055) nucleus"
 PLAN = Path(__file__).resolve().parents[1] / "data" / "nearest_black_holes" / "plan.json"
 
 
@@ -43,7 +47,7 @@ def _all(holes):
 # ── the tabs ────────────────────────────────────────────────────────────────
 
 def test_the_two_tabs_load_ranked_nearest_first(holes):
-    assert {k: len(v) for k, v in holes.items()} == {"confirmed": 110, "candidate": 111}
+    assert {k: len(v) for k, v in holes.items()} == {"confirmed": 101, "candidate": 68}
     for tab, rows in holes.items():
         assert [h.rank for h in rows] == list(range(1, len(rows) + 1)), tab
         d = [h.distance_ly for h in rows]
@@ -55,13 +59,30 @@ def test_the_two_tabs_load_ranked_nearest_first(holes):
 def test_the_tabs_are_what_the_writer_wrote(holes):
     plans = {p["tab"]: p for p in json.loads(PLAN.read_text(encoding="utf-8"))}
     for key, tab in (("confirmed", CONFIRMED_TAB), ("candidate", CANDIDATE_TAB)):
-        plan = plans[tab]
+        plan = corrected(plans[tab])
         col = {h: i for i, h in enumerate(plan["headers"])}
-        assert [h.name for h in holes[key]] == [r[0] for r in plan["rows"]]
-        for h, r in zip(holes[key], plan["rows"]):
+        rows = [r for r in plan["rows"] if r[col["Status"]] not in NOT_DRAWN]
+        if key == "candidate":                           # moved here from the confirmed tab, 17 Dec 2026
+            assert holes[key][-1].name == M63
+            assert holes[key][-1].distance_ly == next(r for r in plans[CONFIRMED_TAB]["rows"] if r[0] == M63)[
+                plans[CONFIRMED_TAB]["headers"].index("Distance (ly)")]
+        drawn = [h for h in holes[key] if h.name != M63]
+        assert [h.name for h in drawn] == [r[0] for r in rows]
+        for h, r in zip(drawn, rows):
             assert h.distance_ly == pytest.approx(r[col["Distance (ly)"]]), h.name
             assert h.status == r[col["Status"]] and h.mass_class == r[col["Mass class"]], h.name
             assert (h.mass_msun or "") == (r[col["Mass (Msun)"]] and pytest.approx(r[col["Mass (Msun)"]])), h.name
+
+
+def test_a_refuted_candidate_and_a_mass_ceiling_stay_on_the_tab_undrawn(holes, built):
+    table = black_hole_table(load_snapshot_workbook(), "candidate")
+    kept = {table.text(r, "candidate"): r for r in table.rows if table.text(r, "status") in NOT_DRAWN}
+    by_status = [sum(1 for r in kept.values() if table.text(r, "status") == s) for s in NOT_DRAWN]
+    assert by_status == [44, 8]
+    drawn = {b["name"] for b in built[2]["bodies"]}
+    for name, r in kept.items():
+        assert table.number(r, "distance rank") is None and table.text(r, "checked"), name
+        assert name not in {h.name for h in _all(holes)} and name not in drawn, name
 
 
 def test_every_row_is_where_its_direction_and_distance_put_it(holes):
@@ -113,7 +134,7 @@ def test_the_scene_is_in_mly_about_the_sun(built, holes):
     assert scene["half"] == pytest.approx(far * bh.MLY_PER_LY * bh.MARGIN)
     assert scene["half"] * 60 < 1e6                      # inside the camera's fixed depth range
     assert _body(scene, "Solar System")["pos"] == [0.0, 0.0, 0.0]
-    assert len(scene["bodies"]) == 222
+    assert len(scene["bodies"]) == 101 + 68 + 1
     # Nothing here moves: no Play.
     assert not scene.get("drift") and not scene.get("pulses") and not scene.get("motionFrames")
 
@@ -132,7 +153,7 @@ def test_a_candidate_is_hollow_and_a_confirmed_black_hole_is_filled(built, holes
             assert body["edge"] == bh.group_of(h)[1] and body["size"] >= bh.RING_SIZE and body["border"] > 0
         else:
             assert body["fill"] == bh.group_of(h)[1] and body["edge"] is None
-    assert sum(1 for b in scene["bodies"] if b["fill"] is None) == 111
+    assert sum(1 for b in scene["bodies"] if b["fill"] is None) == 68
 
 
 def test_the_legend_groups_are_standing_then_mass_class(built, holes):
@@ -140,7 +161,7 @@ def test_the_legend_groups_are_standing_then_mass_class(built, holes):
     seen = list(dict.fromkeys(b["groupTitle"] for b in scene["bodies"] if b.get("groupTitle")))
     assert seen == [t for t, _ in bh.GROUPS.values()]
     count = lambda title: sum(1 for b in scene["bodies"] if b.get("groupTitle") == title)
-    assert [count(t) for t in seen] == [33, 7, 70, 92, 2, 5, 12]
+    assert [count(t) for t in seen] == [33, 7, 61, 48, 2, 5, 13]
     assert bh.group_of(next(h for h in holes["candidate"] if h.name == "V Puppis tertiary"))[0] == \
         "Candidates: single studies"
 
@@ -163,7 +184,7 @@ def test_the_map_opens_at_true_distances_with_andromedas_distance_drawn(built):
     shells = [ln for ln in scene["lines"] if ln.get("compressOnly")]
     assert len(shells) == len(bh.SHELLS)
     sight = [ln for ln in scene["lines"] if ln.get("optional") == bh.LINES_SET]
-    assert len(sight) == 221 and all(ln["owner"] for ln in sight)
+    assert len(sight) == 101 + 68 and all(ln["owner"] for ln in sight)
 
 
 def test_size_by_mass_grows_with_the_mass_and_skips_a_row_without_one(built, holes):
@@ -186,12 +207,12 @@ def test_the_panel_says_what_a_black_hole_is(built):
     _, info, _ = built
     rows = {r[0]: r for r in info["Gaia BH1"]["rows"]}
     assert rows["Status"][1] == "Confirmed" and rows["Mass class"][1] == "Stellar mass"
-    assert rows["Distance rank"][1] == "1 of 110" and rows["Distance"][1] == "1,556 light years"
+    assert rows["Distance rank"][1] == "1 of 101" and rows["Distance"][1] == "1,556 light years"
     assert rows["Mass"][1] == "9.62 Suns" and "Companion" in rows and "Orbital period" in rows
     assert info["Gaia BH1"]["sources"] and all(u.startswith("http") for _, u in info["Gaia BH1"]["sources"])
     hollow = {r[0]: r for r in info["Gaia DR3 4318384355378007424"]["rows"]}
     assert hollow["Status"][1] == "Likely spurious" and "hollow" in hollow["Status"][2]
-    assert hollow["Distance rank"][1] == "1 of 111" and hollow["Mass"][1] == "Unmeasured"
+    assert hollow["Distance rank"][1] == "1 of 68" and hollow["Mass"][1] == "Unmeasured"
     assert "likely spurious" in hollow["Checked"][2]
     far = {r[0]: r for r in info["NGC 4486B nucleus"]["rows"]}
     assert far["Distance"][1] == "53.8 million light years" and far["Mass"][1] == "398 million Suns"
@@ -200,7 +221,7 @@ def test_the_panel_says_what_a_black_hole_is(built):
 
 def test_a_disputed_claim_in_a_cluster_is_a_hollow_diamond_with_the_case_against_it(built, holes):
     _, info, scene = built
-    disputed = [h for h in holes["candidate"] if h.status == "Disputed candidate"]
+    disputed = [h for h in holes["candidate"] if h.status == "Disputed candidate" and h.name != M63]
     assert len(disputed) == 12 and all(h.mass_class == bh.INTERMEDIATE and not h.confirmed for h in disputed)
     assert all(h.sheet_rank is None and "DISPUTED" in h.checked and h.mass_msun for h in disputed)
     # No farther than the farthest black hole on either tab; G1 in Andromeda is the farthest of them.

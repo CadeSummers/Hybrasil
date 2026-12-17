@@ -19,9 +19,14 @@ Read `bursts.md` first: this view is built the same way and this file says what 
 - **The lists are the owner's sheet**, checked against its sources on 4 Dec 2026
   (`data/nearest_black_holes/validation.md`): what passed, what changed, the owner's rulings and
   what is still open.
-- **Two tabs, two standings.** The confirmed tab holds 110 ranked rows (the hundred nearest and
-  ten nuclei added on the owner's ruling); the candidates tab holds 111: the owner's 99 and, since 5 Dec 2026, 12 disputed candidates
-  (below). A name is on one tab only:
+- **Two tabs, two standings.** The confirmed tab holds 101 ranked rows; the candidates tab ranks 68:
+  55 of the owner's 99, 12 disputed candidates in star clusters (below) and the nucleus of M63.
+- **What was ruled out stays on the candidates tab, unranked and undrawn** (the owner, 17 Dec 2026):
+  44 survey candidates whose `Status` is `Contradicted by Gaia DR4` (the orbit DR4 measured leaves no
+  room for a black hole) and 8 nuclei marked `Upper limit only` (the paper gives a ceiling on the mass,
+  not a mass). `black_holes_loader.NOT_DRAWN` names both and the loader skips them. Until then the
+  confirmed tab had 110 rows, those eight and M63 among them (`data/corrections_2026_12/`).
+-  A name is on one tab only:
   Gaia BH1 is confirmed, so the candidates tab does not list it.
 - **A `BlackHole` is in light years**, the tabs' own unit, with (x, y, z) on galactic axes.
   `tab` is `"confirmed"` or `"candidate"`; `confirmed` is true for a row of the confirmed tab
@@ -56,9 +61,9 @@ Read `bursts.md` first: this view is built the same way and this file says what 
     candidate planet is (transparent fill, an edge in its group's colour, never smaller than
     `RING_SIZE`);
   - colour and legend group by standing (`GROUPS`): the three mass classes of the confirmed,
-    then the candidates by how they were put forward: the Gaia survey's 92, the two single
-    studies, the five their own paper calls likely spurious, and the 12 disputed claims in
-    star clusters (hollow diamonds, being intermediate-mass).
+    then the candidates by how they were put forward: the Gaia survey's 48 that DR4 does not contradict, the two single
+    studies, the five their own paper calls likely spurious, and the 13 disputed: 12 claims in
+    star clusters (hollow diamonds, being intermediate-mass) and M63's nucleus (a hollow square).
 - **The map opens at true distances**, as every other view does (the owner, 5 Dec 2026; it
   opened compressed until then). Drawn true, all 132 stellar-mass rows and every candidate are
   under the Sun's marker until the reader zooms in. **Compress distances** (`COMPRESS_SET`,

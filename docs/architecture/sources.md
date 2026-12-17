@@ -32,7 +32,8 @@ the browser from each star's identifiers instead (`star_sources.py`).
 | `Gives a different value (mass): <paper>` | compared, and it disagrees with the value on file |
 
 The wording is the rule that keeps the panel honest: never turn a `See also` into a claim without opening the source, and
-when a value is corrected, change its `supports` in the verification output and rebuild.
+when a value is corrected, add the source to `SETTLED` in `data/verification_2026_12/build_object_sources.py` and
+rebuild. (`MOVED` is for a row that changes tab, `ADDED` for a new one. `agent_output/` stays as the check left it.)
 
 ## Rules
 

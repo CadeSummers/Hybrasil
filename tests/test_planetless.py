@@ -56,7 +56,7 @@ class TestTheTab:
         # CD-77 1092 Ab was the third example until 2 Oct 2026, when that system (HD 207496) left the tab.
         # GJ 3347 Aa2 was the third until 7 Oct 2026, when it became a planet (a brown dwarf); 1 Hya Cb's mass
         # is only the typical-companion rule's, so it stays a star.
-        assert {"GJ 187.2 Ab", "1 Hya Cb", "GJ 171.2 Ac"} <= hypo
+        assert {"1 Hya Cb", "GJ 171.2 Ac"} <= hypo and "GJ 187.2 Ab" not in hypo
         assert "GJ 187.2 Aa" not in hypo
 
 

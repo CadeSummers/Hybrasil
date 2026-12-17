@@ -35,6 +35,45 @@ HOSTS_OF = {h: f"{h} b" for h in ("CFBDSIR J145829+101343", "CWISEP J193518.59-1
                                   "WISEP J121756.91+162640.2 A")}
 
 
+# What the corrections of 17 Dec 2026 changed (data/corrections_2026_12/): the value on file now is the source's.
+# (tab, object, start of the citation) -> the new label's words.
+SOLAR, CENTAURI, PROXIMA = "builtin:solar", "builtin:alpha-centauri", "builtin:proxima-centauri"
+SETTLED = {
+    ("100 Nearest FRBs", "FRB 20181119A", "CHIME/FRB Collaboration 2019, ApJL 885"): "Class",
+    ("Special Objects", "BLC1", "Gaia DR3 parallax of Proxima"): "Distance",
+    ("Planetless 4+ Stars", "GJ 586 C", "Tokovinin 2018"): "Separation",
+    (SOLAR, "Earth", "JPL Horizons"): "Position",
+    (SOLAR, "Moon", "JPL Planetary Satellite Mean Elements"): "Orbit",
+    # The orbit drawn is Horizons', in the ecliptic frame; this table's is measured from Neptune's equator.
+    (SOLAR, "Triton", "JPL Planetary Satellite Mean Elements"): "See also",
+    **{(t, "Proxima Centauri c", c): w for t in (CENTAURI, PROXIMA)
+       for c, w in (("Damasso et al. 2020", "Discovery, orbit, mass"), ("Kervella et al. 2020", "See also"))},
+}
+# Rows that changed tab, and went on being drawn: {(old tab, object): new tab}.
+MOVED = {("Planets within 100 ly", "alf Gem Cc"): "Unconfirmed within 100 ly",
+         ("100 Nearest Black Holes", "M63 (NGC 5055) nucleus"): "Nearest Black Hole Candidates"}
+# Rows added that day, with what each was checked against.
+GONZALEZ = ["Companion, separation: González-Payo et al. 2024, A&A 689, A302, table B", "https://arxiv.org/abs/2407.20138"]
+ADDED = {("Multi-stars within 100 ly", n): [GONZALEZ, [
+    f"Distance, position, motion: Gaia DR3 {g}, Gaia Collaboration 2023, A&A 674, A1",
+    f"https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=I/355/gaiadr3&Source={g}"]]
+    for n, g in (("HD 101930", "5341787994441794176"), ("HD 101930 B", "5341793904317279488"))}
+
+
+def settle(out: dict) -> None:
+    """Apply SETTLED, MOVED and ADDED; each must name something that is there."""
+    for (tab, name, cite), words in SETTLED.items():
+        hit = [r for r in out[tab][name] if r[0].split(": ", 1)[-1].startswith(cite)]
+        assert len(hit) == 1, (tab, name, cite, len(hit))
+        hit[0][0] = f"{words}: {hit[0][0].split(': ', 1)[-1]}"
+        out[tab][name].sort(key=lambda r: 2 if r[0].startswith("Gives a") else r[0].startswith("See also"))
+    for (tab, name), new in MOVED.items():
+        out[new][name] = out[tab].pop(name)
+    for (tab, name), rows in ADDED.items():
+        assert name not in out[tab]
+        out[tab][name] = rows
+
+
 def fixed_cites() -> dict:
     """{(id, cite): cite with its author} for the citations link_check.json flagged on the author alone."""
     out = {}
@@ -99,6 +138,7 @@ def main():
     for host, planet in HOSTS_OF.items():
         out["Systems within 100 ly"].setdefault(host, [["See also: " + label.split(": ", 1)[-1], url]
                                                        for label, url in out["Unconfirmed within 100 ly"][planet]])
+    settle(out)
     # One object a line: a change to one star's sources is a one-line diff.
     body = ",\n".join(json.dumps(t, ensure_ascii=False) + ": {\n" + ",\n".join(
         json.dumps(n, ensure_ascii=False) + ":" + json.dumps(r, ensure_ascii=False, separators=(",", ":"))

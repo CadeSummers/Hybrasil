@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.corrections import corrected
 from hybrasil.data import snapshot
 
 PLAN = Path(__file__).resolve().parents[1] / "data" / "special_objects" / "plan.json"
@@ -41,7 +42,7 @@ def _same(got, want):
 
 @pytest.mark.parametrize("tab", [OBJECTS, TRACKS])
 def test_the_tabs_are_what_the_writer_wrote(tab, plans, tabs):
-    plan, rows = plans[tab], tabs[tab]
+    plan, rows = corrected(plans[tab]), tabs[tab]
     assert list(rows[0]) == plan["headers"]
     assert len(rows) == len(plan["rows"]) + 1
     for got, want in zip(rows[1:], plan["rows"]):

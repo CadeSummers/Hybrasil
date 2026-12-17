@@ -381,7 +381,12 @@ def main():
         r["Distance from galactic centre (kly)"] = sig(g["distance_gc_kly"], 4)
         infer("Distance from galactic centre (kly)", f"from RA, Dec and distance in {lst['frame']}.")
         par_g = parents.get(r["Parent galaxy"])
-        if par_g and par_g is not g:
+        if par_g and par_g["key"] == "milky_way" and par_g is not g:
+            # Not from the Milky Way's X, Y, Z, which are the Sun's: until 17 Dec 2026 that gave 58 satellites
+            # their distance from the Sun.
+            r["Distance from parent (kly)"] = sig(g["distance_gc_kly"], 4)
+            infer("Distance from parent (kly)", "the distance from the galactic centre, where the Milky Way is.")
+        elif par_g and par_g is not g:
             r["Distance from parent (kly)"] = sig(math.dist(
                 (g["x_kly"], g["y_kly"], g["z_kly"]), (par_g["x_kly"], par_g["y_kly"], par_g["z_kly"])), 4)
             infer("Distance from parent (kly)",
