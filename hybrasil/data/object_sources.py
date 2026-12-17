@@ -49,7 +49,7 @@ def add(existing: Optional[list], name: str, *tabs: str) -> list:
     """`existing` [label, url] pairs, then the verified sources of `name` on `tabs`.
 
     Where both open the same record the verified label is kept, in the existing one's place: it says what the source
-    was found to support.  An object from the workbook whose panel does not link it yet gets the published copy last.
+    was found to support.  An existing label that already says what its link is for ("Exists: SIMBAD ...") stays.  An object from the workbook whose panel does not link it yet gets the published copy last.
     """
     out = [list(s) for s in existing or []]
     at = {same_record(s[1]): i for i, s in enumerate(out) if s[1]}
@@ -59,6 +59,8 @@ def add(existing: Optional[list], name: str, *tabs: str) -> list:
             if key not in at:
                 at[key] = len(out)
                 out.append([label, url])
+            elif ": " in out[at[key]][0]:
+                continue
             elif out[at[key]][0] in label or label.split(": ", 1)[-1].split(",")[0] in out[at[key]][0]:
                 out[at[key]][0] = label
     from_workbook = [t for t in tabs if not t.startswith("builtin:")]

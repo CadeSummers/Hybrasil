@@ -310,10 +310,12 @@ def test_the_panel_cites_the_distance_and_links_its_sources(built, bursts):
     rep = {r[0]: r for r in info["FRB 20121102A"]["rows"]}["Distance rests on"]
     assert rep[1].startswith("redshift 0.") and "arXiv:2611.31805" in rep[2]
     assert {r[0]: r for r in info["GRB 251129A"]["rows"]}["Duration (T90)"][1] == "none published"
-    # The Links cell is the panel's Sources list, on every burst.
+    # The Links cell opens the panel's Sources list, in its own order, on every burst; the
+    # verified sources (object_sources.py) follow it and may only reword a label.
     for rows in bursts.values():
         for b in rows:
-            assert info[b.name]["sources"] == [[label, url] for label, url in b.links], b.name
+            shown = [url for _, url in info[b.name]["sources"]]
+            assert shown[:len(b.links)] == [url for _, url in b.links], b.name
     assert ["GCN 4792", "https://gcn.nasa.gov/circulars/4792"] in info["GRB 060218"]["sources"] or \
         any(u.startswith("https://gcn.nasa.gov/circulars/") for _, u in info["GRB 060218"]["sources"])
 
