@@ -73,9 +73,11 @@ Still open, the owner's list to come back to:
       primary's temperature because the workbook holds no temperature for a companion. Their limits follow the same
       formula with the companion's own temperature (Proxima Cen 2900 K, GJ 667 C 3350 K, 16 Cyg B 5750 K,
       TOI-2267 B 2930 K, GJ 1177 B about 3980 K).
-- [ ] **A companion host has no temperature on file**, so its limits cannot be recomputed from the workbook, and
-      **61 Cyg B's limits use 61 Cyg A's 4354 K** (B is cooler; no value for it is on file). Add a temperature for
-      each companion host, then redo 61 Cyg B.
+- [x] **61 Cyg b's row carried 61 Cyg A's luminosity and limits** (fixed 18 Dec 2026,
+      `data/references_2026_12/fix_61_cyg_b.py`): now 61 Cyg B's own 0.085 L-sun and 4040 K, which the Multi-stars tab
+      already held (Kervella et al. 2008).
+- [ ] **The other companion hosts' temperatures are not on the planet tabs**, so their limits cannot be rechecked from
+      the planet row alone; Multi-stars holds a temperature for some.
 - [ ] **`unfulfilled-data`: the 28,870 cells the verification did not check** (the owner, 18 Dec 2026: likely data
       that is hard to find; left as it is for now): ages, metallicities and habitable-zone columns on some tabs;
       the papers behind 623 radial velocities; about 238 Wikipedia-sourced values; notes on the black hole tabs; most of
