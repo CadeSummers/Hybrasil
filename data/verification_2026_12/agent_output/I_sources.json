@@ -1,0 +1,2169 @@
+{
+ "Reference Constants": {
+  "Methane (CH4)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Ethane (C2H6)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C74840&Mask=4",
+    "supports": "differs",
+    "note": "this Antoine set is not listed there"
+   }
+  ],
+  "Ammonia (NH3)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Water (H2O)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Formamide (HCONH2)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75127&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "boiling point, decomposition",
+    "cite": "Wikipedia, Formamide",
+    "url": "https://en.wikipedia.org/wiki/Formamide",
+    "supports": "differs",
+    "note": "no support for a 180 C onset"
+   }
+  ],
+  "Carbon Dioxide (CO2)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Liquid Sulfur (S)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7704349&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "lambda transition 159 C, viscosity",
+    "cite": "Demmel et al. 2026, Liquids 6, 12",
+    "url": "https://doi.org/10.3390/liquids6010012",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "lambda transition 159 C, viscosity",
+    "cite": "Benmore et al. 2024, J. Chem. Phys. 161, 154502",
+    "url": "https://www.osti.gov/pages/servlets/purl/2998707",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Sulfuric Acid (H2SO4)": [
+   {
+    "for": "no usable critical point",
+    "cite": "NOAA CAMEO Chemicals",
+    "url": "https://cameochemicals.noaa.gov/chris/SAC.pdf",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "melting and boiling point, decomposition",
+    "cite": "Wikipedia, Sulfuric acid",
+    "url": "https://en.wikipedia.org/wiki/Sulfuric_acid",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "vapour pressure",
+    "cite": "Ayers et al. 1980, GRL 7, 433",
+    "url": "https://doi.org/10.1029/gl007i006p00433",
+    "supports": "listed",
+    "note": "not used by the sheet"
+   }
+  ]
+ },
+ "Liquid Range vs Pressure": {
+  "Methane (CH4)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Ethane (C2H6)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C74840&Mask=4",
+    "supports": "differs",
+    "note": "this Antoine set is not listed there"
+   }
+  ],
+  "Ammonia (NH3)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Water (H2O)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Formamide (HCONH2)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75127&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "boiling point, decomposition",
+    "cite": "Wikipedia, Formamide",
+    "url": "https://en.wikipedia.org/wiki/Formamide",
+    "supports": "differs",
+    "note": "no support for a 180 C onset"
+   }
+  ],
+  "Carbon Dioxide (CO2)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Liquid Sulfur (S)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7704349&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "lambda transition 159 C, viscosity",
+    "cite": "Demmel et al. 2026, Liquids 6, 12",
+    "url": "https://doi.org/10.3390/liquids6010012",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "lambda transition 159 C, viscosity",
+    "cite": "Benmore et al. 2024, J. Chem. Phys. 161, 154502",
+    "url": "https://www.osti.gov/pages/servlets/purl/2998707",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Sulfuric Acid (H2SO4)": [
+   {
+    "for": "no usable critical point",
+    "cite": "NOAA CAMEO Chemicals",
+    "url": "https://cameochemicals.noaa.gov/chris/SAC.pdf",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "melting and boiling point, decomposition",
+    "cite": "Wikipedia, Sulfuric acid",
+    "url": "https://en.wikipedia.org/wiki/Sulfuric_acid",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "vapour pressure",
+    "cite": "Ayers et al. 1980, GRL 7, 433",
+    "url": "https://doi.org/10.1029/gl007i006p00433",
+    "supports": "listed",
+    "note": "not used by the sheet"
+   }
+  ]
+ },
+ "Orbital Bands": {
+  "Methane (CH4)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Ethane (C2H6)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C74840&Mask=4",
+    "supports": "differs",
+    "note": "this Antoine set is not listed there"
+   }
+  ],
+  "Ammonia (NH3)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Water (H2O)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Formamide (HCONH2)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75127&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "boiling point, decomposition",
+    "cite": "Wikipedia, Formamide",
+    "url": "https://en.wikipedia.org/wiki/Formamide",
+    "supports": "differs",
+    "note": "no support for a 180 C onset"
+   }
+  ],
+  "Carbon Dioxide (CO2)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Liquid Sulfur (S)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7704349&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "lambda transition 159 C, viscosity",
+    "cite": "Demmel et al. 2026, Liquids 6, 12",
+    "url": "https://doi.org/10.3390/liquids6010012",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "lambda transition 159 C, viscosity",
+    "cite": "Benmore et al. 2024, J. Chem. Phys. 161, 154502",
+    "url": "https://www.osti.gov/pages/servlets/purl/2998707",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Sulfuric Acid (H2SO4)": [
+   {
+    "for": "no usable critical point",
+    "cite": "NOAA CAMEO Chemicals",
+    "url": "https://cameochemicals.noaa.gov/chris/SAC.pdf",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "melting and boiling point, decomposition",
+    "cite": "Wikipedia, Sulfuric acid",
+    "url": "https://en.wikipedia.org/wiki/Sulfuric_acid",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "vapour pressure",
+    "cite": "Ayers et al. 1980, GRL 7, 433",
+    "url": "https://doi.org/10.1029/gl007i006p00433",
+    "supports": "listed",
+    "note": "not used by the sheet"
+   }
+  ],
+  "Kopparapu et al. (2013) - conservative": [
+   {
+    "for": "limits",
+    "cite": "Kopparapu et al. 2013, erratum",
+    "url": "https://doi.org/10.1088/0004-637X/770/1/82",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "original",
+    "cite": "Kopparapu et al. 2013, ApJ 765, 131",
+    "url": "https://arxiv.org/abs/1301.6674",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Kopparapu et al. (2013) - optimistic": [
+   {
+    "for": "limits",
+    "cite": "Kopparapu et al. 2013, erratum",
+    "url": "https://doi.org/10.1088/0004-637X/770/1/82",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "original",
+    "cite": "Kopparapu et al. 2013, ApJ 765, 131",
+    "url": "https://arxiv.org/abs/1301.6674",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Kasting et al. (1993)": [
+   {
+    "for": "0.95-1.67 AU as quoted",
+    "cite": "Kopparapu et al. 2013",
+    "url": "https://arxiv.org/abs/1301.6674",
+    "supports": "listed",
+    "note": ""
+   }
+  ]
+ },
+ "CALCULATOR": {
+  "Methane (CH4)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Ethane (C2H6)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C74840&Mask=4",
+    "supports": "differs",
+    "note": "this Antoine set is not listed there"
+   }
+  ],
+  "Ammonia (NH3)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Water (H2O)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Formamide (HCONH2)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75127&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "boiling point, decomposition",
+    "cite": "Wikipedia, Formamide",
+    "url": "https://en.wikipedia.org/wiki/Formamide",
+    "supports": "differs",
+    "note": "no support for a 180 C onset"
+   }
+  ],
+  "Carbon Dioxide (CO2)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Liquid Sulfur (S)": [
+   {
+    "for": "phase change data and Antoine constants",
+    "cite": "NIST Chemistry WebBook, SRD 69",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7704349&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "lambda transition 159 C, viscosity",
+    "cite": "Demmel et al. 2026, Liquids 6, 12",
+    "url": "https://doi.org/10.3390/liquids6010012",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "lambda transition 159 C, viscosity",
+    "cite": "Benmore et al. 2024, J. Chem. Phys. 161, 154502",
+    "url": "https://www.osti.gov/pages/servlets/purl/2998707",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Sulfuric Acid (H2SO4)": [
+   {
+    "for": "no usable critical point",
+    "cite": "NOAA CAMEO Chemicals",
+    "url": "https://cameochemicals.noaa.gov/chris/SAC.pdf",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "melting and boiling point, decomposition",
+    "cite": "Wikipedia, Sulfuric acid",
+    "url": "https://en.wikipedia.org/wiki/Sulfuric_acid",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "vapour pressure",
+    "cite": "Ayers et al. 1980, GRL 7, 433",
+    "url": "https://doi.org/10.1029/gl007i006p00433",
+    "supports": "listed",
+    "note": "not used by the sheet"
+   }
+  ]
+ },
+ "Solar System Reference": {
+  "Mercury": [
+   {
+    "for": "measured temperature",
+    "cite": "Wikipedia, Mercury (planet)",
+    "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Venus": [
+   {
+    "for": "measured temperature",
+    "cite": "Wikipedia, Venus",
+    "url": "https://en.wikipedia.org/wiki/Venus",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Earth": [
+   {
+    "for": "measured temperature",
+    "cite": "Wikipedia, Earth",
+    "url": "https://en.wikipedia.org/wiki/Earth",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Mars": [
+   {
+    "for": "measured temperature",
+    "cite": "Wikipedia, Mars",
+    "url": "https://en.wikipedia.org/wiki/Mars",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Jupiter": [
+   {
+    "for": "measured temperature",
+    "cite": "Wikipedia, Jupiter",
+    "url": "https://en.wikipedia.org/wiki/Jupiter",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Saturn / Titan": [
+   {
+    "for": "measured temperature",
+    "cite": "Wikipedia, Titan (moon)",
+    "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Ceres": []
+ },
+ "Photosynthesis limits": {
+  "Sun-loving crops": [
+   {
+    "for": "31 and 1800",
+    "cite": "Li et al. 2016, Chin. J. Plant Ecol. 40, 1310",
+    "url": "https://doi.org/10.17521/cjpe.2016.0082",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "C3 crops": [
+   {
+    "for": "16.9 and 1000",
+    "cite": "Yao et al., Plants 14, 23",
+    "url": "https://doi.org/10.3390/plants14010023",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "wheat",
+    "cite": "Inghels et al. 2026, Physiol. Plant.",
+    "url": "https://doi.org/10.1111/ppl.70997",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Shade-tolerant understory herbs": [
+   {
+    "for": "5.55 and 92.5",
+    "cite": "Schulze 1972, Oecologia 9, 235",
+    "url": "https://doi.org/10.1007/BF00345234",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "0.35",
+    "cite": "Monro et al. 2018, PLoS ONE 13, e0190801",
+    "url": "https://doi.org/10.1371/journal.pone.0190801",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Mosses": [
+   {
+    "for": "5.4",
+    "cite": "Waite & Sack 2010, New Phytol. 185, 156",
+    "url": "https://doi.org/10.1111/j.1469-8137.2009.03061.x",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "583",
+    "cite": "Marschall & Proctor 2004, Ann. Bot. 94, 593",
+    "url": "https://doi.org/10.1093/aob/mch178",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Filmy ferns": [
+   {
+    "for": "growth limit",
+    "cite": "Parra et al. 2015, PLoS ONE 10, e0145475",
+    "url": "https://doi.org/10.1371/journal.pone.0145475",
+    "supports": "differs",
+    "note": "the paper gives 1.45, not 3.9"
+   },
+   {
+    "for": "0.1 and 30",
+    "cite": "Johnson et al. 2000, New Phytol. 148, 423",
+    "url": "https://doi.org/10.1046/j.1469-8137.2000.00772.x",
+    "supports": "differs",
+    "note": "abstract supports 0.1; gives 5-10 as optimal"
+   }
+  ],
+  "Low-light cyanobacteria": [
+   {
+    "for": "1.5 and 13.9",
+    "cite": "Becker et al. 2024, mBio 15",
+    "url": "https://doi.org/10.1128/mbio.03497-23",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Kelp": [
+   {
+    "for": "1 and 20",
+    "cite": "Han & Kain 1996, Eur. J. Phycol. 31, 233",
+    "url": "https://doi.org/10.1080/09670269600651431",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "0.285",
+    "cite": "Runcie et al. 2008, Eur. J. Phycol. 43, 377",
+    "url": "https://doi.org/10.1080/09670260801979303",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Marine diatoms": [
+   {
+    "for": "1.0",
+    "cite": "Geider et al. 1986, J. Phycol. 22, 39",
+    "url": "https://doi.org/10.1111/j.1529-8817.1986.tb02513.x",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "89.5",
+    "cite": "Yang & Gao 2012, Mar. Environ. Res. 79, 142",
+    "url": "https://doi.org/10.1016/j.marenvres.2012.06.002",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Green sulfur bacteria": [
+   {
+    "for": "0.25",
+    "cite": "Overmann et al. 1992, Limnol. Oceanogr. 37, 150",
+    "url": "https://doi.org/10.4319/lo.1992.37.1.0150",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "1.0 and 0.00075",
+    "cite": "Manske et al. 2005, AEM 71, 8049",
+    "url": "https://doi.org/10.1128/AEM.71.12.8049-8060.2005",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Sea-ice algae": [
+   {
+    "for": "0.17",
+    "cite": "Hancke et al. 2018, JGR Oceans 123, 985",
+    "url": "https://doi.org/10.1002/2017JC013263",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "0.04",
+    "cite": "Hoppe et al. 2024, Nat. Commun. 15, 7385",
+    "url": "https://doi.org/10.1038/s41467-024-51636-8",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "7",
+    "cite": "Aletsee & Jahnke 1992, Polar Biol. 11, 643",
+    "url": "https://doi.org/10.1007/bf00237960",
+    "supports": "listed",
+    "note": ""
+   }
+  ],
+  "Deep crustose coralline red algae": [
+   {
+    "for": "4.2 and 0.000158",
+    "cite": "Runcie et al. 2008, Eur. J. Phycol. 43, 377",
+    "url": "https://doi.org/10.1080/09670260801979303",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "268 m record",
+    "cite": "Littler et al. 1985, Science 227, 57",
+    "url": "https://doi.org/10.1126/science.227.4682.57",
+    "supports": "listed",
+    "note": ""
+   }
+  ]
+ },
+ "Sources for Solvent Chemistry": {
+  "S1": [
+   {
+    "for": "what it is used for",
+    "cite": "NIST WebBook",
+    "url": "https://webbook.nist.gov/chemistry/",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "S2": [
+   {
+    "for": "what it is used for",
+    "cite": "Stull 1947",
+    "url": "https://doi.org/10.1021/ie50448a022",
+    "supports": "differs",
+    "note": ""
+   }
+  ],
+  "S3": [
+   {
+    "for": "what it is used for",
+    "cite": "NIST, formamide",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75127&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "S4": [
+   {
+    "for": "what it is used for",
+    "cite": "Wikipedia, Sulfur",
+    "url": "https://en.wikipedia.org/wiki/Sulfur",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "S5": [
+   {
+    "for": "what it is used for",
+    "cite": "Benmore et al. 2024",
+    "url": "https://www.osti.gov/pages/servlets/purl/2998707",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "S6": [
+   {
+    "for": "what it is used for",
+    "cite": "Demmel et al. 2026",
+    "url": "https://doi.org/10.3390/liquids6010012",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "S7": [
+   {
+    "for": "what it is used for",
+    "cite": "Kopparapu et al. 2013",
+    "url": "https://arxiv.org/abs/1301.6674",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "S8": [
+   {
+    "for": "what it is used for",
+    "cite": "Kasting et al. 1993",
+    "url": "https://doi.org/10.1006/icar.1993.1010",
+    "supports": "listed",
+    "note": ""
+   }
+  ],
+  "S9": [
+   {
+    "for": "what it is used for",
+    "cite": "NIST WebBook, water",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "S11": [
+   {
+    "for": "what it is used for",
+    "cite": "Rau et al. 1973",
+    "url": "https://doi.org/10.1016/s0021-9614(73)80089-8",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "S12": [
+   {
+    "for": "what it is used for",
+    "cite": "NOAA CAMEO",
+    "url": "https://cameochemicals.noaa.gov/chris/SAC.pdf",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "S13": [
+   {
+    "for": "what it is used for",
+    "cite": "Ayers et al. 1980",
+    "url": "https://doi.org/10.1029/gl007i006p00433",
+    "supports": "listed",
+    "note": ""
+   }
+  ],
+  "S14": [
+   {
+    "for": "what it is used for",
+    "cite": "Bains et al. 2021",
+    "url": "https://www.mdpi.com/2075-1729/11/5/400",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "S15": [
+   {
+    "for": "what it is used for",
+    "cite": "US Patent 8582207",
+    "url": "https://patents.google.com/patent/US8582207B2/en",
+    "supports": "differs",
+    "note": ""
+   }
+  ],
+  "S16": [
+   {
+    "for": "what it is used for",
+    "cite": "Housecroft & Sharpe ch. 9",
+    "url": "https://www.pearsoncanada.ca/media/highered-showcase/9780273742753/9780273742753_chapter9.pdf",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "S10": [],
+  "S17": [],
+  "S18": []
+ },
+ "Solvent Chemistry Reference": {
+  "Methane (CH4)": [],
+  "Ethane (C2H6)": [],
+  "Ammonia (NH3)": [
+   {
+    "for": "dielectric",
+    "cite": "Housecroft & Sharpe ch. 9",
+    "url": "https://www.pearsoncanada.ca/media/highered-showcase/9780273742753/9780273742753_chapter9.pdf",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Carbon Dioxide (50 bar)": [],
+  "Water (H2O)": [
+   {
+    "for": "dielectric",
+    "cite": "Bains et al. 2021",
+    "url": "https://www.mdpi.com/2075-1729/11/5/400",
+    "supports": "differs",
+    "note": "84, not 78.4"
+   }
+  ],
+  "Formamide (HCONH2)": [
+   {
+    "for": "dielectric",
+    "cite": "US Patent 8582207",
+    "url": "https://patents.google.com/patent/US8582207B2/en",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Liquid Sulfur (115-159 C)": [],
+  "Sulfuric Acid (H2SO4)": [
+   {
+    "for": "dielectric",
+    "cite": "Bains et al. 2021",
+    "url": "https://www.mdpi.com/2075-1729/11/5/400",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ]
+ },
+ "Cosmic Occurrence": {
+  "ATP": [],
+  "GTP / UTP / CTP / ITP": [
+   {
+    "for": "nucleobases in meteorites",
+    "cite": "Callahan et al. 2011, PNAS",
+    "url": "https://doi.org/10.1073/pnas.1106493108",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "uracil in Ryugu",
+    "cite": "Oba et al. 2023, Nat. Commun.",
+    "url": "https://doi.org/10.1038/s41467-023-36904-3",
+    "supports": "confirmed",
+    "note": ""
+   },
+   {
+    "for": "ribose",
+    "cite": "Furukawa et al. 2019, PNAS",
+    "url": "https://doi.org/10.1073/pnas.1907169116",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Inorganic pyrophosphate (PPi)": [
+   {
+    "for": "phosphate at Enceladus",
+    "cite": "Postberg et al. 2023, Nature",
+    "url": "https://doi.org/10.1038/s41586-023-05987-9",
+    "supports": "differs",
+    "note": "missing from the tab"
+   }
+  ],
+  "Phosphoenolpyruvate (PEP)": [],
+  "Creatine phosphate": [],
+  "Acetyl phosphate": [
+   {
+    "for": "prebiotic acetyl phosphate",
+    "cite": "Whicher et al. 2018",
+    "url": "https://doi.org/10.1007/s11084-018-9555-8",
+    "supports": "listed",
+    "note": ""
+   }
+  ],
+  "Thioesters (R-CO-S-R')": [
+   {
+    "for": "thioformic acid in the Galactic Centre",
+    "cite": "Rodriguez-Almeida et al. 2021, ApJL",
+    "url": "https://doi.org/10.3847/2041-8213/abf7cb",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Acetyl-CoA": [],
+  "NADH / NADPH / FADH2": [],
+  "S-adenosylmethionine (SAM)": [],
+  "Quinones / PAH-quinones": [
+   {
+    "for": "PAHs in Murchison",
+    "cite": "Sabbah et al. 2017, ApJ",
+    "url": "https://doi.org/10.3847/1538-4357/aa73dd",
+    "supports": "listed",
+    "note": ""
+   }
+  ],
+  "Thiol / disulfide couple": [],
+  "Fe-S clusters / FeS minerals": [],
+  "Polyphosphate / cyclic trimetaphosphate": [],
+  "Hydrogen cyanide (HCN)": [
+   {
+    "for": "HCN at Enceladus",
+    "cite": "Peter et al. 2023, Nat. Astron.",
+    "url": "https://doi.org/10.1038/s41550-023-02160-0",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Cyanamide / carbodiimide": [
+   {
+    "for": "cyanamide in comet 67P",
+    "cite": "Wilkins et al. 2025, PSJ",
+    "url": "https://doi.org/10.3847/psj/ad9a67",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Isocyanic acid (HNCO) / carbamoyl phosphate": [
+   {
+    "for": "HNCO in comet 67P",
+    "cite": "Wilkins et al. 2025, PSJ",
+    "url": "https://doi.org/10.3847/psj/ad9a67",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Acetylene + H2 (C2H2 / H2)": [
+   {
+    "for": "hydrogen share of atoms",
+    "cite": "Wikipedia, Abundance of the chemical elements",
+    "url": "https://en.wikipedia.org/wiki/Abundance_of_the_chemical_elements",
+    "supports": "differs",
+    "note": ""
+   }
+  ],
+  "Ion / proton gradients": []
+ },
+ "Solvent Compatibility Matrix": {
+  "ATP": [],
+  "GTP / UTP / CTP / ITP": [],
+  "Inorganic pyrophosphate (PPi)": [],
+  "Phosphoenolpyruvate (PEP)": [],
+  "Creatine phosphate": [],
+  "Acetyl phosphate": [],
+  "Thioesters (R-CO-S-R')": [],
+  "Acetyl-CoA": [],
+  "NADH / NADPH / FADH2": [],
+  "S-adenosylmethionine (SAM)": [],
+  "Quinones / PAH-quinones": [],
+  "Thiol / disulfide couple": [],
+  "Fe-S clusters / FeS minerals": [],
+  "Polyphosphate / trimetaphosphate": [],
+  "Hydrogen cyanide (HCN)": [],
+  "Cyanamide / carbodiimide": [],
+  "Isocyanic acid (HNCO) / carbamoyl-P": [],
+  "Acetylene + H2 (C2H2 / H2)": [],
+  "Ion / proton gradients": []
+ },
+ "Vehicle & Redox Requirements": {
+  "ATP": [
+   {
+    "for": "free energy of hydrolysis",
+    "cite": "Wikipedia, Adenosine triphosphate",
+    "url": "https://en.wikipedia.org/wiki/Adenosine_triphosphate",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "GTP / UTP / CTP / ITP": [],
+  "Inorganic pyrophosphate (PPi)": [],
+  "Phosphoenolpyruvate (PEP)": [
+   {
+    "for": "-61.9 kJ/mol",
+    "cite": "Wikipedia, Phosphoenolpyruvic acid",
+    "url": "https://en.wikipedia.org/wiki/Phosphoenolpyruvic_acid",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Creatine phosphate": [],
+  "Acetyl phosphate": [
+   {
+    "for": "prebiotic role",
+    "cite": "Whicher et al. 2018",
+    "url": "https://doi.org/10.1007/s11084-018-9555-8",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Thioesters (R-CO-S-R')": [],
+  "Acetyl-CoA": [],
+  "NADH / NADPH / FADH2": [],
+  "S-adenosylmethionine (SAM)": [],
+  "Quinones / PAH-quinones": [],
+  "Thiol / disulfide couple": [],
+  "Fe-S clusters / FeS minerals": [
+   {
+    "for": "potential range",
+    "cite": "Wikipedia, Iron-sulfur protein",
+    "url": "https://en.wikipedia.org/wiki/Iron%E2%80%93sulfur_protein",
+    "supports": "differs",
+    "note": ""
+   }
+  ],
+  "Polyphosphate / trimetaphosphate": [],
+  "Hydrogen cyanide (HCN)": [],
+  "Cyanamide / carbodiimide": [],
+  "Isocyanic acid (HNCO) / carbamoyl-P": [],
+  "Acetylene + H2 (C2H2 / H2)": [],
+  "Ion / proton gradients": []
+ },
+ "Molecular Currency Assessment": {
+  "ATP": [
+   {
+    "for": "free energy of hydrolysis",
+    "cite": "Wikipedia, Adenosine triphosphate",
+    "url": "https://en.wikipedia.org/wiki/Adenosine_triphosphate",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "GTP / UTP / CTP / ITP": [],
+  "Inorganic pyrophosphate (PPi)": [],
+  "Phosphoenolpyruvate (PEP)": [
+   {
+    "for": "-61.9 kJ/mol",
+    "cite": "Wikipedia, Phosphoenolpyruvic acid",
+    "url": "https://en.wikipedia.org/wiki/Phosphoenolpyruvic_acid",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Creatine phosphate": [],
+  "Acetyl phosphate": [
+   {
+    "for": "prebiotic role",
+    "cite": "Whicher et al. 2018",
+    "url": "https://doi.org/10.1007/s11084-018-9555-8",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "Thioesters (R-CO-S-R')": [],
+  "Acetyl-CoA": [],
+  "NADH / NADPH / FADH2": [],
+  "S-adenosylmethionine (SAM)": [],
+  "Quinones / PAH-quinones": [],
+  "Thiol / disulfide couple": [],
+  "Fe-S clusters / FeS minerals": [],
+  "Polyphosphate / cyclic trimetaphosphate": [],
+  "Hydrogen cyanide (HCN)": [],
+  "Cyanamide / carbodiimide": [],
+  "Isocyanic acid (HNCO) / carbamoyl phosphate": [],
+  "Acetylene + H2 (C2H2 / H2)": [],
+  "Ion / proton gradients": []
+ },
+ "Legend & Notes": {
+  "HZ limits": [
+   {
+    "for": "limits in use",
+    "cite": "Kopparapu et al. 2013, erratum",
+    "url": "https://doi.org/10.1088/0004-637X/770/1/82",
+    "supports": "differs",
+    "note": "the tab says 2014"
+   },
+   {
+    "for": "what the tab names",
+    "cite": "Kopparapu et al. 2014",
+    "url": "https://arxiv.org/abs/1404.5292",
+    "supports": "differs",
+    "note": ""
+   }
+  ]
+ },
+ "Wikipedia sources": {
+  "GJ 338 A": [
+   {
+    "for": "Luminosity (L-sun)",
+    "cite": "Wikipedia, ADS 7251",
+    "url": "https://en.wikipedia.org/wiki/ADS_7251",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "Gl 725 B": [
+   {
+    "for": "Luminosity (L-sun)",
+    "cite": "Wikipedia, Struve 2398",
+    "url": "https://en.wikipedia.org/wiki/Struve_2398",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "RR Cae B": [
+   {
+    "for": "Luminosity (L-sun)",
+    "cite": "Wikipedia, RR Caeli",
+    "url": "https://en.wikipedia.org/wiki/RR_Caeli",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf CMa": [
+   {
+    "for": "Metallicity [Fe/H], System stars, Nicknames",
+    "cite": "Wikipedia, Sirius",
+    "url": "https://en.wikipedia.org/wiki/Sirius",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Car": [
+   {
+    "for": "Metallicity [Fe/H], Stars in system, Nicknames",
+    "cite": "Wikipedia, Canopus",
+    "url": "https://en.wikipedia.org/wiki/Canopus",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Cen": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Alpha Centauri",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Centauri",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Boo": [
+   {
+    "for": "Stars in system, Nicknames",
+    "cite": "Wikipedia, Arcturus",
+    "url": "https://en.wikipedia.org/wiki/Arcturus",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Lyr": [
+   {
+    "for": "Stars in system, Nicknames",
+    "cite": "Wikipedia, Vega",
+    "url": "https://en.wikipedia.org/wiki/Vega",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Aur": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Capella",
+    "url": "https://en.wikipedia.org/wiki/Capella",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Ori": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Rigel",
+    "url": "https://en.wikipedia.org/wiki/Rigel",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf CMi": [
+   {
+    "for": "Host luminosity (L-sun), Radius (R-sun), Nicknames",
+    "cite": "Wikipedia, Procyon",
+    "url": "https://en.wikipedia.org/wiki/Procyon",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Eri": [
+   {
+    "for": "Effective temp (K), System stars",
+    "cite": "Wikipedia, Achernar",
+    "url": "https://en.wikipedia.org/wiki/Achernar",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Ori": [
+   {
+    "for": "Metallicity [Fe/H], Stars in system, System stars",
+    "cite": "Wikipedia, Betelgeuse",
+    "url": "https://en.wikipedia.org/wiki/Betelgeuse",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Cen": [
+   {
+    "for": "Host luminosity (L-sun), Point luminosity (L-sun), System stars",
+    "cite": "Wikipedia, Beta Centauri",
+    "url": "https://en.wikipedia.org/wiki/Beta_Centauri",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Aql": [
+   {
+    "for": "Stars in system, Nicknames",
+    "cite": "Wikipedia, Altair",
+    "url": "https://en.wikipedia.org/wiki/Altair",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Cru": [
+   {
+    "for": "Point luminosity (L-sun), System stars",
+    "cite": "Wikipedia, Acrux",
+    "url": "https://en.wikipedia.org/wiki/Acrux",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Tau": [
+   {
+    "for": "System stars",
+    "cite": "Wikipedia, Aldebaran",
+    "url": "https://en.wikipedia.org/wiki/Aldebaran",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Vir": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Spica",
+    "url": "https://en.wikipedia.org/wiki/Spica",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Sco": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Antares",
+    "url": "https://en.wikipedia.org/wiki/Antares",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf PsA": [
+   {
+    "for": "Metallicity [Fe/H], Stars in system, System stars",
+    "cite": "Wikipedia, Fomalhaut",
+    "url": "https://en.wikipedia.org/wiki/Fomalhaut",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Cru": [
+   {
+    "for": "Metallicity [Fe/H], Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Mimosa (star)",
+    "url": "https://en.wikipedia.org/wiki/Mimosa_(star)",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Cyg": [
+   {
+    "for": "Stars in system, Nicknames",
+    "cite": "Wikipedia, Deneb",
+    "url": "https://en.wikipedia.org/wiki/Deneb",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eps CMa": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Epsilon Canis Majoris",
+    "url": "https://en.wikipedia.org/wiki/Epsilon_Canis_Majoris",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "gam Cru": [
+   {
+    "for": "Stars in system",
+    "cite": "Wikipedia, Gacrux",
+    "url": "https://en.wikipedia.org/wiki/Gacrux",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "lam Sco": [
+   {
+    "for": "System stars",
+    "cite": "Wikipedia, Lambda Scorpii",
+    "url": "https://en.wikipedia.org/wiki/Lambda_Scorpii",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "gam Ori": [
+   {
+    "for": "Variable type, V range, Nicknames",
+    "cite": "Wikipedia, Bellatrix",
+    "url": "https://en.wikipedia.org/wiki/Bellatrix",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Tau": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Beta Tauri",
+    "url": "https://en.wikipedia.org/wiki/Beta_Tauri",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Car": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Beta Carinae",
+    "url": "https://en.wikipedia.org/wiki/Beta_Carinae",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eps Ori": [
+   {
+    "for": "Age (Gyr), Nicknames",
+    "cite": "Wikipedia, Alnilam",
+    "url": "https://en.wikipedia.org/wiki/Alnilam",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Gru": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Alpha Gruis",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Gruis",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "zet Ori": [
+   {
+    "for": "Host luminosity (L-sun), Nicknames",
+    "cite": "Wikipedia, Alnitak",
+    "url": "https://en.wikipedia.org/wiki/Alnitak",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "gam2 Vel": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Gamma Velorum",
+    "url": "https://en.wikipedia.org/wiki/Gamma_Velorum",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eps UMa": [
+   {
+    "for": "Host mass (M-sun), Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Epsilon Ursae Majoris",
+    "url": "https://en.wikipedia.org/wiki/Epsilon_Ursae_Majoris",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Per": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Alpha Persei",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Persei",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eps Sgr": [
+   {
+    "for": "Age (Gyr), System stars, Nicknames",
+    "cite": "Wikipedia, Epsilon Sagittarii",
+    "url": "https://en.wikipedia.org/wiki/Epsilon_Sagittarii",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf UMa": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Alpha Ursae Majoris",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Ursae_Majoris",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "del CMa": [
+   {
+    "for": "Metallicity [Fe/H], Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Delta Canis Majoris",
+    "url": "https://en.wikipedia.org/wiki/Delta_Canis_Majoris",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eta UMa": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Eta Ursae Majoris",
+    "url": "https://en.wikipedia.org/wiki/Eta_Ursae_Majoris",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eps Car": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Epsilon Carinae",
+    "url": "https://en.wikipedia.org/wiki/Epsilon_Carinae",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "tet Sco": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Theta Scorpii",
+    "url": "https://en.wikipedia.org/wiki/Theta_Scorpii",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Aur": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Beta Aurigae",
+    "url": "https://en.wikipedia.org/wiki/Beta_Aurigae",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf TrA": [
+   {
+    "for": "Radius (R-sun), Age (Gyr), Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Alpha Trianguli Australis",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Trianguli_Australis",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "gam Gem": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Gamma Geminorum",
+    "url": "https://en.wikipedia.org/wiki/Gamma_Geminorum",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "del Vel": [
+   {
+    "for": "Age (Gyr), Point luminosity (L-sun), System stars, Nicknames",
+    "cite": "Wikipedia, Delta Velorum",
+    "url": "https://en.wikipedia.org/wiki/Delta_Velorum",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Pav": [
+   {
+    "for": "Host luminosity (L-sun), Radius (R-sun), Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Alpha Pavonis",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Pavonis",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf UMi": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Polaris",
+    "url": "https://en.wikipedia.org/wiki/Polaris",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet CMa": [
+   {
+    "for": "Metallicity [Fe/H], Stars in system, V range, System stars, Nicknames",
+    "cite": "Wikipedia, Beta Canis Majoris",
+    "url": "https://en.wikipedia.org/wiki/Beta_Canis_Majoris",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Hya": [
+   {
+    "for": "Age (Gyr), Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Alphard",
+    "url": "https://en.wikipedia.org/wiki/Alphard",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Ari": [
+   {
+    "for": "Age (Gyr), System stars, Nicknames",
+    "cite": "Wikipedia, Hamal",
+    "url": "https://en.wikipedia.org/wiki/Hamal",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "gam Leo": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Gamma Leonis",
+    "url": "https://en.wikipedia.org/wiki/Gamma_Leonis",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "zet UMa": [
+   {
+    "for": "Effective temp (K), Radius (R-sun), Nicknames",
+    "cite": "Wikipedia, Mizar",
+    "url": "https://en.wikipedia.org/wiki/Mizar",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Cet": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Beta Ceti",
+    "url": "https://en.wikipedia.org/wiki/Beta_Ceti",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "sig Sgr": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Sigma Sagittarii",
+    "url": "https://en.wikipedia.org/wiki/Sigma_Sagittarii",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "tet Cen": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Theta Centauri",
+    "url": "https://en.wikipedia.org/wiki/Theta_Centauri",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf And": [
+   {
+    "for": "Host mass (M-sun), Host luminosity (L-sun), Nicknames",
+    "cite": "Wikipedia, Alpha Andromedae",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Andromedae",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet And": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Beta Andromedae",
+    "url": "https://en.wikipedia.org/wiki/Beta_Andromedae",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "kap Ori": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Saiph",
+    "url": "https://en.wikipedia.org/wiki/Saiph",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet UMi": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Beta Ursae Minoris",
+    "url": "https://en.wikipedia.org/wiki/Beta_Ursae_Minoris",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Gru": [
+   {
+    "for": "Host mass (M-sun), Nicknames",
+    "cite": "Wikipedia, Beta Gruis",
+    "url": "https://en.wikipedia.org/wiki/Beta_Gruis",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Oph": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Alpha Ophiuchi",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Ophiuchi",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Per": [
+   {
+    "for": "Host luminosity (L-sun), Age (Gyr), Nicknames",
+    "cite": "Wikipedia, Algol",
+    "url": "https://en.wikipedia.org/wiki/Algol",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "gam And": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Gamma Andromedae",
+    "url": "https://en.wikipedia.org/wiki/Gamma_Andromedae",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Leo": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Denebola",
+    "url": "https://en.wikipedia.org/wiki/Denebola",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "gam Cas": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Gamma Cassiopeiae",
+    "url": "https://en.wikipedia.org/wiki/Gamma_Cassiopeiae",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "gam Cen": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Gamma Centauri",
+    "url": "https://en.wikipedia.org/wiki/Gamma_Centauri",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "zet Pup": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Zeta Puppis",
+    "url": "https://en.wikipedia.org/wiki/Zeta_Puppis",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "iot Car": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Iota Carinae",
+    "url": "https://en.wikipedia.org/wiki/Iota_Carinae",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf CrB": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Alpha Coronae Borealis",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Coronae_Borealis",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "lam Vel": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Lambda Velorum",
+    "url": "https://en.wikipedia.org/wiki/Lambda_Velorum",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "gam Cyg": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Gamma Cygni",
+    "url": "https://en.wikipedia.org/wiki/Gamma_Cygni",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Cas": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Alpha Cassiopeiae",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Cassiopeiae",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "gam Dra": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Gamma Draconis",
+    "url": "https://en.wikipedia.org/wiki/Gamma_Draconis",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "del Ori": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Mintaka",
+    "url": "https://en.wikipedia.org/wiki/Mintaka",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Cas": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Beta Cassiopeiae",
+    "url": "https://en.wikipedia.org/wiki/Beta_Cassiopeiae",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eps Cen": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Epsilon Centauri",
+    "url": "https://en.wikipedia.org/wiki/Epsilon_Centauri",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "del Sco": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Delta Scorpii",
+    "url": "https://en.wikipedia.org/wiki/Delta_Scorpii",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eps Sco": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Epsilon Scorpii",
+    "url": "https://en.wikipedia.org/wiki/Epsilon_Scorpii",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Lup": [
+   {
+    "for": "Metallicity [Fe/H], Nicknames",
+    "cite": "Wikipedia, Alpha Lupi",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Lupi",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eta Cen": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Eta Centauri",
+    "url": "https://en.wikipedia.org/wiki/Eta_Centauri",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet UMa": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Beta Ursae Majoris",
+    "url": "https://en.wikipedia.org/wiki/Beta_Ursae_Majoris",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eps Boo": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Epsilon Bo%C3%B6tis",
+    "url": "https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eps Peg": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Epsilon Pegasi",
+    "url": "https://en.wikipedia.org/wiki/Epsilon_Pegasi",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "kap Sco": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Kappa Scorpii",
+    "url": "https://en.wikipedia.org/wiki/Kappa_Scorpii",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Phe": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Alpha Phoenicis",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Phoenicis",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "gam UMa": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Gamma Ursae Majoris",
+    "url": "https://en.wikipedia.org/wiki/Gamma_Ursae_Majoris",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eta Oph": [
+   {
+    "for": "Metallicity [Fe/H], Nicknames",
+    "cite": "Wikipedia, Eta Ophiuchi",
+    "url": "https://en.wikipedia.org/wiki/Eta_Ophiuchi",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Sco": [
+   {
+    "for": "Host mass (M-sun), Age (Gyr), Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Beta Scorpii",
+    "url": "https://en.wikipedia.org/wiki/Beta_Scorpii",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "bet Peg": [
+   {
+    "for": "Metallicity [Fe/H], Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Beta Pegasi",
+    "url": "https://en.wikipedia.org/wiki/Beta_Pegasi",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eta CMa": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Eta Canis Majoris",
+    "url": "https://en.wikipedia.org/wiki/Eta_Canis_Majoris",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Cep": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Alpha Cephei",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Cephei",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "kap Vel": [
+   {
+    "for": "Host luminosity (L-sun), Nicknames",
+    "cite": "Wikipedia, Kappa Velorum",
+    "url": "https://en.wikipedia.org/wiki/Kappa_Velorum",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "eps Cyg": [
+   {
+    "for": "Metallicity [Fe/H], Nicknames",
+    "cite": "Wikipedia, Epsilon Cygni",
+    "url": "https://en.wikipedia.org/wiki/Epsilon_Cygni",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Peg": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Alpha Pegasi",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Pegasi",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Cet": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Alpha Ceti",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Ceti",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "zet Oph": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Zeta Ophiuchi",
+    "url": "https://en.wikipedia.org/wiki/Zeta_Ophiuchi",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "zet Cen": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Zeta Centauri",
+    "url": "https://en.wikipedia.org/wiki/Zeta_Centauri",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "del Leo": [
+   {
+    "for": "Age (Gyr), Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Delta Leonis",
+    "url": "https://en.wikipedia.org/wiki/Delta_Leonis",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "alf Lep": [
+   {
+    "for": "Stars in system, System stars, Nicknames",
+    "cite": "Wikipedia, Alpha Leporis",
+    "url": "https://en.wikipedia.org/wiki/Alpha_Leporis",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "del Cen": [
+   {
+    "for": "Nicknames",
+    "cite": "Wikipedia, Delta Centauri",
+    "url": "https://en.wikipedia.org/wiki/Delta_Centauri",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "gam Crv": [
+   {
+    "for": "Host luminosity (L-sun), Effective temp (K), Radius (R-sun), Nicknames",
+    "cite": "Wikipedia, Gamma Corvi",
+    "url": "https://en.wikipedia.org/wiki/Gamma_Corvi",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "NGC 6822 (Barnard's Galaxy)": [
+   {
+    "for": "Discovery year, Discovery",
+    "cite": "Wikipedia, NGC 6822",
+    "url": "https://en.wikipedia.org/wiki/NGC_6822",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "LGS 3 (Pisces I)": [
+   {
+    "for": "Discovery year",
+    "cite": "Wikipedia, Pisces Dwarf",
+    "url": "https://en.wikipedia.org/wiki/Pisces_Dwarf",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "NGC 185": [
+   {
+    "for": "Discovery year, Discovery",
+    "cite": "Wikipedia, NGC 185",
+    "url": "https://en.wikipedia.org/wiki/NGC_185",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "IC 1613": [
+   {
+    "for": "Discovery year, Discovery",
+    "cite": "Wikipedia, IC 1613",
+    "url": "https://en.wikipedia.org/wiki/IC_1613",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ],
+  "NGC 147": [
+   {
+    "for": "Discovery year, Discovery",
+    "cite": "Wikipedia, NGC 147",
+    "url": "https://en.wikipedia.org/wiki/NGC_147",
+    "supports": "confirmed",
+    "note": "see findings for exceptions; the paper it cites was not opened"
+   }
+  ]
+ },
+ "mechanics constants": {
+  "KOPPARAPU_2013_RUNAWAY": [
+   {
+    "for": "corrected coefficients",
+    "cite": "Kopparapu et al. 2013, erratum, ApJ 770, 82",
+    "url": "https://doi.org/10.1088/0004-637X/770/1/82",
+    "supports": "differs",
+    "note": "the code uses the uncorrected set"
+   },
+   {
+    "for": "original fit",
+    "cite": "Kopparapu et al. 2013, ApJ 765, 131",
+    "url": "https://arxiv.org/abs/1301.6674",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "M_SUN_KG": [
+   {
+    "for": "GM of the Sun",
+    "cite": "JPL Astrodynamic Parameters",
+    "url": "https://ssd.jpl.nasa.gov/astro_par.html",
+    "supports": "differs",
+    "note": ""
+   },
+   {
+    "for": "G",
+    "cite": "NIST CODATA",
+    "url": "https://physics.nist.gov/cgi-bin/cuu/Value?bg",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "L_SUN_W, T_SUN_K, R_SUN_KM": [
+   {
+    "for": "nominal solar values",
+    "cite": "IAU 2015 Resolution B3",
+    "url": "https://arxiv.org/abs/1510.07674",
+    "supports": "listed",
+    "note": "abstract only"
+   }
+  ],
+  "GALACTIC_CENTRE_DISTANCE_LY": [
+   {
+    "for": "8178 pc",
+    "cite": "GRAVITY Collaboration 2019",
+    "url": "https://arxiv.org/abs/1904.05721",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "MW_BULGE_FRACTION": [
+   {
+    "for": "0.91 and 6.08e10",
+    "cite": "Licquia & Newman 2015",
+    "url": "https://arxiv.org/abs/1407.1078",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "MW_CONCENTRATION": [
+   {
+    "for": "229 km/s it is fitted to",
+    "cite": "Eilers et al. 2019",
+    "url": "https://arxiv.org/abs/1810.09466",
+    "supports": "confirmed",
+    "note": ""
+   }
+  ],
+  "MW_DISC_A_KPC, MW_DISC_B_KPC": [
+   {
+    "for": "disc shape",
+    "cite": "Bovy 2015",
+    "url": "https://arxiv.org/abs/1412.3451",
+    "supports": "listed",
+    "note": ""
+   }
+  ],
+  "OBLIQUITY_J2000_DEG": [
+   {
+    "for": "84381.448 arcsec",
+    "cite": "JPL Astrodynamic Parameters",
+    "url": "https://ssd.jpl.nasa.gov/astro_par.html",
+    "supports": "differs",
+    "note": "IAU 1976 value; the comment says IAU 2006"
+   }
+  ],
+  "HOST_CONCENTRATION": []
+ }
+}

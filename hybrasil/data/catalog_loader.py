@@ -39,6 +39,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Optional
 
+from . import object_sources
 from ..models.elements import KeplerianElements
 from ..models.body import OrbitalBody
 from ..models.system import StarSystem
@@ -983,9 +984,10 @@ def build_star_system(catalog: Catalog, identifier: str,
     root_facts = facts[root]
 
     sheet_url = (f"https://docs.google.com/spreadsheets/d/"
-                 f"{catalog.spreadsheet_id}/edit" if catalog.spreadsheet_id else "")
+                 f"{catalog.spreadsheet_id}/edit" if catalog.spreadsheet_id else object_sources.DATASET_URL)
     sheet_label = catalog.workbook_title or "Catalog spreadsheet"
-    base_sources = [[f"{sheet_label} (Google Sheets)", sheet_url]]
+    where = "Google Sheets" if catalog.spreadsheet_id else "Hybrasil dataset"
+    base_sources = [[f"{sheet_label} ({where})", sheet_url]]
 
     def star_body(f: _StarFacts, parent: Optional[str] = None,
                   elements: Optional[KeplerianElements] = None,
@@ -1005,7 +1007,7 @@ def build_star_system(catalog: Catalog, identifier: str,
             display_name=(split_names(f.nickname) or [None])[0] if _SURVEY_NUMBER.match(f.name) else None,
             aliases=split_names(f.nickname),
             status=status,
-            sources=sources or list(base_sources),
+            sources=object_sources.add(sources or base_sources, f.name, object_sources.MULTI, object_sources.SYSTEMS),
             elements=elements,
         )
 
@@ -1188,6 +1190,7 @@ def _planet_body(rec: PlanetRecord, parent: str, star_mass_sun: Optional[float],
     if direction:
         sources.append([f"Orbit direction: {direction}"
                         + (f"; spin-orbit {rec.spin_orbit}" if rec.spin_orbit_deg is not None else ""), sheet_url])
+    sources = object_sources.add(sources, rec.name, object_sources.PLANETS, object_sources.UNCONFIRMED)
 
     body = OrbitalBody(
         orbit_direction=direction,
@@ -1301,6 +1304,7 @@ def _moon_body(rec: MoonRecord, planet: OrbitalBody, base_sources: list,
         sources.append([rec.reference, sheet_url])
     if rec.orbit_source:
         sources.append([f"Orbit data: {rec.orbit_source}", sheet_url])
+    sources = object_sources.add(sources, rec.name, object_sources.EXOMOONS)
 
     return OrbitalBody(
         name=rec.name,

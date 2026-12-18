@@ -16,6 +16,7 @@ from typing import Optional
 
 import plotly.graph_objects as go
 
+from ..data import object_sources
 from ..data.builtin_systems import BUILTIN_NAMES, system_id_for_host
 from ..data.catalog_loader import split_names
 from ..models.nearby import NearbyStar
@@ -213,7 +214,7 @@ def view_config(stars: list[NearbyStar]) -> MotionView:
         zoom_half=lambda s: max(4.0, 0.05 * (s.distance_ly or 0.0)),
         title=title, planet_hosts_only=False, body_meta=_body_meta, rows=lambda s, rows: brightest_rows(s, rows, n), goto=goto_id,
         extra_traces=(sphere_trace(SPHERE_LY),) + tuple(sphere_trace(r, True) for r in SHELLS_LY),
-        meta=meta,
+        meta=meta, source_tabs=(object_sources.BRIGHTEST,),
     )
 
 

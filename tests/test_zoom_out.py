@@ -147,8 +147,8 @@ def _run(key, mutate=None):
         "var FULL_VIEW_EYE = %r;" % FULL_VIEW_EYE,
         _HARNESS.replace("FUNCTIONS", functions),
     ])
-    proc = subprocess.run(["node", "-e", script], capture_output=True,
-                          text=True, timeout=120)
+    proc = subprocess.run(["node", "-"], input=script, capture_output=True,
+                          encoding="utf-8", timeout=120)  # on stdin: too long for a Windows command line
     assert proc.returncode == 0, proc.stderr
     return json.loads(proc.stdout)
 

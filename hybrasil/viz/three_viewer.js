@@ -3182,8 +3182,18 @@ const ui = (() => {
     legend.style.zIndex = compact && legendOpen ? '9999' : '10';
     credits.style.bottom = `${d + 6}px`;
     if (panel) panel.el.style.maxHeight = `calc(100% - ${t + 8 + d}px)`;
+    // On a phone the info panel stops below the two folded headers as well, or a long one
+    // (its sources are most of it) covers the button that opens the band inputs.
+    let heads = 0;
+    if (compact) {
+      for (const [box, head] of [[panel && panel.el, panel && panel.el.firstElementChild], [legend, legendHead]]) {
+        if (!box || box.style.display === 'none') continue;
+        heads = Math.max(heads, head.offsetHeight + 2 * (head.offsetTop + box.clientTop));
+      }
+    }
     // band_kit.js's info panel is the page's, not this bar's: it reads these.
     const rs = document.documentElement.style;
+    if (rs.getPropertyValue('--sa-heads') !== `${heads}px`) rs.setProperty('--sa-heads', `${heads}px`);
     if (rs.getPropertyValue('--sa-dock') !== `${d}px`) rs.setProperty('--sa-dock', `${d}px`);
     if (rs.getPropertyValue('--sa-top') !== `${t}px`) rs.setProperty('--sa-top', `${t}px`);
   }

@@ -335,7 +335,9 @@ handler and `window.__SA3` hook is unchanged.
   the band panel and the legend, and under a dialog. `layout()` measures it and
   stands everything else on it: the credits, the legend's and band panel's
   `max-height`, and, through the `--sa-dock` / `--sa-top` custom properties on
-  `<html>`, `band_kit.js`'s info panel. The Plotly viewer sets neither property,
+  `<html>`, `band_kit.js`'s info panel. On a phone `--sa-heads` adds the height of the
+  folded Band inputs and Legend headers, so a long entry (its sources) scrolls
+  below them and leaves both in reach. The Plotly viewer sets none of the three,
   and its panel is where it always was.
 - **The time range menu opens upward** and scrolls if it is taller than the
   window.

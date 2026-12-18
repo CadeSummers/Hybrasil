@@ -435,15 +435,16 @@
     el.style.cssText = [
       // --sa-dock and --sa-top are what the three.js viewer's playback dock and
       // toolbar take of the window (0 in the Plotly viewer, which sets neither):
-      // the panel stands on the one and stops under the other.
+      // the panel stands on the one and stops under the other, and under the
+      // folded band and legend headers (--sa-heads) on a phone.
       'position:fixed', 'bottom:calc(12px + var(--sa-dock, 0px))', 'left:12px',
       'background:rgba(6,6,24,0.94)', 'color:#aaddff',
       'border:1px solid #334d6e', 'border-radius:6px',
       'padding:10px 14px', 'font-family:monospace', 'font-size:12px',
       'min-width:200px', 'max-width:min(340px, calc(100vw - 24px))', 'z-index:9997',
       // A long entry (a star with thirty rows) scrolls rather than running off the top.
-      'max-height:calc(100vh - 24px - var(--sa-dock, 0px) - var(--sa-top, 0px))',
-      'max-height:calc(100dvh - 24px - var(--sa-dock, 0px) - var(--sa-top, 0px))',
+      'max-height:calc(100vh - 24px - var(--sa-dock, 0px) - var(--sa-top, 0px) - var(--sa-heads, 0px))',
+      'max-height:calc(100dvh - 24px - var(--sa-dock, 0px) - var(--sa-top, 0px) - var(--sa-heads, 0px))',
       'overflow-y:auto', 'box-sizing:border-box', 'touch-action:manipulation',
       'opacity:0', 'transition:opacity 0.25s',
       'pointer-events:auto', 'display:none'
