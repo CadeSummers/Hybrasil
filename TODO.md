@@ -62,6 +62,25 @@ the markdown.
 - **EO Psc has no radial velocity on file**, so the new star pair has no motion arrow.
 - **20 new host rows have no luminosity** (white dwarfs, late M dwarfs): no band is drawn there.
 
+## Left open by the December 2026 verification (18 December 2026)
+
+Corrected on 17 Dec (`data/corrections_2026_12/`); references and estimates done on 18 Dec (`data/references_2026_12/`).
+Still open, the owner's list to come back to:
+
+- [ ] **20 hosts whose habitable-zone limits do not follow the formula the other 305 do** (Kopparapu 2013 with its
+      erratum, from the L and Teff on file). Find which input or formula each used, then redo or note them.
+- [ ] **The 28,870 cells the verification did not check**: ages, metallicities and habitable-zone columns on some tabs;
+      the papers behind 623 radial velocities; about 238 Wikipedia-sourced values; notes on the black hole tabs; most of
+      the uncited biochemistry (`data/verification_2026_12/REPORT.md`, "Not checked").
+- [ ] **About 3,000 orange or pink borders missing or misplaced**, mostly Planetless 4+ Stars after a sort. The notes are
+      right, and the info panel's estimates footnote reads the notes there, not the borders.
+- [ ] **Sulfuric acid below 1 bar**: marked as an estimate, not replaced. A Clausius-Clapeyron line through the CRC and
+      Sax points gives 254 and 309 C against the 230 and 290 C on file. Source S12 on Sources for Solvent Chemistry is
+      the datasheet for *spent* acid and gives no melting point.
+- [ ] **`SETTLED` in `build_object_sources.py`** names only a few of the values corrected on 17 Dec, so a source that now
+      agrees may still read "Gives a different value" (one planet does).
+- [ ] Gaia DR4's 23 new black holes (see Black Holes below).
+
 ## Filters that do not span their tab (9 October 2026)
 
 A sort through a tab's basic filter moves only the filter's columns. On 9 Oct 2026 a sort of Planetless 4+ Stars

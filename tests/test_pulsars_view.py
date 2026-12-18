@@ -334,7 +334,7 @@ def test_the_panel_says_what_a_distance_is_worth(built):
     assert rows["Distance confidence"][1] == "measured" and "proxy" in rows["Magnetic field"][2]
     assert rows["Speed across the sky"][1] == "105 km/s" and "not" not in rows["Speed across the sky"][1]
     assert "relative to the Sun" in rows["Speed across the sky"][2]
-    assert info["PSR J0437-4715"]["sources"] and all(u.startswith("http") for _, u in info["PSR J0437-4715"]["sources"])
+    assert info["PSR J0437-4715"]["sources"] and all(s[1].startswith("http") for s in info["PSR J0437-4715"]["sources"])
     model = {r[0]: r for r in info["PSR J1015-5359"]["rows"]}
     assert "hollow" in model["Kind"][2] and model["Distance confidence"][1] == "model"
     assert model["The two models"][1].startswith("YMW16 0.092 kpc · NE2001 1.15 kpc")

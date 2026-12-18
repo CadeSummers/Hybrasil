@@ -314,7 +314,7 @@ def test_the_panel_cites_the_distance_and_links_its_sources(built, bursts):
     # verified sources (object_sources.py) follow it and may only reword a label.
     for rows in bursts.values():
         for b in rows:
-            shown = [url for _, url in info[b.name]["sources"]]
+            shown = [s[1] for s in info[b.name]["sources"]]
             assert shown[:len(b.links)] == [url for _, url in b.links], b.name
     assert ["GCN 4792", "https://gcn.nasa.gov/circulars/4792"] in info["GRB 060218"]["sources"] or \
         any(u.startswith("https://gcn.nasa.gov/circulars/") for _, u in info["GRB 060218"]["sources"])

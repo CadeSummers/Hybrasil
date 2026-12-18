@@ -233,6 +233,13 @@ separately from `r_outer_au`, and `belt_scene_extent()` reads
 `scene_claim_au`. Without it, dragging albedo down grows a band straight out
 of the scene box.
 
+**One solvent has phase points nobody has measured.** Sulfuric acid's boiling points at 0.1 and 0.5 bar (230 and
+290 °C) are estimates with no method on file; the workbook boxes them orange (18 Dec 2026) and
+`Solvent.estimated_below_bar = 1.0` says so in code. Below 1 bar its band is named `… (0.5 bar, estimated)`, in Python
+(`band_zone_name`) and in the viewer (`_bandName`, from `estimated_below` in the solvent table), and the description
+says what lies either side: 1 mmHg at 145.8 °C and 337 °C at 1 atm. The values themselves are unchanged
+(`data/references_2026_12/README.md`).
+
 **Three solvents stop working before they boil**, and carry that as
 `functional_ceiling_c`: sulfur's 159 °C lambda transition (viscosity rises
 ~10,000×, so it is tar above it), formamide's ~180 °C decomposition, sulfuric

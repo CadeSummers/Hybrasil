@@ -209,7 +209,7 @@ def test_the_panel_says_what_a_black_hole_is(built):
     assert rows["Status"][1] == "Confirmed" and rows["Mass class"][1] == "Stellar mass"
     assert rows["Distance rank"][1] == "1 of 101" and rows["Distance"][1] == "1,556 light years"
     assert rows["Mass"][1] == "9.62 Suns" and "Companion" in rows and "Orbital period" in rows
-    assert info["Gaia BH1"]["sources"] and all(u.startswith("http") for _, u in info["Gaia BH1"]["sources"])
+    assert info["Gaia BH1"]["sources"] and all(s[1].startswith("http") for s in info["Gaia BH1"]["sources"])
     hollow = {r[0]: r for r in info["Gaia DR3 4318384355378007424"]["rows"]}
     assert hollow["Status"][1] == "Likely spurious" and "hollow" in hollow["Status"][2]
     assert hollow["Distance rank"][1] == "1 of 68" and hollow["Mass"][1] == "Unmeasured"

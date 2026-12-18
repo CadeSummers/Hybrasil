@@ -7,6 +7,7 @@ which is computed independently of this code.  Reproducing all seven of its
 pressure columns to two decimal places is what pins the equation down.
 """
 
+from pathlib import Path
 import pytest
 
 from hybrasil.data.builtin_systems import get_builtin_system
@@ -282,3 +283,29 @@ class TestBandIsSearchable:
         html = out.read_text(encoding="utf-8")
         assert '"Water band (1 bar)"' in html
         assert "searchTraceGroup" in html
+
+
+class TestAnEstimatedPhasePoint:
+    """Sulfuric acid's boiling point below 1 bar is an estimate (the workbook's two orange cells), and says so."""
+
+    def test_the_band_is_named_estimated_below_one_bar_only(self):
+        from hybrasil.mechanics import solvent_bands as sb
+        assert sb.band_zone_name(sb.SULFURIC_ACID, 0.5) == "Sulfuric acid band (0.5 bar, estimated)"
+        assert sb.band_zone_name(sb.SULFURIC_ACID, 1.0) == "Sulfuric acid band (1 bar, functional)"
+        assert [s.key for s in sb.SOLVENTS.values() if s.estimated_below_bar is not None] == ["sulfuric-acid"]
+        zones = sb.solvent_belt_zones(1.0, sb.SULFURIC_ACID, 0.1)
+        assert zones and all("0.1 bar, estimated" in z.name for z in zones)
+
+    def test_the_description_says_what_it_rests_on(self):
+        from hybrasil.mechanics import solvent_bands as sb
+        assert "an estimate: no measured vapour-pressure curve" in sb.solvent_band_note(1.0, sb.SULFURIC_ACID, 0.5)
+        assert "estimate" not in sb.solvent_band_note(1.0, sb.SULFURIC_ACID, 1.0).split("It is a blackbody")[0]
+        both = sb.solvent_notes(1.0, (sb.WATER, sb.SULFURIC_ACID), 0.5)
+        assert "Boiling point at 0.5 bar estimated for sulfuric acid" in both
+
+    def test_the_viewer_is_told_where_the_estimate_starts(self):
+        from hybrasil.viz.export import build_solvent_table_js
+        from hybrasil.mechanics.solvent_bands import DEFAULT_CHOICE
+        js = build_solvent_table_js(DEFAULT_CHOICE)
+        assert js.count('"estimated_below":1.0') == 1 and "sol.estimated_below" in (
+            Path(__file__).resolve().parents[1] / "hybrasil" / "viz" / "band_kit.js").read_text(encoding="utf-8")
