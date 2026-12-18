@@ -41,6 +41,8 @@ GROUPS = {
     STELLAR: ("Confirmed: stellar mass", "#FFD166"),
     INTERMEDIATE: ("Confirmed: intermediate mass", "#3DDBD9"),
     SUPERMASSIVE: ("Confirmed: supermassive", "#FF6BB5"),
+    # The 29 Gaia DR4 calls uncertain (arXiv:2612.04279, confidence level 2), added 18 Dec 2026.
+    "gaia dr4 candidate": ("Candidates: Gaia DR4, uncertain", "#8FD3FF"),
     "survey candidate": ("Candidates: Gaia survey", "#FFE9A8"),
     "candidate": ("Candidates: single studies", "#FF9F6B"),
     "likely spurious": ("Candidates: likely spurious", "#9AA0B5"),
@@ -315,7 +317,7 @@ def black_holes_info(holes: list[BlackHole], totals: dict) -> dict:
                   "a disc is stellar-mass, a diamond intermediate-mass, a square supermassive"],
                  ["Hollow markers", "candidates",
                   "put forward and not confirmed; the nearest of them are called likely spurious by their own "
-                  "paper, and the claims in star clusters are disputed"],
+                  "paper, Gaia DR4 calls its own uncertain, and the claims in star clusters are disputed"],
                  ["What is missing", "most of them",
                   "a black hole is found by what it does to something else: a companion star, infalling gas, "
                   "the light of a star behind it. One alone is all but invisible, so this is the nearest "

@@ -47,7 +47,7 @@ def _all(holes):
 # ── the tabs ────────────────────────────────────────────────────────────────
 
 def test_the_two_tabs_load_ranked_nearest_first(holes):
-    assert {k: len(v) for k, v in holes.items()} == {"confirmed": 101, "candidate": 68}
+    assert {k: len(v) for k, v in holes.items()} == {"confirmed": 124, "candidate": 97}
     for tab, rows in holes.items():
         assert [h.rank for h in rows] == list(range(1, len(rows) + 1)), tab
         d = [h.distance_ly for h in rows]
@@ -66,12 +66,43 @@ def test_the_tabs_are_what_the_writer_wrote(holes):
             assert holes[key][-1].name == M63
             assert holes[key][-1].distance_ly == next(r for r in plans[CONFIRMED_TAB]["rows"] if r[0] == M63)[
                 plans[CONFIRMED_TAB]["headers"].index("Distance (ly)")]
-        drawn = [h for h in holes[key] if h.name != M63]
+        drawn = [h for h in holes[key] if h.name != M63 and h.name not in _dr4()]   # added 18 Dec 2026
         assert [h.name for h in drawn] == [r[0] for r in rows]
         for h, r in zip(drawn, rows):
             assert h.distance_ly == pytest.approx(r[col["Distance (ly)"]]), h.name
             assert h.status == r[col["Status"]] and h.mass_class == r[col["Mass class"]], h.name
             assert (h.mass_msun or "") == (r[col["Mass (Msun)"]] and pytest.approx(r[col["Mass (Msun)"]])), h.name
+
+
+def _dr4():
+    """Name -> archive row, for the rows Gaia DR4 added (data/gaia_dr4_black_holes/): solid ones new, and uncertain."""
+    import csv
+    path = PLAN.parents[1] / "gaia_dr4_black_holes" / "gaiadr4_bh_two_body_orbit.csv"
+    out = {}
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        n = int(r["gaia_black_hole_candidate_id"][-3:])
+        if r["confidence_level"] == "1" and n > 3:
+            out[f"Gaia BH{n}"] = r
+        elif r["confidence_level"] == "2":
+            out[r["gaia_black_hole_candidate_id"]] = r
+    return out
+
+
+def test_gaia_dr4s_black_holes_are_on_the_tabs_as_its_archive_table_has_them(holes):
+    dr4 = _dr4()
+    by_name = {h.name: h for h in _all(holes)}
+    assert len(dr4) == 23 + 29 and set(dr4) <= set(by_name)
+    for name, r in dr4.items():
+        h = by_name[name]
+        solid = r["confidence_level"] == "1"
+        assert h.tab == ("confirmed" if solid else "candidate") and h.status == ("Confirmed" if solid else "Gaia DR4 candidate")
+        corrected_parallax = float(r["parallax"]) - float(r["tentative_parallax_bias"])
+        assert h.distance_pc == pytest.approx(1000 / corrected_parallax, rel=1e-4), name
+        assert h.period_days == pytest.approx(float(r["period"]), rel=1e-6), name
+        assert (h.mass_msun is None) == (not r["m2"]) and (not r["m2"] or h.mass_msun == pytest.approx(float(r["m2"]), rel=1e-3))
+        assert "2612.04279" in h.source and any("arxiv.org/abs/2612.04279" in link[1] for link in h.links), name
+    assert holes["confirmed"][0].name == "Gaia BH21"       # the nearest known, the paper says
+    assert bh.group_key(by_name["Gaia-BHOI-099"]) == "gaia dr4 candidate"
 
 
 def test_a_refuted_candidate_and_a_mass_ceiling_stay_on_the_tab_undrawn(holes, built):
@@ -97,7 +128,7 @@ def test_every_row_is_where_its_direction_and_distance_put_it(holes):
 def test_confirmed_means_the_confirmed_tab_and_nothing_on_the_candidates_tab(holes):
     assert all(h.confirmed for h in holes["confirmed"])
     assert not any(h.confirmed for h in holes["candidate"])
-    assert {h.status for h in holes["candidate"]} == {"Survey candidate", "Likely spurious", "Targeted candidate",
+    assert {h.status for h in holes["candidate"]} == {"Survey candidate", "Likely spurious", "Targeted candidate", "Gaia DR4 candidate",
                                                       "Model-dependent candidate", "Disputed candidate"}
     assert {h.mass_class for h in holes["confirmed"]} == set(bh.SYMBOL)
     assert all(h.links and h.checked and h.source for h in _all(holes))
@@ -134,7 +165,7 @@ def test_the_scene_is_in_mly_about_the_sun(built, holes):
     assert scene["half"] == pytest.approx(far * bh.MLY_PER_LY * bh.MARGIN)
     assert scene["half"] * 60 < 1e6                      # inside the camera's fixed depth range
     assert _body(scene, "Solar System")["pos"] == [0.0, 0.0, 0.0]
-    assert len(scene["bodies"]) == 101 + 68 + 1
+    assert len(scene["bodies"]) == 124 + 97 + 1
     # Nothing here moves: no Play.
     assert not scene.get("drift") and not scene.get("pulses") and not scene.get("motionFrames")
 
@@ -153,7 +184,7 @@ def test_a_candidate_is_hollow_and_a_confirmed_black_hole_is_filled(built, holes
             assert body["edge"] == bh.group_of(h)[1] and body["size"] >= bh.RING_SIZE and body["border"] > 0
         else:
             assert body["fill"] == bh.group_of(h)[1] and body["edge"] is None
-    assert sum(1 for b in scene["bodies"] if b["fill"] is None) == 68
+    assert sum(1 for b in scene["bodies"] if b["fill"] is None) == 97
 
 
 def test_the_legend_groups_are_standing_then_mass_class(built, holes):
@@ -161,7 +192,7 @@ def test_the_legend_groups_are_standing_then_mass_class(built, holes):
     seen = list(dict.fromkeys(b["groupTitle"] for b in scene["bodies"] if b.get("groupTitle")))
     assert seen == [t for t, _ in bh.GROUPS.values()]
     count = lambda title: sum(1 for b in scene["bodies"] if b.get("groupTitle") == title)
-    assert [count(t) for t in seen] == [33, 7, 61, 48, 2, 5, 13]
+    assert [count(t) for t in seen] == [56, 7, 61, 29, 48, 2, 5, 13]
     assert bh.group_of(next(h for h in holes["candidate"] if h.name == "V Puppis tertiary"))[0] == \
         "Candidates: single studies"
 
@@ -184,7 +215,7 @@ def test_the_map_opens_at_true_distances_with_andromedas_distance_drawn(built):
     shells = [ln for ln in scene["lines"] if ln.get("compressOnly")]
     assert len(shells) == len(bh.SHELLS)
     sight = [ln for ln in scene["lines"] if ln.get("optional") == bh.LINES_SET]
-    assert len(sight) == 101 + 68 and all(ln["owner"] for ln in sight)
+    assert len(sight) == 124 + 97 and all(ln["owner"] for ln in sight)
 
 
 def test_size_by_mass_grows_with_the_mass_and_skips_a_row_without_one(built, holes):
@@ -207,12 +238,12 @@ def test_the_panel_says_what_a_black_hole_is(built):
     _, info, _ = built
     rows = {r[0]: r for r in info["Gaia BH1"]["rows"]}
     assert rows["Status"][1] == "Confirmed" and rows["Mass class"][1] == "Stellar mass"
-    assert rows["Distance rank"][1] == "1 of 101" and rows["Distance"][1] == "1,556 light years"
+    assert rows["Distance rank"][1] == "3 of 124" and rows["Distance"][1] == "1,556 light years"
     assert rows["Mass"][1] == "9.62 Suns" and "Companion" in rows and "Orbital period" in rows
     assert info["Gaia BH1"]["sources"] and all(s[1].startswith("http") for s in info["Gaia BH1"]["sources"])
     hollow = {r[0]: r for r in info["Gaia DR3 4318384355378007424"]["rows"]}
     assert hollow["Status"][1] == "Likely spurious" and "hollow" in hollow["Status"][2]
-    assert hollow["Distance rank"][1] == "1 of 68" and hollow["Mass"][1] == "Unmeasured"
+    assert hollow["Distance rank"][1] == "1 of 97" and hollow["Mass"][1] == "Unmeasured"
     assert "likely spurious" in hollow["Checked"][2]
     far = {r[0]: r for r in info["NGC 4486B nucleus"]["rows"]}
     assert far["Distance"][1] == "53.8 million light years" and far["Mass"][1] == "398 million Suns"

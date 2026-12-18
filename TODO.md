@@ -67,19 +67,27 @@ the markdown.
 Corrected on 17 Dec (`data/corrections_2026_12/`); references and estimates done on 18 Dec (`data/references_2026_12/`).
 Still open, the owner's list to come back to:
 
-- [ ] **20 hosts whose habitable-zone limits do not follow the formula the other 305 do** (Kopparapu 2013 with its
-      erratum, from the L and Teff on file). Find which input or formula each used, then redo or note them.
-- [ ] **The 28,870 cells the verification did not check**: ages, metallicities and habitable-zone columns on some tabs;
+- [x] **20 hosts whose habitable-zone limits did not follow the formula the other 305 do** (Kopparapu 2013 with its
+      erratum, from the L and Teff on file). Explained 18 Dec 2026: eleven were redone on 17 Dec (nine stale, and two
+      whose luminosity was corrected); the rest are planet hosts that are companion stars, compared against their
+      primary's temperature because the workbook holds no temperature for a companion. Their limits follow the same
+      formula with the companion's own temperature (Proxima Cen 2900 K, GJ 667 C 3350 K, 16 Cyg B 5750 K,
+      TOI-2267 B 2930 K, GJ 1177 B about 3980 K).
+- [ ] **A companion host has no temperature on file**, so its limits cannot be recomputed from the workbook, and
+      **61 Cyg B's limits use 61 Cyg A's 4354 K** (B is cooler; no value for it is on file). Add a temperature for
+      each companion host, then redo 61 Cyg B.
+- [ ] **`unfulfilled-data`: the 28,870 cells the verification did not check** (the owner, 18 Dec 2026: likely data
+      that is hard to find; left as it is for now): ages, metallicities and habitable-zone columns on some tabs;
       the papers behind 623 radial velocities; about 238 Wikipedia-sourced values; notes on the black hole tabs; most of
       the uncited biochemistry (`data/verification_2026_12/REPORT.md`, "Not checked").
-- [ ] **About 3,000 orange or pink borders missing or misplaced**, mostly Planetless 4+ Stars after a sort. The notes are
+- [ ] **`pink-and-orange-border-data-reconciliation`: about 3,000 orange or pink borders missing or misplaced**, mostly Planetless 4+ Stars after a sort. The notes are
       right, and the info panel's estimates footnote reads the notes there, not the borders.
 - [ ] **Sulfuric acid below 1 bar**: marked as an estimate, not replaced. A Clausius-Clapeyron line through the CRC and
       Sax points gives 254 and 309 C against the 230 and 290 C on file. Source S12 on Sources for Solvent Chemistry is
       the datasheet for *spent* acid and gives no melting point.
 - [ ] **`SETTLED` in `build_object_sources.py`** names only a few of the values corrected on 17 Dec, so a source that now
       agrees may still read "Gives a different value" (one planet does).
-- [ ] Gaia DR4's 23 new black holes (see Black Holes below).
+- [x] Gaia DR4's 23 new black holes, and its 29 uncertain candidates: added 18 Dec 2026 (see Black Holes below).
 
 ## Filters that do not span their tab (9 October 2026)
 
@@ -689,7 +697,12 @@ view (`hybrasil/viz/black_holes.py`, `docs/architecture/black-holes.md`).
   System Type, Other.
 - [x] **The confirmed tab stays at 110 rows** (the owner, 5 Dec 2026). Superseded 17 Dec 2026: nine nuclei came off
   it, 101 rows (`data/corrections_2026_12/`).
-- [ ] **Gaia DR4's 23 new black holes** (the owner, 17 Dec 2026: yes, as separate work): research each and add it.
+- [x] **Gaia DR4's 23 new black holes** (added 18 Dec 2026, `data/gaia_dr4_black_holes/`): Gaia BH4 to BH26 on the
+  confirmed tab (124 ranked rows; Gaia BH21 is the nearest), and the 29 Gaia calls uncertain on the candidates tab
+  (97 ranked). Every value is the archive table's.
+  - [ ] Gaia BH1, BH2 and BH3 keep their discovery-paper values; DR4's differ a little (BH3: 31.1 Suns, 4399.6 d).
+  - [ ] The microlensing black hole of arXiv:2612.06217 (found by the verification) is on neither tab.
+  - [ ] No spectral type for the new companions: the table gives a mass, and a note for three kinds of star.
 - [x] **G1 in M31 and the globular clusters** (the owner, 5 Dec 2026): a cluster with a published, unconfirmed
   claim is a Disputed candidate on the candidates tab, out to the farthest black hole on either tab. Thirteen
   added, drawn as hollow diamonds; twelve since NGC 6397 was ruled refuted the same day.
