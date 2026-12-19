@@ -19,8 +19,16 @@ Read `bursts.md` first: this view is built the same way and this file says what 
 - **The lists are the owner's sheet**, checked against its sources on 4 Dec 2026
   (`data/nearest_black_holes/validation.md`): what passed, what changed, the owner's rulings and
   what is still open.
-- **Two tabs, two standings.** The confirmed tab holds 101 ranked rows; the candidates tab ranks 68:
-  55 of the owner's 99, 12 disputed candidates in star clusters (below) and the nucleus of M63.
+- **Two tabs, two standings.** The confirmed tab holds 124 ranked rows; the candidates tab ranks 97:
+  55 of the owner's 99, 29 Gaia DR4 candidates, 12 disputed candidates in star clusters (below) and the
+  nucleus of M63.
+- **Gaia DR4's black holes went in on 18 Dec 2026** (`data/gaia_dr4_black_holes/`; Gaia Collaboration,
+  Mazeh et al. 2026, arXiv:2612.04279, and its archive table `gaiadr4.bh_two_body_orbit`). The 23 new
+  "solid" ones, Gaia BH4 to BH26, are Confirmed rows, so the confirmed tab holds more than a hundred and
+  Gaia BH21 is rank 1. The table's 29 "uncertain" ones are candidates with the status `Gaia DR4 candidate`,
+  a legend group of their own, named by archive id (`Gaia-BHOI-nnn`). The 71 the Gaia team itself refutes
+  were not added. A distance is 1000 / (parallax less the table's parallax bias), inferred and orange.
+  Each row was inserted at its place by distance; nothing was sorted.
 - **What was ruled out stays on the candidates tab, unranked and undrawn** (the owner, 17 Dec 2026):
   44 survey candidates whose `Status` is `Contradicted by Gaia DR4` (the orbit DR4 measured leaves no
   room for a black hole) and 8 nuclei marked `Upper limit only` (the paper gives a ceiling on the mass,

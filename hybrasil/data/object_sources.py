@@ -37,6 +37,40 @@ def _all() -> dict:
     return json.loads(PATH.read_text(encoding="utf-8"))
 
 
+MARKS = Path(__file__).with_name("object_marks.json")
+ESTIMATE = "estimate"       # the third item of a source that is how a value was estimated, not where it was found
+
+
+@lru_cache(maxsize=1)
+def _marks() -> dict:
+    """What the workbook marks pink and orange, per object (data/references_2026_12/build_marks.py)."""
+    return json.loads(MARKS.read_text(encoding="utf-8"))
+
+
+def marks(name: str, *tabs: str) -> tuple[list, list]:
+    """(Wikipedia rows, estimate rows) for `name` on `tabs`: [label, url] and [label, url, ESTIMATE]."""
+    held, wiki, est = _marks(), [], []
+    for tab in tabs:
+        mark = held["tabs"].get(tab, {}).get(name, {})
+        wiki += [list(w) for w in mark.get("wiki", ()) if list(w) not in wiki]
+        for fields, i in mark.get("est", ()):
+            text, url = held["methods"][i]
+            row = [f"{fields}: {text}", url, ESTIMATE]
+            if row not in est:
+                est.append(row)
+    return wiki, est
+
+
+def found(sources) -> list:
+    """The sources proper: where a value was found."""
+    return [s for s in sources or [] if len(s) < 3]
+
+
+def estimated(sources) -> list:
+    """The footnote rows: how a value was estimated."""
+    return [s for s in sources or [] if len(s) > 2 and s[2] == ESTIMATE]
+
+
 def same_record(url: str) -> str:
     """A URL reduced to the record it opens, so a mirror or a second spelling is not listed twice."""
     u = unquote(url or "").strip().lower()
@@ -50,6 +84,10 @@ def add(existing: Optional[list], name: str, *tabs: str) -> list:
 
     Where both open the same record the verified label is kept, in the existing one's place: it says what the source
     was found to support.  An existing label that already says what its link is for ("Exists: SIMBAD ...") stays.  An object from the workbook whose panel does not link it yet gets the published copy last.
+
+    Then what the workbook marks: a value copied from Wikipedia (pink) lists the article and the source it cites, as
+    sources like any other; a value that was inferred (orange) adds a row with a third item, ESTIMATE, which the panel
+    draws under the sources as a footnote: which values, how each was estimated, and a link to what it rests on.
     """
     out = [list(s) for s in existing or []]
     at = {same_record(s[1]): i for i, s in enumerate(out) if s[1]}
@@ -63,8 +101,10 @@ def add(existing: Optional[list], name: str, *tabs: str) -> list:
                 continue
             elif out[at[key]][0] in label or label.split(": ", 1)[-1].split(",")[0] in out[at[key]][0]:
                 out[at[key]][0] = label
+    wiki, estimates = marks(name, *tabs)
+    out += [w for w in wiki if w not in out]
     from_workbook = [t for t in tabs if not t.startswith("builtin:")]
     if from_workbook and not any(s[1] == DATASET_URL or "docs.google.com" in (s[1] or "") for s in out):
         tab = next((t for t in from_workbook if name in _all().get(t, {})), from_workbook[0])
         out.append([f"Hybrasil dataset: {tab}", DATASET_URL])
-    return out
+    return [s for s in out if len(s) < 3] + [s for s in out if len(s) > 2] + [e for e in estimates if e not in out]

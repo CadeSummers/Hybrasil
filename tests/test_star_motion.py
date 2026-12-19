@@ -702,7 +702,7 @@ def test_every_star_and_planetless_system_links_a_catalog_that_lists_it(view):
                and not any(lbl.startswith("Exists: ") for lbl, _ in e.get("sources", []))]
     assert not missing, missing[:10]
     assert len(info) > 500                                           # Systems stars and planetless systems both
-    tau = dict(info["tau Cet"]["sources"])
+    tau = dict(s[:2] for s in info["tau Cet"]["sources"])
     assert any(lbl.startswith("Exists: SIMBAD") for lbl in tau)
     assert any(lbl.startswith("Exists: NASA Exoplanet Archive") for lbl in tau)
     assert any(lbl.startswith(("Radial velocity", "Proper motion")) for lbl in tau)

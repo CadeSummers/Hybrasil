@@ -112,6 +112,11 @@ class Solvent:
     boiling point: above it the substance is still liquid but no longer works
     as a solvent.  `ceiling_reason` names it for the description text.
 
+    `estimated_below_bar` marks phase points nobody has measured: below that
+    pressure the boiling point on file is an estimate (the workbook boxes it
+    orange), the band's name says ", estimated" and the description says why,
+    in `estimate_reason`.
+
     The colour lives here rather than in `viz.themes` for the same reason the
     asteroid and Kuiper belt colours live in `builtin_systems`: a BeltZone
     carries its own colour, and a solvent's band should look the same in every
@@ -125,6 +130,11 @@ class Solvent:
     functional_ceiling_c: Optional[float] = None
     ceiling_reason: str = ""
     absent: dict[float, str] = field(default_factory=dict)
+    estimated_below_bar: Optional[float] = None
+    estimate_reason: str = ""
+
+    def is_estimated_at(self, pressure_bar: float) -> bool:
+        return self.estimated_below_bar is not None and pressure_bar < self.estimated_below_bar
 
     def liquid_range_k(self, pressure_bar: float,
                        apply_ceiling: bool = True) -> Optional[tuple[float, float]]:
@@ -243,6 +253,12 @@ SULFURIC_ACID = Solvent(
     functional_ceiling_c=300.0,
     ceiling_reason="SO3 loss above about 300 C",
     absent={5.0: DECOMPOSES, 10.0: DECOMPOSES, 50.0: DECOMPOSES, 100.0: DECOMPOSES},
+    # The workbook's two orange cells (Liquid Range vs Pressure C7, D7).  Either side of them: 10.31 C and 337 C at
+    # 760 mmHg (CRC Handbook, 95th ed., p. 4-92) and 1 mmHg at 145.8 C (Sax, 12th ed., p. 4107), both as given at
+    # https://pubchem.ncbi.nlm.nih.gov/compound/1118.  A Clausius-Clapeyron line through those gives 254 and 309 C.
+    estimated_below_bar=1.0,
+    estimate_reason=("no measured vapour-pressure curve reaches these pressures; the published points either "
+                     "side are 1 mmHg at 145.8 C and 337 C at 1 atm"),
 )
 
 SULFUR = Solvent(
@@ -360,6 +376,7 @@ class SolventBand:
     optimistic: tuple[float, float]
     conservative: Optional[tuple[float, float]]
     capped: bool = False
+    estimated: bool = False     # a phase point at this pressure is an estimate (Solvent.estimated_below_bar)
 
 
 def equilibrium_distance_au(temp_k: float, luminosity_sun: float,
@@ -601,6 +618,7 @@ def solvent_band_au(luminosity_sun: Optional[float],
         optimistic=(opt_inner, opt_outer),
         conservative=conservative,
         capped=apply_ceiling and solvent.is_capped_at(pressure_bar),
+        estimated=solvent.is_estimated_at(pressure_bar),
     )
 
 
@@ -610,7 +628,8 @@ def _pressure_label(pressure_bar: float) -> str:
 
 def _band_qualifier(band: SolventBand) -> str:
     """What goes in the parentheses of a band's trace name."""
-    return _pressure_label(band.pressure_bar) + (", functional" if band.capped else "")
+    return (_pressure_label(band.pressure_bar) + (", functional" if band.capped else "")
+            + (", estimated" if band.estimated else ""))
 
 
 def solvent_belt_zones(luminosity_sun: Optional[float],
@@ -709,7 +728,8 @@ def band_zone_name(solvent: Solvent, pressure_bar: float,
               and _boiling_exceeds_ceiling(solvent, pressure_bar))
     star = f" — {star_label}" if star_label else ""
     return (f"{solvent.name} band{star} ({_pressure_label(pressure_bar)}"
-            + (", functional" if capped else "") + ")")
+            + (", functional" if capped else "")
+            + (", estimated" if solvent.is_estimated_at(pressure_bar) else "") + ")")
 
 
 def _boiling_exceeds_ceiling(solvent: Solvent, pressure_bar: float) -> bool:
@@ -889,9 +909,11 @@ def solvent_band_note(luminosity_sun: Optional[float],
     capped = (f"Its outer temperature is capped by {solvent.ceiling_reason}. "
               if _boiling_exceeds_ceiling(solvent, pressure_bar) and apply_ceiling
               else "")
+    estimated = (f"Its boiling point at this pressure is an estimate: {solvent.estimate_reason}. "
+                 if solvent.is_estimated_at(pressure_bar) else "")
     return (f"The {solvent.name.lower()} band at "
             f"{_pressure_label(pressure_bar)} spans {_ring_text(band)}. "
-            f"{capped}{_caveat(albedo, greenhouse_k)}")
+            f"{capped}{estimated}{_caveat(albedo, greenhouse_k)}")
 
 
 def solvent_notes(luminosity_sun: Optional[float],
@@ -916,7 +938,7 @@ def solvent_notes(luminosity_sun: Optional[float],
         return ""
 
     pressure = _pressure_label(pressure_bar)
-    spans, capped, missing = [], [], []
+    spans, capped, missing, estimated = [], [], [], []
     for solvent in chosen:
         band = solvent_band_at_albedo(luminosity_sun, solvent, pressure_bar,
                                       albedo, apply_ceiling, greenhouse_k,
@@ -929,6 +951,8 @@ def solvent_notes(luminosity_sun: Optional[float],
         spans.append(f"{solvent.name.lower()} {_ring_text(band)}")
         if apply_ceiling and _boiling_exceeds_ceiling(solvent, pressure_bar):
             capped.append(f"{solvent.name.lower()} by {solvent.ceiling_reason}")
+        if solvent.is_estimated_at(pressure_bar):
+            estimated.append(f"{solvent.name.lower()} ({solvent.estimate_reason})")
     if not spans:
         return ""
 
@@ -936,6 +960,8 @@ def solvent_notes(luminosity_sun: Optional[float],
              + "; ".join(spans) + "."]
     if capped:
         parts.append("Outer temperature capped for " + "; ".join(capped) + ".")
+    if estimated:
+        parts.append(f"Boiling point at {pressure} estimated for " + "; ".join(estimated) + ".")
     if missing:
         parts.append(f"No liquid phase at {pressure}: " + ", ".join(missing) + ".")
     parts.append(_caveat(albedo, greenhouse_k))

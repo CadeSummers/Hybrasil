@@ -1947,6 +1947,9 @@ def build_solvent_table_js(choice) -> str:
             "points": [[p, mc, bc] for p, (mc, bc)
                        in sorted(solvent.phase_points.items())],
             "ceiling_c": solvent.functional_ceiling_c,
+            # Below this pressure the boiling point is an estimate, and the
+            # band's name says so (null: every point is a published one).
+            "estimated_below": solvent.estimated_below_bar,
         }
         for solvent in sb.SOLVENTS.values()
     }

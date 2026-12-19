@@ -35,6 +35,28 @@ The wording is the rule that keeps the panel honest: never turn a `See also` int
 when a value is corrected, add the source to `SETTLED` in `data/verification_2026_12/build_object_sources.py` and
 rebuild. (`MOVED` is for a row that changes tab, `ADDED` for a new one. `agent_output/` stays as the check left it.)
 
+## Wikipedia values and estimates (18 Dec 2026)
+
+The workbook boxes a value copied from Wikipedia pink and an inferred one orange. The panel shows both, from
+`hybrasil/data/object_marks.json`, **built, never edited by hand**, from the snapshot in `data/`:
+
+```bash
+python data/references_2026_12/build_marks.py     # after every snapshot export
+```
+
+- **Pink**: two more sources, `From Wikipedia (Luminosity): <article>` and `Luminosity, the source Wikipedia cites:
+  <paper>`. They come from the Wikipedia sources tab's log, found by the star's name, never by a border.
+- **Orange**: the heading reads `Sources*`, and under the list a footnote says some of what is shown is an estimate,
+  then lists each: the columns, the cell's own hover note cut to a few lines, and a link to the first address the note
+  names (else the dataset). Four are shown and the rest open on a click. In the data such a row is a source with a third
+  item, `object_sources.ESTIMATE`; `found()` and `estimated()` split a list. Code that reads sources must not assume pairs.
+- A hover note that says INFERRED counts everywhere. An orange border counts too, except on Planetless 4+ Stars, where a
+  sort displaced the borders and the notes are right.
+- Not covered: the hardcoded featured systems (their numbers are not workbook cells) and the purple cloud of Known
+  within 100ly.
+
+`tests/test_object_sources.py::TestTheMarks` fails when the file was built from a snapshot that is no longer in `data/`.
+
 ## Rules
 
 - **The workbook comes first**, then the outside sources. The sheet is private, so where its address is unknown (the

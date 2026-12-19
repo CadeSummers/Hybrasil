@@ -96,7 +96,9 @@
   // The legend entry names the pressure, so it is rewritten as the slider
   // moves -- an entry still reading "1 bar" at 40 would be the figure lying
   // about what it is showing. ", functional" marks a band whose outer
-  // temperature is capped by the solvent giving up before it boils.
+  // temperature is capped by the solvent giving up before it boils, and
+  // ", estimated" one whose boiling point at this pressure nobody has measured
+  // (sulfuric acid below 1 bar: Solvent.estimated_below_bar).
   function _bandName(meta, P) {
     var sol = meta && window._SA_SOLVENTS && window._SA_SOLVENTS[meta.solvent];
     if (!sol) return '';
@@ -110,7 +112,8 @@
     // leaving it out would strip the star off the first time anyone dragged.
     var star = meta.star ? ' — ' + meta.star : '';
     return sol.name + ' band' + star + ' (' + _fmtBar(P)
-           + (capped ? ', functional' : '') + ')';
+           + (capped ? ', functional' : '')
+           + (sol.estimated_below != null && P < sol.estimated_below ? ', estimated' : '') + ')';
   }
 
   // Two perpendicular unit vectors spanning the band's plane, u along the line
@@ -506,16 +509,38 @@
     html += '</table>';
 
     if (info.sources && info.sources.length > 0) {
-      html += '<div style="margin-top:8px;padding-top:6px;border-top:1px solid #223344;">';
-      html += '<div style="color:#667788;font-size:10px;margin-bottom:3px;">Sources</div>';
+      // A source with a third item, 'estimate', is not where a value was found
+      // but how it was estimated (an orange-bordered cell of the workbook): those
+      // go under the list as a footnote, and the heading carries its asterisk.
+      var found = [], est = [];
+      for (var i = 0; i < info.sources.length; i++) {
+        (info.sources[i][2] === 'estimate' ? est : found).push(info.sources[i]);
+      }
       // Labels and links come from sheet text (a bibcode has '&', a name may
       // have '<'), so both are escaped like the rows above.
-      for (var i = 0; i < info.sources.length; i++) {
-        var s = info.sources[i];
-        html += '<div style="font-size:10px;line-height:1.6;">'
-              + '\u2022 <a href="' + esc(s[1]) + '" target="_blank" rel="noopener"'
-              + ' style="color:#5588bb;text-decoration:underline;">'
-              + esc(s[0]) + '</a></div>';
+      var line = function (s) {
+        var at = s[2] === 'estimate' ? s[0].indexOf(': ') : -1;
+        var head = at > 0 ? '<span style="color:#8899aa;">' + esc(s[0].slice(0, at + 2)) + '</span>' : '';
+        return '<div style="font-size:10px;line-height:1.6;">'
+             + '\u2022 ' + head + '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener"'
+             + ' style="color:#5588bb;text-decoration:underline;">'
+             + esc(at > 0 ? s[0].slice(at + 2) : s[0]) + '</a></div>';
+      };
+      html += '<div style="margin-top:8px;padding-top:6px;border-top:1px solid #223344;">';
+      html += '<div style="color:#667788;font-size:10px;margin-bottom:3px;">Sources' + (est.length ? '*' : '') + '</div>';
+      html += found.map(line).join('');
+      if (est.length) {
+        // The first few are shown; a pulsar or a galaxy has a dozen derived
+        // columns, and the rest open on a click.
+        var SHOWN = 4;
+        html += '<div id="_sa_info_estimates" style="margin-top:6px;color:#99886a;font-size:10px;line-height:1.5;">'
+              + '* Some of what is shown for this object is an estimate, worked out from published values '
+              + 'rather than measured or looked up. What was estimated, and from what:</div>';
+        html += est.slice(0, SHOWN).map(line).join('');
+        if (est.length > SHOWN) {
+          html += '<details style="font-size:10px;"><summary style="color:#778899;cursor:pointer;line-height:1.8;">'
+                + (est.length - SHOWN) + ' more</summary>' + est.slice(SHOWN).map(line).join('') + '</details>';
+        }
       }
       html += '</div>';
     }
