@@ -4145,12 +4145,12 @@ def test_app_nearest_black_holes_is_picked_from_the_other_system_type(app):
                  sight: S.lines().filter(l => l.userData.optional === 'sun-lines').map(l => l.visible),
                  andromeda: S.lines().filter(l => l.userData.optional === 'andromeda-distance').map(l => l.visible),
                  shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }""")
-    # 124 confirmed, 97 candidates and the Sun; every candidate hollow and nothing else.
-    assert r["units"] == "Mly" and r["n"] == 222 and r["hollow"] == 97
+    # 125 confirmed, 97 candidates and the Sun; every candidate hollow and nothing else.
+    assert r["units"] == "Mly" and r["n"] == 223 and r["hollow"] == 97
     # The map opens at true distances, as the other views do, no shell drawn; the lines wait for
     # their switch.  The sphere at Andromeda's distance is drawn, and goes with its switch.
     assert r["compressed"] is False and r["shells"] == [False] * len(bh.SHELLS)
-    assert len(r["sight"]) == 221 and not any(r["sight"])
+    assert len(r["sight"]) == 222 and not any(r["sight"])
     assert r["andromeda"] == [True]
     shown = ("() => window.__SA3.lines().filter(l => l.userData.optional === 'andromeda-distance')"
              ".map(l => l.visible)")
@@ -4201,9 +4201,9 @@ def test_app_nearest_black_holes_panel_and_true_distances(app):
     # A group switched off takes its lines from the Sun with it.
     sight = "() => window.__SA3.lines().filter(l => l.userData.optional === 'sun-lines' && l.visible).length"
     app.evaluate("() => window.__SA3.setOptional('sun-lines', true)")
-    assert app.evaluate(sight) == 221
+    assert app.evaluate(sight) == 222
     app.locator("label[data-kind=bgroup]", has_text="Candidates: Gaia survey").locator("input").uncheck()
-    assert app.evaluate(sight) == 221 - 48
+    assert app.evaluate(sight) == 222 - 48
     app.locator("label[data-kind=bgroup]", has_text="Candidates: Gaia survey").locator("input").check()
     # Size by mass: a galaxy's nucleus grows, and goes back.
     size = "n => { const S = window.__SA3; return S.markerSize(S.bodies().find(b => b.data.name === n)); }"

@@ -23,6 +23,7 @@ from tests.corrections import corrected
 KEY = "nearest-black-holes"
 M63 = "M63 (NGC 5055) nucleus"
 PLAN = Path(__file__).resolve().parents[1] / "data" / "nearest_black_holes" / "plan.json"
+LENS = PLAN.parents[1] / "microlensing_black_hole_2026_12"
 
 
 @pytest.fixture(scope="module")
@@ -47,7 +48,7 @@ def _all(holes):
 # ── the tabs ────────────────────────────────────────────────────────────────
 
 def test_the_two_tabs_load_ranked_nearest_first(holes):
-    assert {k: len(v) for k, v in holes.items()} == {"confirmed": 124, "candidate": 97}
+    assert {k: len(v) for k, v in holes.items()} == {"confirmed": 125, "candidate": 97}
     for tab, rows in holes.items():
         assert [h.rank for h in rows] == list(range(1, len(rows) + 1)), tab
         d = [h.distance_ly for h in rows]
@@ -66,7 +67,8 @@ def test_the_tabs_are_what_the_writer_wrote(holes):
             assert holes[key][-1].name == M63
             assert holes[key][-1].distance_ly == next(r for r in plans[CONFIRMED_TAB]["rows"] if r[0] == M63)[
                 plans[CONFIRMED_TAB]["headers"].index("Distance (ly)")]
-        drawn = [h for h in holes[key] if h.name != M63 and h.name not in _dr4()]   # added 18 Dec 2026
+        added = {**_dr4(), **_lens()}                    # on 18 Dec 2026, and on 19 Dec 2026
+        drawn = [h for h in holes[key] if h.name != M63 and h.name not in added]
         assert [h.name for h in drawn] == [r[0] for r in rows]
         for h, r in zip(drawn, rows):
             assert h.distance_ly == pytest.approx(r[col["Distance (ly)"]]), h.name
@@ -86,6 +88,13 @@ def _dr4():
         elif r["confidence_level"] == "2":
             out[r["gaia_black_hole_candidate_id"]] = r
     return out
+
+
+def _lens():
+    """Name -> the paper's Table 3 row, for the one microlensing black hole added (data/microlensing_black_hole_2026_12/):
+    its "golden" sample. The silver and bronze candidates of the table were not."""
+    import csv
+    return {r["lens"]: r for r in csv.DictReader(open(LENS / "paper_table3.csv", encoding="utf-8")) if r["sample"] == "golden"}
 
 
 def test_gaia_dr4s_black_holes_are_on_the_tabs_as_its_archive_table_has_them(holes):
@@ -165,7 +174,7 @@ def test_the_scene_is_in_mly_about_the_sun(built, holes):
     assert scene["half"] == pytest.approx(far * bh.MLY_PER_LY * bh.MARGIN)
     assert scene["half"] * 60 < 1e6                      # inside the camera's fixed depth range
     assert _body(scene, "Solar System")["pos"] == [0.0, 0.0, 0.0]
-    assert len(scene["bodies"]) == 124 + 97 + 1
+    assert len(scene["bodies"]) == 125 + 97 + 1
     # Nothing here moves: no Play.
     assert not scene.get("drift") and not scene.get("pulses") and not scene.get("motionFrames")
 
@@ -192,7 +201,7 @@ def test_the_legend_groups_are_standing_then_mass_class(built, holes):
     seen = list(dict.fromkeys(b["groupTitle"] for b in scene["bodies"] if b.get("groupTitle")))
     assert seen == [t for t, _ in bh.GROUPS.values()]
     count = lambda title: sum(1 for b in scene["bodies"] if b.get("groupTitle") == title)
-    assert [count(t) for t in seen] == [56, 7, 61, 29, 48, 2, 5, 13]
+    assert [count(t) for t in seen] == [57, 7, 61, 29, 48, 2, 5, 13]
     assert bh.group_of(next(h for h in holes["candidate"] if h.name == "V Puppis tertiary"))[0] == \
         "Candidates: single studies"
 
@@ -215,7 +224,7 @@ def test_the_map_opens_at_true_distances_with_andromedas_distance_drawn(built):
     shells = [ln for ln in scene["lines"] if ln.get("compressOnly")]
     assert len(shells) == len(bh.SHELLS)
     sight = [ln for ln in scene["lines"] if ln.get("optional") == bh.LINES_SET]
-    assert len(sight) == 124 + 97 and all(ln["owner"] for ln in sight)
+    assert len(sight) == 125 + 97 and all(ln["owner"] for ln in sight)
 
 
 def test_size_by_mass_grows_with_the_mass_and_skips_a_row_without_one(built, holes):
@@ -238,7 +247,7 @@ def test_the_panel_says_what_a_black_hole_is(built):
     _, info, _ = built
     rows = {r[0]: r for r in info["Gaia BH1"]["rows"]}
     assert rows["Status"][1] == "Confirmed" and rows["Mass class"][1] == "Stellar mass"
-    assert rows["Distance rank"][1] == "3 of 124" and rows["Distance"][1] == "1,556 light years"
+    assert rows["Distance rank"][1] == "3 of 125" and rows["Distance"][1] == "1,556 light years"
     assert rows["Mass"][1] == "9.62 Suns" and "Companion" in rows and "Orbital period" in rows
     assert info["Gaia BH1"]["sources"] and all(s[1].startswith("http") for s in info["Gaia BH1"]["sources"])
     hollow = {r[0]: r for r in info["Gaia DR3 4318384355378007424"]["rows"]}
@@ -248,6 +257,33 @@ def test_the_panel_says_what_a_black_hole_is(built):
     far = {r[0]: r for r in info["NGC 4486B nucleus"]["rows"]}
     assert far["Distance"][1] == "53.8 million light years" and far["Mass"][1] == "398 million Suns"
     assert info["Solar System"]["goto"]
+
+
+def test_izanamisia_is_the_paper_s_lens_at_the_archive_s_position(built, holes):
+    """Added 19 Dec 2026 (data/microlensing_black_hole_2026_12/): the second isolated black hole, after
+    OGLE-2011-BLG-0462. Mass and distance are Table 3 of arXiv:2612.06217; the position is the lensed star's."""
+    import csv
+    _, info, scene = built
+    by = {h.name: h for h in holes["confirmed"]}
+    ((name, paper),) = _lens().items()
+    star = next(csv.DictReader(open(LENS / "gaia_dr4_source.csv", encoding="utf-8")))
+    lens, first = by[name], by["OGLE-2011-BLG-0462"]
+    assert name == "Izanamisia" and paper["sample"] == "golden" and paper["dr4_source_id"] == star["source_id"]
+    assert lens.confirmed and lens.mass_class == bh.STELLAR and lens.system == first.system == "Isolated lens"
+    assert lens.mass_msun == float(paper["mass_msun"]) and lens.distance_pc == 1000 * float(paper["d_l_kpc"])
+    assert (lens.ra_deg, lens.dec_deg) == pytest.approx((float(star["ra"]), float(star["dec"])), abs=1e-8)
+    assert (lens.l_deg, lens.b_deg) == pytest.approx((float(star["l"]), float(star["b"])), abs=1e-4)
+    assert star["source_id"] in lens.notes and star["source_id"] in lens.position_source
+    assert lens.rank + 1 == first.rank and not lens.companion and lens.period_days is None
+    assert lens.sheet_rank is None and "PREPRINT" in lens.checked           # not on the owner's sheet; not refereed
+    assert _body(scene, name)["fill"] and _body(scene, name)["groupTitle"] == "Confirmed: stellar mass"
+    rows = {r[0]: r for r in info[name]["rows"]}
+    assert rows["Distance rank"][1] == f"{lens.rank} of 125" and rows["Distance"][1] == "4,925 light years"
+    assert rows["Mass"][1] == "5.44 Suns" and rows["Found by"][1] == "Astrometric microlensing"
+    assert "Companion" not in rows and "Orbital period" not in rows
+    found = [s for s in info[name]["sources"] if len(s) < 3]
+    assert [s[1] for s in found[:2]] == ["https://arxiv.org/abs/2612.06217", "https://arxiv.org/abs/2612.04044"]
+    assert found[-1][0] == "Hybrasil dataset: 100 Nearest Black Holes"
 
 
 def test_a_disputed_claim_in_a_cluster_is_a_hollow_diamond_with_the_case_against_it(built, holes):
