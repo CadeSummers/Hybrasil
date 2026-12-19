@@ -71,19 +71,30 @@ def test_the_tabs_are_what_the_writer_wrote(holes):
         drawn = [h for h in holes[key] if h.name != M63 and h.name not in added]
         assert [h.name for h in drawn] == [r[0] for r in rows]
         for h, r in zip(drawn, rows):
-            assert h.distance_ly == pytest.approx(r[col["Distance (ly)"]]), h.name
             assert h.status == r[col["Status"]] and h.mass_class == r[col["Mass class"]], h.name
+            if h.name in EARLIER:                        # Gaia DR4's values since 19 Dec 2026: the test below
+                continue
+            assert h.distance_ly == pytest.approx(r[col["Distance (ly)"]]), h.name
             assert (h.mass_msun or "") == (r[col["Mass (Msun)"]] and pytest.approx(r[col["Mass (Msun)"]])), h.name
 
 
-def _dr4():
-    """Name -> archive row, for the rows Gaia DR4 added (data/gaia_dr4_black_holes/): solid ones new, and uncertain."""
+# Gaia BH1 to BH3 held their discovery papers' values until 19 Dec 2026 (data/gaia_bh1_bh3_and_proxima_2026_12/):
+# name -> (mass in Suns, period in days, distance in parsecs) as each row held them, and still says it did.
+EARLIER = {"Gaia BH1": (9.62, 185.59, 477), "Gaia BH2": (8.94, 1276.7, 1160), "Gaia BH3": (32.7, 4253.1, 590.6)}
+
+
+def _dr4(first_three=False):
+    """Name -> archive row, for the rows Gaia DR4 added (data/gaia_dr4_black_holes/): solid ones new, and uncertain.
+    `first_three`: instead, the three that were on the tab already and took the archive's values on 19 Dec 2026."""
     import csv
     path = PLAN.parents[1] / "gaia_dr4_black_holes" / "gaiadr4_bh_two_body_orbit.csv"
     out = {}
     for r in csv.DictReader(open(path, encoding="utf-8")):
         n = int(r["gaia_black_hole_candidate_id"][-3:])
-        if r["confidence_level"] == "1" and n > 3:
+        if first_three:
+            if r["confidence_level"] == "1" and n <= 3:
+                out[f"Gaia BH{n}"] = r
+        elif r["confidence_level"] == "1" and n > 3:
             out[f"Gaia BH{n}"] = r
         elif r["confidence_level"] == "2":
             out[r["gaia_black_hole_candidate_id"]] = r
@@ -95,6 +106,28 @@ def _lens():
     its "golden" sample. The silver and bronze candidates of the table were not."""
     import csv
     return {r["lens"]: r for r in csv.DictReader(open(LENS / "paper_table3.csv", encoding="utf-8")) if r["sample"] == "golden"}
+
+
+def test_gaia_bh1_to_bh3_hold_gaia_dr4s_values_and_say_what_they_held_before(holes):
+    first = _dr4(first_three=True)
+    by_name = {h.name: h for h in holes["confirmed"]}
+    assert set(first) == set(EARLIER)
+    for name, r in first.items():
+        h, (mass, period, pc) = by_name[name], EARLIER[name]
+        corrected_parallax = float(r["parallax"]) - float(r["tentative_parallax_bias"])
+        assert h.distance_pc == pytest.approx(1000 / corrected_parallax, rel=1e-4), name
+        assert h.distance_ly == pytest.approx(h.distance_pc * 3.261563777, rel=1e-5), name
+        assert h.period_days == pytest.approx(float(r["period"]), rel=1e-6), name
+        assert h.mass_msun == pytest.approx(float(r["m2"]), rel=1e-3), name
+        # Drawn where the new distance puts it, in the direction it always had.
+        assert (h.x_ly ** 2 + h.y_ly ** 2 + h.z_ly ** 2) ** 0.5 == pytest.approx(h.distance_ly, rel=1e-4), name
+        assert "2612.04279" in h.source and any("arxiv.org/abs/2612.04279" in link[1] for link in h.links), name
+        # What the row held until then is still on it: the old mass beside the new, and all three in Checked.
+        assert f"{mass} ±" in h.mass_detail and f"{pc} pc" in h.basis, name
+        assert f"EARLIER VALUES, held until then: {mass} Msun, {period} d, {pc} pc" in h.checked, name
+        assert h.status == "Confirmed" and h.confirmed
+    # None changed place: Gaia BH1 is still the third nearest, Gaia BH3 the fifth, Gaia BH2 the fourteenth.
+    assert {n: by_name[n].rank for n in EARLIER} == {"Gaia BH1": 3, "Gaia BH3": 5, "Gaia BH2": 14}
 
 
 def test_gaia_dr4s_black_holes_are_on_the_tabs_as_its_archive_table_has_them(holes):
@@ -247,8 +280,12 @@ def test_the_panel_says_what_a_black_hole_is(built):
     _, info, _ = built
     rows = {r[0]: r for r in info["Gaia BH1"]["rows"]}
     assert rows["Status"][1] == "Confirmed" and rows["Mass class"][1] == "Stellar mass"
-    assert rows["Distance rank"][1] == "3 of 125" and rows["Distance"][1] == "1,556 light years"
-    assert rows["Mass"][1] == "9.62 Suns" and "Companion" in rows and "Orbital period" in rows
+    # Gaia DR4's distance and mass since 19 Dec 2026; what the row held before is in the panel too.
+    assert rows["Distance rank"][1] == "3 of 125" and rows["Distance"][1] == "1,543 light years"
+    assert rows["Mass"][1] == "8.69 Suns" and "Companion" in rows and "Orbital period" in rows
+    assert "9.62 ± 0.18" in rows["Mass"][2] and "477 pc" in rows["Distance"][2]
+    assert "EARLIER VALUES, held until then: 9.62 Msun, 185.59 d, 477 pc" in " ".join(rows["Checked"][1:])
+    assert any(s[0].startswith("Discovery, earlier values: El-Badry et al. 2023") for s in info["Gaia BH1"]["sources"])
     assert info["Gaia BH1"]["sources"] and all(s[1].startswith("http") for s in info["Gaia BH1"]["sources"])
     hollow = {r[0]: r for r in info["Gaia DR3 4318384355378007424"]["rows"]}
     assert hollow["Status"][1] == "Likely spurious" and "hollow" in hollow["Status"][2]

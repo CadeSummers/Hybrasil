@@ -61,6 +61,14 @@ SETTLED = {
     # Not a correction: the 0.04 M-sun on file (13317.8 M-earth) was this catalogue's all along.  The paper the
     # check found to differ is the discovery paper, Wright et al. 2013, which bounds the mass at 14 to 38 M-Jup.
     ("Planets within 100 ly", "ksi UMa D", "Multiple Star Catalog, Tokovinin 2018"): "Mass",
+    # 19 Dec 2026 (data/gaia_bh1_bh3_and_proxima_2026_12/): Proxima's planets hold Proxima's own distance, this
+    # record's 4.2465 ly, and no longer Alpha Centauri AB's 4.344.
+    (UNCONFIRMED, "Proxima Cen c", "Gaia DR3 star record, Proxima Cen"): "Distance",
+    # The same day Gaia BH1 to BH3 took Gaia DR4's mass, period and distance (the Mazeh et al. 2026 source each row
+    # lists already).  Each discovery paper is what the values held until then agree with: it stays, named as that.
+    **{("100 Nearest Black Holes", n, c): "Discovery, earlier values" for n, c in (
+        ("Gaia BH1", "El-Badry et al. 2023, MNRAS 518, 1057"), ("Gaia BH2", "El-Badry et al. 2023, MNRAS 521, 4323"),
+        ("Gaia BH3", "Gaia Collaboration (Panuzzo et al.) 2024"))},
 }
 # Rows that changed tab: {(old tab, object): new tab}.  The first two went on being drawn.  A row of Rejected
 # candidates is drawn nowhere; its sources are filed where the row is, not left on the tab it was taken off.

@@ -121,8 +121,12 @@ Still open, the owner's list to come back to:
       (ksi UMa D's mass, Proxima Centauri b in both built-in systems, and the two Gaia DR4 candidates their authors
       withdrew); 102 still read it, and `tests/test_object_sources.py::TestWhatStillDiffers` holds each to its row.
       Left open by it:
-  - [ ] **Proxima Cen c's distance on Unconfirmed is still 4.344 ly** against Gaia DR3's 4.2465; the Multi-stars
-        and BLC1 cells were corrected on 17 Dec and this one was not.
+  - [x] **Proxima Cen c's distance on Unconfirmed is still 4.344 ly** against Gaia DR3's 4.2465; the Multi-stars
+        and BLC1 cells were corrected on 17 Dec and this one was not. Done 19 Dec 2026
+        (`data/gaia_bh1_bh3_and_proxima_2026_12/`): 4.2465 ly, and on Proxima Cen b and d on the Planets tab too, which
+        held the same 4.344. The owner named c; b and d were corrected with it so the three agree. The column is a
+        formula that looks the host system (alf Cen A) up on Systems, so these three cells hold a value now and each
+        formula is kept in that directory's log.
   - [ ] **ksi UMa D**: Wright et al. 2013 reads `Discovery`, though its 14 to 38 M-Jup differs from the 41.9 on file.
   - [ ] **M15** on the candidates tab: 100 M-sun on file is under the source's upper limit of 980, yet the label says
         the source differs; what was compared is not on record.
@@ -157,8 +161,8 @@ and #51 merged, with what the owner ruled on each on 19 Dec 2026:
       after the rebase: the Sgr A* Cluster's facts file is 141,253 characters against the test's limit of 75,000, since
       every star now carries its sources (#49, #51). The owner, 19 Dec 2026: leave the pull request as it is for now.
 - [ ] **Open, and not part of this order**: `companion-host-temperatures` and
-      `star-tab-orange-border-reconciliation` (above); `gaia-bh1-bh3-dr4-reconciliation`,
-      `gaia-dr4-companion-spectral-types` and `gaia-dr4-microlensing-candidates` (Black Holes below).
+      `star-tab-orange-border-reconciliation` (above); `gaia-dr4-companion-spectral-types` and
+      `gaia-dr4-microlensing-candidates` (Black Holes below). `gaia-bh1-bh3-dr4-reconciliation` was done on 19 Dec.
 - [ ] **Parked, and not part of this order**: `unfulfilled-data` (above); black hole validation, the burst redshifts
       and citations, the unverified pulsar and magnetar inputs, and Andromeda XVI's vector (their own sections below).
 
@@ -773,9 +777,12 @@ view (`hybrasil/viz/black_holes.py`, `docs/architecture/black-holes.md`).
 - [x] **Gaia DR4's 23 new black holes** (added 18 Dec 2026, `data/gaia_dr4_black_holes/`): Gaia BH4 to BH26 on the
   confirmed tab (124 ranked rows; Gaia BH21 is the nearest), and the 29 Gaia calls uncertain on the candidates tab
   (97 ranked). Every value is the archive table's.
-  - [ ] **`gaia-bh1-bh3-dr4-reconciliation`**: Gaia BH1, BH2 and BH3 keep their discovery-paper values; DR4's differ
-        a little (BH3: 31.1 Suns, 4399.6 d). To do: set each row's mass, period and distance beside its
-        `gaiadr4.bh_two_body_orbit` row, decide per value which one the tab holds, and cite both.
+  - [x] **`gaia-bh1-bh3-dr4-reconciliation`**: Gaia BH1, BH2 and BH3 kept their discovery-paper values; DR4's differ
+        a little (BH3: 31.1 Suns, 4399.6 d). Done 19 Dec 2026 on the owner's ruling
+        (`data/gaia_bh1_bh3_and_proxima_2026_12/`): the tab holds Gaia DR4's mass, period and distance for all three,
+        worked out as BH4 to BH26 were, and each row keeps what it held before (Mass detail, Distance basis, Source,
+        Checked, hover notes). No rank changed. Left as it was: each row's position, which is the owner's sheet's
+        Gaia DR3 one; Gaia DR4's is within 0.04 arcsec of it.
   - [x] The microlensing black hole of arXiv:2612.06217 (found by the verification): Izanamisia, the lens of
         GaiaDR4-ULENS-0826, added 19 Dec 2026 to the confirmed tab at rank 21 of 125, 5.44 Suns at 1.51 kpc
         (`data/microlensing_black_hole_2026_12/`). The paper is a preprint, not refereed yet, and the row says so.

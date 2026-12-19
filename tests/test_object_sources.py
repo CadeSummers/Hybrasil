@@ -184,6 +184,10 @@ class TestWhatStillDiffers:
     }
     # (tab, object, column) of a cell that was changed to a value its source still differs from.
     CHANGED_AND_STILL_DIFFERENT: set = set()
+    # (tab, object, column) of a cell corrected to what its source gives, whose label is settled, on an object that
+    # keeps another source that differs: Proxima Cen c's distance is Gaia DR3's since 19 Dec 2026, and two papers
+    # still dispute that the planet exists.
+    CORRECTED_AND_SETTLED = {(src.UNCONFIRMED, "Proxima Cen c", "Distance (ly)")}
 
     def differing(self):
         return {(tab, name) for tab, objects in self.data.items() for name, rows in objects.items()
@@ -206,6 +210,13 @@ class TestWhatStillDiffers:
         for name in ("GJ 4274 (Gaia DR4 candidate)", "GJ 518 (Gaia DR4 candidate)"):
             assert name not in self.data[src.UNCONFIRMED]
             assert label("Rejected candidates", name, "Kervella et al. 2026").startswith("Withdrawn by its authors: ")
+        # Proxima's planets hold Proxima's own distance since 19 Dec 2026, the one this record gives.
+        assert label(src.UNCONFIRMED, "Proxima Cen c", "Gaia DR3 star record") == "Distance: Gaia DR3 star record, Proxima Cen"
+        # Gaia BH1 to BH3 hold Gaia DR4's mass, period and distance since the same day: the discovery paper is what
+        # the earlier values agree with, and Gaia DR4's paper what the row holds.
+        for name, paper in (("Gaia BH1", "MNRAS 518, 1057"), ("Gaia BH2", "MNRAS 521, 4323"), ("Gaia BH3", "A&A 686, L2")):
+            assert label("100 Nearest Black Holes", name, paper).startswith("Discovery, earlier values: ")
+            assert label("100 Nearest Black Holes", name, "Mazeh et al.").startswith("Orbit, mass, distance: ")
 
     def test_what_a_source_differs_from_is_still_a_row_of_its_tab(self):
         """A row taken off its tab was corrected: its sources go with it, and are settled where they now agree."""
@@ -229,7 +240,8 @@ class TestWhatStillDiffers:
         for path in sorted((VERIFICATION / "agent_output").glob("?.json")):
             for f in json.loads(path.read_text(encoding="utf-8"))["findings"]:
                 tab, name, column = f.get("tab"), f.get("object"), f.get("column")
-                if (tab, name) not in differing or (tab, name, column) in self.CHANGED_AND_STILL_DIFFERENT:
+                if (tab, name) not in differing or (tab, name, column) in (self.CHANGED_AND_STILL_DIFFERENT
+                                                                         | self.CORRECTED_AND_SETTLED):
                     continue
                 header = [str(h) for h in tabs.get(tab, [[]])[0]]
                 try:
