@@ -18,12 +18,13 @@ Read `black-holes.md` first: this view is built the same way and this file says 
 ## The data
 
 - **The pulsar tab is the ATNF Pulsar Catalogue 2.9.0**, every pulsar as near as the hundredth by
-  the catalogue's best-estimate distance (102 rows, a tie). **The magnetar tab is the McGill
+  the catalogue's best-estimate distance (100 rows; 102 until 17 Dec 2026, when two
+  came off as duplicates). **The magnetar tab is the McGill
   Online Magnetar Catalog** and the owner's files for what McGill lacks (35 rows).
   `validation.md` says what was checked and what changed.
 - **Two fields say what a distance is worth**, and the view draws them:
   - `confidence`, pulsars: `measured` (25: a parallax, an association, hydrogen absorption) or
-    `model` (77: the dispersion measure through a model of the Galaxy's electrons). The tab holds
+    `model` (75: the dispersion measure through a model of the Galaxy's electrons). The tab holds
     both models' answers (`dm_ymw16_kpc`, `dm_ne2001_kpc`); for rank 1 they are 0.092 and 1.153
     kpc. **Ranks 1 to 13 are all model values**, so the top of the list is a model's output.
   - `standing`, magnetars: `published` (28) or `assumed` (7). An assumed distance is one a paper
@@ -64,7 +65,7 @@ Read `black-holes.md` first: this view is built the same way and this file says 
   (`group_of()`: "Pulsars: model distance (hollow)", "Magnetar candidates (hollow)", "Magnetars
   at an assumed distance (hollow)"), and the Sun's panel says which is which. A group is all
   hollow or all filled; `tests/test_pulsars_view.py` pins it.
-- **The map opens at true distances**, framed on the whole scene, with every switch off: the 102
+- **The map opens at true distances**, framed on the whole scene, with every switch off: the 100
   pulsars are under the Sun's marker until the reader zooms in (double-click the Sun, or
   Compress distances). The title and the Sun's panel say they are inside 1,300 light years.
 - **Direction aids**: the three galactic axes, a ring in the plane of the Milky Way, the edge of

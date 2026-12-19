@@ -154,16 +154,17 @@ within 100 ly** box of Systems Modeled (a button of its own until 27 Nov 2026), 
 - **Drawing:** purple, `UNCLASSIFIED_COLOUR` `#B266FF`, at 4 px, because none is
   classified yet (TODO.md). An object with a space velocity gets an arrow, and
   one with only a proper motion gets a dot.
-- **Existence unconfirmed, aquamarine:** the 689 objects whose `Existence` cell
-  reads `unconfirmed: only cited in Gaia DR3` are a second cloud,
+- **Existence unconfirmed, aquamarine:** the 756 objects whose `Existence` cell
+  starts with `unconfirmed` (689 until 17 Dec 2026) are a second cloud,
   `UNCONFIRMED_COLOUR` `#7FFFD4`, with its own legend row ("Existence unconfirmed
   (Gaia DR3 only)"), behind a
-  box of its own, **Unconfirmed Systems (Gaia DR3 only)** (`known_clouds()`; each cloud's `optional` is its own key). SIMBAD has no entry
-  for their Gaia DR3 identifier and CNS5 does not list them. Gaia's own
+  box of its own, **Unconfirmed Systems (Gaia DR3 only)** (`known_clouds()`; each cloud's `optional` is its own key). For 689 SIMBAD has no entry
+  under their Gaia DR3 identifier and CNS5 does not list them; the other 67 have an entry that only
+  repeats Gaia's (5 of them in CNS5 too), or, for 4, a real star that only Gaia puts this near. Gaia's own
   spurious-astrometry score, `fidelity_v2` (Rybizki et al. 2022), is below 0.05
-  for every one, so most are probably not within 100 ly at all. They are flagged,
-  not removed. Their panel opens with **Existence unconfirmed: Only cited in Gaia
-  DR3** and the score.
+  for the 689 and 0.5 for the rest, so most are probably not within 100 ly at all. They are flagged,
+  not removed. Their panel opens with **Existence unconfirmed: Rests on Gaia DR3
+  alone** and the score.
 - **No cycle any more.** From 10 Oct to 27 Nov 2026 one button stepped Off → All →
   Excluding unconfirmed → Unconfirmed only → Refuted only. Each of those is now a
   combination of tick boxes ("Systems Modeled" above).
@@ -478,7 +479,7 @@ view and no catalog system. `__SA3.showInfo(name)` is the test handle; calling
   - the loader on literal rows and the snapshot fallback;
   - every requested info field;
   - every star's Sources opens with an `Exists:` link; the source columns are read
-    by header; the aquamarine cloud holds exactly the Gaia-only objects (689 on the
+    by header; the aquamarine cloud holds exactly the Gaia-only objects (756 on the
     snapshot, all `fidelity_v2` < 0.5) and its link templates fill to what
     `star_sources` builds (`tests/test_star_sources.py` pins each URL format);
   - each star's `goto` id, and that the web app's index can open them;
@@ -487,8 +488,8 @@ view and no catalog system. `__SA3.showInfo(name)` is the test handle; calling
 - `tests/test_browser.py` (three.js):
   - the button opens a ly scene;
   - a real click shows the panel with its Sources links, and the hover reads ly;
-  - an aquamarine point's panel says "Existence unconfirmed: Only cited in Gaia
-    DR3" and links its Gaia DR3 row; a source label holding markup is shown as text;
+  - an aquamarine point's panel says "Existence unconfirmed: Rests on Gaia
+    DR3 alone" and links its Gaia DR3 row; a source label holding markup is shown as text;
   - a class toggle hides stars and their arrows;
   - Galaxy Motion Type replaces Bands, switches the arrow set (plus the Sun's in
     LSR), and keeps its choice across a system switch;

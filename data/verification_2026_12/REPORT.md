@@ -7,7 +7,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 Nine agents compared the workbook (`hybrasil-20261213-1608`) and the hardcoded featured systems with outside sources on
 17 December 2026. `BRIEF.md` has the method and the verdicts, `FINDINGS.md` every finding, `agent_output/` the evidence.
-**Nothing in the workbook has been changed.**
+The check itself changed nothing in the workbook. **What was corrected afterwards, the same day, is in
+`data/corrections_2026_12/`**; the findings below are as they stood before that.
 
 ## Result
 

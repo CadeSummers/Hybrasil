@@ -11,7 +11,7 @@ sheet wins.
 
 | File | Workbook name when exported | Drive file ID | Exported | How |
 | --- | --- | --- | --- | --- |
-| `hybrasil-20261213-1608.xlsx` | `hybrasil-20261213-1608` | private (`sheet_id.txt`) | 2026-12-13 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
+| `hybrasil-20261217-1616.xlsx` | `hybrasil-20261217-1616` | private (`sheet_id.txt`) | 2026-12-17 | Google's xlsx export (`docs.google.com/spreadsheets/d/<id>/export?format=xlsx`), by `python -m hybrasil.data.export_snapshot` |
 
 The middle column is the name the workbook carried **at export time**, not its
 name now. Every edit renames the live sheet to a fresh timestamp
@@ -267,9 +267,9 @@ changed as a result: Andromeda XVI's space velocity, a published vector (`plan.p
 
 The `100 Nearest Black Holes` and `Nearest Black Hole Candidates` tabs (4 Dec 2026), from the
 owner's sheet of the hundred nearest confirmed black holes and the hundred nearest including
-candidates, checked and sourced (`validation.md`). The first holds 110 rows: the owner's hundred and ten
-nuclei added on the owner's ruling, every row ranked. The second holds 111: the owner's 99 and, since
-5 Dec 2026, 12 disputed candidates (clusters with a published, unconfirmed claim of a central black hole;
+candidates, checked and sourced (`validation.md`). The first holds 101 ranked rows (110 until
+17 Dec 2026: `corrections_2026_12/`). The second ranks 68 and keeps 52 more unranked and undrawn: the
+owner's 99, nine nuclei off the first tab, and 12 disputed candidates (clusters with a published, unconfirmed claim of a central black hole;
 a thirteenth, NGC 6397, came off the same day, ruled refuted).
 Read by `hybrasil/data/black_holes_loader.py` and drawn by the Nearest Black Holes view.
 
@@ -289,8 +289,8 @@ Read by `hybrasil/data/black_holes_loader.py` and drawn by the Nearest Black Hol
 
 The `100 Nearest Pulsars` and `Magnetars` tabs (5 Dec 2026), from the owner's research files of
 that day, checked against the ATNF Pulsar Catalogue 2.9.0 and the McGill Online Magnetar Catalog
-(`validation.md`). The first holds 102 rows: every pulsar as near as the hundredth by ATNF's
-best-estimate distance, 25 of them measured and 77 dispersion-measure model values. The second
+(`validation.md`). The first holds 100 rows (102 until 17 Dec 2026, two of them duplicates): every pulsar as near as the hundredth by ATNF's
+best-estimate distance, 25 of them measured and 75 dispersion-measure model values. The second
 holds 35: 27 confirmed magnetars, 2 magnetar-like pulsars and 6 candidates, 28 with a published
 distance. Revised 6 Dec 2026 (`build.py revise`): ATNF's proper motions and the speeds inferred
 from them on both tabs, and an assumed distance (`Distance standing: assumed`, orange, no rank)

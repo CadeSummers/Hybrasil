@@ -180,3 +180,10 @@ the row. Thirteen rows were written, all Intermediate mass; the owner then ruled
   them nearer: NGC 1097, NGC 613, NGC 4388, NGC 4501, NGC 4596. M87 is at 16.8 Mpc in Graham.
 - **NGC 3201's third candidate** (ACS 5132, minimum mass 4.40 +/- 2.82 Msun, "needs more
   observations to be confirmed"), which is right for a confirmed list.
+
+## Since: 17 December 2026
+
+Nine nuclei left the confirmed tab (101 rows): eight whose source, Beifiori et al. 2012, gives an upper limit and not a
+mass, and M63, whose claim is disputed. Gaia DR4's orbits contradict 44 of the survey candidates. Those 44 and the eight
+stay on the candidates tab without a rank and are not drawn. `data/corrections_2026_12/` has the log; `build.py` and
+`plan.json` here are what the tabs held before.

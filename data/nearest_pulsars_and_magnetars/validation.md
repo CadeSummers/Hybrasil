@@ -114,3 +114,9 @@ is a model's output. The 25 measured rows start at rank 14 (PSR J0437-4715, 0.15
 - **The six extragalactic flare events**: events, not stars. Four were already on `Magnetar Giant
   Flares`; GRB 070222 (M83) and GRB 180128A (NGC 253) were added on 6 Dec 2026
   (`data/bursts/validation.md`, "What changed").
+
+## Since: 17 December 2026
+
+PSR J0646-54 and PSR J1326+33 were removed as duplicates of PSR J0646-5455 (renamed, arXiv:2503.12636) and PSR J1327+3423
+(almost certainly: same period and dispersion measure, 0.6 degrees apart; no paper says so in words). The tab has 100 rows, 25 distances measured and 75 a model's. `data/corrections_2026_12/` has the log;
+`plan.json` here is what the tab held before.

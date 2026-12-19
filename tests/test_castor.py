@@ -97,14 +97,15 @@ class TestTheBrownDwarfIsAPlanet:
         snaps = sorted(glob.glob(os.path.join(ROOT, "data", "hybrasil-*.xlsx")))
         if not snaps:
             pytest.skip("no workbook snapshot in data/")
-        ws = openpyxl.load_workbook(snaps[-1], read_only=True, data_only=True)["Planets within 100 ly"]
+        ws = openpyxl.load_workbook(snaps[-1], read_only=True, data_only=True)["Unconfirmed within 100 ly"]
         it = ws.iter_rows(values_only=True)
         head = list(next(it))
         rows = [dict(zip(head, r)) for r in it if r and r[0] == "alf Gem Cc"]
         assert len(rows) == 1
         return rows[0]
 
-    def test_its_orbit_and_mass_are_its_planets_row(self, row):
+    def test_its_orbit_and_mass_are_its_unconfirmed_row(self, row):
+        assert row["Confidence tier"] == "ambiguous"       # off the Planets tab since 17 Dec 2026
         assert row["Planet-host star"] == "alf Gem Cab" and row["Host system (primary star)"] == "alf Gem"
         assert (row["Semi-major axis (au)"], row["Eccentricity"], row["Orbital period (d)"]) ==             (_CASTOR_CC.a_au, _CASTOR_CC.e, _CASTOR_CC.period_d)
         assert row["Mass (M-earth)"] / 332946.0487 == pytest.approx(_CASTOR_CC.mass_sun, rel=1e-5)

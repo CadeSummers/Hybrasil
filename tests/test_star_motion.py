@@ -547,7 +547,7 @@ def test_a_planetless_systems_panel_and_go_to_system(view):
     castor = {r[0]: r for r in info["alf Gem"]["rows"]}
     # Cc, a brown dwarf, is a planet since 7 Oct 2026 (docs/hybrasil-instructions.md section 6).
     assert castor["Also known as"][1].split("; ")[0] == "Castor" and castor["System"][1] == "6 stars, 1 planet (brown dwarf)"
-    assert castor["Speed"][1].endswith("km/s") and castor["Planets"][1] == "1 confirmed: alf Gem Cc"
+    assert castor["Speed"][1].endswith("km/s") and castor["Planets"][1] == "0 confirmed, 1 candidate: alf Gem Cc (ambiguous candidate)"
     assert {r[0]: r for r in info["1 Hya"]["rows"]}["System"][1] == "6 stars, no known planet"
     # Castor opens as the featured Castor; every other system as itself.
     assert info["alf Gem"]["goto"] == "castor"
@@ -749,7 +749,7 @@ def test_objects_only_gaia_lists_are_an_aquamarine_cloud_behind_the_same_button(
     assert (sure["optional"], doubt["optional"]) == (sm.KNOWN_SET, sm.UNCONFIRMED_KEY)
     assert [r[0] for r in sure["info"]] == ["Faint 1"] and [r[0] for r in doubt["info"]] == ["Faint 2"]
     assert doubt["name"] == "Existence unconfirmed (Gaia DR3 only)"
-    assert doubt["slug"] == ["Existence unconfirmed", "Only cited in Gaia DR3"] and "slug" not in sure
+    assert doubt["slug"] == ["Existence unconfirmed", "Rests on Gaia DR3 alone"] and "slug" not in sure
     # A tick box each: what a curated catalog lists, and what only Gaia DR3 does.
     boxes = {o["key"]: o for o in scene["optionalSets"]}
     assert boxes[sm.KNOWN_SET]["count"] == boxes[sm.UNCONFIRMED_KEY]["count"] == 1
@@ -770,11 +770,19 @@ def test_objects_only_gaia_lists_are_an_aquamarine_cloud_behind_the_same_button(
 def test_the_snapshots_unconfirmed_objects_are_all_doubtful_gaia_sources(view):
     clouds = {c["key"]: c for c in view[2]["clouds"]}
     doubt, sure = clouds[sm.UNCONFIRMED_KEY], clouds[sm.KNOWN_SET]
-    assert len(doubt["info"]) == 689
+    assert len(doubt["info"]) == 756
     import re
     fid = [float(re.search(r"fidelity_v2 ([\d.]+)", doubt["existence"][r[14]]).group(1)) for r in doubt["info"]]
     assert max(fid) < 0.5
-    # Every one has a Gaia DR3 row and nothing else; every purple point has a curated catalog.
-    assert all(r[11] and not r[12] and not r[13] for r in doubt["info"])
+    # Every one has a Gaia DR3 row and nothing independent of it: for 67, SIMBAD holds an entry, under the
+    # Gaia name but for 4 real stars of other surveys that only Gaia puts this near, and CNS5, compiled from Gaia,
+    # holds 5 of them too. Every purple point has a curated catalog.
+    assert all(r[11] for r in doubt["info"])
+    named = [r for r in doubt["info"] if r[12]]
+    other = [r for r in named if r[12] != f"Gaia DR3 {r[11]}"]
+    assert (len(named), len(other)) == (67, 4)
+    assert all(f"a real star ({r[12]}), but only Gaia DR3" in doubt["existence"][r[14]] for r in other)
+    in_cns5 = [r for r in doubt["info"] if r[13]]
+    assert len(in_cns5) == 5 and all("compiled from Gaia" in doubt["existence"][r[14]] for r in in_cns5)
     assert all(sure["existence"][r[14]].startswith("confirmed:") for r in sure["info"])
     assert all(any(l.startswith("Exists: ") for l, _ in sure["linkTemplates"][r[10]]) for r in sure["info"])

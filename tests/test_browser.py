@@ -1805,16 +1805,16 @@ def test_three_an_object_only_gaia_lists_is_aquamarine_and_says_so(three):
     doubt = three.evaluate("""() => { const c = window.__SA3.clouds().find(c => c.data.key === 'known-unconfirmed');
       return {n: c.data.info.length, shown: c.pts.visible, color: c.data.color, name: c.data.info[0][0],
               gaia: c.data.info[0][11]}; }""")
-    assert doubt["n"] == 689 and doubt["shown"] and doubt["color"] == "#7FFFD4"
+    assert doubt["n"] == 756 and doubt["shown"] and doubt["color"] == "#7FFFD4"
     assert "Existence unconfirmed (Gaia DR3 only)" in three.locator("body").inner_text()
     assert three.evaluate(f"() => window.__SA3.search({doubt['name']!r})")
     three.wait_for_function("() => !window.__SA3.flying()", timeout=8_000)
     panel = three.locator("#_sa_info_panel")
     panel.wait_for(state="visible")
     text = panel.inner_text()
-    assert "Existence unconfirmed" in text and "Only cited in Gaia DR3" in text and "fidelity_v2" in text
+    assert "Existence unconfirmed" in text and "Rests on Gaia DR3 alone" in text and "fidelity_v2" in text
     hrefs = panel.locator("a").evaluate_all("as => as.map(a => a.href)")
-    assert f"gaiadr3&Source={doubt['gaia']}" in hrefs[0]
+    assert any(f"gaiadr3&Source={doubt['gaia']}" in h for h in hrefs)
 
 
 def test_three_a_source_label_from_the_sheet_is_text_not_markup(three):
@@ -2612,13 +2612,13 @@ def test_app_nearest_pulsars_is_picked_from_the_other_system_type(app):
                  arrows: opt('sky-motion').filter(l => l.visible).length,
                  shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }"""
     r = app.evaluate(state)
-    # 102 pulsars, 35 magnetars and the Sun; the seven magnetars at an assumed distance are not drawn.
+    # 100 pulsars, 35 magnetars and the Sun; the seven magnetars at an assumed distance are not drawn.
     # The fixture's ?intro=0 turns the Golden Record opening off, and with it nothing switches the map on:
     # its eleven pulsars are counted (149 bodies) and hidden.
     assert app.evaluate("() => window.__SA3.opening().state") == "off"
-    assert r["units"] == "kly" and r["n"] == 138 + 11 and r["shown"] == 131
+    assert r["units"] == "kly" and r["n"] == 136 + 11 and r["shown"] == 129
     # Hollow: the 77 pulsars at a model distance and the two magnetar candidates.
-    assert r["hollow"] == 79
+    assert r["hollow"] == 77
     # True distances, and every switch off: no line from the Sun, no model range, no arrow, no far shell.
     assert r["compressed"] is False and r["shells"] == [False]
     assert (r["sight"], r["range"], r["arrows"]) == (0, 0, 0)
@@ -2638,14 +2638,14 @@ def test_app_nearest_pulsars_is_picked_from_the_other_system_type(app):
     # Assumed distances: seven more markers, all hollow, in a group of their own; off, they go.
     app.evaluate("() => window.__SA3.setOptional('assumed-distances', true)")
     r = app.evaluate(state)
-    assert r["shown"] == 138 and r["hollow"] == 86 and ps.ASSUMED_TITLE in _legend_groups(app)
+    assert r["shown"] == 136 and r["hollow"] == 84 and ps.ASSUMED_TITLE in _legend_groups(app)
     assert app.evaluate(_MARKER, "SGR 1801-23")["shown"]
     app.evaluate("() => window.__SA3.setOptional('assumed-distances', false)")
-    assert app.evaluate(state)["shown"] == 131 and not app.evaluate(_MARKER, "SGR 1801-23")["shown"]
+    assert app.evaluate(state)["shown"] == 129 and not app.evaluate(_MARKER, "SGR 1801-23")["shown"]
     # The other switches: a line to each drawn star, a range for each model pulsar, an arrow per proper motion.
     app.evaluate("() => { for (const k of ['sun-lines', 'model-range', 'sky-motion']) window.__SA3.setOptional(k, true); }")
     r = app.evaluate(state)
-    assert (r["sight"], r["range"], r["arrows"]) == (130, 76, 45)
+    assert (r["sight"], r["range"], r["arrows"]) == (128, 74, 45)
     app.evaluate("() => { for (const k of ['sun-lines', 'model-range', 'sky-motion']) window.__SA3.setOptional(k, false); }")
     r = app.evaluate(state)
     assert (r["sight"], r["range"], r["arrows"]) == (0, 0, 0)
@@ -4145,12 +4145,12 @@ def test_app_nearest_black_holes_is_picked_from_the_other_system_type(app):
                  sight: S.lines().filter(l => l.userData.optional === 'sun-lines').map(l => l.visible),
                  andromeda: S.lines().filter(l => l.userData.optional === 'andromeda-distance').map(l => l.visible),
                  shells: S.lines().filter(l => l.userData.compressOnly).map(l => l.visible) }; }""")
-    # 110 confirmed, 111 candidates and the Sun; every candidate hollow and nothing else.
-    assert r["units"] == "Mly" and r["n"] == 222 and r["hollow"] == 111
+    # 101 confirmed, 68 candidates and the Sun; every candidate hollow and nothing else.
+    assert r["units"] == "Mly" and r["n"] == 170 and r["hollow"] == 68
     # The map opens at true distances, as the other views do, no shell drawn; the lines wait for
     # their switch.  The sphere at Andromeda's distance is drawn, and goes with its switch.
     assert r["compressed"] is False and r["shells"] == [False] * len(bh.SHELLS)
-    assert len(r["sight"]) == 221 and not any(r["sight"])
+    assert len(r["sight"]) == 169 and not any(r["sight"])
     assert r["andromeda"] == [True]
     shown = ("() => window.__SA3.lines().filter(l => l.userData.optional === 'andromeda-distance')"
              ".map(l => l.visible)")
@@ -4201,9 +4201,9 @@ def test_app_nearest_black_holes_panel_and_true_distances(app):
     # A group switched off takes its lines from the Sun with it.
     sight = "() => window.__SA3.lines().filter(l => l.userData.optional === 'sun-lines' && l.visible).length"
     app.evaluate("() => window.__SA3.setOptional('sun-lines', true)")
-    assert app.evaluate(sight) == 221
+    assert app.evaluate(sight) == 169
     app.locator("label[data-kind=bgroup]", has_text="Candidates: Gaia survey").locator("input").uncheck()
-    assert app.evaluate(sight) == 221 - 92
+    assert app.evaluate(sight) == 169 - 48
     app.locator("label[data-kind=bgroup]", has_text="Candidates: Gaia survey").locator("input").check()
     # Size by mass: a galaxy's nucleus grows, and goes back.
     size = "n => { const S = window.__SA3; return S.markerSize(S.bodies().find(b => b.data.name === n)); }"
