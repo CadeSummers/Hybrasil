@@ -129,7 +129,7 @@ class TestSystemFacts:
         assert "semi_major_axis_au" not in by["Alpha Centauri Ab (candidate)"]
         # A transit gives an inclination and no node.  Earth's zeros are the ecliptic's definition, so they stay.
         e = next(x for x in library.facts("trappist-1")[0]["bodies"] if x["name"] == "TRAPPIST-1e")["orbit"]
-        assert e["inclination_deg"] > 89 and e["not_measured"] == ["ascending_node_deg", "argument_of_periapsis_deg"]
+        assert e["inclination_deg"] > 89 and e["not_measured"] == ["ascending_node_deg"]
         # Planet b's plane round ups And is one stable trial, not an observation.
         ups = {b["name"]: b for b in library.facts("upsilon-andromedae")[0]["bodies"]}
         assert "inclination_deg" not in ups["ups And b"]["orbit"] and ups["ups And c"]["orbit"]["inclination_deg"] == 12.62

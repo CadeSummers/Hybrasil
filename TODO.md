@@ -59,7 +59,7 @@ the markdown.
 - [x] **A candidate tiered `unlikely` refutes nothing** (the owner, 15 Dec 2026): refuted is for
   a system whose every candidate is on Rejected candidates. The 17 Gaia DR4 hosts are ordinary
   stars in Nearby Stellar Motion again, their candidates kept, listed in the panel and not drawn
-  (13 refuted systems, 507 drawn by default).
+  (13 refuted systems, 507 drawn by default; 14 and 506 since GJ 518's candidate was rejected on 17 Dec).
 - **EO Psc has no radial velocity on file**, so the new star pair has no motion arrow.
 - **20 new host rows have no luminosity** (white dwarfs, late M dwarfs): no band is drawn there.
 

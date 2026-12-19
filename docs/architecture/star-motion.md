@@ -96,7 +96,7 @@ buttons (✚ High Star Count Systems, ✚ All Known Systems within 100 ly).
   | High Star Count Systems | `planetless` | the Planetless 4+ Stars tab's 80 systems and the Systems tab's 5 star pairs with no planet, ringed white |
   | All Known Systems within 100 ly | `known` | the purple cloud |
   | Unconfirmed Systems (Gaia DR3 only) | `known-unconfirmed` | the aquamarine cloud |
-  | Refuted Systems | `refuted` | the 13 refuted systems, ringed red |
+  | Refuted Systems | `refuted` | the 14 refuted systems, ringed red |
 
 - **All** is the last row. It ticks every box; clicked while every box is
   ticked, it clears them. It reads ticked only while all four are.

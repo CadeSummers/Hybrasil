@@ -1670,7 +1670,7 @@ def test_three_a_refuted_system_shows_only_when_its_box_is_ticked(three):
     btn = three.locator("button[data-optional=refuted]")
     legend = three.locator("label", has_text="Exoplanet system refuted")
     r = three.evaluate(_REFUTED)
-    assert r["n"] == 13 and r["shown"] == 0 and r["arrows"] == 0 and legend.count() == 0
+    assert r["n"] == 14 and r["shown"] == 0 and r["arrows"] == 0 and legend.count() == 0
     assert r["kapteyn"]["edge"] == "#FF4444" and r["kapteyn"]["fill"] == "#FF4A3A"       # an M dwarf, ringed red
     # No other box shows them.
     for key in ("planetless", "known", "known-unconfirmed"):
@@ -1682,9 +1682,9 @@ def test_three_a_refuted_system_shows_only_when_its_box_is_ticked(three):
     btn.click()
     r = three.evaluate(_REFUTED)
     assert btn.inner_text().endswith("Refuted Systems") and r["mode"] == "on" and _ticked(three, "refuted")
-    assert r["shown"] == 13 and r["arrows"] == r["nArrows"] > 5 and r["clouds"] == 0
+    assert r["shown"] == 14 and r["arrows"] == r["nArrows"] > 5 and r["clouds"] == 0
     assert r["restShown"] == r["rest"] > 300
-    assert legend.count() == 1 and "(13)" in legend.inner_text()
+    assert legend.count() == 1 and "(14)" in legend.inner_text()
     # Its legend row hides them and their arrows, as a class row does.
     legend.locator("input").uncheck()
     r = three.evaluate(_REFUTED)
@@ -1727,7 +1727,7 @@ def test_three_a_refuted_system_shows_only_when_its_box_is_ticked(three):
     assert not _ticked(three, "refuted") and three.evaluate(_REFUTED)["shown"] == 0
     assert three.evaluate("() => window.__SA3.search('Kapteyn')")
     r = three.evaluate(_REFUTED)
-    assert _ticked(three, "refuted") and r["shown"] == 13
+    assert _ticked(three, "refuted") and r["shown"] == 14
 
 
 def test_three_systems_modeled_is_a_dropdown_of_tick_boxes(three):
@@ -1755,7 +1755,7 @@ def test_three_systems_modeled_is_a_dropdown_of_tick_boxes(three):
     assert base.is_disabled() and base.get_attribute("aria-checked") == "true" and base.inner_text().startswith("☑")
     assert three.evaluate(state, keys) == dict.fromkeys(keys, False) and every.get_attribute("aria-checked") == "false"
     default = three.evaluate("() => window.__SA3.bodies().filter(b => b.obj.visible).length")
-    assert default == 508                       # the 507 systems with a planet or a candidate, and the Sun
+    assert default == 507                       # the 506 systems with a planet or a candidate, and the Sun
 
     # Each box is its own: the two clouds no longer share a button.
     row("known").click()
@@ -1771,7 +1771,7 @@ def test_three_systems_modeled_is_a_dropdown_of_tick_boxes(three):
     every.click()
     assert three.evaluate(state, keys) == dict.fromkeys(keys, True)
     assert every.get_attribute("aria-checked") == "true" and all(_ticked(three, k) for k in keys)
-    assert three.evaluate("() => window.__SA3.bodies().filter(b => b.obj.visible).length") == default + 86 + 13
+    assert three.evaluate("() => window.__SA3.bodies().filter(b => b.obj.visible).length") == default + 86 + 14
     row("refuted").click()
     assert every.get_attribute("aria-checked") == "false" and not _ticked(three, "refuted")
     every.click()
