@@ -91,6 +91,27 @@ Still open, the owner's list to come back to:
       agrees may still read "Gives a different value" (one planet does).
 - [x] Gaia DR4's 23 new black holes, and its 29 uncertain candidates: added 18 Dec 2026 (see Black Holes below).
 
+### What to do next, in suggested order (18 December 2026)
+
+Everything above and the three Gaia DR4 items under Black Holes are still open. The order suggested when PRs #49, #50
+and #51 merged:
+
+- [ ] **First: `pink-and-orange-border-data-reconciliation`** (above). Mechanical, keyed on names, and it removes the
+      largest count of marks known to be wrong.
+- [ ] **Then: the `SETTLED` list** (above) **and the microlensing black hole of arXiv:2612.06217** (Black Holes below).
+      Both are small and each closes an inconsistency a reader can see.
+- [ ] **The owner's decision: sulfuric acid below 1 bar** (above). Keep the 230 and 290 C estimates, or replace them
+      with the 254 and 309 C of the line through the two published points.
+- [ ] **A candidate's info panel names the wrong tab?** A Gaia DR4 candidate's panel (Gaia-BHOI-099) read
+      "100 Nearest Black Holes" as its dataset, though the row is on Nearest Black Hole Candidates. Seen on 18 Dec 2026
+      and not looked into: it may be older than the Gaia rows.
+- [ ] **A browser test that failed once in CI**: `test_picking_the_pulsar_view_opens_on_the_golden_record` put its mark
+      23 px off centre on PR #50's first run (limit 2 px), then passed on the rerun and locally on the same commit.
+      Likely timing; make it wait for the flight to finish if it fails again.
+- [ ] **PR #48 (the MCP connector) conflicts with `main`** since #49 merged, and needs a rebase before it can merge.
+- [ ] **Parked, and not part of this order**: `unfulfilled-data` (above); black hole validation, the burst redshifts
+      and citations, the unverified pulsar and magnetar inputs, and Andromeda XVI's vector (their own sections below).
+
 ## Filters that do not span their tab (9 October 2026)
 
 A sort through a tab's basic filter moves only the filter's columns. On 9 Oct 2026 a sort of Planetless 4+ Stars
