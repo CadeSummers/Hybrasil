@@ -248,7 +248,8 @@ photosynthesis rings are the first (`docs/architecture/photosynthesis.md`).
 
 ## Sources: where each star is on record
 
-Every star's info panel ends with a **Sources** section, the one a system's
+Every star's info panel ends with a **Sources** section (folded behind its
+heading until clicked, `docs/architecture/sources.md`), the one a system's
 star has (`band_kit.js` `showInfoPanel`, `[label, url]` pairs, escaped). It
 lists:
 

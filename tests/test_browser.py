@@ -1471,8 +1471,11 @@ def test_three_clicking_a_star_shows_its_details(three):
     for field in ("tau Cet", "Spectral type", "Age", "Mass", "Metallicity", "Stellar partners",
                   "Planets", "Luminosity", "Speed", "Direction of motion", "km/s"):
         assert field in text, field
-    # Its Sources: a catalog that lists it, and where its motion came from, each a link.
-    assert "Sources" in text and "Exists: SIMBAD" in text and "Exists: NASA Exoplanet Archive" in text
+    # Its Sources, behind their heading: a catalog that lists it, and where its motion came from, each a link.
+    assert "Sources" in text and "Exists: SIMBAD" not in text
+    panel.locator("#_sa_info_sources summary").click()
+    text = panel.inner_text()
+    assert "Exists: SIMBAD" in text and "Exists: NASA Exoplanet Archive" in text
     links = panel.locator("a").evaluate_all("as => as.map(a => [a.textContent, a.href])")
     assert links and all(href.startswith("https://") for _, href in links)
     assert any("simbad.cds.unistra.fr" in href for _, href in links)
@@ -1824,10 +1827,105 @@ def test_three_a_source_label_from_the_sheet_is_text_not_markup(three):
       window.SABandKit.showInfoPanel('Test <b>star</b>'); }""")
     panel = three.locator("#_sa_info_panel")
     panel.wait_for(state="visible")
+    panel.locator("#_sa_info_sources summary").click()
     assert panel.locator("b").count() == 0
     a = panel.locator("a")
     assert a.inner_text() == "Exists: <b>bold</b> & co"
     assert a.get_attribute("href") == 'https://example.org/?a=1&b="2"'
+
+
+# Thirty-one sources, one of them an estimate, and a second body with two: what a planet's panel
+# holds since December 2026, which is why the list waits behind its heading.
+_FOLDED_ENTRIES = """() => { const many = [];
+  for (let i = 0; i < 30; i++) many.push(['Exists: catalogue ' + i, 'https://example.org/' + i]);
+  many.push(['Mass: from the radius', 'https://example.org/estimate', 'estimate']);
+  window._SA_BODY_INFO['Folded one'] = {rows: [['Name', 'x', '']], sources: many};
+  window._SA_BODY_INFO['Folded two'] = {rows: [['Name', 'y', '']], sources: many.slice(0, 2)}; }"""
+_FOLD = """() => { const d = document.getElementById('_sa_info_sources');
+  return d && { open: d.open, heading: d.querySelector('summary').innerText.trim() }; }"""
+
+
+def test_three_the_sources_wait_behind_their_heading(three):
+    three.evaluate(_FOLDED_ENTRIES)
+    show = lambda name: (three.evaluate("n => window.SABandKit.showInfoPanel(n)", name), three.wait_for_timeout(150))
+    show("Folded one")
+    panel = three.locator("#_sa_info_panel")
+    panel.wait_for(state="visible")
+    last = panel.locator("a").last
+    # Folded: the heading says how many there are (and, by its asterisk, that one is an estimate).
+    assert three.evaluate(_FOLD) == {"open": False, "heading": "Sources* (31)"}
+    assert not last.is_visible() and "catalogue" not in panel.inner_text()
+    folded = panel.bounding_box()["height"]
+    # One click opens all of it, the estimates and their footnote included: no second fold inside.
+    panel.locator("#_sa_info_sources summary").click()
+    three.wait_for_timeout(150)
+    assert three.evaluate(_FOLD)["open"] and panel.locator("details").count() == 1
+    text = panel.inner_text()
+    assert "Exists: catalogue 0" in text and "Exists: catalogue 29" in text
+    assert "What was estimated" in text and "from the radius" in text
+    assert panel.locator("a").count() == 31
+    box = panel.bounding_box()
+    assert box["height"] > folded and box["y"] >= 0 and box["y"] + box["height"] <= 850
+    # The same body drawn again (a click, then a double-click) keeps what the reader chose.
+    show("Folded one")
+    assert three.evaluate(_FOLD)["open"]
+    # Another body starts folded, and so does the first on the way back.
+    show("Folded two")
+    assert three.evaluate(_FOLD) == {"open": False, "heading": "Sources (2)"}
+    show("Folded one")
+    assert not three.evaluate(_FOLD)["open"]
+    # Clicked shut, it stays shut; and a panel that was put away comes back folded.
+    panel.locator("#_sa_info_sources summary").click()
+    panel.locator("#_sa_info_sources summary").click()
+    three.wait_for_timeout(150)
+    show("Folded one")
+    assert not three.evaluate(_FOLD)["open"]
+    panel.locator("#_sa_info_sources summary").click()
+    three.evaluate("() => window.SABandKit.hideInfoPanel()")
+    three.wait_for_timeout(350)
+    show("Folded one")
+    assert not three.evaluate(_FOLD)["open"]
+
+
+@pytest.mark.parametrize("width,height", _PHONES)
+def test_three_the_sources_open_on_a_phone_with_their_heading_in_view(page, three_url, width, height):
+    errors = _phone(page, three_url, width, height)
+    page.evaluate(_FOLDED_ENTRIES)
+    page.evaluate("() => window.SABandKit.showInfoPanel('Folded one')")
+    panel = page.locator("#_sa_info_panel")
+    panel.wait_for(state="visible")
+    page.wait_for_timeout(300)
+    heading = panel.locator("#_sa_info_sources summary")
+    assert page.evaluate(_FOLD) == {"open": False, "heading": "Sources* (31)"}
+    assert heading.bounding_box()["height"] >= 28, "too small to tap"
+    heading.click()
+    page.wait_for_timeout(300)
+    assert page.evaluate(_FOLD)["open"]
+    # Thirty-one lines are more than a phone has room for: the panel keeps to the window, over the
+    # dock, and scrolls, with the heading brought up and the list under it.
+    box, dock = panel.bounding_box(), page.evaluate(_PLAY)["dock"]
+    assert box["y"] >= 0 and box["y"] + box["height"] <= dock["top"] + 1 and box["x"] + box["width"] <= width
+    assert page.evaluate("() => { const e = document.getElementById('_sa_info_panel');"
+                         " return e.scrollHeight > e.clientHeight && e.scrollTop > 0; }")
+    top, first = heading.bounding_box(), panel.locator("a").first.bounding_box()
+    assert box["y"] <= top["y"] < first["y"] < box["y"] + box["height"], "the heading or its list is out of view"
+    assert not errors, errors
+
+
+def test_plotly_the_sources_wait_behind_their_heading_too(viewer):
+    # One panel for both viewers (band_kit.js): the Plotly viewer folds its Sources the same way.
+    _open(viewer, "solar")
+    viewer.evaluate("""() => { window._SA_BODY_INFO['Jupiter'].sources =
+        [['Exists: catalogue A', 'https://example.org/a'], ['Exists: catalogue B', 'https://example.org/b']]; }""")
+    viewer.evaluate("q => window.__t.search(q)", "jupiter")
+    panel = viewer.locator("#_sa_info_panel")
+    panel.wait_for(state="visible")
+    assert viewer.evaluate(_FOLD) == {"open": False, "heading": "Sources (2)"}
+    assert not panel.locator("a").first.is_visible()
+    panel.locator("#_sa_info_sources summary").click()
+    viewer.wait_for_timeout(150)
+    assert viewer.evaluate(_FOLD)["open"] and panel.is_visible()
+    assert "Exists: catalogue B" in panel.inner_text() and panel.locator("a").count() == 2
 
 
 _SHOWN_BY_FRAME = """() => { const S = window.__SA3, out = {};
@@ -2851,8 +2949,9 @@ def test_app_the_sgr_a_cluster_opens_from_stellar_motion(app):
     panel = app.locator("#_sa_info_panel")
     app.evaluate("() => window.SABandKit.showInfoPanel('S2')")
     panel.wait_for(state="visible")
-    text = panel.inner_text()
-    assert "B0-2.5 V" in text and "Sources" in text and "Exists: SIMBAD [EG97] S2" in text
+    assert "B0-2.5 V" in panel.inner_text() and "Sources" in panel.inner_text()
+    panel.locator("#_sa_info_sources summary").click()
+    assert "Exists: SIMBAD [EG97] S2" in panel.inner_text()
     hrefs = panel.locator("a").evaluate_all("as => as.map(a => decodeURIComponent(a.href))")
     assert any("abs/2022A&A...657L..12G" in h for h in hrefs)
     app.evaluate("() => window.SABandKit.showInfoPanel('Sgr A* (supermassive black hole)')")
