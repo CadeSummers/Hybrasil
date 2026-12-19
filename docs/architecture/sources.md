@@ -7,6 +7,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 Click an object and its panel lists, under Sources, the workbook and then the papers and catalogues that object rests on.
 
+The list is folded behind its heading, `Sources (31)`, in both viewers and on a phone as on a desk (19 Dec 2026): a
+planet's sources had grown longer than everything above them. A click on the heading opens all of it, estimates
+included; the number is how many lines that is. A body shown for the first time starts folded, and so does a panel that
+was put away; the same body drawn again while its panel is up (a click, then a double-click) keeps what the reader
+chose. Opened in a panel already as tall as the window allows, the heading is scrolled to the top. It is one `<details>`
+(`_sa_info_sources`, `band_kit.js` `showInfoPanel`), so a test that reads a source must open it first: a folded list is
+not in the panel's `innerText`.
+
 ## Where they come from
 
 `hybrasil/data/object_sources.json`: `{tab: {object: [[label, url], ...]}}`, keyed by the workbook's tab and the object's
@@ -62,9 +70,9 @@ python data/references_2026_12/build_marks.py     # after every snapshot export
 
 - **Pink**: two more sources, `From Wikipedia (Luminosity): <article>` and `Luminosity, the source Wikipedia cites:
   <paper>`. They come from the Wikipedia sources tab's log, found by the star's name, never by a border.
-- **Orange**: the heading reads `Sources*`, and under the list a footnote says some of what is shown is an estimate,
+- **Orange**: the heading reads `Sources*`, folded or open, and under the list a footnote says some of what is shown is an estimate,
   then lists each: the columns, the cell's own hover note cut to a few lines, and a link to the first address the note
-  names (else the dataset). Four are shown and the rest open on a click. In the data such a row is a source with a third
+  names (else the dataset). All of them are shown once Sources is open. In the data such a row is a source with a third
   item, `object_sources.ESTIMATE`; `found()` and `estimated()` split a list. Code that reads sources must not assume pairs.
 - A hover note that says INFERRED counts everywhere. An orange border counts too, except on Planetless 4+ Stars, where a
   sort displaced the borders and the notes are right.

@@ -430,6 +430,9 @@
   // viewer does, since on a phone there is no pointer to drag the panel away with.
   var _infoClose = false;
   function setInfoClose(on) { _infoClose = !!on; }
+  // The body the panel is showing, by the name in its heading; null once it is
+  // hidden.  Its Sources stay open only while the same body is drawn again.
+  var _infoShown = null;
 
   function createInfoPanel() {
     if (_infoPanelEl) return;
@@ -526,23 +529,28 @@
              + ' style="color:#5588bb;text-decoration:underline;">'
              + esc(at > 0 ? s[0].slice(at + 2) : s[0]) + '</a></div>';
       };
-      html += '<div style="margin-top:8px;padding-top:6px;border-top:1px solid #223344;">';
-      html += '<div style="color:#667788;font-size:10px;margin-bottom:3px;">Sources' + (est.length ? '*' : '') + '</div>';
-      html += found.map(line).join('');
+      // Folded behind its heading, on a desk and on a phone alike: a planet's
+      // list runs to dozens of lines, more than everything above it.  A click
+      // on the heading opens all of it, the estimates included, and the count
+      // says how much there is to open.  A body shown for the first time starts
+      // folded; the same body drawn again while its panel is up (a click, then
+      // a double-click) keeps what the reader chose, read off the panel itself.
+      var was = document.getElementById('_sa_info_sources');
+      var open = !!(was && was.open && _infoShown === displayName);
+      html += '<details id="_sa_info_sources"' + (open ? ' open' : '') + ' style="margin-top:8px;">';
+      html += '<summary title="Where what is shown here comes from' + (est.length ? '. * Some of it is an estimate' : '') + '"'
+            + ' style="font-size:11px;line-height:16px;color:#aaccee;background:#101a2c;border:1px solid #2a3f5c;'
+            + 'border-radius:3px;padding:5px 8px;cursor:pointer;user-select:none;-webkit-user-select:none;">'
+            + 'Sources' + (est.length ? '*' : '')
+            + ' <span style="color:#667788;">(' + info.sources.length + ')</span></summary>';
+      html += '<div style="padding-top:6px;">' + found.map(line).join('');
       if (est.length) {
-        // The first few are shown; a pulsar or a galaxy has a dozen derived
-        // columns, and the rest open on a click.
-        var SHOWN = 4;
         html += '<div id="_sa_info_estimates" style="margin-top:6px;color:#99886a;font-size:10px;line-height:1.5;">'
               + '* Some of what is shown for this object is an estimate, worked out from published values '
               + 'rather than measured or looked up. What was estimated, and from what:</div>';
-        html += est.slice(0, SHOWN).map(line).join('');
-        if (est.length > SHOWN) {
-          html += '<details style="font-size:10px;"><summary style="color:#778899;cursor:pointer;line-height:1.8;">'
-                + (est.length - SHOWN) + ' more</summary>' + est.slice(SHOWN).map(line).join('') + '</details>';
-        }
+        html += est.map(line).join('');
       }
-      html += '</div>';
+      html += '</div></details>';
     }
 
     var target = info.goto && _infoGoto && _infoGoto.can(info.goto) ? info.goto : null;
@@ -577,6 +585,17 @@
     }
     _infoPanelEl.innerHTML = html;
     if (_infoClose) document.getElementById('_sa_info_close').addEventListener('click', hideInfoPanel);
+    var fold = document.getElementById('_sa_info_sources');
+    if (fold) {
+      fold.addEventListener('toggle', function () {
+        // Opened in a panel already as tall as the window allows, the list is
+        // below what shows: bring its heading to the top, the list under it
+        // (or as near the top as the end of the list lets it come).
+        if (fold.open && fold.isConnected && _infoPanelEl.scrollHeight > _infoPanelEl.clientHeight) {
+          _infoPanelEl.scrollTop = fold.offsetTop - 6;
+        }
+      });
+    }
     if (target) {
       document.getElementById('_sa_info_goto').addEventListener('click', function () {
         _infoGoto.go(target);
@@ -589,12 +608,14 @@
     }
     _infoPanelEl.style.display = 'block';
     requestAnimationFrame(function () { _infoPanelEl.style.opacity = '1'; });
+    _infoShown = displayName;
     _infoPanelShownAt = Date.now();
     _infoPanelShows++;
   }
 
   function hideInfoPanel() {
     if (!_infoPanelEl) return;
+    _infoShown = null;
     _infoPanelEl.style.opacity = '0';
     var el = _infoPanelEl, shows = _infoPanelShows;
     setTimeout(function () {
