@@ -76,17 +76,21 @@ Still open, the owner's list to come back to:
 - [x] **61 Cyg b's row carried 61 Cyg A's luminosity and limits** (fixed 18 Dec 2026,
       `data/references_2026_12/fix_61_cyg_b.py`): now 61 Cyg B's own 0.085 L-sun and 4040 K, which the Multi-stars tab
       already held (Kervella et al. 2008).
-- [ ] **The other companion hosts' temperatures are not on the planet tabs**, so their limits cannot be rechecked from
-      the planet row alone; Multi-stars holds a temperature for some.
+- [ ] **`companion-host-temperatures`: the other companion hosts' temperatures are not on the planet tabs**, so their
+      limits cannot be rechecked from the planet row alone; Multi-stars holds a temperature for some. To do: find each
+      planet host that is a companion star, put its own temperature where the planet row can reach it (from
+      Multi-stars where it is held, from the literature where not), and recheck its habitable-zone limits against it.
 - [ ] **`unfulfilled-data`: the 28,870 cells the verification did not check** (the owner, 18 Dec 2026: likely data
       that is hard to find; left as it is for now): ages, metallicities and habitable-zone columns on some tabs;
       the papers behind 623 radial velocities; about 238 Wikipedia-sourced values; notes on the black hole tabs; most of
       the uncited biochemistry (`data/verification_2026_12/REPORT.md`, "Not checked").
 - [ ] **`pink-and-orange-border-data-reconciliation`: about 3,000 orange or pink borders missing or misplaced**, mostly Planetless 4+ Stars after a sort. The notes are
       right, and the info panel's estimates footnote reads the notes there, not the borders.
-- [ ] **Sulfuric acid below 1 bar**: marked as an estimate, not replaced. A Clausius-Clapeyron line through the CRC and
-      Sax points gives 254 and 309 C against the 230 and 290 C on file. Source S12 on Sources for Solvent Chemistry is
-      the datasheet for *spent* acid and gives no melting point.
+- [ ] **`sulfuric-acid-estimate-reconciliation`: sulfuric acid below 1 bar** (the owner, 19 Dec 2026: a
+      reconciliation for later, not a decision to make now). Marked as an estimate, not replaced. A Clausius-Clapeyron
+      line through the CRC and Sax points gives 254 and 309 C against the 230 and 290 C on file. Source S12 on Sources
+      for Solvent Chemistry is the datasheet for *spent* acid and gives no melting point. To do: reconcile the two
+      estimates against a published vapour-pressure curve, and keep or replace the values on file.
 - [ ] **`SETTLED` in `build_object_sources.py`** names only a few of the values corrected on 17 Dec, so a source that now
       agrees may still read "Gives a different value" (one planet does).
 - [x] Gaia DR4's 23 new black holes, and its 29 uncertain candidates: added 18 Dec 2026 (see Black Holes below).
@@ -94,21 +98,28 @@ Still open, the owner's list to come back to:
 ### What to do next, in suggested order (18 December 2026)
 
 Everything above and the three Gaia DR4 items under Black Holes are still open. The order suggested when PRs #49, #50
-and #51 merged:
+and #51 merged, with what the owner ruled on each on 19 Dec 2026:
 
 - [ ] **First: `pink-and-orange-border-data-reconciliation`** (above). Mechanical, keyed on names, and it removes the
-      largest count of marks known to be wrong.
+      largest count of marks known to be wrong. The owner, 19 Dec 2026: fix it; the notes are right, so the borders
+      follow the notes.
 - [ ] **Then: the `SETTLED` list** (above) **and the microlensing black hole of arXiv:2612.06217** (Black Holes below).
-      Both are small and each closes an inconsistency a reader can see.
-- [ ] **The owner's decision: sulfuric acid below 1 bar** (above). Keep the 230 and 290 C estimates, or replace them
-      with the 254 and 309 C of the line through the two published points.
-- [ ] **A candidate's info panel names the wrong tab?** A Gaia DR4 candidate's panel (Gaia-BHOI-099) read
-      "100 Nearest Black Holes" as its dataset, though the row is on Nearest Black Hole Candidates. Seen on 18 Dec 2026
-      and not looked into: it may be older than the Gaia rows.
-- [ ] **A browser test that failed once in CI**: `test_picking_the_pulsar_view_opens_on_the_golden_record` put its mark
+      Both are small and each closes an inconsistency a reader can see. The owner, 19 Dec 2026: fix the list, add the
+      black hole.
+- [ ] **Later: `sulfuric-acid-estimate-reconciliation`** (above). The owner, 19 Dec 2026: not decided now; the 230 and
+      290 C estimates stay on file, marked as estimates, until the reconciliation is done.
+- [ ] **A candidate's info panel names the wrong tab.** A Gaia DR4 candidate's panel (Gaia-BHOI-099) read
+      "100 Nearest Black Holes" as its dataset, though the row is on Nearest Black Hole Candidates. Seen on 18 Dec 2026.
+      The owner, 19 Dec 2026: resolve it.
+- [x] **A browser test that failed once in CI**: `test_picking_the_pulsar_view_opens_on_the_golden_record` put its mark
       23 px off centre on PR #50's first run (limit 2 px), then passed on the rerun and locally on the same commit.
-      Likely timing; make it wait for the flight to finish if it fails again.
-- [ ] **PR #48 (the MCP connector) conflicts with `main`** since #49 merged, and needs a rebase before it can merge.
+      Likely timing. The owner, 19 Dec 2026: not an issue; if it fails again, come back to it (make the test wait for
+      the flight to finish).
+- [ ] **PR #48 (the MCP connector)**: rebased onto `main` on 19 Dec 2026 and no longer in conflict. One test fails
+      after the rebase: the Sgr A* Cluster's facts file is 141,253 characters against the test's limit of 75,000, since
+      every star now carries its sources (#49, #51). The owner, 19 Dec 2026: leave the pull request as it is for now.
+- [ ] **Open, and not part of this order**: `companion-host-temperatures` (above);
+      `gaia-bh1-bh3-dr4-reconciliation` and `gaia-dr4-companion-spectral-types` (Black Holes below).
 - [ ] **Parked, and not part of this order**: `unfulfilled-data` (above); black hole validation, the burst redshifts
       and citations, the unverified pulsar and magnetar inputs, and Andromeda XVI's vector (their own sections below).
 
@@ -723,9 +734,14 @@ view (`hybrasil/viz/black_holes.py`, `docs/architecture/black-holes.md`).
 - [x] **Gaia DR4's 23 new black holes** (added 18 Dec 2026, `data/gaia_dr4_black_holes/`): Gaia BH4 to BH26 on the
   confirmed tab (124 ranked rows; Gaia BH21 is the nearest), and the 29 Gaia calls uncertain on the candidates tab
   (97 ranked). Every value is the archive table's.
-  - [ ] Gaia BH1, BH2 and BH3 keep their discovery-paper values; DR4's differ a little (BH3: 31.1 Suns, 4399.6 d).
+  - [ ] **`gaia-bh1-bh3-dr4-reconciliation`**: Gaia BH1, BH2 and BH3 keep their discovery-paper values; DR4's differ
+        a little (BH3: 31.1 Suns, 4399.6 d). To do: set each row's mass, period and distance beside its
+        `gaiadr4.bh_two_body_orbit` row, decide per value which one the tab holds, and cite both.
   - [ ] The microlensing black hole of arXiv:2612.06217 (found by the verification) is on neither tab.
-  - [ ] No spectral type for the new companions: the table gives a mass, and a note for three kinds of star.
+  - [ ] **`gaia-dr4-companion-spectral-types`**: no spectral type for the companions of Gaia BH4 to BH26 or of the 29
+        uncertain candidates: the table gives a mass, and a note for three kinds of star. To do: look each companion
+        up (SIMBAD, the DR4 astrophysical parameters, follow-up spectroscopy as it is published) and fill the class,
+        orange where it is inferred from the mass.
 - [x] **G1 in M31 and the globular clusters** (the owner, 5 Dec 2026): a cluster with a published, unconfirmed
   claim is a Disputed candidate on the candidates tab, out to the farthest black hole on either tab. Thirteen
   added, drawn as hollow diamonds; twelve since NGC 6397 was ruled refuted the same day.
