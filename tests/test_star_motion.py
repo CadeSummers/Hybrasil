@@ -338,8 +338,8 @@ def test_a_refuted_system_is_one_with_rejected_candidates_and_nothing_else(stars
     opens = set(snapshot_catalog.hosts()) | set(snapshot_catalog.star_systems())
     assert refuted == {s.name for s in stars
                        if s.rejected and not s.unlikely and s.name not in opens and not s.is_sun}
-    # 13: Gliese 48 joined on 13 Dec 2026. A candidate tiered unlikely refutes nothing (below).
-    assert len(refuted) == 13 and {"Kapteyn", "GJ 682"} <= refuted
+    # 14: Gliese 48 joined on 13 Dec 2026, GJ 518 on 17 Dec (its Gaia DR4 candidate went to Rejected). A candidate tiered unlikely refutes nothing (below).
+    assert len(refuted) == 14 and {"Kapteyn", "GJ 682"} <= refuted
     # HIP 55507, GJ 680 and GJ 773 B left it when star pairs got pages: each "planet" was a companion star.
     # GJ 4113 and APM 89 followed once their pairs were on Multi-stars (data/refuted_pairs/).
     assert not refuted & {"HIP 55507", "GJ 680", "Gaia DR3 4188996885011268608",
@@ -364,8 +364,8 @@ def test_a_candidate_tiered_unlikely_is_kept_and_refutes_nothing(view, stars, sn
     undrawn = {s.name for s in stars if s.undrawn}
     opens = set(snapshot_catalog.hosts()) | set(snapshot_catalog.star_systems())
     assert undrawn == {s.name for s in stars if s.unlikely and not s.planets and s.name not in opens}
-    # The 17 Gaia DR4 hosts of the December 2026 pass.
-    assert len(undrawn) == 17 and {"GJ 1128", "AP Col", "Van Maanen 2"} <= undrawn
+    # The Gaia DR4 hosts of the December 2026 pass: 17, less GJ 518 since 17 Dec 2026.
+    assert len(undrawn) == 16 and {"GJ 1128", "AP Col", "Van Maanen 2"} <= undrawn
     assert not any(by[n].refuted for n in undrawn)
     assert all(not r.startswith("tiered unlikely") for s in stars for _, r in s.rejected)
     # Van Maanen 2 lost one candidate to the Rejected tab and keeps an unlikely one: not refuted.
@@ -399,10 +399,10 @@ def test_a_refuted_system_is_ringed_red_and_waits_for_its_tick_box(view, stars):
                                                                                   if b.get("drift")}
     # A tick box of its own in the Systems Modeled dropdown, off to begin with.
     box = next(o for o in scene["optionalSets"] if o["key"] == sm.REFUTED_SET)
-    assert (box["label"], box["default"], box["count"], box["menu"]) == ("Refuted Systems", False, 13, "systems")
+    assert (box["label"], box["default"], box["count"], box["menu"]) == ("Refuted Systems", False, 14, "systems")
     assert "refuted" in box["title"] and "modes" not in box
     # The title counts them apart, and the five star pairs with no planet with the high star count systems.
-    assert "507 systems within 100 ly" in scene["title"] and "(+13 refuted systems on request)" in scene["title"]
+    assert "506 systems within 100 ly" in scene["title"] and "(+14 refuted systems on request)" in scene["title"]
 
 
 def test_the_systems_modeled_dropdown_holds_four_tick_boxes_all_off(view):
@@ -423,7 +423,7 @@ def test_only_systems_with_a_planet_or_a_candidate_are_drawn_by_default(view, st
     scene = view[2]
     by = {s.name: s for s in stars}
     default = [b["name"] for b in scene["bodies"] if not b.get("optional") and b["name"] != sm.SUN_NAME]
-    assert len(default) == 507 and all(by[n].planets or by[n].unlikely for n in default)
+    assert len(default) == 506 and all(by[n].planets or by[n].unlikely for n in default)
     # The Systems tab's star pairs with no planet wait with the high star count systems, ringed like them.
     pairs = {s.name for s in stars if s.has_position and not s.is_sun and not s.planets and not s.refuted
              and not s.undrawn}
@@ -561,7 +561,7 @@ def test_the_planetless_set_is_one_ringed_group_off_by_default(view):
     assert {b["edge"] for b in opt} == {sm.PLANETLESS_RING} and all(b["fill"] for b in opt)
     assert "+86 high star count systems on request" in view[2]["title"]
     # The Systems-tab count in the title is its systems with a planet (426 rows; 12 refuted and 5 star pairs apart).
-    assert "507 systems within 100 ly" in view[2]["title"]
+    assert "506 systems within 100 ly" in view[2]["title"]
 
 
 def test_a_planetless_systems_arrows_are_owned_by_it(view):
@@ -683,7 +683,7 @@ def test_no_planetless_systems_means_no_button():
     stars, source = load_nearby()
     scene = figure_to_scene(sm.build_star_motion_figure(stars, source))
     # With no tab systems the set holds the Systems tab's own star pairs alone; no cloud, no box for one.
-    assert [(o["key"], o["count"]) for o in scene["optionalSets"]] == [(sm.PLANETLESS_SET, 6), (sm.REFUTED_SET, 13)]
+    assert [(o["key"], o["count"]) for o in scene["optionalSets"]] == [(sm.PLANETLESS_SET, 6), (sm.REFUTED_SET, 14)]
     assert {b.get("optional") for b in scene["bodies"]} == {None, sm.PLANETLESS_SET, sm.REFUTED_SET}
     assert not scene["clouds"]
 
