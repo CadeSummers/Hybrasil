@@ -4187,8 +4187,8 @@ def test_app_nearest_black_holes_panel_and_true_distances(app):
     app.evaluate("n => window.__SA3.search(n)", "Gaia BH1")
     app.wait_for_function("() => !window.__SA3.flying()", timeout=20_000)
     panel = app.locator("#_sa_info_panel").inner_text()
-    assert "Confirmed" in panel and "1,556 light years" in panel and "9.62 Suns" in panel
-    # Compressed, a black hole 1,556 light years away is drawn well clear of the Sun, in its true
+    assert "Confirmed" in panel and "1,543 light years" in panel and "8.69 Suns" in panel
+    # Compressed, a black hole 1,543 light years away is drawn well clear of the Sun, in its true
     # direction; switched off, it goes back to where it is.
     app.evaluate("() => window.__SA3.setOptional('compress-distances', true)")
     was = app.evaluate(_MARKER, "Gaia BH1")

@@ -6,7 +6,7 @@ Gaia Collaboration (Mazeh et al.) 2026, "Gaia Data Release 4: Dormant black hole
 
 | The table's confidence level | Rows | What was done |
 |---|---|---|
-| 1, "solid" | 26 | The 23 new ones, Gaia BH4 to BH26, added to 100 Nearest Black Holes as Confirmed. BH1 to BH3 were there already and keep their values. |
+| 1, "solid" | 26 | The 23 new ones, Gaia BH4 to BH26, added to 100 Nearest Black Holes as Confirmed. BH1 to BH3 were there already and kept their values that day; on 19 Dec 2026 they took this table's mass, period and distance (`data/gaia_bh1_bh3_and_proxima_2026_12/`). |
 | 2, "uncertain" | 29 | Added to Nearest Black Hole Candidates, status `Gaia DR4 candidate`, named by archive id. |
 | 3, unreliable or refuted | 71 | Not added. |
 

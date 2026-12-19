@@ -35,6 +35,11 @@ Read `bursts.md` first: this view is built the same way and this file says what 
   rank ahead of it. Mass and distance are the paper's Table 3. The position is the lensed star's in the
   Gaia DR4 archive, the paper printing none, and `Position source` says so. The paper is a preprint, which
   `Checked` says. Its three "silver" and four "bronze" candidates were not added.
+- **Gaia BH1, BH2 and BH3 took Gaia DR4's values on 19 Dec 2026** (`data/gaia_bh1_bh3_and_proxima_2026_12/`): mass,
+  period and distance from the same archive table, worked out as BH4 to BH26 were. Each row keeps what it held
+  before (its discovery paper's values) in Mass detail, Distance basis, Source and `Checked`, so the panel shows
+  both; the discovery paper is listed as `Discovery, earlier values`. No rank changed. The position is still the
+  owner's sheet's.
 - **What was ruled out stays on the candidates tab, unranked and undrawn** (the owner, 17 Dec 2026):
   44 survey candidates whose `Status` is `Contradicted by Gaia DR4` (the orbit DR4 measured leaves no
   room for a black hole) and 8 nuclei marked `Upper limit only` (the paper gives a ceiling on the mass,
