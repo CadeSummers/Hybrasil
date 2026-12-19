@@ -24,6 +24,7 @@ import plotly.graph_objects as go
 
 from ..data import object_sources
 from ..data.builtin_systems import system_id_for_host
+from ..data.bursts_loader import TABS
 from ..mechanics import light_travel
 from ..models.burst import Burst
 from . import themes
@@ -598,6 +599,7 @@ def bursts_info(bursts: list[Burst], totals: dict, unit: str = UNITS, table=None
     for b in bursts:
         out[b.name] = {"rows": burst_rows(b, totals.get(b.kind, 0), unit, table),
                        "zoom_half": max(0.08 * (b.distance_mly or 0.0), 0.004) * scale,
-                       # The row's Links cell: every address a reader can open to check it.
-                       "sources": object_sources.add(b.links, b.name, *object_sources.BURSTS)}
+                       # The row's Links cell: every address a reader can open to check it.  The dataset is
+                       # named for the tab this row is on.
+                       "sources": object_sources.add(b.links, b.name, *object_sources.BURSTS, own=TABS[b.kind][0])}
     return out

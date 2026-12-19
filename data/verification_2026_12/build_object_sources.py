@@ -36,8 +36,12 @@ HOSTS_OF = {h: f"{h} b" for h in ("CFBDSIR J145829+101343", "CWISEP J193518.59-1
 
 
 # What the corrections of 17 Dec 2026 changed (data/corrections_2026_12/): the value on file now is the source's.
-# (tab, object, start of the citation) -> the new label's words.
+# (tab, object, start of the citation) -> the new label's words.  A source is added here only once the value on
+# file has been read again and is the source's; tests/test_object_sources.py::TestWhatStillDiffers fails when a
+# value a source was found to differ from changes and the label is left.
 SOLAR, CENTAURI, PROXIMA = "builtin:solar", "builtin:alpha-centauri", "builtin:proxima-centauri"
+UNCONFIRMED, REJECTED = "Unconfirmed within 100 ly", "Rejected candidates"
+WITHDRAWN = ("GJ 4274 (Gaia DR4 candidate)", "GJ 518 (Gaia DR4 candidate)")
 SETTLED = {
     ("100 Nearest FRBs", "FRB 20181119A", "CHIME/FRB Collaboration 2019, ApJL 885"): "Class",
     ("Special Objects", "BLC1", "Gaia DR3 parallax of Proxima"): "Distance",
@@ -48,10 +52,23 @@ SETTLED = {
     (SOLAR, "Triton", "JPL Planetary Satellite Mean Elements"): "See also",
     **{(t, "Proxima Centauri c", c): w for t in (CENTAURI, PROXIMA)
        for c, w in (("Damasso et al. 2020", "Discovery, orbit, mass"), ("Kervella et al. 2020", "See also"))},
+    # The period and mass on file are Suarez Mascareno et al. 2025's now (11.18465 d, 1.055 M-earth); this paper's
+    # 11.1868 d and 1.07 +/- 0.06 agree with them within its errors.  The 11.2186 d it differed from is gone.
+    **{(t, "Proxima Centauri b", "Faria et al. 2022"): "See also" for t in (CENTAURI, PROXIMA)},
+    # Version 2 of the paper no longer lists either orbit, and on 17 Dec both rows went to Rejected candidates as
+    # withdrawn by their authors (MOVED, below).
+    **{(UNCONFIRMED, n, "Gaia Collaboration, Kervella et al. 2026"): "Withdrawn by its authors" for n in WITHDRAWN},
+    # Not a correction: the 0.04 M-sun on file (13317.8 M-earth) was this catalogue's all along.  The paper the
+    # check found to differ is the discovery paper, Wright et al. 2013, which bounds the mass at 14 to 38 M-Jup.
+    ("Planets within 100 ly", "ksi UMa D", "Multiple Star Catalog, Tokovinin 2018"): "Mass",
 }
-# Rows that changed tab, and went on being drawn: {(old tab, object): new tab}.
-MOVED = {("Planets within 100 ly", "alf Gem Cc"): "Unconfirmed within 100 ly",
-         ("100 Nearest Black Holes", "M63 (NGC 5055) nucleus"): "Nearest Black Hole Candidates"}
+# Rows that changed tab: {(old tab, object): new tab}.  The first two went on being drawn.  A row of Rejected
+# candidates is drawn nowhere; its sources are filed where the row is, not left on the tab it was taken off.
+MOVED = {("Planets within 100 ly", "alf Gem Cc"): UNCONFIRMED,
+         ("100 Nearest Black Holes", "M63 (NGC 5055) nucleus"): "Nearest Black Hole Candidates",
+         **{(UNCONFIRMED, n): REJECTED for n in WITHDRAWN},
+         # No such star (17 Dec): what each catalogue lists is the claim, so its label stays as the check wrote it.
+         **{("Planetless 4+ Stars", n): REJECTED for n in ("GJ 119 C", "GJ 187.2 Ab", "GJ 2130 C")}}
 # Rows added that day, with what each was checked against.
 GONZALEZ = ["Companion, separation: González-Payo et al. 2024, A&A 689, A302, table B", "https://arxiv.org/abs/2407.20138"]
 ADDED = {("Multi-stars within 100 ly", n): [GONZALEZ, [
@@ -68,6 +85,7 @@ def settle(out: dict) -> None:
         hit[0][0] = f"{words}: {hit[0][0].split(': ', 1)[-1]}"
         out[tab][name].sort(key=lambda r: 2 if r[0].startswith("Gives a") else r[0].startswith("See also"))
     for (tab, name), new in MOVED.items():
+        assert name not in out[new], (new, name)
         out[new][name] = out[tab].pop(name)
     for (tab, name), rows in ADDED.items():
         assert name not in out[tab]
@@ -120,7 +138,9 @@ def entry(e: dict, fixed: dict):
     return ORDER.get(kind, 1), label, url
 
 
-def main():
+def build() -> dict:
+    """{tab: {object: [[label, url], ...]}}: what main() writes, and what tests/test_object_sources.py holds the
+    file to."""
     fixed, out = fixed_cites(), {}
     for f in sorted(glob.glob(str(HERE / "agent_output" / "*_sources.json"))):
         for tab, objects in json.loads(Path(f).read_text("utf-8")).items():
@@ -139,6 +159,11 @@ def main():
         out["Systems within 100 ly"].setdefault(host, [["See also: " + label.split(": ", 1)[-1], url]
                                                        for label, url in out["Unconfirmed within 100 ly"][planet]])
     settle(out)
+    return out
+
+
+def main():
+    out = build()
     # One object a line: a change to one star's sources is a one-line diff.
     body = ",\n".join(json.dumps(t, ensure_ascii=False) + ": {\n" + ",\n".join(
         json.dumps(n, ensure_ascii=False) + ":" + json.dumps(r, ensure_ascii=False, separators=(",", ":"))

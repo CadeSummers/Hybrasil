@@ -2,22 +2,46 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """The papers behind each object (data/object_sources.py): the file is sound, and the panels carry it."""
 
+import dataclasses
+import importlib.util
 import json
 import re
 from pathlib import Path
 
 import pytest
 
+from hybrasil.data import black_holes_loader, bursts_loader, pulsars_loader
 from hybrasil.data import object_sources as src
 from hybrasil.data.builtin_systems import BUILTIN_NAMES, get_builtin_system
-from hybrasil.data.catalog_loader import build_star_system, parse_workbook
+from hybrasil.data.catalog_loader import PlanetRecord, _planet_body, build_star_system, parse_workbook
+from hybrasil.data.nearby_loader import nearby_stars, planetless_nearby
+from hybrasil.data.planetless_loader import parse_planetless
 from hybrasil.data.snapshot import load_snapshot_workbook
+from hybrasil.viz.black_holes import black_holes_info
+from hybrasil.viz.bursts import bursts_info
+from hybrasil.viz.pulsars import pulsars_info
+from hybrasil.viz.star_motion import star_motion_info
 
 ROOT = Path(__file__).resolve().parents[1]
+VERIFICATION = ROOT / "data" / "verification_2026_12"
+DIFFERS = "Gives a different value"
 
 
 def outside(sources):
     return [s for s in sources or [] if s[1] and s[1] != src.DATASET_URL and "docs.google.com" not in s[1]]
+
+
+def dataset(sources):
+    """The tabs a panel's sources name the published copy for: one, where the panel has no link to the sheet."""
+    return [label.split(": ", 1)[1] for label, url in src.found(sources) if label.startswith("Hybrasil dataset: ")]
+
+
+def builder():
+    """data/verification_2026_12/build_object_sources.py, which writes the file."""
+    spec = importlib.util.spec_from_file_location("build_object_sources", VERIFICATION / "build_object_sources.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 @pytest.fixture(scope="module")
@@ -65,6 +89,172 @@ class TestAdd:
         given = [["x", "https://example.org"]]
         src.add(given, "AU Mic b", src.PLANETS)
         assert given == [["x", "https://example.org"]]
+
+    def test_the_published_copy_is_named_for_the_tab_the_row_is_on(self):
+        """A row added since the verification is in no tab's sources: without `own` the first tab is a guess."""
+        confirmed, candidates = src.BLACK_HOLES
+        assert src.add([], "no such thing", *src.BLACK_HOLES, own=candidates) == [
+            [f"Hybrasil dataset: {candidates}", src.DATASET_URL]]
+        assert dataset(src.add([], "no such thing", *src.BLACK_HOLES)) == [confirmed]
+        # The sources still come from every tab given: PSR J0437-4715's are the pulsar tab's.
+        on_the_map = src.add([], "PSR J0437-4715", *src.NEUTRON_STARS, own=src.NEUTRON_STARS[2])
+        assert dataset(on_the_map) == [src.NEUTRON_STARS[2]] and outside(on_the_map)
+
+
+class TestTheDatasetLink:
+    """A view that draws rows of more than one tab names, in each panel, the tab that row is on."""
+
+    workbook = staticmethod(load_snapshot_workbook)
+
+    def test_the_tabs_are_the_loaders_own(self):
+        assert src.BLACK_HOLES == tuple(t[0] for t in black_holes_loader.TABS.values())
+        assert src.NEUTRON_STARS == tuple(t[0] for t in pulsars_loader.TABS.values())
+        assert src.BURSTS == tuple(t[0] for t in bursts_loader.TABS.values())
+
+    def test_a_black_hole_names_its_own_tab(self):
+        """Gaia DR4's 29 uncertain candidates were added after the verification, and read '100 Nearest Black
+        Holes' until 19 Dec 2026."""
+        holes = black_holes_loader.load_black_holes(self.workbook())
+        assert holes["confirmed"] and holes["candidate"]
+        for key, rows in holes.items():
+            info = black_holes_info(rows, {})
+            wrong = {h.name: dataset(info[h.name]["sources"]) for h in rows
+                     if dataset(info[h.name]["sources"]) != [black_holes_loader.TABS[key][0]]}
+            assert wrong == {}, key
+        info = black_holes_info(holes["candidate"], {})
+        assert dataset(info["Gaia-BHOI-099"]["sources"]) == ["Nearest Black Hole Candidates"]
+
+    def test_a_neutron_star_names_its_own_tab(self):
+        stars = pulsars_loader.load_neutron_stars(self.workbook())
+        assert all(stars[key] for key in pulsars_loader.TABS)
+        for key, rows in stars.items():
+            info = pulsars_info(rows, {})
+            wrong = {s.name: dataset(info[s.name]["sources"]) for s in rows
+                     if dataset(info[s.name]["sources"]) != [pulsars_loader.TABS[key][0]]}
+            assert wrong == {}, key
+        new = dataclasses.replace(stars["magnetar"][0], name="no such magnetar", links=[])
+        assert dataset(pulsars_info([new], {})[new.name]["sources"]) == ["Magnetars"]
+
+    def test_a_burst_names_its_own_tab(self):
+        bursts = bursts_loader.load_bursts(self.workbook())
+        assert all(bursts[kind] for kind in bursts_loader.TABS)
+        for kind, rows in bursts.items():
+            info = bursts_info(rows, {})
+            wrong = {b.name: dataset(info[b.name]["sources"]) for b in rows
+                     if dataset(info[b.name]["sources"]) != [bursts_loader.TABS[kind][0]]}
+            assert wrong == {}, kind
+        new = dataclasses.replace(bursts["flare"][0], name="no such flare", links=[])
+        assert dataset(bursts_info([new], {})[new.name]["sources"]) == ["Magnetar Giant Flares"]
+
+    def test_a_planet_names_its_own_tab(self, catalog):
+        """A catalog planet's panel links the workbook already; a hierarchy's brown dwarf (planetless_loader) with
+        no orbit source on its row does not, and is named for the tab its row is on."""
+        held = [r for rows in (*catalog.planets_by_host.values(), *catalog.planetless_planets.values()) for r in rows]
+        assert {r.tab for r in held} == {src.PLANETS, src.UNCONFIRMED}
+        new = PlanetRecord(name="no such planet", host="x", semi_major_axis_au=1.0, period_days=365.25,
+                           tab=src.UNCONFIRMED)
+        assert dataset(_planet_body(new, "x", 1.0, [], src.DATASET_URL).sources) == [src.UNCONFIRMED]
+
+    def test_a_star_of_the_motion_view_names_its_own_tab(self, catalog):
+        stars = [s for s in nearby_stars(catalog) if s.has_position and not s.is_sun]
+        planetless = [s for s in planetless_nearby(parse_planetless(self.workbook())) if s.has_position]
+        assert stars and planetless and all(s.planetless for s in planetless)
+        new = dataclasses.replace(planetless[0], name="no such system", sources=[])
+        info = star_motion_info(stars + planetless + [new])
+        assert {s.name for s in stars if dataset(info[s.name]["sources"]) != [src.SYSTEMS]} == set()
+        assert {s.name for s in planetless + [new] if dataset(info[s.name]["sources"]) != [src.PLANETLESS]} == set()
+
+
+class TestWhatStillDiffers:
+    """'Gives a different value' is a claim about the value on file today.  When a value is corrected, its source is
+    settled in build_object_sources.py (SETTLED, or MOVED with its row) and the file rebuilt; these fail when that
+    step is skipped, which is how sources that agreed went on reading as if they did not."""
+
+    data = json.loads(src.PATH.read_text(encoding="utf-8"))
+    # A featured system is hardcoded.  What its remaining labels disagree with, as the check found it:
+    FEATURED = {
+        # Agol et al. 2021, Table 7: 1.786e29 kg, 82,930 km, 2566 K.
+        ("trappist-1", "TRAPPIST-1"): {"mass_kg": 1.687e29, "radius_km": 84550.0, "teff_k": 2516.0},
+        # Akeson et al. 2021, Table 8: 1.0788 and 0.9092 M-sun, 1.2175 and 0.8591 R-sun.  On file: 1.100 and 0.907,
+        # 1.226 and 0.864.
+        ("alpha-centauri", "Alpha Centauri A"): {"mass_kg": 2.187e30, "radius_km": 852800.0},
+        ("alpha-centauri", "Alpha Centauri B"): {"mass_kg": 1.804e30, "radius_km": 601200.0},
+        # Batygin et al. 2019: e 0.2 to 0.5, i 15 to 25 deg.  On file is the 2016 nominal orbit, on purpose.
+        ("solar", "Planet Nine"): {"eccentricity": 0.60, "inclination": 30.0},
+    }
+    # (tab, object, column) of a cell that was changed to a value its source still differs from.
+    CHANGED_AND_STILL_DIFFERENT: set = set()
+
+    def differing(self):
+        return {(tab, name) for tab, objects in self.data.items() for name, rows in objects.items()
+                if any(label.startswith(DIFFERS) for label, _ in rows)}
+
+    def test_the_file_is_what_the_build_writes(self):
+        assert builder().build() == self.data, "rebuild: python data/verification_2026_12/build_object_sources.py"
+
+    def test_a_settled_source_says_what_it_supports(self):
+        def label(tab, name, cite):
+            return next(text for text, _ in self.data[tab][name] if cite in text)
+
+        assert label("builtin:solar", "Earth", "JPL Horizons") == "Position: JPL Horizons"
+        # Its mass on file is this catalogue's 0.04 M-sun, and always was.
+        assert label(src.PLANETS, "ksi UMa D", "Multiple Star Catalog").startswith("Mass: ")
+        # Proxima b's period and mass are Suarez Mascareno et al. 2025's since 17 Dec 2026.
+        for system in ("alpha-centauri", "proxima-centauri"):
+            assert label(f"builtin:{system}", "Proxima Centauri b", "Faria et al. 2022").startswith("See also: ")
+        # Withdrawn in version 2 of the paper; the row went to Rejected candidates, and its sources with it.
+        for name in ("GJ 4274 (Gaia DR4 candidate)", "GJ 518 (Gaia DR4 candidate)"):
+            assert name not in self.data[src.UNCONFIRMED]
+            assert label("Rejected candidates", name, "Kervella et al. 2026").startswith("Withdrawn by its authors: ")
+
+    def test_what_a_source_differs_from_is_still_a_row_of_its_tab(self):
+        """A row taken off its tab was corrected: its sources go with it, and are settled where they now agree."""
+        tabs = load_snapshot_workbook()["tabs"]
+        gone = []
+        for tab, name in sorted(self.differing()):
+            if tab.startswith("builtin:"):
+                continue
+            header = [str(h) for h in tabs[tab][0]]
+            named = {0, header.index("Star (component)")} if "Star (component)" in header else {0}
+            if not any(row[i] == name for row in tabs[tab][1:] for i in named if i < len(row)):
+                gone.append((tab, name))
+        assert gone == []
+
+    def test_a_cell_a_source_differs_from_holds_what_the_check_found(self):
+        """Where the check set one number on file against a source, and the object still has a source that reads
+        as differing, the cell holds that number.  Correct the cell and this fails, until the source is settled or
+        the cell is listed in CHANGED_AND_STILL_DIFFERENT."""
+        tabs = load_snapshot_workbook()["tabs"]
+        differing, compared, changed = self.differing(), 0, []
+        for path in sorted((VERIFICATION / "agent_output").glob("?.json")):
+            for f in json.loads(path.read_text(encoding="utf-8"))["findings"]:
+                tab, name, column = f.get("tab"), f.get("object"), f.get("column")
+                if (tab, name) not in differing or (tab, name, column) in self.CHANGED_AND_STILL_DIFFERENT:
+                    continue
+                header = [str(h) for h in tabs.get(tab, [[]])[0]]
+                try:
+                    was = float(f["on_file"])
+                except (TypeError, ValueError):
+                    continue                    # prose, or several cells at once: nothing to compare by rule
+                if column not in header:
+                    continue
+                key = header.index("Star (component)") if "Star (component)" in header else 0
+                now = next(row for row in tabs[tab][1:] if name in (row[key], row[0]))[header.index(column)]
+                compared += 1
+                if not isinstance(now, (int, float)) or now != pytest.approx(was):
+                    changed.append((tab, name, column, was, now))
+        assert compared, "nothing was compared"
+        assert changed == []
+
+    def test_a_featured_value_a_source_differs_from_is_as_the_check_found_it(self):
+        """Change one and this fails, until its source is settled or the new value is pinned in FEATURED."""
+        labelled = {(tab.split(":", 1)[1], name) for tab, name in self.differing() if tab.startswith("builtin:")}
+        assert labelled == set(self.FEATURED)
+        for (key, name), values in self.FEATURED.items():
+            body = next(b for b in get_builtin_system(key).bodies if b.name == name)
+            for field, value in values.items():
+                held = getattr(body, field) if hasattr(body, field) else getattr(body.elements, field)
+                assert held == pytest.approx(value), (name, field)
 
 
 class TestTheMarks:
