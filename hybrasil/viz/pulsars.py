@@ -26,6 +26,7 @@ import plotly.graph_objects as go
 
 from ..data import object_sources
 from ..data.builtin_systems import system_id_for_host
+from ..data.pulsars_loader import TABS
 from ..mechanics.units import LY_PER_YEAR_PER_KMS
 from ..models.neutron_star import NeutronStar
 from . import themes
@@ -518,5 +519,8 @@ def pulsars_info(stars: list[NeutronStar], ranked: dict, n_assumed: int = 0, on_
     for s in stars:
         out[s.name] = {"rows": neutron_star_rows(s, ranked.get(s.tab, 0), (on_map or {}).get(s.name)),
                        "zoom_half": max(0.08 * s.distance_ly, 40.0) * KLY_PER_LY,
-                       "sources": object_sources.add(s.links, s.name, *object_sources.NEUTRON_STARS)}
+                       # Sources from every tab it is on (a pulsar of the map may be on the pulsar tab too), and
+                       # the dataset named for the tab this row is on.
+                       "sources": object_sources.add(s.links, s.name, *object_sources.NEUTRON_STARS,
+                                                     own=TABS[s.tab][0])}
     return out

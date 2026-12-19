@@ -79,11 +79,15 @@ def same_record(url: str) -> str:
     return re.sub(r"(/abstract|/)$", "", u)
 
 
-def add(existing: Optional[list], name: str, *tabs: str) -> list:
+def add(existing: Optional[list], name: str, *tabs: str, own: Optional[str] = None) -> list:
     """`existing` [label, url] pairs, then the verified sources of `name` on `tabs`.
 
     Where both open the same record the verified label is kept, in the existing one's place: it says what the source
     was found to support.  An existing label that already says what its link is for ("Exists: SIMBAD ...") stays.  An object from the workbook whose panel does not link it yet gets the published copy last.
+
+    `own` is the tab the row is on, and the published copy is named for it.  A caller that holds rows of more than
+    one tab passes it: without it the tab is the first of `tabs` whose verified sources hold `name`, else the first
+    of them, which is wrong for a row of another tab added since the verification.
 
     Then what the workbook marks: a value copied from Wikipedia (pink) lists the article and the source it cites, as
     sources like any other; a value that was inferred (orange) adds a row with a third item, ESTIMATE, which the panel
@@ -105,6 +109,6 @@ def add(existing: Optional[list], name: str, *tabs: str) -> list:
     out += [w for w in wiki if w not in out]
     from_workbook = [t for t in tabs if not t.startswith("builtin:")]
     if from_workbook and not any(s[1] == DATASET_URL or "docs.google.com" in (s[1] or "") for s in out):
-        tab = next((t for t in from_workbook if name in _all().get(t, {})), from_workbook[0])
+        tab = own or next((t for t in from_workbook if name in _all().get(t, {})), from_workbook[0])
         out.append([f"Hybrasil dataset: {tab}", DATASET_URL])
     return [s for s in out if len(s) < 3] + [s for s in out if len(s) > 2] + [e for e in estimates if e not in out]

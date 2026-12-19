@@ -21,6 +21,7 @@ import math
 import plotly.graph_objects as go
 
 from ..data import object_sources
+from ..data.black_holes_loader import TABS
 from ..data.builtin_systems import system_id_for_host
 from ..models.black_hole import BlackHole
 from . import themes
@@ -326,5 +327,7 @@ def black_holes_info(holes: list[BlackHole], totals: dict) -> dict:
     for h in holes:
         out[h.name] = {"rows": black_hole_rows(h, totals.get(h.tab, 0)),
                        "zoom_half": max(0.08 * h.distance_ly, 4.0) * MLY_PER_LY,
-                       "sources": object_sources.add(h.links, h.name, *object_sources.BLACK_HOLES)}
+                       # Sources from either tab, and the dataset named for the tab this row is on.
+                       "sources": object_sources.add(h.links, h.name, *object_sources.BLACK_HOLES,
+                                                     own=TABS[h.tab][0])}
     return out

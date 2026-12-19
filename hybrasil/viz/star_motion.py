@@ -216,7 +216,8 @@ class MotionView:
     goto: Optional[Callable] = None
     extra_traces: tuple = ()
     meta: Optional[dict] = None
-    # The workbook tabs whose verified sources a star's panel lists.
+    # The workbook tabs whose verified sources a star's panel lists: the view's own tab first, which is
+    # the tab of every star but a planetless system (`NearbyStar.planetless`).
     source_tabs: tuple = (object_sources.SYSTEMS, object_sources.PLANETLESS)
 
 
@@ -618,7 +619,9 @@ def star_motion_info(stars: list[NearbyStar], config: MotionView = NEARBY) -> di
             continue
         rows = star_rows(s)
         entry = {"rows": config.rows(s, rows) if config.rows else rows, "zoom_half": config.zoom_half(s),
-                 "sources": object_sources.add(s.sources, s.name, *config.source_tabs)}
+                 "sources": object_sources.add(
+                     s.sources, s.name, *config.source_tabs,
+                     own=object_sources.PLANETLESS if s.planetless else config.source_tabs[0])}
         if s.nickname:
             entry["aka"] = split_names(s.nickname)      # the view's search finds a star by these
         if s.refuted:

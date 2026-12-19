@@ -23,6 +23,12 @@ HYBRASIL_DATA_SOURCE=snapshot python data/verification_2026_12/coverage.py   # w
 `galaxies`, `bursts`, `black_holes`, `pulsars`, `special_objects`. The purple cloud of Known within 100ly builds its links in
 the browser from each star's identifiers instead (`star_sources.py`).
 
+A caller that holds rows of more than one tab (`black_holes`, `pulsars`, `bursts`, `star_motion`, and `catalog_loader`
+for a planet: `PlanetRecord.tab`) also passes `own=`, the
+tab the row is on: sources are still read from every tab given, and `Hybrasil dataset: <tab>` names that one. Without it
+the tab is the first whose verified sources hold the name, else the first given, so a candidate added after the
+verification read `100 Nearest Black Holes` (19 Dec 2026).
+
 ## What a label means
 
 | Label | Meaning |
@@ -33,7 +39,17 @@ the browser from each star's identifiers instead (`star_sources.py`).
 
 The wording is the rule that keeps the panel honest: never turn a `See also` into a claim without opening the source, and
 when a value is corrected, add the source to `SETTLED` in `data/verification_2026_12/build_object_sources.py` and
-rebuild. (`MOVED` is for a row that changes tab, `ADDED` for a new one. `agent_output/` stays as the check left it.)
+rebuild. (`MOVED` is for a row that changes tab, drawn or not, `ADDED` for a new one. `agent_output/` stays as the check
+left it.)
+
+`tests/test_object_sources.py::TestWhatStillDiffers` fails when that step is skipped: when the file is not what the
+build writes, when a row with a `Gives a different value` source has left its tab, when a cell the check set against a
+source has changed while the label stayed, or when a featured system's value has. A source that still differs after a
+correction is listed in that class, not settled.
+
+On Rejected candidates the paper that disputes a candidate reads `Gives a different value (existence)`, as it does on
+Unconfirmed: the check's wording for a paper that disputes a claim, not a disagreement with the tab. No panel draws
+that tab.
 
 ## Wikipedia values and estimates (18 Dec 2026)
 

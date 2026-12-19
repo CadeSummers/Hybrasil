@@ -322,6 +322,8 @@ class PlanetRecord:
     # "103 +13/-12 (psi; Bourrier+2022, TEPCat)", whose first number tilts a star's axis.
     orbit_direction: str = ""
     spin_orbit: str = ""
+    # The tab this row is on, by its title.  A planet on two tabs is the row with the most orbital detail.
+    tab: str = ""
 
     @property
     def measured_direction(self) -> str:
@@ -626,6 +628,7 @@ def _planet_records(table: Table) -> list[PlanetRecord]:
             orbit_source=table.text(row, "orbit data source/flags"),
             orbit_direction=table.text(row, "orbit direction"),
             spin_orbit=table.text(row, "spin-orbit angle (deg, vs stellar spin axis)"),
+            tab=table.title,
         ))
     return out
 
@@ -1190,7 +1193,8 @@ def _planet_body(rec: PlanetRecord, parent: str, star_mass_sun: Optional[float],
     if direction:
         sources.append([f"Orbit direction: {direction}"
                         + (f"; spin-orbit {rec.spin_orbit}" if rec.spin_orbit_deg is not None else ""), sheet_url])
-    sources = object_sources.add(sources, rec.name, object_sources.PLANETS, object_sources.UNCONFIRMED)
+    sources = object_sources.add(sources, rec.name, object_sources.PLANETS, object_sources.UNCONFIRMED,
+                                 own=rec.tab or None)
 
     body = OrbitalBody(
         orbit_direction=direction,
