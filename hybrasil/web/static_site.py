@@ -9,6 +9,9 @@ writes
     site/index.html                  the viewer shell (web/app.py's, relative URLs)
     site/api/systems.json            the index /api/systems would serve
     site/api/systems/<slug>.json     one file per system, as /api/systems/<id>
+    site/api/facts/<slug>.json       the same system's facts (web/facts.py): what the MCP server answers from
+    site/api/facts/<slug>/<n>.json   one object of a view
+    site/llms-full.txt, sitemap.xml  every system and its link (web/discovery.py)
     site/sky/milky_way_4k.jpg        the background Milky Way
     site/intro/*                     the intro's maps (web/intro/)
     site/opening/*/*                 the pictures a view opens on (web/opening/)
@@ -28,10 +31,8 @@ rebuild keeps them current.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
-import re
 import shutil
 from pathlib import Path
 from typing import Callable, Optional
@@ -39,9 +40,13 @@ from typing import Callable, Optional
 from ..viz.three_viewer import INTRO_DIR, OPENING_DIR, SKY_DIR, SKY_FILE, intro_files, opening_files
 from . import discovery
 from .app import SystemLibrary, app_page
+from .facts import FACTS_DIR as _FACTS, credit
+from .links import SlugClash, slug, slugs       # noqa: F401  (slug: re-exported, as it began here)
+from .mcp_panel import panel
 
 API_DIR = "api"
 SCENE_DIR = f"{API_DIR}/systems"
+FACTS_DIR = f"{API_DIR}/{_FACTS}"
 # Answered by the Cloudflare function functions/api/suggestions.js, not a file.
 SUGGEST_PATH = f"{API_DIR}/suggestions"
 # The Turnstile widget's site key (public by design); its secret is a
@@ -49,6 +54,9 @@ SUGGEST_PATH = f"{API_DIR}/suggestions"
 # and the function refuses every submission.
 SITEKEY_ENV = "HYBRASIL_TURNSTILE_SITEKEY"
 INDEX_FILE = f"{API_DIR}/systems.json"
+# What the MCP server (functions/mcp.js) says about the site, and the panel it shows a system in.
+MCP_FILE = f"{API_DIR}/mcp.json"
+MCP_PANEL_FILE = f"{API_DIR}/mcp-panel.json"
 SKY_PATH = f"sky/{SKY_FILE}"
 INTRO_PATH = "intro/"
 OPENING_PATH = "opening/"
@@ -62,9 +70,11 @@ HEADERS = f"""/*
 
 /{API_DIR}/*
   Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
 
 /sky/*
   Cache-Control: public, max-age=2592000
+  Access-Control-Allow-Origin: *
 
 /intro/*
   Cache-Control: public, max-age=86400
@@ -74,47 +84,36 @@ HEADERS = f"""/*
 """
 
 ROBOTS = "User-agent: *\nAllow: /\n"
+SITEMAP_FILE = "sitemap.xml"
 
 
 class SiteBuildError(RuntimeError):
     """The site is incomplete and must not be deployed."""
 
 
-def slug(system_id: str) -> str:
-    """A file name for a system id: lower case, letters and digits, hyphens between.
-
-    ``catalog:tau Cet`` -> ``catalog-tau-cet``.  An id with nothing usable in
-    it falls back to a hash, so the result is never empty.
-    """
-    s = re.sub(r"[^a-z0-9]+", "-", system_id.lower()).strip("-")
-    return s or hashlib.sha1(system_id.encode("utf-8")).hexdigest()[:10]
-
-
 def scene_files(ids: list[str]) -> dict[str, str]:
-    """{id: file name}, unique even where two ids slug alike.
-
-    A clash takes a short hash of its id, so ``catalog:HD 1`` and
-    ``catalog:hd-1`` do not overwrite each other -- including on the
-    case-insensitive file systems of Windows and macOS.
-    """
-    counts: dict[str, int] = {}
-    for i in ids:
-        counts[slug(i)] = counts.get(slug(i), 0) + 1
-    out = {}
-    for i in ids:
-        s = slug(i)
-        if counts[s] > 1:
-            s = f"{s}-{hashlib.sha1(i.encode('utf-8')).hexdigest()[:8]}"
-        out[i] = f"{s}.json"
-    if len(set(out.values())) != len(out):
-        raise SiteBuildError("two systems map to the same scene file")
-    return out
+    """{id: file name}: each system's slug (links.py), unique even where two ids slug alike."""
+    try:
+        return {i: f"{s}.json" for i, s in slugs(ids).items()}
+    except SlugClash:
+        raise SiteBuildError("two systems map to the same scene file") from None
 
 
 def _write_json(path: Path, value) -> int:
     data = json.dumps(value, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     path.write_bytes(data)
     return len(data)
+
+
+def write_mcp_files(library: SystemLibrary, out: Path, initial: str) -> int:
+    """api/mcp.json: the site's name, home and credit, as the MCP server gives them; and
+    api/mcp-panel.json, the page it shows a system in (mcp_panel.py)."""
+    a = discovery.about()
+    p = panel(library.bands, initial, a["site"])
+    return _write_json(out / MCP_FILE, {
+        "title": a["title"], "tagline": a["tagline"], "site": a["site"],
+        "credit": credit(a), "panel_uri": p["uri"],
+    }) + _write_json(out / MCP_PANEL_FILE, p)
 
 
 def build_site(library: SystemLibrary, out_dir, initial: str = "solar", *,
@@ -138,6 +137,7 @@ def build_site(library: SystemLibrary, out_dir, initial: str = "solar", *,
     if out.exists():
         shutil.rmtree(out)
     (out / SCENE_DIR).mkdir(parents=True)
+    (out / FACTS_DIR).mkdir(parents=True)
 
     total = 0
     failed: list[str] = []
@@ -150,16 +150,29 @@ def build_site(library: SystemLibrary, out_dir, initial: str = "solar", *,
             failed.append(f"{entry['id']}: {e.__class__.__name__}: {e}")
             continue
         total += _write_json(out / SCENE_DIR / files[entry["id"]], payload)
+        try:
+            summary, objects = library.facts(entry["id"])
+        except Exception as e:
+            failed.append(f"{entry['id']} (facts): {e.__class__.__name__}: {e}")
+            continue
+        total += _write_json(out / FACTS_DIR / files[entry["id"]], summary)
+        if objects:
+            (out / FACTS_DIR / entry["slug"]).mkdir()
+            for n, obj in enumerate(objects):
+                total += _write_json(out / FACTS_DIR / entry["slug"] / f"{n}.json", obj)
     if failed:
         raise SiteBuildError(f"{len(failed)} system(s) failed to build:\n  " + "\n  ".join(failed))
 
     # The index the server would send, each entry pointing at its file.  Only
     # the catalog's title goes out: the server's error text can name a path.
-    systems = [dict(e, url=f"{SCENE_DIR}/{files[e['id']]}") for e in index]
+    systems = [dict(e, url=f"{SCENE_DIR}/{files[e['id']]}", facts_url=f"{FACTS_DIR}/{files[e['id']]}")
+               for e in index]
     total += _write_json(out / INDEX_FILE, {
         "systems": systems,
         "catalog": {"available": status["available"], "title": status["title"], "error": None},
     })
+
+    total += write_mcp_files(library, out, initial)
 
     page = app_page(library, initial, api_base=API_DIR, index_url=INDEX_FILE, sky=SKY_PATH,
                     suggest_url=SUGGEST_PATH,
@@ -183,8 +196,11 @@ def build_site(library: SystemLibrary, out_dir, initial: str = "solar", *,
         shutil.copyfile(OPENING_DIR / name, out / OPENING_PATH / name)
         total += (OPENING_DIR / name).stat().st_size
     (out / "_headers").write_text(HEADERS, encoding="utf-8")
-    (out / "robots.txt").write_text(ROBOTS, encoding="utf-8")
+    site = discovery.about()["site"]
+    (out / "robots.txt").write_text(f"{ROBOTS}\nSitemap: {site}/{SITEMAP_FILE}\n", encoding="utf-8")
     (out / discovery.LLMS_FILE).write_text(discovery.llms_txt(), encoding="utf-8")
+    (out / discovery.LLMS_FULL_FILE).write_text(discovery.llms_full_txt(index), encoding="utf-8")
+    (out / SITEMAP_FILE).write_text(discovery.sitemap_xml(index), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")   # GitHub Pages: serve as-is
 
     return {"systems": len(index), "bytes": total, "catalog": status["title"]}

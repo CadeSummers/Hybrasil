@@ -69,7 +69,12 @@ def nearby_stars(catalog: Catalog) -> list[NearbyStar]:
         # planet on file (Catalog.hosts()) and is no system of stars either (Catalog.star_systems()),
         # so there is no system to open.
         keys = {match_key(m) for m in members + [host]}
-        rejected = [(r.name, r.reason) for r in catalog.rejected.values() if match_key(r.host) in keys]
+        filed = [r for r in catalog.rejected.values() if match_key(r.host) in keys]
+        rejected = [(r.name, r.reason) for r in filed if not r.unlikely]
+        # A row tiered `unlikely` is still a candidate: undrawn, but the system is not refuted while it
+        # has one.  Refuted is for a system whose every candidate went to the Rejected candidates tab.
+        unlikely = [r.name for r in filed if r.unlikely]
+        nothing_to_open = not planets and host != SUN and host not in star_systems
         n = row.get("confirmed_planets")
         # The primary's own facts: the stars tab first, then this row.  The
         # Systems tab's 'Host luminosity' is the PLANET host's on some rows
@@ -96,7 +101,9 @@ def nearby_stars(catalog: Catalog) -> list[NearbyStar]:
             planets=planets,
             n_planets=int(n) if n is not None else None,
             rejected=rejected,
-            refuted=bool(rejected) and not planets and host != SUN and host not in star_systems,
+            refuted=bool(rejected) and not unlikely and nothing_to_open,
+            unlikely=unlikely,
+            undrawn=bool(unlikely) and nothing_to_open,
             kinematics_source=row.get("kinematics_source") or "",
             is_sun=host == SUN,
         ), row, exoplanet_host=host if "NASA Exoplanet Archive" in (row.get("existence") or "") else ""))

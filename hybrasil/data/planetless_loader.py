@@ -28,9 +28,10 @@ from typing import Optional
 
 from ..mechanics.orientation import (TOWARD_EARTH, galactic_centre_distance_ly, galactic_centre_in_sky_frame)
 from ..mechanics.solvent_bands import DEFAULT_CHOICE, SolventChoice
+from ..models.elements import SHAPE
 from ..models.system import StarSystem
 from . import object_sources
-from .catalog_loader import _moon_body, _planet_body, match_key, parse_workbook, split_names
+from .catalog_loader import _moon_body, _phase_deg, _planet_body, match_key, parse_workbook, split_names
 from .hierarchy import Look, NodeRow, hierarchy_bodies
 
 TAB = "Planetless 4+ Stars"
@@ -98,6 +99,33 @@ def _num(v) -> Optional[float]:
         return None
 
 
+def _assumed(name: str, kw: dict, basis: str) -> tuple[tuple[str, ...], bool]:
+    """(which elements of a row's orbit nothing measured, whether its axis is a projected separation).
+
+    By the rules data/four_plus_stars/infer.py filled the tab with.  'Period basis' marks an orbit inferred
+    whole: "model-inferred (face-on, circular)" is a wide pair, whose one measured number is its projected
+    separation; "model-inferred" is a suspected companion on a typical orbit.  In a published orbit the gaps
+    were filled from a hash of the row's name, which is how they are known here, with 60 deg for a missing
+    inclination.  An eccentricity of 0 put in for a close pair reads like a published one and is not caught.
+    """
+    if not kw.get("separation_from"):
+        return (), False
+    if basis.startswith("model-inferred"):
+        wide = "face-on" in basis
+        return SHAPE + ("period",) + (() if wide else ("semi_major_axis",)), wide
+    out = []
+
+    def hashed(value, what: str) -> bool:
+        return value is not None and abs(value - _phase_deg(f"{name} {what}")) < 1e-3
+    if hashed(kw.get("node_deg"), "node"):
+        out.append("longitude_of_ascending_node")
+        if kw.get("inclination_deg") == 60.0:
+            out.append("inclination")
+    if hashed(kw.get("omega_deg"), "omega") or (kw.get("omega_deg") == 0 and kw.get("e") == 0):
+        out.append("argument_of_periapsis")
+    return tuple(out), False
+
+
 def parse_planetless(workbook: dict, skip: tuple = ()) -> dict[str, PlanetlessSystem]:
     """{'System / Host': PlanetlessSystem} for every system on the tab, in tab order; `skip` hosts are left out."""
     values = (workbook.get("tabs") or {}).get(TAB)
@@ -129,7 +157,8 @@ def parse_planetless(workbook: dict, skip: tuple = ()) -> dict[str, PlanetlessSy
             for f, h in _COLUMNS.items():
                 v = cell(row, h)
                 kw[f] = (str(v).strip() or None) if f in _TEXT else _num(v)
-            nodes.append(NodeRow(name=name, **kw))
+            assumed, projected = _assumed(name, kw, str(cell(row, "Period basis") or ""))
+            nodes.append(NodeRow(name=name, assumed=assumed, projected=projected, **kw))
             classes[name] = str(cell(row, "Stellar Class") or "").strip()
             roles[name] = str(cell(row, "Role in system") or "").strip()
             if HYPOTHETICAL in str(cell(row, "Drawing status")).lower():

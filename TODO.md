@@ -56,9 +56,10 @@ the markdown.
   J07003664+3157266, GJ 1001 BC, DENIS J082303.1-491201, 2MASS J20360316+1051295, GJ 3517),
   since a brown dwarf is a planet and cannot be a host row, and G 245-25 (100.12 ly). Decide
   how a planet round a starless brown dwarf is filed, with Luhman 16 and WISE J0336.
-- **A system whose only candidate is tiered `unlikely` reads as refuted** in Nearby Stellar
-  Motion (30 refuted systems now, 12 before: 17 are new Gaia hosts). That is the existing rule
-  doing what it says; decide whether an unlikely Gaia candidate should count as refuted.
+- [x] **A candidate tiered `unlikely` refutes nothing** (the owner, 15 Dec 2026): refuted is for
+  a system whose every candidate is on Rejected candidates. The 17 Gaia DR4 hosts are ordinary
+  stars in Nearby Stellar Motion again, their candidates kept, listed in the panel and not drawn
+  (13 refuted systems, 507 drawn by default; 14 and 506 since GJ 518's candidate was rejected on 17 Dec).
 - **EO Psc has no radial velocity on file**, so the new star pair has no motion arrow.
 - **20 new host rows have no luminosity** (white dwarfs, late M dwarfs): no band is drawn there.
 
@@ -862,6 +863,20 @@ teaches a model.
   opens on is random on arrival, or the last one seen. An assistant can only link the front page.
 - `/llms.txt` lists no systems and no data URLs, so an assistant cannot learn from it what the
   site holds or where a system's scene file is.
+
+**Done 15 Dec 2026** (`docs/architecture/mcp.md`; on the branch `pr/mcp-connector` until it is
+merged): routes 1 and 2 below but for the lines marked open. A link to every system
+(`?system=<slug>`), a facts file a system, `llms-full.txt` and `sitemap.xml`, the MCP server at
+`/mcp` with five tools, and the viewer as a panel in the conversation.
+
+- [ ] **After the first deploy: look at the panel inside Claude and inside ChatGPT.** It is tested
+  against a stand-in host only; the import map is the likeliest thing to fail there.
+- [ ] **Watch the function's CPU** (error 1102): a search that falls to its typo tier measured 10
+  to 15 ms against the free plan's 10.
+- [ ] *Minor:* per-system static HTML pages (title, description, bodies, the citation) with an
+  `og:image` preview and JSON-LD, for a fetcher that runs no JavaScript: one more way to be picked
+  up by LLMs and by search, and what makes a link unfurl as a picture. Left out on purpose
+  (the owner, 15 Dec 2026).
 
 **1. Findable and linkable** (cheap, all ours; do first, everything below rests on it).
 

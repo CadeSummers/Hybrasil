@@ -40,7 +40,7 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from . import object_sources
-from ..models.elements import KeplerianElements
+from ..models.elements import KeplerianElements, ORIENTATION, SHAPE
 from ..models.body import OrbitalBody
 from ..models.system import StarSystem
 from ..mechanics.orientation import (Z_AXIS, band_plane, partner_plane, plane_basis, reversed_orbit,
@@ -378,10 +378,13 @@ class MoonRecord:
 
 @dataclass
 class RejectedRecord:
-    """A candidate the catalog has examined and turned down.  Never drawn."""
+    """A candidate the catalog does not draw: one on the Rejected candidates tab (refuted), or a row
+    of a planet tab tiered `unlikely` (`unlikely=True`), which is kept as a candidate and is not refuted
+    (the owner, 15 Dec 2026)."""
     name: str
     host: str
     reason: str = ""
+    unlikely: bool = False
 
 
 @dataclass
@@ -536,12 +539,20 @@ class Catalog:
     def _refuse_rejected(self, key: str, identifier: str) -> None:
         """Say why a rejected candidate, or a host with nothing else, is absent."""
         rec = self.rejected.get(key)
+        if rec is not None and rec.unlikely:
+            raise ValueError(
+                f"'{identifier}' is a candidate tiered unlikely, so it is not drawn.")
         if rec is not None:
             why = f" ({rec.reason.rstrip('.')})" if rec.reason else ""
             raise ValueError(
                 f"'{identifier}' is a rejected candidate{why}, so it is not "
                 "drawn. See the Rejected candidates tab.")
-        names = [r.name for r in self.rejected.values() if match_key(r.host) == key]
+        filed = [r for r in self.rejected.values() if match_key(r.host) == key]
+        names = [r.name for r in filed]
+        if names and any(r.unlikely for r in filed):
+            raise ValueError(
+                f"'{identifier}' has no planet on file but candidates that are rejected or "
+                f"tiered unlikely ({', '.join(names)}), so it is not drawn.")
         if names:
             raise ValueError(
                 f"'{identifier}' has no planet on file but rejected candidates "
@@ -704,7 +715,7 @@ def parse_workbook(workbook: dict) -> Catalog:
             if rec.confidence.lower().startswith("unlikely"):
                 catalog.rejected.setdefault(key, RejectedRecord(
                     name=rec.name, host=rec.host,
-                    reason=f"tiered unlikely on {table.title}"))
+                    reason=f"tiered unlikely on {table.title}", unlikely=True))
             if key in catalog.rejected:
                 continue
             if same not in best or _score(rec) > _score(best[same]):
@@ -958,6 +969,12 @@ def _companion_elements(star: StarRecord, own_mass_sun: Optional[float],
         mean_anomaly_at_epoch=_phase_deg(star.component),
         epoch=J2000,
         period=derive_period_days(a, total_sun * M_SUN_KG),
+        # The period is always Kepler's here, on masses that may be missing.
+        assumed=("period",) + (
+                 ORIENTATION + (("eccentricity",) if star.orbit_eccentricity is None else ())
+                 if star.has_solved_orbit else
+                 SHAPE + (("semi_major_axis",) if star.has_assumed_separation else ())),
+        projected=not star.has_solved_orbit and not star.has_assumed_separation,
     )
 
 
@@ -1211,6 +1228,7 @@ def _planet_body(rec: PlanetRecord, parent: str, star_mass_sun: Optional[float],
             mean_anomaly_at_epoch=_phase_deg(rec.name),
             epoch=J2000,
             period=p,
+            assumed=SHAPE if rec.eccentricity is None else ORIENTATION,
         ),
     )
     # Retrograde against its companion or siblings: tilted by the measured mutual inclination from the
@@ -1323,6 +1341,7 @@ def _moon_body(rec: MoonRecord, planet: OrbitalBody, base_sources: list,
             mean_anomaly_at_epoch=_phase_deg(rec.name),
             epoch=J2000,
             period=p,
+            assumed=SHAPE if rec.eccentricity is None else ORIENTATION,
         ),
     )
 
