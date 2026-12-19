@@ -84,15 +84,50 @@ Still open, the owner's list to come back to:
       that is hard to find; left as it is for now): ages, metallicities and habitable-zone columns on some tabs;
       the papers behind 623 radial velocities; about 238 Wikipedia-sourced values; notes on the black hole tabs; most of
       the uncited biochemistry (`data/verification_2026_12/REPORT.md`, "Not checked").
-- [ ] **`pink-and-orange-border-data-reconciliation`: about 3,000 orange or pink borders missing or misplaced**, mostly Planetless 4+ Stars after a sort. The notes are
-      right, and the info panel's estimates footnote reads the notes there, not the borders.
+- [x] **`pink-and-orange-border-data-reconciliation`: about 3,000 orange or pink borders missing or misplaced**, mostly Planetless 4+ Stars after a sort. The notes are
+      right, and the info panel's estimates footnote reads the notes there, not the borders. Done 19 Dec 2026
+      (`data/border_reconciliation_2026_12/`): on Planetless 4+ Stars 1,463 boxes taken off and 1,509 drawn or
+      completed, none left over; three pink boxes on Multi-stars moved to the stars the Wikipedia sources tab lists;
+      the boxes the Gaia DR4 insertions had cut on the two black hole tabs and on Sgr A* S-stars made whole. Left open
+      by it:
+  - [ ] **`star-tab-orange-border-reconciliation`: orange boxes are displaced on three star tabs too, and the notes
+        there are not a record to move them by**: one star's note sits on many stars (Wolf 359's luminosity note on
+        49 stars of Systems and of Known; Alpha Centauri's separation note on 39 cells of Multi-stars). Systems: 63
+        noted INFERRED with no box, 72 boxed with no such note. Known: 79 and 81, and 18 boxes short of a side.
+        Multi-stars: 114 and 134. Needs the owner's ruling or another record (a writer's log, an export from before
+        the sort) before anything is marked.
+  - [ ] **Boxed orange with no INFERRED note, and no record either way**: 63 cells on 9 rows of Nearest Black Hole
+        Candidates; 58 `Distance from parent` cells on 100 Nearest Galaxies whose note opens CORRECTED; 11 on Planets,
+        1 on Unconfirmed and 7 on Magnetars noted WEAK; 6 empty cells on Rejected candidates; one pink box on Known
+        (Gl 725 B) the Wikipedia sources tab does not list.
+  - [ ] **54 cells of Planetless 4+ Stars are boxed on a writer's record though their note lacks the word INFERRED**
+        (26 `Drawing status`, 17 ORB6 separations, 7 `FLOOR -- WEAK` luminosities, 1 `WEAK: ASSUMED`, 3 re-derived
+        on 17 Dec). `build_marks.py` reads that tab from its notes, so the estimates footnote leaves them out.
+  - [ ] **14 brown dwarfs on the planet tabs carry their old star row's notes on the name cell**, and those notes
+        quote "INFERRED", so `build_marks.py` lists the name itself as an estimate (GJ 570 G and eps Ind Ba read
+        "Planet" in `object_marks.json`).
+  - [ ] **`gs.get_borders()` fails on the whole of Planetless 4+ Stars** (httplib2's `DecodeRatioError`: over 10 MB
+        at more than 100:1). `reconcile.py` reads it in row blocks; any other caller will hit the same error.
+  - [ ] **The Research log's `Last changed` reads 19 Dec on the five tabs whose borders changed**, though no value
+        did, and its `What changed` cells still describe the edit before. The owner's call whether a border-only
+        edit counts.
 - [ ] **`sulfuric-acid-estimate-reconciliation`: sulfuric acid below 1 bar** (the owner, 19 Dec 2026: a
       reconciliation for later, not a decision to make now). Marked as an estimate, not replaced. A Clausius-Clapeyron
       line through the CRC and Sax points gives 254 and 309 C against the 230 and 290 C on file. Source S12 on Sources
       for Solvent Chemistry is the datasheet for *spent* acid and gives no melting point. To do: reconcile the two
       estimates against a published vapour-pressure curve, and keep or replace the values on file.
-- [ ] **`SETTLED` in `build_object_sources.py`** names only a few of the values corrected on 17 Dec, so a source that now
-      agrees may still read "Gives a different value" (one planet does).
+- [x] **`SETTLED` in `build_object_sources.py`** names only a few of the values corrected on 17 Dec, so a source that now
+      agrees may still read "Gives a different value" (one planet does). Done 19 Dec 2026: five labels settled
+      (ksi UMa D's mass, Proxima Centauri b in both built-in systems, and the two Gaia DR4 candidates their authors
+      withdrew); 102 still read it, and `tests/test_object_sources.py::TestWhatStillDiffers` holds each to its row.
+      Left open by it:
+  - [ ] **Proxima Cen c's distance on Unconfirmed is still 4.344 ly** against Gaia DR3's 4.2465; the Multi-stars
+        and BLC1 cells were corrected on 17 Dec and this one was not.
+  - [ ] **ksi UMa D**: Wright et al. 2013 reads `Discovery`, though its 14 to 38 M-Jup differs from the 41.9 on file.
+  - [ ] **M15** on the candidates tab: 100 M-sun on file is under the source's upper limit of 980, yet the label says
+        the source differs; what was compared is not on record.
+  - [ ] **26 labels on Rejected candidates** read "Gives a different value" for the paper that refutes the candidate,
+        which the tab agrees with. One rule would relabel them; no panel draws that tab.
 - [x] Gaia DR4's 23 new black holes, and its 29 uncertain candidates: added 18 Dec 2026 (see Black Holes below).
 
 ### What to do next, in suggested order (18 December 2026)
@@ -100,17 +135,20 @@ Still open, the owner's list to come back to:
 Everything above and the three Gaia DR4 items under Black Holes are still open. The order suggested when PRs #49, #50
 and #51 merged, with what the owner ruled on each on 19 Dec 2026:
 
-- [ ] **First: `pink-and-orange-border-data-reconciliation`** (above). Mechanical, keyed on names, and it removes the
+- [x] **First: `pink-and-orange-border-data-reconciliation`** (above). Mechanical, keyed on names, and it removes the
       largest count of marks known to be wrong. The owner, 19 Dec 2026: fix it; the notes are right, so the borders
-      follow the notes.
-- [ ] **Then: the `SETTLED` list** (above) **and the microlensing black hole of arXiv:2612.06217** (Black Holes below).
+      follow the notes. Done the same day, where the notes are a record; three star tabs are not
+      (`star-tab-orange-border-reconciliation`, above).
+- [x] **Then: the `SETTLED` list** (above) **and the microlensing black hole of arXiv:2612.06217** (Black Holes below).
       Both are small and each closes an inconsistency a reader can see. The owner, 19 Dec 2026: fix the list, add the
-      black hole.
+      black hole. Both done the same day.
 - [ ] **Later: `sulfuric-acid-estimate-reconciliation`** (above). The owner, 19 Dec 2026: not decided now; the 230 and
       290 C estimates stay on file, marked as estimates, until the reconciliation is done.
-- [ ] **A candidate's info panel names the wrong tab.** A Gaia DR4 candidate's panel (Gaia-BHOI-099) read
+- [x] **A candidate's info panel names the wrong tab.** A Gaia DR4 candidate's panel (Gaia-BHOI-099) read
       "100 Nearest Black Holes" as its dataset, though the row is on Nearest Black Hole Candidates. Seen on 18 Dec 2026.
-      The owner, 19 Dec 2026: resolve it.
+      The owner, 19 Dec 2026: resolve it. Done the same day: the link named the first tab passed for any row added
+      since the verification, so all 29 Gaia DR4 candidates read it. `object_sources.add()` takes the row's own tab
+      now, from the black hole, pulsar, burst and stellar motion views and the planet loader.
 - [x] **A browser test that failed once in CI**: `test_picking_the_pulsar_view_opens_on_the_golden_record` put its mark
       23 px off centre on PR #50's first run (limit 2 px), then passed on the rerun and locally on the same commit.
       Likely timing. The owner, 19 Dec 2026: not an issue; if it fails again, come back to it (make the test wait for
@@ -118,8 +156,9 @@ and #51 merged, with what the owner ruled on each on 19 Dec 2026:
 - [ ] **PR #48 (the MCP connector)**: rebased onto `main` on 19 Dec 2026 and no longer in conflict. One test fails
       after the rebase: the Sgr A* Cluster's facts file is 141,253 characters against the test's limit of 75,000, since
       every star now carries its sources (#49, #51). The owner, 19 Dec 2026: leave the pull request as it is for now.
-- [ ] **Open, and not part of this order**: `companion-host-temperatures` (above);
-      `gaia-bh1-bh3-dr4-reconciliation` and `gaia-dr4-companion-spectral-types` (Black Holes below).
+- [ ] **Open, and not part of this order**: `companion-host-temperatures` and
+      `star-tab-orange-border-reconciliation` (above); `gaia-bh1-bh3-dr4-reconciliation`,
+      `gaia-dr4-companion-spectral-types` and `gaia-dr4-microlensing-candidates` (Black Holes below).
 - [ ] **Parked, and not part of this order**: `unfulfilled-data` (above); black hole validation, the burst redshifts
       and citations, the unverified pulsar and magnetar inputs, and Andromeda XVI's vector (their own sections below).
 
@@ -737,7 +776,15 @@ view (`hybrasil/viz/black_holes.py`, `docs/architecture/black-holes.md`).
   - [ ] **`gaia-bh1-bh3-dr4-reconciliation`**: Gaia BH1, BH2 and BH3 keep their discovery-paper values; DR4's differ
         a little (BH3: 31.1 Suns, 4399.6 d). To do: set each row's mass, period and distance beside its
         `gaiadr4.bh_two_body_orbit` row, decide per value which one the tab holds, and cite both.
-  - [ ] The microlensing black hole of arXiv:2612.06217 (found by the verification) is on neither tab.
+  - [x] The microlensing black hole of arXiv:2612.06217 (found by the verification): Izanamisia, the lens of
+        GaiaDR4-ULENS-0826, added 19 Dec 2026 to the confirmed tab at rank 21 of 125, 5.44 Suns at 1.51 kpc
+        (`data/microlensing_black_hole_2026_12/`). The paper is a preprint, not refereed yet, and the row says so.
+        The Gaia DR4 microlensing catalogue (arXiv:2612.04044) fits the same event at 1.33 kpc, which would be
+        rank 17; the row records both.
+  - [ ] **`gaia-dr4-microlensing-candidates`**: the same paper's three silver candidates (Acherysia, Velysia,
+        Anubysia, 8.5 to 13.1 Suns) and four bronze (Nyxia, Arawnisia, Asphodelysia, Erebysia, 1.9 to 4.9 Suns)
+        are on neither tab. Their masses, distances and source ids are in that directory's README. To do: decide
+        whether they go on Nearest Black Hole Candidates, and under what status.
   - [ ] **`gaia-dr4-companion-spectral-types`**: no spectral type for the companions of Gaia BH4 to BH26 or of the 29
         uncertain candidates: the table gives a mass, and a note for three kinds of star. To do: look each companion
         up (SIMBAD, the DR4 astrophysical parameters, follow-up spectroscopy as it is published) and fill the class,
