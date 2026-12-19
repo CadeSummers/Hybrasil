@@ -18,6 +18,9 @@ wrangler.toml
 .wrangler/
 node_modules/
 
+# The music's masters (hybrasil/web/music/make_music.py reads them): 85 MB of WAV each
+/music/
+
 # Google API credentials (never commit these)
 service_account.json
 oauth_client.json

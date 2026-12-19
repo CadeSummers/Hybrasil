@@ -115,6 +115,33 @@ def openings_config(base: str = OPENING_URL) -> Optional[dict]:
     return out or None
 
 
+# The music (hybrasil/web/music/README.md): one piece, a track or two of it, played by the web
+# app only from the moment the intro's map has gone (three_viewer.js, "Music").  Its files are
+# served under /music/ and copied to the static site's music/.
+MUSIC_DIR = Path(__file__).parent.parent / "web" / "music"
+MUSIC_URL = "/music/"
+
+
+def _music() -> Optional[dict]:
+    path = MUSIC_DIR / "music.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def music_files() -> list[str]:
+    """Every file the music serves: each track's."""
+    cfg = _music()
+    return [t["file"] for t in cfg["tracks"]] if cfg else []
+
+
+def music_config(base: str = MUSIC_URL) -> Optional[dict]:
+    """music.json for the page, each track's file a URL under `base`; None without one."""
+    cfg = _music()
+    if not cfg or not cfg["tracks"]:
+        return None
+    return {"title": cfg["title"], "artist": cfg["artist"], "loop_seconds": cfg["loop_seconds"],
+            "tracks": [{"key": t["key"], "label": t["label"], "url": base + t["file"]} for t in cfg["tracks"]]}
+
+
 # The intro's first paint: its overlay, styled and filled in before the
 # three.js module (and the CDN it imports from) has loaded.  It plays on an
 # arrival -- a link, a typed or searched URL -- and never on a reload or
@@ -500,7 +527,8 @@ def _page(systems: dict, labels: dict, kinds: dict, initial: str, extra_js: str,
           api_base: Optional[str], title: str, sky: Optional[str],
           index_url: Optional[str] = None, suggest_url: Optional[str] = None,
           turnstile_sitekey: Optional[str] = None, head: str = "",
-          intro: Optional[dict] = None, openings: Optional[dict] = None) -> str:
+          intro: Optional[dict] = None, openings: Optional[dict] = None,
+          music: Optional[dict] = None) -> str:
     intro_css, intro_body = _intro_html(intro)
     importmap = {"imports": {
         "three": f"{_THREE_CDN}/build/three.module.js",
@@ -544,6 +572,7 @@ window.SA3_SUGGEST_URL = {_script_json(suggest_url)};
 window.SA3_TURNSTILE_SITEKEY = {_script_json(turnstile_sitekey)};
 window.SA3_ABOUT   = {_script_json(about())};
 window.SA3_OPENINGS = {_script_json(openings)};
+window.SA3_MUSIC   = {_script_json(music)};
 {extra_js}
 </script>
 <script>
@@ -588,7 +617,8 @@ def build_app_html(initial: str, extra_js: str = "", api_base: str = "/api",
                    index_url: Optional[str] = None, sky: str = SKY_URL,
                    suggest_url: Optional[str] = None,
                    turnstile_sitekey: Optional[str] = None, head: str = "",
-                   intro: Optional[dict] = None, openings: Optional[dict] = None) -> str:
+                   intro: Optional[dict] = None, openings: Optional[dict] = None,
+                   music: Optional[dict] = None) -> str:
     """The web app's shell: no systems in it, everything fetched from `api_base`.
 
     `initial` is the system id opened first -- a featured key or
@@ -600,10 +630,11 @@ def build_app_html(initial: str, extra_js: str = "", api_base: str = "/api",
     bot check (web/suggestions.py).  `head` is added to the page's <head>:
     the web app's description and JSON-LD (web/discovery.py).  `intro` is
     `intro_config()`'s, for the map shown on arrival; none, no intro.  `openings`
-    is `openings_config()`'s, the pictures a view may open on.
+    is `openings_config()`'s, the pictures a view may open on, and `music` is
+    `music_config()`'s, the tracks it plays; none, no music and no control for it.
     """
     return _page({}, {}, {}, initial, extra_js, api_base, "Hybrasil Star and Exoplanet Map", sky,
-                 index_url, suggest_url, turnstile_sitekey, head, intro, openings)
+                 index_url, suggest_url, turnstile_sitekey, head, intro, openings, music)
 
 
 def save_three_html(figures: dict, initial: str, path: str,

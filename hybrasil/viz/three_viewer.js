@@ -1926,6 +1926,107 @@ function recomputeBands(P, A, G, liveOnly) {
   if (!liveOnly) ui.sync();
 }
 
+// ── Music ───────────────────────────────────────────────────────────────────
+// The web app's music (docs/architecture/web-app.md, "Music"; hybrasil/web/music/): one track of
+// SA3_MUSIC's, looping, from the moment the intro's map has faded -- or, where no map plays (a
+// reload, back/forward, reduced motion), once the first scene is up -- and on through every system
+// opened after, since opening one never reloads the page.  Each file ends at the loop point
+// (make_music.py), so `loop` is all the looping there is.  Off is remembered across visits, as the
+// sky's switch is, and so is a track once one is picked; until then each visit draws one at random.
+// Most browsers hold a page's sound until the page has been clicked or a key pressed: there the
+// music starts at the first of either.  ?intro=0 (the browser tests) starts with it off.
+const MUSIC = window.SA3_MUSIC && window.SA3_MUSIC.tracks && window.SA3_MUSIC.tracks.length
+  ? window.SA3_MUSIC : null;
+const MUSIC_PREF = 'sa3.music', MUSIC_TRACK_PREF = 'sa3.music.track';
+const INTRO_OFF = /(^|[?&])intro=0(&|$)/.test(location.search);
+const music = (() => {
+  const self = { available: !!MUSIC, onchange() {}, own: null, on: () => false, track: () => null,
+                 element: () => null, state: () => null, start() {}, setOn() {}, pick() {} };
+  if (!MUSIC) return self;
+  const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
+  const audio = new Audio();
+  audio.loop = true;
+  audio.preload = 'none';       // nothing is fetched until it is to play: off costs no download
+  const kept = MUSIC.tracks.find((t) => t.key === read(MUSIC_TRACK_PREF));
+  let track = kept || MUSIC.tracks[Math.floor(Math.random() * MUSIC.tracks.length)];
+  let on = read(MUSIC_PREF) !== 'off' && !INTRO_OFF;
+  let due = false;              // the intro has gone: it may sound
+  let held = false;             // the browser refused: waiting for a click or a key
+  let loaded = null;            // the track the element holds
+  let seekTo = 0;               // where a newly picked track takes over from the last
+  let swapping = false;         // the element is between two tracks, not paused by anyone
+
+  audio.addEventListener('loadedmetadata', () => { if (seekTo > 0) audio.currentTime = seekTo; seekTo = 0; });
+  // Paused or started from outside (a media key, a headset, a phone call): the icon says what is
+  // so.  Only the icon and the dropdown write the remembered setting.
+  audio.addEventListener('pause', () => { if (on && !swapping) { on = false; self.onchange(); } });
+  audio.addEventListener('play', () => { if (!on) { on = true; due = true; self.onchange(); } });
+
+  function load() {
+    if (loaded === track) return;
+    // The tracks are one piece, bar for bar: the new one carries on where the last had got to.
+    seekTo = loaded ? (audio.currentTime % MUSIC.loop_seconds) || 0 : 0;
+    swapping = !audio.paused;
+    loaded = track;
+    audio.src = track.url;
+    if (navigator.mediaSession && window.MediaMetadata) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: track.label, artist: MUSIC.artist });
+    }
+  }
+  // The gestures a browser takes as the visitor's own (HTML, "activation triggering input event").
+  const GESTURES = ['pointerdown', 'pointerup', 'keydown', 'touchend', 'click'];
+  function hold(yes) {
+    if (held === yes) return;
+    held = yes;
+    for (const ev of GESTURES) window[yes ? 'addEventListener' : 'removeEventListener'](ev, gesture, true);
+  }
+  // Not a gesture on the music's own control: that click says what it wants itself.
+  function gesture(ev) { if (!(self.own && ev.target instanceof Node && self.own.contains(ev.target))) play(); }
+  function play() {
+    if (!on || !due) { hold(false); return; }
+    load();
+    const mine = track;
+    audio.play().then(() => { swapping = false; hold(false); self.onchange(); }, (e) => {
+      swapping = false;
+      if (e && e.name === 'NotAllowedError') { if (on && due) hold(true); }
+      else if (!e || e.name !== 'AbortError') {       // the file did not come, or cannot be played
+        console.warn('music:', e);
+        if (track === mine) on = false;
+      }
+      self.onchange();
+    });
+  }
+
+  return Object.assign(self, {
+    on: () => on,
+    track: () => track,
+    element: () => audio,
+    state: () => ({ on, due, held, playing: !audio.paused, track: track.key, picked: !!read(MUSIC_TRACK_PREF),
+                    remembered: read(MUSIC_PREF), time: audio.currentTime, duration: audio.duration,
+                    loop: audio.loop, src: audio.currentSrc || audio.src }),
+    // The intro's map has gone (or there was none): play, if it is on.
+    start() { due = true; play(); },
+    // The icon: off stays off across visits until it is switched on again.
+    setOn(yes) {
+      on = !!yes;
+      write(MUSIC_PREF, on ? 'on' : 'off');
+      if (on) { due = true; play(); } else { hold(false); audio.pause(); }
+      self.onchange();
+    },
+    // The dropdown: that track from now on, and playing -- a pick is a wish to hear it.
+    pick(key) {
+      const t = MUSIC.tracks.find((x) => x.key === key);
+      if (!t) return;
+      write(MUSIC_TRACK_PREF, t.key);
+      write(MUSIC_PREF, 'on');
+      track = t; on = true; due = true;
+      play();
+      self.onchange();
+    },
+  });
+})();
+
 // ── UI ──────────────────────────────────────────────────────────────────────
 const ui = (() => {
   const css = 'background:#111130;color:#aaddff;border:1px solid #333366;border-radius:4px;'
@@ -2250,6 +2351,104 @@ const ui = (() => {
   menuBox.appendChild(menuSearch);
   menuWrap.append(menuBtn, menuBox);
   spacer.before(menuWrap);
+
+  // ── Music ────────────────────────────────────────────────────────────────
+  // The audio icon, right of the search button (on a phone right of ⋯, where the search is): a
+  // click turns the music off or on, and the icon is crossed out while it is off.  The arrow
+  // beside it lists the tracks, as the arrow beside Play lists its time ranges.  It stays on the
+  // bar on a phone, one touch from silence.  Hidden on a page with no music (the file-based one).
+  const musicWrap = document.createElement('span');
+  musicWrap.id = 'sa3-music';
+  musicWrap.style.cssText = `position:relative;display:${music.available ? 'inline-flex' : 'none'};gap:2px;flex:none`;
+  menuWrap.after(musicWrap);
+  music.own = musicWrap;
+  const SPEAKER = '<path d="M1.5 5.6h2.7L8 2.5v11L4.2 10.4H1.5z" fill="currentColor"/>';
+  const WAVES = 'M10.3 5.7a3.3 3.3 0 0 1 0 4.6M12.2 3.7a6.1 6.1 0 0 1 0 8.6';
+  const MUSIC_ICONS = {
+    on: `${SPEAKER}<path d="${WAVES}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>`,
+    // Crossed out: the same icon, dimmed, under a stroke from corner to corner.
+    off: `<g opacity="0.5">${SPEAKER}<path d="${WAVES}" fill="none" stroke="currentColor" stroke-width="1.4" `
+      + 'stroke-linecap="round"/></g><path d="M1.7 14.3L14.3 1.7" fill="none" stroke="#111130" stroke-width="4" '
+      + 'stroke-linecap="round"/><path class="sa3-cross" d="M1.7 14.3L14.3 1.7" fill="none" stroke="#ff9a9a" '
+      + 'stroke-width="1.7" stroke-linecap="round"/>',
+  };
+  const musicBtn = document.createElement('button');
+  musicBtn.style.cssText = css + 'display:inline-flex;align-items:center;justify-content:center;';
+  musicBtn.dataset.music = 'toggle';
+  musicBtn.addEventListener('click', () => music.setOn(!music.on()));
+  const musicArrow = document.createElement('button');
+  musicArrow.style.cssText = css + 'padding-left:6px;padding-right:6px;';
+  musicArrow.dataset.music = 'tracks';
+  musicArrow.title = 'Choose the track';
+  musicArrow.setAttribute('aria-label', 'Music track');
+  musicArrow.setAttribute('aria-haspopup', 'menu');
+  musicArrow.setAttribute('aria-expanded', 'false');
+  const musicBox = document.createElement('div');
+  musicBox.setAttribute('role', 'menu');
+  musicBox.style.cssText = 'position:absolute;top:calc(100% + 4px);left:0;width:max-content;min-width:210px;'
+    + 'max-width:calc(100vw - 16px);box-sizing:border-box;display:none;flex-direction:column;gap:6px;z-index:20;'
+    + 'background:rgba(10,10,30,0.97);border:1px solid #333366;border-radius:4px;'
+    + 'padding:6px;box-shadow:0 6px 18px rgba(0,0,0,0.5)';
+  musicWrap.append(musicBtn, musicArrow, musicBox);
+  let musicOpen = false;
+  function setMusicOpen(open) {
+    if (musicOpen === open) return;
+    musicOpen = open;
+    musicBox.style.display = open ? 'flex' : 'none';
+    bar.style.zIndex = open ? '10000' : '12';       // over the panels, as the other dropdowns are
+    paintMusic();
+    if (open) {
+      // Kept on the screen, as the time ranges' menu is: on a phone the icon sits mid-row.
+      musicBox.style.left = '0';
+      const over = musicBox.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
+      if (over > 0) musicBox.style.left = `${-over}px`;
+    }
+  }
+  if (music.available) {
+    const head = document.createElement('div');
+    head.textContent = `Music: ${MUSIC.title}, by ${MUSIC.artist}`;
+    head.style.cssText = 'font:11px monospace;color:#8888bb;padding:0 2px';
+    musicBox.appendChild(head);
+    for (const t of MUSIC.tracks) {
+      const b = document.createElement('button');
+      b.style.cssText = css + 'text-align:left;';
+      b.dataset.track = t.key;
+      b.setAttribute('role', 'menuitemradio');
+      b.addEventListener('click', () => { setMusicOpen(false); music.pick(t.key); });
+      musicBox.appendChild(b);
+    }
+    musicArrow.addEventListener('click', () => setMusicOpen(!musicOpen));
+    document.addEventListener('pointerdown', (ev) => {
+      if (musicOpen && !musicWrap.contains(ev.target)) setMusicOpen(false);
+    });
+  }
+  // Painted when the music changes, not with every sync(): nothing in a scene changes it.
+  function paintMusic() {
+    if (!music.available) return;
+    const on = music.on(), t = music.track();
+    if (musicBtn.dataset.state !== (on ? 'on' : 'off')) {
+      musicBtn.dataset.state = on ? 'on' : 'off';
+      musicBtn.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" '
+        + `style="display:block">${MUSIC_ICONS[on ? 'on' : 'off']}</svg>`;
+    }
+    musicBtn.setAttribute('aria-label', 'Music');
+    musicBtn.setAttribute('aria-pressed', String(on));
+    const piece = `${t.label}, by ${MUSIC.artist}`;
+    musicBtn.title = !on ? `Music off. Click to play ${piece}`
+      : music.state().held ? `Music on: ${piece}. It starts at your first click or key press. Click here to turn it off`
+        : `Music on: ${piece}. Click to turn it off`;
+    musicArrow.textContent = musicOpen ? '▴' : '▾';
+    musicArrow.style.background = musicOpen ? '#2a2a70' : '#111130';
+    musicArrow.setAttribute('aria-expanded', String(musicOpen));
+    for (const b of musicBox.querySelectorAll('button')) {
+      const mine = b.dataset.track === t.key, row = MUSIC.tracks.find((x) => x.key === b.dataset.track);
+      b.textContent = `${mine ? '◉' : '○'}  ${row.label}`;
+      b.setAttribute('aria-checked', String(mine));
+      b.style.background = mine ? '#2a2a70' : '#111130';
+    }
+  }
+  music.onchange = paintMusic;
+  paintMusic();
 
   // ── Systems: featured buttons, and a More Modeled Systems dropdown ────
   // The featured systems -- the literature-built set -- get a button each.
@@ -2786,18 +2985,19 @@ const ui = (() => {
         + 'share it and change it. Anyone who offers a changed copy to the public as a website must offer its '
         + `source code too. ${link(A.source, 'Source code')}.`)
       + p(`The compiled data is under ${link(A.licences.data.url, A.licences.data.name)}: credit `
-        + `${escHtml(au.name)}, and share anything built on it under the same licence. Data from the sources below `
-        + 'keeps its own terms.');
+        + `${escHtml(au.name)}, and share anything built on it under the same licence. Data and music from the `
+        + 'sources below keep their own terms.');
     const sup = [];
     if (A.support.ko_fi) sup.push(link(`https://ko-fi.com/${A.support.ko_fi}`, 'Ko-fi'));
     if (A.support.patreon) sup.push(link(`https://www.patreon.com/${A.support.patreon}`, 'Patreon'));
     if (sup.length) html += h('Support the map') + p(sup.join(' · '));
     html += h('Data and credits') + A.credits.map(([what, who, url]) =>
       `<div style="margin-top:4px;line-height:1.45;"><span style="color:#778899;">${escHtml(what)}:</span> `
-      + `${link(url, who)}</div>`).join('')
+      + `${url ? link(url, who) : escHtml(who)}</div>`).join('')
       + p('<span style="color:#778899;">Each body\'s own sources are listed in its info panel.</span>');
     html += h('Privacy')
-      + p('The map keeps one setting in your browser (whether the sky is shown). It has no ads and no tracking.'
+      + p('The map keeps a few settings in your browser (whether the sky is shown, whether the music plays and '
+        + 'which track, and a switch or two of a view\'s). It has no ads and no tracking.'
         + (SUGGEST_URL ? ' Suggest Changes stores what you send, your name and email if you give them, and a salted '
           + 'hash of your network address, to review the suggestion and follow up. None of it is published. '
           + `To have a suggestion removed, email ${link(`mailto:${A.contact}`, A.contact)}.` : ''));
@@ -3485,6 +3685,8 @@ window.__SA3 = {
   setSky, skyUV,
   setFrame, nFrames, anim: () => anim, frameMs, following: () => following && following.b.data.name,
   open: (id) => openSystem(id),
+  music: () => music.state(), setMusic: (on) => music.setOn(on), pickTrack: (key) => music.pick(key),
+  musicElement: () => music.element(),
 };
 
 // ── Opening systems ─────────────────────────────────────────────────────────
@@ -3693,7 +3895,8 @@ function closeIntro(b) {
     ui.toast(b.data.name);
     ui.showInfo(b.data.name);
   }
-  setTimeout(() => { introEl.remove(); intro.state = 'done'; }, INTRO_FADE_MS);
+  // And the music begins as the map is gone ("Music", above).
+  setTimeout(() => { introEl.remove(); intro.state = 'done'; music.start(); }, INTRO_FADE_MS);
 }
 
 window.__SA3.intro = () => ({ ...intro, arrived: !!window.SA3_ARRIVED });
@@ -3721,7 +3924,7 @@ let openingEl = null, openingNoteEl = null, openingToken = 0, booting = true;
 function openingAllowed() {
   const o = sys && sys.opening;
   if (!o || !OPENINGS || !OPENINGS[o.image] || !OPENINGS[o.image].slides.length) return false;
-  if (!optionalOn(o.set) || /(^|[?&])intro=0(&|$)/.test(location.search)) return false;
+  if (!optionalOn(o.set) || INTRO_OFF) return false;
   try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false; } catch (e) { /* no matchMedia */ }
   return true;
 }
@@ -3918,4 +4121,6 @@ requestAnimationFrame(loop);
   window.__SA3.ready = true;
   if (window.SA3_ARRIVED && opened) await arrive();
   else closeIntro(null);
+  // No map to fade (a reload, back/forward, reduced motion): the music starts with the scene.
+  if (intro.state === 'off') music.start();
 })();

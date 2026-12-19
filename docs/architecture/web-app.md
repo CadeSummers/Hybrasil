@@ -176,7 +176,8 @@ not assumed, and never exceeds 60% of the window.
   - Suggest Changes is described in `docs/architecture/suggestions.md`.
   - About shows who made the map, how to cite it (APA and BibTeX for the
     software and the dataset, the dataset at the snapshot version the page
-    was built from), its licences, its data credits and a privacy note.
+    was built from), its licences, its data credits (and the music's) and a
+    privacy note.
   - Its content is `hybrasil/about.json`, shipped to every three.js page as
     `window.SA3_ABOUT`. Fill in a DOI or a Ko-fi/Patreon handle there; a
     null hides its line. The "Created by" credit at the bottom right of the
@@ -336,6 +337,79 @@ an info panel.
 (for the record, `make_opening.py`, `marks.json` and a README with the photograph's source). Only
 the slides are served (`/opening/<name>/<slide>.webp`) and copied to the static site.
 
+## Music
+
+The web app plays "Apoapsis", by Jake Summers: one of two tracks of it, looping,
+from the moment the intro's map has gone. This happens in both `--serve` and the
+static site. The file-based page and the Plotly viewer have no music and no
+control for it (`window.SA3_MUSIC` is null there).
+
+**When it starts.** `music.start()`, in the `// ── Music ──` block of
+`three_viewer.js`.
+
+- **When the intro's fade-out ends**: the same timer that removes the map
+  (`closeIntro()`), whether the map ran its course, was skipped with a click or
+  was lifted early.
+- **Where no map plays** (a reload, back/forward, reduced motion), once the
+  first scene is up.
+- **Never from the Golden Record opening**, which neither starts it nor starts
+  it again: an opening is a view's, the music is the site's.
+- **Not by itself with `?intro=0`.** There it starts off (and nothing is
+  remembered), so the browser tests' pages are silent; the icon still plays it.
+- **A browser that holds sound gets it at the first click or key.** Most do:
+  a page that has not been touched may not make a sound, and `play()` is
+  refused. The music then waits (`held`) for the first `pointerdown`,
+  `pointerup`, `keydown`, `touchend` or `click` anywhere but on its own control,
+  and starts there. A visitor who clicked through the map has already touched
+  the page, and hears it as the map goes. Nothing is fetched while it waits.
+
+**It plays on through every system.** Opening a system never reloads the page,
+and the music is one `Audio` element the scene code never touches.
+
+**It loops at 7:42.** The loop is in the files, not in the viewer: each track
+ends at the loop point (`loop_seconds` in `music.json`, 462), and the element
+has `loop` set. No timer watches the clock, so a background tab loops on time.
+`hybrasil/web/music/README.md` says how the files are cut.
+
+**The control** is in the `// ── Music ──` part of the `ui` block: an audio icon
+right of the search button, and an arrow beside it, as Play has.
+
+- **The icon turns the sound off or on.** Off, it is crossed out: the same
+  speaker, dimmed, under a stroke from corner to corner (`.sa3-cross`), with
+  `data-state="off"` and `aria-pressed="false"`.
+- **Off is remembered** in `localStorage['sa3.music']`, as the sky's switch is:
+  a reload or a later visit leaves it off, and fetches no track, until the
+  visitor switches it on again.
+- **The arrow lists the tracks** under the piece's name and composer. A visit
+  with no track picked draws one at random. A pick is remembered
+  (`localStorage['sa3.music.track']`), switches the sound on, and carries on
+  where the other track had got to: the two are one piece, bar for bar.
+- **Paused or started from outside** (a media key, a headset), the icon shows
+  what is so, and the remembered setting is left as the visitor set it.
+- **On a phone it stays on the bar**, right of ⋯ (where the search is), rather
+  than folding into that menu: one touch from silence.
+
+`__SA3.music()` reports `{on, due, held, playing, track, picked, remembered,
+time, duration, loop, src}` for the tests, and `__SA3.musicElement()` is the
+element. A test that needs the browser's hold puts it on itself
+(`_HOLD_SOUND` in `tests/test_browser.py`): Playwright's own `evaluate()` counts
+as the visitor's touch, so the test browser never holds anything.
+
+**Files.** The tracks and `music.json` live in `hybrasil/web/music/`, with the
+script that makes them from the masters.
+
+- **`--serve`:** served at `/music/<name>`, in whole or by byte range
+  (`byte_range()`, `_send_file()` in `web/app.py`): an audio element asks for a
+  range to carry on mid-track, and Safari will not play without one. Only the
+  files `music.json` names are served; `music_files()` is the list.
+- **`--build-site`:** copied to `site/music/` and referenced relatively.
+- **The page** gets `music_config()` as `window.SA3_MUSIC`: title, artist, the
+  loop point and each track's key, label and URL.
+
+**Whose it is.** The music is Jake Summers's, under neither of the project's
+licences (`THIRD_PARTY_NOTICES.md`). The About panel credits him from
+`about.json`'s `credits`, where a null link leaves a credit as plain text.
+
 ## The static site (`--build-site`, `hybrasil/web/static_site.py`)
 
 The hosted app is the API written out as files, so no server and no Google
@@ -360,7 +434,8 @@ HYBRASIL_DATA_SOURCE=snapshot python -m hybrasil.cli --build-site site
   macOS file systems ignore case.
 - `llms.txt`, from `discovery.llms_txt()`.
 - `_headers` (Cloudflare's caching and security headers), `robots.txt`,
-  `.nojekyll` (GitHub Pages), and the 4k sky.
+  `.nojekyll` (GitHub Pages), the 4k sky, and the intro's maps, the openings'
+  pictures and the music's tracks in `intro/`, `opening/` and `music/`.
 
 **The build is strict where the server is forgiving.** No catalog, or any one
 system failing to build, fails the whole build (`SiteBuildError`, naming every

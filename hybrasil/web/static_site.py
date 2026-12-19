@@ -12,6 +12,7 @@ writes
     site/sky/milky_way_4k.jpg        the background Milky Way
     site/intro/*                     the intro's maps (web/intro/)
     site/opening/*/*                 the pictures a view opens on (web/opening/)
+    site/music/*                     the music's tracks (web/music/)
     site/llms.txt                    the canonical home, licences and citations (web/discovery.py)
     site/_headers, robots.txt, .nojekyll
 
@@ -36,7 +37,8 @@ import shutil
 from pathlib import Path
 from typing import Callable, Optional
 
-from ..viz.three_viewer import INTRO_DIR, OPENING_DIR, SKY_DIR, SKY_FILE, intro_files, opening_files
+from ..viz.three_viewer import (INTRO_DIR, MUSIC_DIR, OPENING_DIR, SKY_DIR, SKY_FILE, intro_files, music_files,
+                                opening_files)
 from . import discovery
 from .app import SystemLibrary, app_page
 
@@ -52,9 +54,10 @@ INDEX_FILE = f"{API_DIR}/systems.json"
 SKY_PATH = f"sky/{SKY_FILE}"
 INTRO_PATH = "intro/"
 OPENING_PATH = "opening/"
+MUSIC_PATH = "music/"
 
 # Cloudflare Pages reads this file; GitHub Pages ignores it.  Scenes change
-# with each build, the sky never does, the intro's maps seldom.
+# with each build, the sky never does, the intro's maps and the music seldom.
 HEADERS = f"""/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -71,6 +74,9 @@ HEADERS = f"""/*
 
 /opening/*
   Cache-Control: public, max-age=86400
+
+/music/*
+  Cache-Control: public, max-age=604800
 """
 
 ROBOTS = "User-agent: *\nAllow: /\n"
@@ -164,7 +170,7 @@ def build_site(library: SystemLibrary, out_dir, initial: str = "solar", *,
     page = app_page(library, initial, api_base=API_DIR, index_url=INDEX_FILE, sky=SKY_PATH,
                     suggest_url=SUGGEST_PATH,
                     turnstile_sitekey=os.environ.get(SITEKEY_ENV) or None,
-                    intro_base=INTRO_PATH, opening_base=OPENING_PATH)
+                    intro_base=INTRO_PATH, opening_base=OPENING_PATH, music_base=MUSIC_PATH)
     (out / "index.html").write_text(page, encoding="utf-8")
     total += len(page.encode("utf-8"))
     sky = SKY_DIR / SKY_FILE
@@ -182,6 +188,12 @@ def build_site(library: SystemLibrary, out_dir, initial: str = "solar", *,
         (out / OPENING_PATH / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(OPENING_DIR / name, out / OPENING_PATH / name)
         total += (OPENING_DIR / name).stat().st_size
+    names = music_files()
+    if names:
+        (out / MUSIC_PATH).mkdir()
+        for name in names:
+            shutil.copyfile(MUSIC_DIR / name, out / MUSIC_PATH / name)
+            total += (MUSIC_DIR / name).stat().st_size
     (out / "_headers").write_text(HEADERS, encoding="utf-8")
     (out / "robots.txt").write_text(ROBOTS, encoding="utf-8")
     (out / discovery.LLMS_FILE).write_text(discovery.llms_txt(), encoding="utf-8")

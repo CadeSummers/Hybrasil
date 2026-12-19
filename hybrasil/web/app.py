@@ -57,9 +57,9 @@ from ..mechanics.solvent_bands import SolventChoice
 from ..views import FEATURED_VIEWS, LISTED_VIEWS, build_view, system_kind, view_name
 from ..mechanics.units import jd_now
 from ..viz.export import build_body_info, build_solvent_table_js
-from ..viz.three_viewer import (INTRO_DIR, INTRO_URL, OPENING_DIR, OPENING_URL, SKY_DIR, SKY_FILE, SKY_URL,
-                                build_app_html, intro_config, intro_files, opening_files, openings_config,
-                                figure_to_scene)
+from ..viz.three_viewer import (INTRO_DIR, INTRO_URL, MUSIC_DIR, MUSIC_URL, OPENING_DIR, OPENING_URL, SKY_DIR,
+                                SKY_FILE, SKY_URL, build_app_html, intro_config, intro_files, music_config,
+                                music_files, opening_files, openings_config, figure_to_scene)
 from . import discovery, suggestions
 
 
@@ -336,17 +336,19 @@ def app_page(library: SystemLibrary, initial: str, *, api_base: str = "/api",
              index_url: Optional[str] = None, sky: str = SKY_URL,
              suggest_url: Optional[str] = SUGGEST_URL,
              turnstile_sitekey: Optional[str] = None, intro_base: str = INTRO_URL,
-             opening_base: str = OPENING_URL) -> str:
+             opening_base: str = OPENING_URL, music_base: str = MUSIC_URL) -> str:
     """The viewer shell for `library`: the server's page, and the static site's.
 
     `intro_base` is where the intro's maps are (`/intro/` here, relative on
-    the static site), `opening_base` where the openings' pictures are.
+    the static site), `opening_base` where the openings' pictures are and
+    `music_base` where the music's tracks are.
     """
     extra_js = build_solvent_table_js(library.bands) + "\nwindow._SA_BODY_INFO = {};"
     return build_app_html(initial, extra_js=extra_js, api_base=api_base,
                           index_url=index_url, sky=sky, suggest_url=suggest_url,
                           turnstile_sitekey=turnstile_sitekey, head=discovery.head_html(),
-                          intro=intro_config(intro_base), openings=openings_config(opening_base))
+                          intro=intro_config(intro_base), openings=openings_config(opening_base),
+                          music=music_config(music_base))
 
 
 def _json(handler: BaseHTTPRequestHandler, status: int, body) -> None:
@@ -357,6 +359,66 @@ def _json(handler: BaseHTTPRequestHandler, status: int, body) -> None:
     handler.send_header("Cache-Control", "no-store")
     handler.end_headers()
     handler.wfile.write(data)
+
+
+def byte_range(header: Optional[str], size: int) -> Optional[tuple[int, int]]:
+    """A `Range` header as (first, last) byte of a `size`-byte file.
+
+    None where there is no header, or one this server does not answer in part
+    (another unit, several ranges, nonsense): the whole file goes out instead,
+    as the HTTP rules allow.  A range that starts past the end is (size, size),
+    which the caller answers 416.
+    """
+    if not header or not header.startswith("bytes=") or "," in header:
+        return None
+    first, dash, last = header[len("bytes="):].strip().partition("-")
+    if not dash or not (first or last) or not (first + last).isdigit():
+        return None
+    if not first:                                   # the last n bytes
+        return (max(size - int(last), 0), size - 1) if int(last) else (size, size)
+    if last and int(last) < int(first):
+        return None
+    if int(first) >= size:
+        return size, size
+    return int(first), (min(int(last), size - 1) if last else size - 1)
+
+
+def _send_file(handler: BaseHTTPRequestHandler, file, ctype: str) -> None:
+    """A file in whole or, asked for a byte range, in part.
+
+    A browser's audio element asks for ranges: to start a track where the last
+    one was, and (Safari) before it will play anything at all.  It also hangs
+    up mid-file as a matter of course, which is not an error worth a traceback.
+    """
+    size = file.stat().st_size
+    span = byte_range(handler.headers.get("Range"), size)
+    if span == (size, size):
+        handler.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
+        handler.send_header("Content-Range", f"bytes */{size}")
+        handler.send_header("Content-Length", "0")
+        handler.end_headers()
+        return
+    first, last = span or (0, size - 1)
+    handler.send_response(HTTPStatus.PARTIAL_CONTENT if span else HTTPStatus.OK)
+    handler.send_header("Content-Type", ctype)
+    handler.send_header("Accept-Ranges", "bytes")
+    if span:
+        handler.send_header("Content-Range", f"bytes {first}-{last}/{size}")
+    handler.send_header("Content-Length", str(last - first + 1))
+    handler.send_header("Cache-Control", "public, max-age=86400")
+    handler.end_headers()
+    try:
+        with file.open("rb") as f:
+            f.seek(first)
+            left = last - first + 1
+            while left > 0:
+                chunk = f.read(min(left, 1 << 16))
+                if not chunk:
+                    break
+                handler.wfile.write(chunk)
+                left -= len(chunk)
+    except ConnectionError:
+        handler.close_connection = True
 
 
 def make_handler(library: SystemLibrary, shell_html: str):
@@ -371,6 +433,8 @@ def make_handler(library: SystemLibrary, shell_html: str):
                                 else "image/png") for name in intro_files()}
     # And the openings' pictures, the same way: nothing else under /opening/ is served.
     intro.update({OPENING_URL + name: (OPENING_DIR / name, "image/webp") for name in opening_files()})
+    # The music's tracks, likewise by name, and in parts where a range is asked for.
+    music = {MUSIC_URL + name: MUSIC_DIR / name for name in music_files()}
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "Hybrasil"
@@ -412,6 +476,9 @@ def make_handler(library: SystemLibrary, shell_html: str):
                 self.send_header("Cache-Control", "public, max-age=86400")
                 self.end_headers()
                 self.wfile.write(body)
+                return
+            if path in music and music[path].exists():
+                _send_file(self, music[path], "audio/mpeg")
                 return
             if path == "/api/systems":
                 _json(self, HTTPStatus.OK, {"systems": library.index(),
