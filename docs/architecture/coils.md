@@ -23,3 +23,6 @@ injects a `Plotly.animate(...)` call right after `newPlot` — the figure itself
 autostart in it, so that argument is the only thing holding playback until the user
 presses ▶ Play. The initial title carries frame 0's date for the same reason, and
 `_build_switcher_js` strips the `" — <date>"` suffix back off for the system buttons.
+That is the Plotly viewer. The three.js viewer opens a star system playing since
+19 Dec 2026, on a span Python names (`three-renderer.md`, rule 0c), with its coils
+re-sampled for that span.

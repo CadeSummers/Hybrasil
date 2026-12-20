@@ -99,11 +99,43 @@ reason it is one in Plotly: it is the same mesh.
      back the geometry Python built.
    - **Fast bodies alias on a long span.** Over Castor B's 459 years a 0.8-day pair jumps unpredictably from frame
      to frame. Each stays on its drawn orbit (rule 0), but its motion cannot be read.
-   - The choice is reset on every system switch, since the options name one system's bodies. Nearby Stellar Motion
-     uses the same menu for its own ranges (`star-motion.md`). A static figure has none. The Plotly viewer plays
-     baked frames and has no such menu.
+   - The choice is reset on every system switch, since the options name one system's bodies: to the span the
+     system opens on (rule 0c), else the default. Nearby Stellar Motion uses the same menu for its own ranges
+     (`star-motion.md`). A static figure has none. The Plotly viewer plays baked frames and has no such menu.
    - `__SA3.timeSpan()`, `setTimeSpan()` and `timeSpans()` are the test handles; `tests/test_time_spans.py` and
      `test_three_play_runs_one_cycle_of_the_shortest_or_longest_orbit` / `test_three_a_coil_is_drawn_for_the_span_that_is_playing` pin it.
+
+0c. **A star system opens playing** (since 19 Dec 2026). Until then every scene opened paused on its default span.
+   - **Python names the span**, as it declares the spans: `animation.autoplay_span()` puts its key on the kepler
+     meta (`kepler.autoplay`), and the viewer only reads it (`autoplayKey()`). `build()` opens on that span with
+     Play running, coils re-sampled for it; the menu marks it, and the arrow beside Play is lit only for a choice
+     other than it.
+   - **The span is one cycle of the quickest orbit round a star** (`AUTOPLAY_SPANS`): the shortest planet orbit
+     (Mercury, TRAPPIST-1b, Proxima d), or the shortest star orbit where there is no planet or where a pair of
+     stars is closer than any planet. Castor is the second case: its one planet takes 54 years, and paced by that
+     its closest pair would go round 270 times a second. It is the span that plays in `PLAY_BASE_S`, six seconds,
+     with every other orbit round a star slower, so none of them reaches rule 0a's cap. A moon can still be too
+     fast to follow, since a moon never sets a span.
+   - **Which scenes.** Every star system: one star or several, with planets or without, featured or from the
+     catalog, in the web app and in the CLI's page. Not the stars round Sgr A* (`at_galactic_center`: listed under
+     Stellar Motion), not a view (no kepler meta), not a static figure. Those open paused, as before.
+   - **Nothing starts by itself with `?intro=0`** (every browser test's page but this rule's own) **or under
+     `prefers-reduced-motion`**: there `autoplayKey()` is null and a system opens on its default span, paused, with
+     Play the visitor's to press.
+   - **Under the arrival's map Play waits** (`intro.state === 'map'`). `frameOnIsland()` frames the body where it
+     stands, so a system already moving would carry it off the island. `closeIntro()` starts Play as the map
+     begins to fade (`startAutoplay()`), after `follow()`, so the camera goes with the body; a flight's ends move
+     with a followed body (`stepFollow()`).
+   - **Pause holds.** Nothing starts Play again until the next system is opened. Choosing another span pauses, as
+     it always has.
+   - **One run still ends where it began for one body only.** At the wrap every body but the one whose orbit the
+     span is jumps back to where it started, every six seconds. This was always so on that span; it is now what a
+     visitor sees first.
+   - `__SA3.autoplay()` is the test handle. `tests/test_time_spans.py` pins which span and which systems;
+     `test_three_a_star_system_opens_playing_one_cycle_of_its_quickest_orbit`,
+     `test_three_nothing_plays_by_itself_with_the_intro_off_or_reduced_motion`,
+     `test_three_a_coil_is_drawn_for_the_span_a_system_opens_on` and
+     `test_the_arrival_holds_play_under_the_map_and_starts_it_as_the_map_lifts` pin the viewer.
 
 1. **Near and far stay within 1e14 of each other.** OrbitControls'
    zoom-to-cursor unprojects a point on the far plane. At 1e-11 / 1e10 AU (a

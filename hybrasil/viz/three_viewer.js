@@ -504,8 +504,12 @@ function build(key) {
   applyCompress();
 
   scene.add(world);
-  timeSpan = 'default';          // the spans name this system's bodies
-  anim.frame = nowFrame(); anim.playing = false;
+  // The spans name this system's bodies.  A star system opens on the one Python names for it,
+  // playing ("Autoplay", below); anything else on the figure's own window, paused.
+  const auto = autoplayKey();
+  timeSpan = auto || 'default';
+  if (auto) resampleCoils();
+  anim.frame = nowFrame(); anim.playing = !!auto && intro.state !== 'map';
   setFrame(anim.frame);
   resize();
   orient(false, 'initial');
@@ -704,6 +708,25 @@ function setTimeSpan(key) {
   anim.playing = false;
   resampleCoils();
   setFrame(0);
+  ui.sync();
+}
+
+// Autoplay: a star system opens playing (19 Dec 2026).  Python names the span on the kepler
+// meta (`autoplay`, animation.autoplay_span: one cycle of the quickest orbit round a star, the
+// shortest planet's unless a star's is shorter), and build() opens on it with Play running.  A
+// view, the Sgr A* cluster and a static figure carry none and open paused on their own window,
+// as everything did before.  So does every system with ?intro=0 (the browser tests: nothing
+// starts by itself) and where the visitor asks for reduced motion.  Under the arrival's map
+// Play waits for the map to lift (closeIntro): the body the map shows is framed where it stands.
+function autoplayKey() {
+  const k = sys && sys.kepler && sys.kepler.autoplay;
+  if (!k || INTRO_OFF || !timeSpans().some((s) => s.key === k)) return null;
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return null; } catch (e) { /* no matchMedia */ }
+  return k;
+}
+function startAutoplay() {
+  if (!sys || anim.playing || timeSpan !== autoplayKey()) return;
+  anim.playing = true;
   ui.sync();
 }
 
@@ -2280,8 +2303,9 @@ const ui = (() => {
     rangeWrap.style.display = ranges.length ? 'inline-block' : 'none';
     if (!ranges.length && rangeOpen) closeRanges();
     rangeBtn.textContent = rangeOpen ? '▴' : '▾';
-    rangeBtn.style.background = rangeOpen || (ranges.length && chosen !== (drifting ? sys.drift.default : 'default'))
-      ? '#2a2a70' : '#111130';
+    // Lit for a choice other than the one the system opened on.
+    rangeBtn.style.background = rangeOpen || (ranges.length
+      && chosen !== (drifting ? sys.drift.default : autoplayKey() || 'default')) ? '#2a2a70' : '#111130';
     rangeBtn.setAttribute('aria-expanded', String(rangeOpen));
     if (rangeFor !== ranges) {
       rangeFor = ranges;
@@ -3676,7 +3700,7 @@ window.__SA3 = {
     at: Array.from(pulse.pts.geometry.attributes.position.array.slice(0, 3 * pulse.pts.geometry.drawRange.count)),
     shell: pulse.shell.visible ? pulse.shell.scale.x : null },
   coneLookup: (x, col) => coneLookup(x, col),
-  timeSpan: () => timeSpan, setTimeSpan, timeSpans,
+  timeSpan: () => timeSpan, setTimeSpan, timeSpans, autoplay: autoplayKey,
   trails: () => (world ? world.children.filter((o) => o.userData && o.userData.trail) : []),
   optional: (key) => optionalOn(key), setOptional,
   optionalMode: (key) => (optionalState.get(key) || false),
@@ -3895,6 +3919,8 @@ function closeIntro(b) {
     ui.toast(b.data.name);
     ui.showInfo(b.data.name);
   }
+  // The system starts to move as the map lifts, the camera with the body it shows ("Autoplay").
+  startAutoplay();
   // And the music begins as the map is gone ("Music", above).
   setTimeout(() => { introEl.remove(); intro.state = 'done'; music.start(); }, INTRO_FADE_MS);
 }

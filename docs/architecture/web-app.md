@@ -233,7 +233,9 @@ the first thing painted.
   the tab was last on, kept in `sessionStorage['sa3.system']` by `build()`
   through `keepSystem()`.
 - **`?intro=0` turns it off and opens `SA3_INITIAL`**, as before. The browser
-  tests use this for every page that is not testing the intro.
+  tests use this for every page that is not testing the intro. With it nothing
+  starts by itself: no map, no opening, no music, and no system playing
+  (`three-renderer.md`, rule 0c).
 - **Reduced motion** (`prefers-reduced-motion`) skips the map but still opens
   a random body.
 
@@ -267,7 +269,9 @@ this.
    easing falls back to `cubic-bezier(0.5, 0, 0.75, 0)`, an ease-in close to
    it. At the same time the camera flies out to the body's usual
    double-click framing, and its info panel opens. Back returns to the whole
-   system.
+   system. The system starts playing at the same moment, and not before: under
+   the map it is held still, so the body stays where the island is
+   (`three-renderer.md`, rule 0c). The camera follows the body as it moves.
 4. **The overlay is removed from the DOM.**
 
 A click or a key skips to the fade. A map that fails to load, or a scene that

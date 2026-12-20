@@ -274,7 +274,7 @@ def _assert_flat(page, key, via, expect_all_visible=False):
 # ── The three.js renderer (--renderer three) ─────────────────────────────────
 
 @pytest.fixture(scope="session")
-def three_url(tmp_path_factory):
+def three_file_url(tmp_path_factory):
     """The multi-system page as `--renderer three` writes it."""
     from hybrasil.viz import three_viewer
 
@@ -286,6 +286,12 @@ def three_url(tmp_path_factory):
     finally:
         three_viewer._open_in_browser = real_open
     return out.as_uri()
+
+
+@pytest.fixture(scope="session")
+def three_url(three_file_url):
+    """That page as every test but Autoplay's opens it: ?intro=0, so no system starts playing by itself."""
+    return three_file_url + "?intro=0"
 
 
 _THREE_HELPERS = r"""
@@ -471,6 +477,88 @@ _COILS = """() => { const S = window.__SA3;
     return {body: l.userData.coil, out: !!l.userData.coilLeftOut, home: g === l.userData.coilHome.geometry,
             points: g.attributes.position ? n / 3 : null,
             first: [a[0] + q.x, a[1] + q.y, a[2] + q.z], last: [a[n - 3] + q.x, a[n - 2] + q.y, a[n - 1] + q.z]}; }); }"""
+
+
+# ── Autoplay (docs/architecture/three-renderer.md, rule 0c) ─────────────────
+
+_AUTOPLAY = """() => { const S = window.__SA3, a = S.anim();
+  return {key: S.key, auto: S.autoplay(), span: S.timeSpan(), playing: a.playing}; }"""
+
+
+def _open_bare(page, url):
+    """A viewer page as a visitor opens it: no ?intro=0, so whatever starts by itself does."""
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.set_viewport_size({"width": 1400, "height": 850})
+    page.goto(url)
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    return errors
+
+
+def test_three_a_star_system_opens_playing_one_cycle_of_its_quickest_orbit(page, three_file_url):
+    errors = _open_bare(page, three_file_url)
+    S = "window.__SA3"
+    # The Solar System, nothing clicked: Mercury's orbit is the span, and Play is running.
+    assert page.evaluate(_AUTOPLAY) == {"key": "solar", "auto": "shortest", "span": "shortest", "playing": True}
+    at = page.evaluate(_POS, ["Mercury"])
+    page.wait_for_function(f"p => {S}.bodies().find(b => b.data.name === 'Mercury').obj.position.x !== p",
+                           arg=at["Mercury"][0], timeout=10_000)
+    play = page.locator("#sa3-dock button").first
+    assert play.inner_text() == "\u275a\u275a Pause" and "+" in page.locator("#sa3-dock").inner_text()
+    # The menu marks it, and the arrow is not lit: this is what the system opened on, not a choice.
+    arrow = page.get_by_role("button", name="Time range")
+    assert arrow.evaluate("b => getComputedStyle(b).backgroundColor") == "rgb(17, 17, 48)"
+    arrow.click()
+    rows = page.get_by_role("menuitemradio")
+    assert rows.nth(1).inner_text() == "\u25c9 Shortest planet orbit: Mercury (88.0 d) \u00b7 plays in 6 s"
+    assert rows.nth(1).get_attribute("aria-checked") == "true"
+    # Another span is the visitor's choice: it pauses, as choosing one always has, and lights the arrow.
+    rows.nth(0).click()
+    assert page.evaluate(_AUTOPLAY) == {"key": "solar", "auto": "shortest", "span": "default", "playing": False}
+    assert arrow.evaluate("b => getComputedStyle(b).backgroundColor") == "rgb(42, 42, 112)"
+
+    # Every star system opened after starts the same way, on its own quickest orbit round a star:
+    # TRAPPIST-1b's, and for Castor its closest pair of stars, not its one planet's 54 years.
+    for key, auto in [("trappist-1", "shortest"), ("castor", "shortest-star"), ("alpha-centauri", "shortest")]:
+        assert page.evaluate(f"k => {S}.open(k)", key)
+        assert page.evaluate(_AUTOPLAY) == {"key": key, "auto": auto, "span": auto, "playing": True}
+    # Pause holds: nothing starts it again.
+    play.click()
+    page.wait_for_timeout(300)
+    assert page.evaluate(_AUTOPLAY)["playing"] is False and play.inner_text() == "\u25b6 Play"
+    # A view opens as it always has: its own range, paused.
+    assert page.evaluate(f"k => {S}.open(k)", "nearby-star-motion")
+    assert page.evaluate(_AUTOPLAY) == {"key": "nearby-star-motion", "auto": None, "span": "default", "playing": False}
+    assert not errors, errors
+
+
+def test_three_a_coil_is_drawn_for_the_span_a_system_opens_on(page, three_file_url):
+    # Alpha Centauri's planets ride stars that are in orbit themselves: their coils are the span's, not the figure's window's.
+    errors = _open_bare(page, three_file_url)
+    assert page.evaluate("k => window.__SA3.open(k)", "alpha-centauri")
+    r = page.evaluate("""() => { const S = window.__SA3;
+      const coils = S.lines().filter(o => o.userData.coil);
+      return {span: S.timeSpan(), n: coils.length,
+              home: coils.filter(o => o.geometry === o.userData.coilHome.geometry).length}; }""")
+    assert r["span"] == "shortest" and r["n"] > 0 and r["home"] == 0, r
+    assert not errors, errors
+
+
+def test_three_nothing_plays_by_itself_with_the_intro_off_or_reduced_motion(page, three_file_url):
+    paused = {"key": "solar", "auto": None, "span": "default", "playing": False}
+    # ?intro=0, every other test's page: the figure's own window, paused, as every system once opened.
+    errors = _open_bare(page, three_file_url + "?intro=0")
+    assert page.evaluate(_AUTOPLAY) == paused
+    assert page.evaluate("k => window.__SA3.open(k)", "trappist-1")
+    assert page.evaluate(_AUTOPLAY) == {**paused, "key": "trappist-1"}
+    # A visitor who asks for reduced motion: the same, and Play is theirs to press.
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(three_file_url)
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    assert page.evaluate(_AUTOPLAY) == paused
+    page.locator("#sa3-dock button").first.click()
+    assert page.evaluate(_AUTOPLAY) == {**paused, "playing": True}
+    assert not errors, errors
 
 
 def test_three_a_coil_is_drawn_for_the_span_that_is_playing(three):
@@ -2418,6 +2506,30 @@ def test_a_reload_skips_the_intro_and_keeps_the_system(page, app_url):
     assert not errors, errors
 
 
+def test_the_arrival_holds_play_under_the_map_and_starts_it_as_the_map_lifts(page, app_url):
+    # Under the map the body is framed where it stands, so nothing moves; as the map lifts the system
+    # plays, on the span Python named for it, and the camera goes with the body it shows.
+    errors = _arrive(page, app_url)
+    page.wait_for_function("(i => !!i.body && i.state === 'map')(window.__SA3.intro())", timeout=60_000)
+    held = page.evaluate(_AUTOPLAY)
+    assert held["auto"] and held["span"] == held["auto"] and held["playing"] is False, held
+    page.wait_for_function("window.__SA3.intro().state === 'done'", timeout=60_000)
+    page.wait_for_function("!window.__SA3.flying()", timeout=10_000)
+    r = page.evaluate("""() => { const S = window.__SA3, i = S.intro();
+        const b = S.bodies().find(b => b.data.name === i.body);
+        return { playing: S.anim().playing, span: S.timeSpan(), auto: S.autoplay(),
+                 following: S.following(), body: i.body,
+                 off: S.controls.target.distanceTo(b.obj.position) / Math.max(b.obj.position.length(), 1e-9) }; }""")
+    assert r["playing"] and r["span"] == r["auto"] == held["auto"] and r["following"] == r["body"], r
+    assert r["off"] < 1e-6, r                    # still centred on it, wherever it has got to
+    # A reload has no map to wait for: the system it reopens is playing as soon as it is up.
+    page.reload()
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    again = page.evaluate(_AUTOPLAY)
+    assert again["playing"] and again["span"] == again["auto"] == held["auto"] and again["key"] == held["key"], again
+    assert not errors, errors
+
+
 def test_a_click_lifts_the_map_early(page, app_url):
     _arrive(page, app_url)
     page.wait_for_function("!!window.__SA3.intro().body", timeout=60_000)
@@ -3342,7 +3454,7 @@ def catalog_viewer_url(tmp_path_factory):
 @pytest.fixture(scope="session")
 def catalog_three_url(tmp_path_factory):
     from hybrasil.viz import three_viewer
-    return _catalog_page(tmp_path_factory, three_viewer, [])
+    return _catalog_page(tmp_path_factory, three_viewer, []) + "?intro=0"     # paused, as `three_url`
 
 
 @pytest.fixture

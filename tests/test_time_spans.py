@@ -8,6 +8,8 @@ planet orbit and, where a star's orbit is the longer, that too.  The spans are
 declared here in Python and travel on the kepler meta; the browser half is in
 tests/test_browser.py.
 """
+import dataclasses
+
 import pytest
 
 from hybrasil.data.loader import get_system
@@ -134,3 +136,52 @@ def test_a_moon_slows_nothing_down():
     # span is one of those.
     solar = {s["key"]: s for s in _spans("solar")}
     assert solar["shortest"]["body"] == "Mercury" and solar["shortest"]["seconds"] == 6.0
+
+
+# ── The span a star system opens playing on (animation.autoplay_span) ───────
+
+def _autoplay(system, days=365.25):
+    scene = figure_to_scene(build_figure(system, J2000_JD, J2000_JD + days, frames=12))
+    return scene["kepler"].get("autoplay"), {s["key"]: s for s in scene["kepler"]["spans"]}
+
+
+@pytest.mark.parametrize("key, body", [("solar", "Mercury"), ("trappist-1", "TRAPPIST-1b"),
+                                       ("alpha-centauri", "Proxima Centauri d")])
+def test_a_star_system_opens_playing_one_cycle_of_its_shortest_planet_orbit(key, body):
+    auto, by = _autoplay(get_system("builtin", key))
+    assert auto == "shortest" and by[auto]["body"] == body
+    # The quickest orbit round a star: it plays in the base time, and every other is slower.
+    assert by[auto]["seconds"] == animation.PLAY_BASE_S
+
+
+def test_a_pair_of_stars_closer_than_any_planet_sets_the_pace_instead():
+    # Castor's one planet, a candidate brown dwarf, takes 54 years; its closest pair of stars under a day.
+    # Paced by the planet, that pair would go round 270 times a second.
+    auto, by = _autoplay(get_system("builtin", "castor"))
+    assert auto == "shortest-star" and by[auto]["days"] < 1 < 50 * 365 < by["shortest"]["days"]
+    assert by[auto]["seconds"] == animation.PLAY_BASE_S and by["shortest"]["seconds"] == animation.PLAY_MAX_S
+
+
+def test_stars_with_no_planet_open_on_their_shortest_star_orbit():
+    castor = get_system("builtin", "castor")
+    stars = dataclasses.replace(castor, bodies=[b for b in castor.bodies if b.body_type != "planet"])
+    auto, by = _autoplay(stars)
+    assert auto == "shortest" and by[auto]["label"].startswith("Shortest star orbit: ")
+    assert by[auto]["seconds"] == animation.PLAY_BASE_S
+
+
+def test_the_stars_round_sgr_a_and_a_static_figure_open_paused():
+    # Sgr A*'s cluster is listed under Stellar Motion: it keeps its spans and names none to open on.
+    system = dataclasses.replace(get_system("builtin", "trappist-1"), at_galactic_center=True)
+    auto, by = _autoplay(system, 30.0)
+    assert auto is None and "shortest" in by
+    static = figure_to_scene(build_figure(get_system("builtin", "solar"), J2000_JD, J2000_JD + 365.25, mode="static"))
+    assert not static["kepler"]
+
+
+def test_the_span_a_system_opens_on_is_one_the_menu_offers():
+    for key in ("solar", "trappist-1", "alpha-centauri", "proxima-centauri", "upsilon-andromedae",
+                "55-cancri", "castor"):
+        auto, by = _autoplay(get_system("builtin", key), _NATURAL_SPANS.get(key, 365.25))
+        assert auto in animation.AUTOPLAY_SPANS and auto in by, key
+        assert min(s["days"] for k, s in by.items() if "body" in s and "start" not in s) == by[auto]["days"], key
