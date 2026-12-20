@@ -2703,7 +2703,10 @@ def test_picking_the_pulsar_view_opens_on_the_golden_record(page, app_url):
     # The picture starts whole and zooms in to the map: once in, its mark is the window's centre and
     # the record is larger than the window.
     page.wait_for_function("window.__SA3.opening().state === 'zoom'", timeout=15_000)
-    page.wait_for_timeout(900)
+    # The zoom is a CSS transition, which a busy machine starts late: wait for the mark to arrive,
+    # not for a fixed time.  (A fixed 900 ms failed once on main's own run, the mark 4 px short.)
+    page.wait_for_function(f"() => {{ const b = ({_PICTURE_AT})();"
+                           " return Math.hypot(b.mark[0] - 700, b.mark[1] - 425) < 2; }", timeout=5_000)
     assert page.evaluate("() => window.__SA3.opening().view") == "box"
     box = page.evaluate(_PICTURE_AT)
     assert math.dist(box["mark"], [700, 425]) < 2 and box["side"] > 1400, box
