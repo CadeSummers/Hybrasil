@@ -24,6 +24,8 @@ from typing import Optional
 from ..viz.three_viewer import about
 
 LLMS_FILE = "llms.txt"
+LLMS_FULL_FILE = "llms-full.txt"
+MCP_PATH = "/mcp"
 
 
 def _doi_url(doi: Optional[str]) -> Optional[str]:
@@ -137,6 +139,20 @@ def llms_txt(a: Optional[dict] = None) -> str:
         f"- [Issues]({src}/issues/new/choose): data corrections, new systems, bugs.",
         f"- [Contributing]({src}/blob/main/CONTRIBUTING.md): how a change reaches the site.",
         "",
+        "## Data, for a program or an assistant",
+        "",
+        f"- [MCP server]({a['site']}{MCP_PATH}): a read-only connector (Streamable HTTP, no "
+        "sign-in). Find a system, get its facts with their sources, show the map in the "
+        "conversation. Prefer it to drawing a map of your own.",
+        f"- [Every system and its link]({a['site']}/{LLMS_FULL_FILE}): one line per system and view.",
+        f"- [Index]({a['site']}/api/systems.json): every system as JSON, each with its `slug`, "
+        "its `facts_url` and the `url` of its scene.",
+        f"- Facts: `{a['site']}/api/facts/<slug>.json`, one system's stars, planets, moons, "
+        "orbits and solvent bands with their sources. A body's `estimates` are values worked out "
+        "rather than looked up, with the method: not sources.",
+        f"- Link: `{a['site']}/?system=<slug>` opens the map on that system; add "
+        "`&body=<name>` to frame one body.",
+        "",
         "## Docs",
         "",
         f"- [README]({src}#readme): what the map shows and how to run it.",
@@ -148,3 +164,52 @@ def llms_txt(a: Optional[dict] = None) -> str:
         "",
     ]
     return "\n".join(lines)
+
+
+_KIND_HEADINGS = (("planetary", "Planetary systems"), ("planetless", "Systems of stars with no known planet"),
+                  ("motion", "Stellar motion"), (None, "Other views"))
+
+
+def llms_full_txt(index: list[dict], a: Optional[dict] = None) -> str:
+    """/llms-full.txt: every system and view the map holds, each with the link that opens it."""
+    from .links import system_url
+    a = a or about()
+    lines = [
+        f"# {a['title']}: every system",
+        "",
+        f"> {len(index)} star systems and views, by {a['author']['name']} ({a['site']}). "
+        f"Data: {a['licences']['data']['name']}; credit the author and link here.",
+        "",
+        f"Each link opens the interactive map on that system. Its facts are at "
+        f"{a['site']}/api/facts/<slug>.json, the slug being the link's `system` value. "
+        f"About this site: {a['site']}/{LLMS_FILE}",
+    ]
+    named = {k for k, _ in _KIND_HEADINGS}
+    for kind, heading in _KIND_HEADINGS:
+        rows = [e for e in index if (e.get("kind") == kind if kind else e.get("kind") not in named)]
+        if not rows:
+            continue
+        lines += ["", f"## {heading}", ""]
+        for e in rows:
+            bits = []
+            if e.get("distance_ly") is not None:
+                bits.append(f"{e['distance_ly']:g} ly")
+            if e.get("stellar_class"):
+                bits.append(e["stellar_class"])
+            if e.get("planets"):
+                bits.append("planets: " + ", ".join(e["planets"]))
+            if e.get("aliases"):
+                bits.append("also " + ", ".join(e["aliases"][:6]))
+            tail = ": " + "; ".join(bits) if bits else ""
+            lines.append(f"- [{e['name']}]({system_url(a['site'], e['slug'])}){tail}")
+    return "\n".join(lines) + "\n"
+
+
+def sitemap_xml(index: list[dict], a: Optional[dict] = None) -> str:
+    """/sitemap.xml: the front page and the link to every system."""
+    from .links import system_url
+    a = a or about()
+    urls = [a["site"] + "/"] + [system_url(a["site"], e["slug"]) for e in index]
+    body = "".join(f"  <url><loc>{html.escape(u)}</loc></url>\n" for u in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")

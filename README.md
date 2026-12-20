@@ -173,6 +173,22 @@ them: pressure, albedo and the greenhouse effect. `python -m hybrasil.cli
 --help` lists every option. `CLAUDE.md` has the full command list and the
 architecture, and `docs/architecture/` a deep dive on each part.
 
+## Links, data and AI assistants
+
+- **A link to any system:** `https://hybrasil.app/?system=<slug>`, for example
+  <https://hybrasil.app/?system=trappist-1>. Add `&body=<name>` to frame one
+  body and `&bands=1` to switch the solvent bands on. The address bar follows
+  you from system to system, so it is always a link to what you are looking at.
+- **The data as files:** `https://hybrasil.app/api/systems.json` lists every
+  system, and `https://hybrasil.app/api/facts/<slug>.json` holds one system's
+  stars, planets, moons, orbits and solvent bands with their sources.
+- **For an AI assistant:** an MCP connector at `https://hybrasil.app/mcp`
+  (read-only, no sign-in) lets an assistant find a system, answer from this
+  data with its credit, link to it, and show the map inside the conversation.
+  In Claude: Settings, Connectors, Add custom connector. In Claude Code:
+  `claude mcp add --transport http hybrasil https://hybrasil.app/mcp`.
+  See [`docs/architecture/mcp.md`](docs/architecture/mcp.md).
+
 ## How the solvent bands are computed
 
 A band is the range of orbits where a solvent's surface temperature sits

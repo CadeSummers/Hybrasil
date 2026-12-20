@@ -28,6 +28,7 @@ Pure data transformation: no I/O, and nothing here knows which system it is buil
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field, replace
 from typing import Optional
 
@@ -57,6 +58,9 @@ class NodeRow:
     # a subsystem's barycentre
     barycentre_from: Optional[str] = None
     barycentre_offset_au: Optional[float] = None
+    # which of the orbit's elements nothing measured (KeplerianElements.assumed, .projected)
+    assumed: tuple[str, ...] = ()
+    projected: bool = False
 
 
 @dataclass
@@ -85,11 +89,15 @@ def relative_orbit(row: NodeRow) -> KeplerianElements:
     return KeplerianElements(
         semi_major_axis=row.a_au, eccentricity=row.e, inclination=row.inclination_deg,
         longitude_of_ascending_node=row.node_deg, argument_of_periapsis=omega,
-        mean_anomaly_at_epoch=0.0, epoch=row.periastron_jd, period=row.period_d)
+        mean_anomaly_at_epoch=0.0, epoch=row.periastron_jd, period=row.period_d,
+        assumed=row.assumed, projected=row.projected)
 
 
 def _scaled(el: KeplerianElements, a_au: float, flip: bool) -> KeplerianElements:
     """The same orbit, shrunk to a_au and, if flip, pointing the other way: r -> -r is omega + 180."""
+    if el.projected and not math.isclose(a_au, el.semi_major_axis):
+        # A share of a projected separation, by the masses: no longer something anyone measured.
+        el = replace(el, projected=False, assumed=el.assumed + ("semi_major_axis",))
     return replace(el, semi_major_axis=a_au,
                    argument_of_periapsis=(el.argument_of_periapsis + (180.0 if flip else 0.0)) % 360.0)
 

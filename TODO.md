@@ -56,9 +56,10 @@ the markdown.
   J07003664+3157266, GJ 1001 BC, DENIS J082303.1-491201, 2MASS J20360316+1051295, GJ 3517),
   since a brown dwarf is a planet and cannot be a host row, and G 245-25 (100.12 ly). Decide
   how a planet round a starless brown dwarf is filed, with Luhman 16 and WISE J0336.
-- **A system whose only candidate is tiered `unlikely` reads as refuted** in Nearby Stellar
-  Motion (30 refuted systems now, 12 before: 17 are new Gaia hosts). That is the existing rule
-  doing what it says; decide whether an unlikely Gaia candidate should count as refuted.
+- [x] **A candidate tiered `unlikely` refutes nothing** (the owner, 15 Dec 2026): refuted is for
+  a system whose every candidate is on Rejected candidates. The 17 Gaia DR4 hosts are ordinary
+  stars in Nearby Stellar Motion again, their candidates kept, listed in the panel and not drawn
+  (13 refuted systems, 507 drawn by default; 14 and 506 since GJ 518's candidate was rejected on 17 Dec).
 - **EO Psc has no radial velocity on file**, so the new star pair has no motion arrow.
 - **20 new host rows have no luminosity** (white dwarfs, late M dwarfs): no band is drawn there.
 
@@ -954,6 +955,20 @@ teaches a model.
 - `/llms.txt` lists no systems and no data URLs, so an assistant cannot learn from it what the
   site holds or where a system's scene file is.
 
+**Done 15 Dec 2026** (`docs/architecture/mcp.md`; on the branch `pr/mcp-connector` until it is
+merged): routes 1 and 2 below but for the lines marked open. A link to every system
+(`?system=<slug>`), a facts file a system, `llms-full.txt` and `sitemap.xml`, the MCP server at
+`/mcp` with five tools, and the viewer as a panel in the conversation.
+
+- [ ] **After the first deploy: look at the panel inside Claude and inside ChatGPT.** It is tested
+  against a stand-in host only; the import map is the likeliest thing to fail there.
+- [ ] **Watch the function's CPU** (error 1102): a search that falls to its typo tier measured 10
+  to 15 ms against the free plan's 10.
+- [ ] *Minor:* per-system static HTML pages (title, description, bodies, the citation) with an
+  `og:image` preview and JSON-LD, for a fetcher that runs no JavaScript: one more way to be picked
+  up by LLMs and by search, and what makes a link unfurl as a picture. Left out on purpose
+  (the owner, 15 Dec 2026).
+
 **1. Findable and linkable** (cheap, all ours; do first, everything below rests on it).
 
 - A stable URL per system and view (`?system=<id>` or a path), opening on it with no intro and
@@ -1004,3 +1019,38 @@ teaches a model.
 - Whether per-system HTML is worth adding to a 420 MB site build.
 - How to tell it worked: referrers from assistants, and asking each assistant for a map of
   Proxima Centauri before and after.
+
+## CI time, and handoff and onboarding time (19 December 2026)
+
+Goal: a change reaches the live site, and a new session reaches its first edit, in less time. Not
+started; the owner asked for the entry on 19 Dec 2026.
+
+**Measured 19 Dec 2026.**
+
+- `tests` on a pull request takes 19 to 25 min, and pytest is all but a minute of it (19:20 of
+  20:38 on #57). Of main's 1,835 tests the 1,621 without a browser run in about 3 min here, so the
+  214 browser tests are the rest.
+- `pages` on main runs the same suite again before it deploys (25 min of its 30), on a tree the
+  pull request's check has usually just passed: a squash merge onto an unmoved main is that tree.
+  So a change is tested twice, and is live about 50 min after its last push.
+- A browser test that waits a fixed time costs a whole run when it loses: #56's deploy failed on
+  one (900 ms) on a tree that had passed, and was run again.
+- Onboarding a session re-runs the non-browser suite to show the tree is sound (2:42 to 3:00),
+  minutes after the handoff ran the same line on the same tree.
+
+**Ideas, none tried.**
+
+- [ ] Skip the suite on main where its tree has already passed a pull request's check (a record
+  keyed on `git rev-parse HEAD^{tree}`); the weekly scheduled run stays whole.
+- [ ] Run the browser tests in parallel: `pytest-xdist`, or shards as a job matrix under one job
+  still named `tests`, which is the required check.
+- [ ] Find the slow ones first (`pytest --durations=40`), and share a page load across a class
+  where each test now opens its own.
+- [ ] No browser run for a change that cannot reach the viewer (`TODO.md`, `docs/`, a research
+  readme), with `tests` still reporting.
+- [ ] Replace each fixed wait in `tests/test_browser.py` with a wait on the state it is for.
+- [ ] A stamp for handoff and onboarding: one command that runs the suite and records the commit,
+  the tree and the counts, and a check of it that answers at once where it covers HEAD and a
+  clean tree, so onboarding runs the suite only where the stamp does not.
+- [ ] Look at what a handoff and an onboarding read and run besides the suite, and cut what the
+  next step does not need.
