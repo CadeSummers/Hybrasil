@@ -410,9 +410,19 @@ script that makes them from the masters.
 - **The page** gets `music_config()` as `window.SA3_MUSIC`: title, artist, the
   loop point and each track's key, label and URL.
 
-**Whose it is.** The music is Jake Summers's, under neither of the project's
-licences (`THIRD_PARTY_NOTICES.md`). The About panel credits him from
-`about.json`'s `credits`, where a null link leaves a credit as plain text.
+**Whose it is.** The music is Jake Summers's, and he licenses it under CC BY 4.0
+(`LICENSE-MUSIC`, since 19 Dec 2026): anyone may use it who credits him and
+Hybrasil. Neither of the project's own licences reaches it.
+
+- **The credit is written once**, in `about.json`'s `music_credit`, beside
+  `licences.music`. The About panel's Licences and `/llms.txt` read it from
+  there. `NOTICE`, `THIRD_PARTY_NOTICES.md`, `README.md` and the music's own
+  README carry the same words by hand, and `tests/test_music.py` checks each
+  against `about.json`. Change the credit there, then in those four.
+- **The About panel also credits him** from `about.json`'s `credits`, where a
+  null link leaves a credit as plain text.
+- **The licence is the composer's to give**, not the project's. Nothing here
+  can widen or narrow it without him.
 
 ## The static site (`--build-site`, `hybrasil/web/static_site.py`)
 

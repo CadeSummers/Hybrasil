@@ -14,6 +14,8 @@ def test_it_names_the_author_and_how_to_reach_the_project():
     assert a["site"] == "https://hybrasil.app" and a["contact"] == "cade@hybrasil.app"
     assert a["licences"]["code"]["name"].startswith("AGPL-3.0")
     assert a["licences"]["data"]["name"] == "CC BY-SA 4.0"
+    # The music is its composer's, under a licence of its own (tests/test_music.py, TestLicence).
+    assert a["licences"]["music"]["name"] == "CC BY 4.0"
 
 
 def test_every_credit_has_a_link_and_the_sky_credit_is_first():

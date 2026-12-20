@@ -3009,8 +3009,14 @@ const ui = (() => {
         + 'share it and change it. Anyone who offers a changed copy to the public as a website must offer its '
         + `source code too. ${link(A.source, 'Source code')}.`)
       + p(`The compiled data is under ${link(A.licences.data.url, A.licences.data.name)}: credit `
-        + `${escHtml(au.name)}, and share anything built on it under the same licence. Data and music from the `
-        + 'sources below keep their own terms.');
+        + `${escHtml(au.name)}, and share anything built on it under the same licence. Data from the `
+        + 'sources below keeps its own terms.')
+      // The music is its composer's, under a licence of its own; the credit it asks for is about.json's.
+      + (A.licences.music && A.music_credit
+        ? p(`The music is under ${link(A.licences.music.url, A.licences.music.name)}: use it, share it and build `
+          + `on it, with this credit.<br><span id="sa3-ab-music-credit" style="color:#ddeeff;">`
+          + `${escHtml(A.music_credit)}</span>`)
+        : '');
     const sup = [];
     if (A.support.ko_fi) sup.push(link(`https://ko-fi.com/${A.support.ko_fi}`, 'Ko-fi'));
     if (A.support.patreon) sup.push(link(`https://www.patreon.com/${A.support.patreon}`, 'Patreon'));

@@ -1,5 +1,5 @@
 {
-  "_comment": "The viewer's About panel (three_viewer.js, aboutDialog). Content only: fill in a DOI or a handle here and the panel shows it; null hides that line. A credit is [what, who, link]; a null link leaves the credit as plain text. docs/architecture/web-app.md.",
+  "_comment": "The viewer's About panel (three_viewer.js, aboutDialog). Content only: fill in a DOI or a handle here and the panel shows it; null hides that line. A credit is [what, who, link]; a null link leaves the credit as plain text. music_credit is the credit the music's licence asks for, word for word as NOTICE gives it (tests/test_music.py). docs/architecture/web-app.md.",
   "title": "Hybrasil Star and Exoplanet Map",
   "dataset_title": "Hybrasil Star and Exoplanet Dataset",
   "dataset_description": "The stars, planets, moons and orbits of the star systems within 100 light years of the Sun, with the multiple-star hierarchies, the S-stars round Sgr A* and the solvent chemistry behind the bands. Every value carries its source, and values copied from Wikipedia or inferred rather than measured are marked as such.",
@@ -18,8 +18,10 @@
   "contact": "cade@hybrasil.app",
   "licences": {
     "code": {"name": "AGPL-3.0-or-later", "url": "https://www.gnu.org/licenses/agpl-3.0.html"},
-    "data": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"}
+    "data": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+    "music": {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}
   },
+  "music_credit": "Music: \"Apoapsis\" by Jake Summers, from Hybrasil, CC BY 4.0, https://hybrasil.app",
   "dois": {"software": null, "dataset": null},
   "support": {"ko_fi": null, "patreon": null},
   "credits": [

@@ -122,6 +122,9 @@ class TestAgentsMd:
         assert a["licences"]["code"]["name"] in self.text
         assert a["licences"]["data"]["name"] in self.text
 
+    def test_it_states_the_musics_licence_too(self):
+        assert about()["licences"]["music"]["name"] in self.text and "LICENSE-MUSIC" in self.text
+
     def test_it_points_at_the_working_rules(self):
         assert "CLAUDE.md" in self.text and "CONTRIBUTING.md" in self.text
 

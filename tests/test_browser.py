@@ -3012,6 +3012,12 @@ def test_about_credits_the_music_to_its_composer(app):
     text = dialog.inner_text()
     assert "Music: Apoapsis, by Jake Summers" in text
     assert dialog.get_by_role("link", name="Apoapsis, by Jake Summers").count() == 0     # no page to link to
+    # Under Licences: the music's own licence, and the credit it asks for, naming him and Hybrasil.
+    assert dialog.get_by_role("link", name="CC BY 4.0", exact=True).get_attribute("href") == \
+        "https://creativecommons.org/licenses/by/4.0/"
+    assert dialog.locator("#sa3-ab-music-credit").inner_text() == \
+        'Music: "Apoapsis" by Jake Summers, from Hybrasil, CC BY 4.0, https://hybrasil.app'
+    assert "Data and music from the sources below" not in text
     assert "whether the music plays and which track" in text
 
 
