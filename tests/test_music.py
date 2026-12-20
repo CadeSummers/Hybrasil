@@ -3,12 +3,15 @@
 """The web app's music (docs/architecture/web-app.md, "Music"; hybrasil/web/music/).
 
 "Apoapsis" by Jake Summers, a track or two of it: what is shipped, where it
-loops, how the server and the static site hand it over, and who is credited.
-What the page does with it is in tests/test_browser.py, "Music".
+loops, how the server and the static site hand it over, who is credited and
+what licence it is under.  What the page does with it is in
+tests/test_browser.py, "Music".
 """
 
 import json
+import re
 import threading
+from pathlib import Path
 import urllib.error
 import urllib.request
 
@@ -21,6 +24,13 @@ from tests.test_web_app import _library
 
 CONFIG = json.loads((MUSIC_DIR / "music.json").read_text(encoding="utf-8"))
 LOOP = 7 * 60 + 42
+ROOT = Path(__file__).parent.parent
+
+
+def _words(path) -> str:
+    """A text file as one run of words: no line breaks, no quote or list markers at a line's start."""
+    text = (ROOT / path).read_text(encoding="utf-8")
+    return " ".join(re.sub(r"(?m)^\s*>\s?", "", text).split())
 
 
 def mp3_seconds(data: bytes) -> float:
@@ -100,10 +110,67 @@ class TestCredit:
         music = [c for c in about()["credits"] if c[0] == "Music"]
         assert music == [["Music", "Apoapsis, by Jake Summers", None]]
 
-    def test_it_is_his_and_not_under_the_projects_licences(self):
-        from pathlib import Path
-        notices = (Path(__file__).parent.parent / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+    def test_it_is_his(self):
+        notices = _words("THIRD_PARTY_NOTICES.md")
         assert "Apoapsis" in notices and "Jake Summers" in notices and "hybrasil/web/music/" in notices
+        assert "his work and his copyright" in notices
+
+
+class TestLicence:
+    """The music is its composer's, under CC BY 4.0, to be credited to him and to Hybrasil (19 Dec 2026)."""
+
+    def test_the_licence_file_is_cc_by_4_0_and_not_the_datas(self):
+        text = (ROOT / "LICENSE-MUSIC").read_text(encoding="utf-8")
+        assert text.startswith("Attribution 4.0 International\n")
+        assert "Creative Commons Attribution 4.0 International Public License" in text
+        assert "Section 3 -- License Conditions." in text and "ShareAlike" not in text
+        # The data's is the other licence, with the clause this one lacks.
+        assert "ShareAlike" in (ROOT / "LICENSE-DATA").read_text(encoding="utf-8")
+
+    def test_about_names_the_licence_beside_the_codes_and_the_datas(self):
+        music = about()["licences"]["music"]
+        assert music == {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}
+        assert set(about()["licences"]) == {"code", "data", "music"}
+
+    def test_the_credit_names_the_piece_its_composer_hybrasil_and_the_licence(self):
+        a = about()
+        credit = a["music_credit"]
+        for must in (f'"{CONFIG["title"]}"', f'by {CONFIG["artist"]}', "from Hybrasil", a["site"],
+                     a["licences"]["music"]["name"]):
+            assert must in credit, must
+        assert credit == 'Music: "Apoapsis" by Jake Summers, from Hybrasil, CC BY 4.0, https://hybrasil.app'
+
+    @pytest.mark.parametrize("path", ["NOTICE", "THIRD_PARTY_NOTICES.md", "README.md", "CITATION.cff",
+                                      "hybrasil/web/music/README.md"])
+    def test_every_notice_gives_that_credit_word_for_word(self, path):
+        assert about()["music_credit"] in _words(path), path
+
+    @pytest.mark.parametrize("path", ["NOTICE", "THIRD_PARTY_NOTICES.md", "README.md", "AGENTS.md",
+                                      "hybrasil/web/music/README.md"])
+    def test_every_notice_points_at_the_licence_and_none_says_it_has_none(self, path):
+        text = _words(path)
+        assert "LICENSE-MUSIC" in text, path
+        assert "CC BY 4.0" in text or "Attribution 4.0" in text, path
+        # What these said before the licence: his, here with his permission, to be asked for.
+        for gone in ("with his permission", "ask him", "under neither licence."):
+            assert gone not in text, (path, gone)
+
+    def test_the_citation_file_lists_it_under_its_own_licence(self):
+        text = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+        entry = text[text.index("type: sound-recording"):]
+        assert "title: Apoapsis" in entry and "given-names: Jake" in entry and "license: CC-BY-4.0" in entry
+
+    def test_llms_txt_states_the_licence_and_the_credit(self):
+        from hybrasil.web import discovery
+        text, a = discovery.llms_txt(), about()
+        assert f"[Music: CC BY 4.0]({a['licences']['music']['url']})" in text
+        assert a["music_credit"] in text
+        assert "images and music that keep their own terms" not in text
+
+    def test_the_package_ships_the_licence_with_the_tracks(self):
+        project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        assert 'license-files = ["LICENSE", "LICENSE-DATA", "LICENSE-MUSIC"]' in project
+        assert '"web/music/*.mp3"' in project
 
 
 class TestByteRanges:

@@ -9,9 +9,10 @@ description = "An interactive 3D map of nearby star systems, drawn from publishe
 readme = "README.md"
 requires-python = ">=3.10"
 # The code. The compiled dataset in data/ is CC BY-SA 4.0 (LICENSE-DATA) and
-# is not part of the package.
+# is not part of the package. The music in hybrasil/web/music/ is, and is its
+# composer's, under CC BY 4.0 (LICENSE-MUSIC).
 license = "AGPL-3.0-or-later"
-license-files = ["LICENSE", "LICENSE-DATA"]
+license-files = ["LICENSE", "LICENSE-DATA", "LICENSE-MUSIC"]
 authors = [{ name = "Cade Summers" }]
 keywords = [
     "astronomy", "exoplanets", "orbits", "kepler", "star-systems",

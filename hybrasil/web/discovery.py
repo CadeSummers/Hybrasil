@@ -119,8 +119,10 @@ def llms_txt(a: Optional[dict] = None) -> str:
         "a modified version run as a network service must offer its users the source.",
         f"- [Data: {a['licences']['data']['name']}]({a['licences']['data']['url']}): "
         f"the {a['dataset_title']}. Credit the author and share adaptations alike.",
+        f"- [Music: {a['licences']['music']['name']}]({a['licences']['music']['url']}): "
+        f"the music the web app plays, its composer's. Credit it as: {a['music_credit']}",
         f"- [Third-party notices]({src}/blob/main/THIRD_PARTY_NOTICES.md): catalogues, "
-        "archives, images and music that keep their own terms.",
+        "archives and images that keep their own terms.",
         "",
         "## Cite",
         "",

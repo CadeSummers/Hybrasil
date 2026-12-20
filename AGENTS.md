@@ -24,10 +24,12 @@ original.
 - **Data:** the Hybrasil Star and Exoplanet Dataset is CC BY-SA 4.0
   ([`LICENSE-DATA`](LICENSE-DATA)). Credit it as [`NOTICE`](NOTICE) shows, and
   release adaptations under the same licence.
+- **Music:** the web app's music (`hybrasil/web/music/`), "Apoapsis" by Jake
+  Summers, is its composer's, under CC BY 4.0
+  ([`LICENSE-MUSIC`](LICENSE-MUSIC)), and under neither licence above. Credit
+  him and Hybrasil as [`NOTICE`](NOTICE) shows.
 - **Third-party material** keeps its own terms
-  ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). That includes the web
-  app's music (`hybrasil/web/music/`): it is its composer's, under neither
-  licence above.
+  ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).
 - Every source file carries an SPDX header; keep it on code you copy.
 
 ## Citing

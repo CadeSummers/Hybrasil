@@ -20,11 +20,19 @@ The viewer shows this credit whenever the sky is on.
 ## Music
 
 **"Apoapsis", by Jake Summers** (`hybrasil/web/music/`, both tracks). The
-music the web app plays is his work and his copyright. It is here with his
-permission and is under neither of this project's licences: the AGPL and
-CC BY-SA 4.0 do not reach it. To use it anywhere else, ask him.
+music the web app plays is his work and his copyright. He licenses it under
+the Creative Commons Attribution 4.0 International licence, CC BY 4.0
+(`LICENSE-MUSIC`): anyone may use it, share it and build on it, for any
+purpose, who credits him and Hybrasil. Neither of this project's own licences
+reaches it: not the AGPL, not CC BY-SA 4.0.
 
-The About panel credits him, and each file names him in its tag.
+The credit to give:
+
+> Music: "Apoapsis" by Jake Summers, from Hybrasil, CC BY 4.0,
+> https://hybrasil.app
+
+Say so if you changed the music. The About panel gives the licence and this
+credit, and each file names him in its tag.
 
 ## Data
 

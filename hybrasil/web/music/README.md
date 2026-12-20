@@ -5,9 +5,16 @@ has faded (`docs/architecture/web-app.md`, "Music"). There are two tracks of it,
 the piece as written and the same with an extra piano part. A visit plays one at
 random until the visitor picks one.
 
-**The music is Jake Summers's.** It is here with his permission and is under
-neither of the project's licences (`THIRD_PARTY_NOTICES.md`). The About panel
-credits him (`hybrasil/about.json`), and each file names him in its tag.
+**The music is Jake Summers's, under CC BY 4.0.** He licenses it under the
+Creative Commons Attribution 4.0 International licence (`LICENSE-MUSIC`, at the
+repository's root), not under either of the project's own licences. Anyone may
+use it who gives this credit, which names him and Hybrasil (`NOTICE`,
+`THIRD_PARTY_NOTICES.md`):
+
+    Music: "Apoapsis" by Jake Summers, from Hybrasil, CC BY 4.0, https://hybrasil.app
+
+The About panel gives the licence and the credit (`hybrasil/about.json`:
+`licences.music`, `music_credit`), and each file names him in its tag.
 
 | Track | File | Length | Size |
 |---|---|---|---|

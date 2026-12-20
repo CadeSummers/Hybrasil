@@ -296,7 +296,11 @@ DCO sign-off (`git commit -s`). Everyone taking part agrees to the
 
 If you use the map or its code, please cite the software; if you use the
 data, please cite the dataset. GitHub's **Cite this repository** button gives
-both, from [`CITATION.cff`](CITATION.cff).
+both, from [`CITATION.cff`](CITATION.cff). If you use the music, credit its
+composer and Hybrasil:
+
+> Music: "Apoapsis" by Jake Summers, from Hybrasil, CC BY 4.0,
+> https://hybrasil.app
 
 > Summers, C. (2026). *Hybrasil Star and Exoplanet Map* [Computer software].
 > https://hybrasil.app
@@ -316,9 +320,13 @@ both, from [`CITATION.cff`](CITATION.cff).
   Attribution-ShareAlike 4.0 ([`LICENSE-DATA`](LICENSE-DATA)). Credit it as
   [`NOTICE`](NOTICE) shows. The scripts in `data/` are code, under AGPL; every
   source file says which licence it is under in its SPDX header.
+- **Music:** "Apoapsis", by Jake Summers, the music the web app plays
+  (`hybrasil/web/music/`), is his, licensed under Creative Commons
+  Attribution 4.0 ([`LICENSE-MUSIC`](LICENSE-MUSIC)). Use it with credit to
+  him and to Hybrasil, as [`NOTICE`](NOTICE) shows. Neither licence above
+  reaches it.
 - **Third-party material** keeps its own terms: the Milky Way background from
-  NASA's Deep Star Maps, Gaia data under CC BY-SA 3.0 IGO, the web app's music
-  ("Apoapsis", by Jake Summers: his, and under neither licence above), and the
+  NASA's Deep Star Maps, Gaia data under CC BY-SA 3.0 IGO, and the
   catalogues, archives and libraries listed in
   [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 

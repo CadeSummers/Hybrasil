@@ -2703,7 +2703,10 @@ def test_picking_the_pulsar_view_opens_on_the_golden_record(page, app_url):
     # The picture starts whole and zooms in to the map: once in, its mark is the window's centre and
     # the record is larger than the window.
     page.wait_for_function("window.__SA3.opening().state === 'zoom'", timeout=15_000)
-    page.wait_for_timeout(900)
+    # The zoom is a CSS transition, which a busy machine starts late: wait for the mark to arrive,
+    # not for a fixed time.  (A fixed 900 ms failed once on main's own run, the mark 4 px short.)
+    page.wait_for_function(f"() => {{ const b = ({_PICTURE_AT})();"
+                           " return Math.hypot(b.mark[0] - 700, b.mark[1] - 425) < 2; }", timeout=5_000)
     assert page.evaluate("() => window.__SA3.opening().view") == "box"
     box = page.evaluate(_PICTURE_AT)
     assert math.dist(box["mark"], [700, 425]) < 2 and box["side"] > 1400, box
@@ -3012,6 +3015,12 @@ def test_about_credits_the_music_to_its_composer(app):
     text = dialog.inner_text()
     assert "Music: Apoapsis, by Jake Summers" in text
     assert dialog.get_by_role("link", name="Apoapsis, by Jake Summers").count() == 0     # no page to link to
+    # Under Licences: the music's own licence, and the credit it asks for, naming him and Hybrasil.
+    assert dialog.get_by_role("link", name="CC BY 4.0", exact=True).get_attribute("href") == \
+        "https://creativecommons.org/licenses/by/4.0/"
+    assert dialog.locator("#sa3-ab-music-credit").inner_text() == \
+        'Music: "Apoapsis" by Jake Summers, from Hybrasil, CC BY 4.0, https://hybrasil.app'
+    assert "Data and music from the sources below" not in text
     assert "whether the music plays and which track" in text
 
 
