@@ -627,6 +627,7 @@ def test_a_source_in_the_panel_opens_through_the_host(page, panel_host):
     tool = {"arguments": {"system": "trappist-1", "body": "TRAPPIST-1e"},
             "result": {"content": [], "structuredContent": {"slug": "trappist-1", "body": "TRAPPIST-1e"}}}
     frame, errors = _open_panel(page, url, tool)
+    frame.locator("#_sa_info_sources summary").click()     # sources fold behind their heading
     source = frame.locator("#_sa_info_panel a[target=_blank]").first
     source.wait_for(state="visible")
     href = source.evaluate("a => a.href")
