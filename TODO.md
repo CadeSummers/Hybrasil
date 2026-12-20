@@ -1019,3 +1019,38 @@ merged): routes 1 and 2 below but for the lines marked open. A link to every sys
 - Whether per-system HTML is worth adding to a 420 MB site build.
 - How to tell it worked: referrers from assistants, and asking each assistant for a map of
   Proxima Centauri before and after.
+
+## CI time, and handoff and onboarding time (19 December 2026)
+
+Goal: a change reaches the live site, and a new session reaches its first edit, in less time. Not
+started; the owner asked for the entry on 19 Dec 2026.
+
+**Measured 19 Dec 2026.**
+
+- `tests` on a pull request takes 19 to 25 min, and pytest is all but a minute of it (19:20 of
+  20:38 on #57). Of main's 1,835 tests the 1,621 without a browser run in about 3 min here, so the
+  214 browser tests are the rest.
+- `pages` on main runs the same suite again before it deploys (25 min of its 30), on a tree the
+  pull request's check has usually just passed: a squash merge onto an unmoved main is that tree.
+  So a change is tested twice, and is live about 50 min after its last push.
+- A browser test that waits a fixed time costs a whole run when it loses: #56's deploy failed on
+  one (900 ms) on a tree that had passed, and was run again.
+- Onboarding a session re-runs the non-browser suite to show the tree is sound (2:42 to 3:00),
+  minutes after the handoff ran the same line on the same tree.
+
+**Ideas, none tried.**
+
+- [ ] Skip the suite on main where its tree has already passed a pull request's check (a record
+  keyed on `git rev-parse HEAD^{tree}`); the weekly scheduled run stays whole.
+- [ ] Run the browser tests in parallel: `pytest-xdist`, or shards as a job matrix under one job
+  still named `tests`, which is the required check.
+- [ ] Find the slow ones first (`pytest --durations=40`), and share a page load across a class
+  where each test now opens its own.
+- [ ] No browser run for a change that cannot reach the viewer (`TODO.md`, `docs/`, a research
+  readme), with `tests` still reporting.
+- [ ] Replace each fixed wait in `tests/test_browser.py` with a wait on the state it is for.
+- [ ] A stamp for handoff and onboarding: one command that runs the suite and records the commit,
+  the tree and the counts, and a check of it that answers at once where it covers HEAD and a
+  clean tree, so onboarding runs the suite only where the stamp does not.
+- [ ] Look at what a handoff and an onboarding read and run besides the suite, and cut what the
+  next step does not need.
