@@ -18,7 +18,9 @@ def test_it_names_the_author_and_how_to_reach_the_project():
 
 def test_every_credit_has_a_link_and_the_sky_credit_is_first():
     credits = about()["credits"]
-    assert all(len(c) == 3 and c[2].startswith(("https://", "http://")) for c in credits)
+    # The music's composer has no page to link to: null, shown as plain text (tests/test_music.py).
+    assert all(len(c) == 3 and (c[2] is None or c[2].startswith(("https://", "http://"))) for c in credits)
+    assert [c[0] for c in credits if c[2] is None] == ["Music"]
     assert "Scientific Visualization Studio" in credits[0][1]
 
 

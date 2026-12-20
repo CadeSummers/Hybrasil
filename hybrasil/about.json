@@ -1,5 +1,5 @@
 {
-  "_comment": "The viewer's About panel (three_viewer.js, aboutDialog). Content only: fill in a DOI or a handle here and the panel shows it; null hides that line. docs/architecture/web-app.md.",
+  "_comment": "The viewer's About panel (three_viewer.js, aboutDialog). Content only: fill in a DOI or a handle here and the panel shows it; null hides that line. A credit is [what, who, link]; a null link leaves the credit as plain text. docs/architecture/web-app.md.",
   "title": "Hybrasil Star and Exoplanet Map",
   "dataset_title": "Hybrasil Star and Exoplanet Dataset",
   "dataset_description": "The stars, planets, moons and orbits of the star systems within 100 light years of the Sun, with the multiple-star hierarchies, the S-stars round Sgr A* and the solvent chemistry behind the bands. Every value carries its source, and values copied from Wikipedia or inferred rather than measured are marked as such.",
@@ -25,6 +25,7 @@
   "credits": [
     ["Milky Way background", "NASA/Goddard Space Flight Center Scientific Visualization Studio, Deep Star Maps 2020", "https://svs.gsfc.nasa.gov/4851"],
     ["Voyager Golden Record cover", "NASA/JPL-Caltech, the photograph the Nearest Pulsars and Magnetars view opens on", "https://science.nasa.gov/image-detail/voyager-record-cover-446eb9"],
+    ["Music", "Apoapsis, by Jake Summers", null],
     ["Pulsars", "ATNF Pulsar Catalogue (Manchester et al. 2005); the pulsar map read by W. R. Johnston", "https://www.atnf.csiro.au/research/pulsar/psrcat/"],
     ["Star positions and motions", "ESA Gaia DR2 and DR3, processed by the Gaia DPAC", "https://www.cosmos.esa.int/gaia"],
     ["Planets", "NASA Exoplanet Archive, operated by Caltech/IPAC", "https://exoplanetarchive.ipac.caltech.edu"],

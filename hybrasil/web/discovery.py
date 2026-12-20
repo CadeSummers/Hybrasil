@@ -120,7 +120,7 @@ def llms_txt(a: Optional[dict] = None) -> str:
         f"- [Data: {a['licences']['data']['name']}]({a['licences']['data']['url']}): "
         f"the {a['dataset_title']}. Credit the author and share adaptations alike.",
         f"- [Third-party notices]({src}/blob/main/THIRD_PARTY_NOTICES.md): catalogues, "
-        "archives and images that keep their own terms.",
+        "archives, images and music that keep their own terms.",
         "",
         "## Cite",
         "",

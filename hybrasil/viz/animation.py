@@ -49,6 +49,9 @@ def kepler_meta(system: StarSystem, times_jd: np.ndarray) -> dict:
     if spans:
         out["spans"] = spans
         out["spansHeading"] = SPANS_HEADING
+        auto = autoplay_span(system, spans)
+        if auto:
+            out["autoplay"] = auto
     return out
 
 
@@ -68,6 +71,33 @@ SPANS_HEADING = "Run time, by orbits around a star"
 # PLAY_MAX_S, since nobody watches for ten minutes.
 PLAY_BASE_S = 6.0
 PLAY_MAX_S = 90.0
+
+
+# The span a star system opens on, playing by itself, in the three.js viewer
+# (19 Dec 2026): one cycle of the quickest orbit round a star.  That is its
+# shortest planet orbit, or its shortest star orbit where there is no planet or
+# where a pair of stars is closer still (Castor: its one planet takes 54 years,
+# its closest pair 0.8 days).  The first of these keys a system's spans hold.
+AUTOPLAY_SPANS = ("shortest-star", "shortest")
+
+
+def autoplay_span(system: StarSystem, spans: list[dict]) -> str | None:
+    """The key of the span a system opens playing on, or None where it opens paused.
+
+    A star system opens playing: one star or several, with planets or with none.
+    The span is the one that plays in PLAY_BASE_S with every other orbit round a
+    star slower than it, so nothing drawn round a star is flung round too fast
+    to follow (a moon may still be: a moon never sets a span).
+
+    The stars round Sgr A* (`at_galactic_center`) are listed under Stellar Motion
+    and open paused, as every view does -- a view has no kepler meta to carry this.
+    The viewer only reads the key (`kepler.autoplay`); which span it is, and
+    which systems have one, is decided here.
+    """
+    if system.at_galactic_center:
+        return None
+    keys = {s["key"] for s in spans}
+    return next((k for k in AUTOPLAY_SPANS if k in keys), None)
 
 
 def play_seconds(days: float, shortest_days: float) -> float:

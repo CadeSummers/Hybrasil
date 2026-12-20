@@ -17,6 +17,15 @@ Star Maps 2020, <https://svs.gsfc.nasa.gov/4851>. The credit NASA asks for:
 
 The viewer shows this credit whenever the sky is on.
 
+## Music
+
+**"Apoapsis", by Jake Summers** (`hybrasil/web/music/`, both tracks). The
+music the web app plays is his work and his copyright. It is here with his
+permission and is under neither of this project's licences: the AGPL and
+CC BY-SA 4.0 do not reach it. To use it anywhere else, ask him.
+
+The About panel credits him, and each file names him in its tag.
+
 ## Data
 
 **ESA Gaia** (DR2, EDR3 and DR3: positions, parallaxes, proper motions,

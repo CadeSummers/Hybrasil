@@ -274,7 +274,7 @@ def _assert_flat(page, key, via, expect_all_visible=False):
 # ── The three.js renderer (--renderer three) ─────────────────────────────────
 
 @pytest.fixture(scope="session")
-def three_url(tmp_path_factory):
+def three_file_url(tmp_path_factory):
     """The multi-system page as `--renderer three` writes it."""
     from hybrasil.viz import three_viewer
 
@@ -286,6 +286,12 @@ def three_url(tmp_path_factory):
     finally:
         three_viewer._open_in_browser = real_open
     return out.as_uri()
+
+
+@pytest.fixture(scope="session")
+def three_url(three_file_url):
+    """That page as every test but Autoplay's opens it: ?intro=0, so no system starts playing by itself."""
+    return three_file_url + "?intro=0"
 
 
 _THREE_HELPERS = r"""
@@ -471,6 +477,88 @@ _COILS = """() => { const S = window.__SA3;
     return {body: l.userData.coil, out: !!l.userData.coilLeftOut, home: g === l.userData.coilHome.geometry,
             points: g.attributes.position ? n / 3 : null,
             first: [a[0] + q.x, a[1] + q.y, a[2] + q.z], last: [a[n - 3] + q.x, a[n - 2] + q.y, a[n - 1] + q.z]}; }); }"""
+
+
+# ── Autoplay (docs/architecture/three-renderer.md, rule 0c) ─────────────────
+
+_AUTOPLAY = """() => { const S = window.__SA3, a = S.anim();
+  return {key: S.key, auto: S.autoplay(), span: S.timeSpan(), playing: a.playing}; }"""
+
+
+def _open_bare(page, url):
+    """A viewer page as a visitor opens it: no ?intro=0, so whatever starts by itself does."""
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.set_viewport_size({"width": 1400, "height": 850})
+    page.goto(url)
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    return errors
+
+
+def test_three_a_star_system_opens_playing_one_cycle_of_its_quickest_orbit(page, three_file_url):
+    errors = _open_bare(page, three_file_url)
+    S = "window.__SA3"
+    # The Solar System, nothing clicked: Mercury's orbit is the span, and Play is running.
+    assert page.evaluate(_AUTOPLAY) == {"key": "solar", "auto": "shortest", "span": "shortest", "playing": True}
+    at = page.evaluate(_POS, ["Mercury"])
+    page.wait_for_function(f"p => {S}.bodies().find(b => b.data.name === 'Mercury').obj.position.x !== p",
+                           arg=at["Mercury"][0], timeout=10_000)
+    play = page.locator("#sa3-dock button").first
+    assert play.inner_text() == "\u275a\u275a Pause" and "+" in page.locator("#sa3-dock").inner_text()
+    # The menu marks it, and the arrow is not lit: this is what the system opened on, not a choice.
+    arrow = page.get_by_role("button", name="Time range")
+    assert arrow.evaluate("b => getComputedStyle(b).backgroundColor") == "rgb(17, 17, 48)"
+    arrow.click()
+    rows = page.get_by_role("menuitemradio")
+    assert rows.nth(1).inner_text() == "\u25c9 Shortest planet orbit: Mercury (88.0 d) \u00b7 plays in 6 s"
+    assert rows.nth(1).get_attribute("aria-checked") == "true"
+    # Another span is the visitor's choice: it pauses, as choosing one always has, and lights the arrow.
+    rows.nth(0).click()
+    assert page.evaluate(_AUTOPLAY) == {"key": "solar", "auto": "shortest", "span": "default", "playing": False}
+    assert arrow.evaluate("b => getComputedStyle(b).backgroundColor") == "rgb(42, 42, 112)"
+
+    # Every star system opened after starts the same way, on its own quickest orbit round a star:
+    # TRAPPIST-1b's, and for Castor its closest pair of stars, not its one planet's 54 years.
+    for key, auto in [("trappist-1", "shortest"), ("castor", "shortest-star"), ("alpha-centauri", "shortest")]:
+        assert page.evaluate(f"k => {S}.open(k)", key)
+        assert page.evaluate(_AUTOPLAY) == {"key": key, "auto": auto, "span": auto, "playing": True}
+    # Pause holds: nothing starts it again.
+    play.click()
+    page.wait_for_timeout(300)
+    assert page.evaluate(_AUTOPLAY)["playing"] is False and play.inner_text() == "\u25b6 Play"
+    # A view opens as it always has: its own range, paused.
+    assert page.evaluate(f"k => {S}.open(k)", "nearby-star-motion")
+    assert page.evaluate(_AUTOPLAY) == {"key": "nearby-star-motion", "auto": None, "span": "default", "playing": False}
+    assert not errors, errors
+
+
+def test_three_a_coil_is_drawn_for_the_span_a_system_opens_on(page, three_file_url):
+    # Alpha Centauri's planets ride stars that are in orbit themselves: their coils are the span's, not the figure's window's.
+    errors = _open_bare(page, three_file_url)
+    assert page.evaluate("k => window.__SA3.open(k)", "alpha-centauri")
+    r = page.evaluate("""() => { const S = window.__SA3;
+      const coils = S.lines().filter(o => o.userData.coil);
+      return {span: S.timeSpan(), n: coils.length,
+              home: coils.filter(o => o.geometry === o.userData.coilHome.geometry).length}; }""")
+    assert r["span"] == "shortest" and r["n"] > 0 and r["home"] == 0, r
+    assert not errors, errors
+
+
+def test_three_nothing_plays_by_itself_with_the_intro_off_or_reduced_motion(page, three_file_url):
+    paused = {"key": "solar", "auto": None, "span": "default", "playing": False}
+    # ?intro=0, every other test's page: the figure's own window, paused, as every system once opened.
+    errors = _open_bare(page, three_file_url + "?intro=0")
+    assert page.evaluate(_AUTOPLAY) == paused
+    assert page.evaluate("k => window.__SA3.open(k)", "trappist-1")
+    assert page.evaluate(_AUTOPLAY) == {**paused, "key": "trappist-1"}
+    # A visitor who asks for reduced motion: the same, and Play is theirs to press.
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(three_file_url)
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    assert page.evaluate(_AUTOPLAY) == paused
+    page.locator("#sa3-dock button").first.click()
+    assert page.evaluate(_AUTOPLAY) == {**paused, "playing": True}
+    assert not errors, errors
 
 
 def test_three_a_coil_is_drawn_for_the_span_that_is_playing(three):
@@ -2516,6 +2604,30 @@ def test_a_reload_skips_the_intro_and_keeps_the_system(page, app_url):
     assert not errors, errors
 
 
+def test_the_arrival_holds_play_under_the_map_and_starts_it_as_the_map_lifts(page, app_url):
+    # Under the map the body is framed where it stands, so nothing moves; as the map lifts the system
+    # plays, on the span Python named for it, and the camera goes with the body it shows.
+    errors = _arrive(page, app_url)
+    page.wait_for_function("(i => !!i.body && i.state === 'map')(window.__SA3.intro())", timeout=60_000)
+    held = page.evaluate(_AUTOPLAY)
+    assert held["auto"] and held["span"] == held["auto"] and held["playing"] is False, held
+    page.wait_for_function("window.__SA3.intro().state === 'done'", timeout=60_000)
+    page.wait_for_function("!window.__SA3.flying()", timeout=10_000)
+    r = page.evaluate("""() => { const S = window.__SA3, i = S.intro();
+        const b = S.bodies().find(b => b.data.name === i.body);
+        return { playing: S.anim().playing, span: S.timeSpan(), auto: S.autoplay(),
+                 following: S.following(), body: i.body,
+                 off: S.controls.target.distanceTo(b.obj.position) / Math.max(b.obj.position.length(), 1e-9) }; }""")
+    assert r["playing"] and r["span"] == r["auto"] == held["auto"] and r["following"] == r["body"], r
+    assert r["off"] < 1e-6, r                    # still centred on it, wherever it has got to
+    # A reload has no map to wait for: the system it reopens is playing as soon as it is up.
+    page.reload()
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    again = page.evaluate(_AUTOPLAY)
+    assert again["playing"] and again["span"] == again["auto"] == held["auto"] and again["key"] == held["key"], again
+    assert not errors, errors
+
+
 def test_a_click_lifts_the_map_early(page, app_url):
     _arrive(page, app_url)
     page.wait_for_function("!!window.__SA3.intro().body", timeout=60_000)
@@ -2683,6 +2795,224 @@ def test_app_opens_on_a_featured_system_with_a_button_for_each(app):
         assert app.get_by_role("button", name=name, exact=True).is_visible()
     # Proxima Centauri has no button: it is a subview of Alpha Centauri, listed under Other.
     assert app.get_by_role("button", name="Proxima Centauri", exact=False).count() == 0
+
+
+# ── Music (docs/architecture/web-app.md, "Music") ───────────────────────────
+
+_MUSIC = "() => window.__SA3.music()"
+_MUSIC_ICON = "#sa3-music [data-music=toggle]"
+_MUSIC_TRACKS = ("apoapsis", "apoapsis-extra-piano")
+_SETTLED = "window.__SA3 && window.__SA3.ready && ['done', 'off'].includes(window.__SA3.intro().state)"
+# A visitor's browser holds a page's sound until the page has been clicked or a key pressed.
+# Playwright's own evaluate() counts as that touch, so the test browser never holds anything: the
+# hold is put on here instead, play() refused until a real pointer or key event has arrived.
+_HOLD_SOUND = """
+(() => {
+  let touched = false;
+  for (const ev of ['pointerdown', 'keydown']) {
+    window.addEventListener(ev, (e) => { if (e.isTrusted) touched = true; }, true);
+  }
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    return touched ? play.call(this) : Promise.reject(new DOMException('held', 'NotAllowedError'));
+  };
+})();
+"""
+
+
+def _music_playing(page):
+    page.wait_for_function("() => { const m = window.__SA3.music(); return m.playing && m.time > 0; }",
+                           timeout=30_000)
+    return page.evaluate(_MUSIC)
+
+
+def test_the_music_starts_as_the_map_goes_loops_at_7_42_and_plays_on_through_other_models(page, app_url):
+    errors = _arrive(page, app_url)
+    # Under the map: not a note, and nothing fetched.
+    state, m = page.evaluate("() => [window.__SA3.intro().state, window.__SA3.music()]")
+    if state == "map":
+        assert (m["on"], m["due"], m["playing"], m["src"]) == (True, False, False, ""), m
+    page.wait_for_function("window.__SA3.intro().state === 'done'", timeout=60_000)
+    m = _music_playing(page)
+    assert m["on"] and m["track"] in _MUSIC_TRACKS and m["src"] == f"{app_url}music/{m['track']}.mp3"
+    assert page.locator(_MUSIC_ICON).get_attribute("data-state") == "on"
+    # It loops at 7:42: the file ends there, and the element starts it again.
+    assert m["loop"] is True
+    page.wait_for_function("() => window.__SA3.music().duration > 0", timeout=20_000)
+    assert abs(page.evaluate(_MUSIC)["duration"] - 462) < 0.1
+    page.evaluate("() => { window.__SA3.musicElement().currentTime = 460; }")
+    page.wait_for_function("() => window.__SA3.music().time >= 460", timeout=20_000)
+    page.wait_for_function("() => { const m = window.__SA3.music(); return m.playing && m.time < 30; }",
+                           timeout=20_000)
+    # Another model, and the same music carries on: one element, never restarted.
+    page.evaluate("() => { window.__m0 = window.__SA3.musicElement(); }")
+    page.get_by_role("button", name="Alpha Centauri", exact=True).click()
+    page.wait_for_function("window.__SA3.key === 'alpha-centauri'", timeout=60_000)
+    at = page.evaluate(_MUSIC)
+    assert at["playing"] and at["src"] == m["src"]
+    assert page.evaluate("() => window.__SA3.musicElement() === window.__m0")
+    # Nor does the Golden Record opening start it again.
+    _pick_pulsars(page)
+    page.wait_for_function("window.__SA3.opening().state === 'done'", timeout=30_000)
+    after = page.evaluate(_MUSIC)
+    assert after["playing"] and after["src"] == m["src"] and at["time"] < after["time"] < 60
+    assert not errors, errors
+
+
+def test_the_audio_icon_turns_the_music_off_crossed_out_and_a_reload_leaves_it_off(page, app_url):
+    errors = _arrived_and_settled(page, app_url)
+    _music_playing(page)
+    icon = page.locator(_MUSIC_ICON)
+    assert icon.get_attribute("data-state") == "on" and icon.get_attribute("aria-pressed") == "true"
+    assert icon.locator(".sa3-cross").count() == 0
+    # Right of the search button.
+    r = page.evaluate("""() => { const q = (s) => document.querySelector(s).getBoundingClientRect();
+        const s = q('#sa3-bar button[title="Search"]'), m = q('#sa3-music');
+        return { gap: m.left - s.right, level: Math.abs(m.top - s.top) }; }""")
+    assert 0 < r["gap"] < 12 and r["level"] < 2, r
+    icon.click()
+    page.wait_for_function("() => !window.__SA3.music().playing")
+    m = page.evaluate(_MUSIC)
+    assert m["on"] is False and m["remembered"] == "off"
+    assert icon.get_attribute("data-state") == "off" and icon.get_attribute("aria-pressed") == "false"
+    assert icon.locator(".sa3-cross").count() == 1            # crossed out
+    assert page.get_by_role("button", name="Music", exact=True, pressed=False).count() == 1
+    # A reload, then a new arrival with its map: still off, and no track fetched.
+    for come in (page.reload, lambda: page.goto(app_url)):
+        come()
+        page.wait_for_function(_SETTLED, timeout=60_000)
+        page.wait_for_timeout(700)
+        m = page.evaluate(_MUSIC)
+        assert (m["on"], m["playing"], m["held"], m["src"]) == (False, False, False, ""), m
+        assert page.locator(_MUSIC_ICON).get_attribute("data-state") == "off"
+    # Until the visitor switches it on: then it plays, and a reload starts it again.
+    page.locator(_MUSIC_ICON).click()
+    assert _music_playing(page)["remembered"] == "on"
+    page.reload()
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    assert _music_playing(page)["on"] is True
+    assert page.evaluate("() => window.__SA3.intro().state") == "off"       # no map: it starts with the scene
+    assert not errors, errors
+
+
+def test_the_track_dropdown_picks_a_track_and_it_is_remembered(page, app_url):
+    errors = _arrived_and_settled(page, app_url)
+    first = _music_playing(page)
+    # No track picked yet: this visit drew one of the two (Math.random; which one is not pinned here).
+    assert first["picked"] is False and first["track"] in _MUSIC_TRACKS
+    page.get_by_role("button", name="Music track").click()
+    menu = page.locator("#sa3-music [role=menu]")
+    assert "Apoapsis, by Jake Summers" in menu.inner_text()
+    rows = menu.get_by_role("menuitemradio")
+    assert [t.split(maxsplit=1)[1] for t in rows.all_inner_texts()] == ["Apoapsis", "Apoapsis (extra piano)"]
+    assert [r.get_attribute("data-track") for r in rows.all()
+            if r.get_attribute("aria-checked") == "true"] == [first["track"]]
+    # The other one carries on where this had got to: the two are one piece, bar for bar.
+    other = next(k for k in _MUSIC_TRACKS if k != first["track"])
+    page.evaluate("() => { window.__SA3.musicElement().currentTime = 200; }")
+    page.wait_for_function("() => window.__SA3.music().time >= 200", timeout=20_000)
+    menu.locator(f"[data-track={other}]").click()
+    assert not menu.is_visible()
+    page.wait_for_function(
+        """k => { const m = window.__SA3.music();
+                  return m.playing && m.track === k && m.src.endsWith(k + '.mp3') && m.time >= 200 && m.time < 260; }""",
+        arg=other, timeout=30_000)
+    m = page.evaluate(_MUSIC)
+    assert m["picked"] is True and m["remembered"] == "on"
+    assert page.evaluate("() => localStorage.getItem('sa3.music.track')") == other
+    # And it is the one a later visit plays.
+    page.reload()
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    m = _music_playing(page)
+    assert m["track"] == other and m["picked"] is True
+    page.get_by_role("button", name="Music track").click()
+    assert menu.locator(f"[data-track={other}]").get_attribute("aria-checked") == "true"
+    assert not errors, errors
+
+
+def test_a_browser_that_holds_sound_gets_the_music_at_the_first_click(page, app_url):
+    page.add_init_script(_HOLD_SOUND)
+    errors = _arrived_and_settled(page, app_url)
+    page.wait_for_function("() => window.__SA3.music().held", timeout=10_000)
+    m = page.evaluate(_MUSIC)
+    assert (m["on"], m["playing"]) == (True, False), m
+    icon = page.locator(_MUSIC_ICON)
+    assert icon.get_attribute("data-state") == "on"                          # on, and waiting to be let
+    assert "starts at your first click or key press" in icon.get_attribute("title")
+    page.mouse.click(700, 500)                                               # anywhere at all
+    assert _music_playing(page)["held"] is False
+    title = icon.get_attribute("title")
+    assert title.startswith("Music on: ") and "by Jake Summers" in title and "first click" not in title
+    assert not errors, errors
+
+
+def test_switching_the_music_off_before_a_note_keeps_it_silent(page, app_url):
+    page.add_init_script(_HOLD_SOUND)
+    fetched = []
+    page.on("request", lambda r: fetched.append(r.url) if "/music/" in r.url else None)
+    errors = _arrived_and_settled(page, app_url)
+    page.wait_for_function("() => window.__SA3.music().held", timeout=10_000)
+    # The first touch is the icon itself: that is a wish for silence, not the click that starts it.
+    page.locator(_MUSIC_ICON).click()
+    page.mouse.click(700, 500)
+    page.wait_for_timeout(500)
+    m = page.evaluate(_MUSIC)
+    assert (m["on"], m["playing"], m["held"], m["time"], m["remembered"]) == (False, False, False, 0, "off"), m
+    assert fetched == []            # and no track was ever asked for
+    assert not errors, errors
+
+
+def test_app_with_the_intro_off_the_music_waits_for_its_icon(app):
+    # ?intro=0 (every other test's page): nothing starts by itself, and nothing is remembered.
+    m = app.evaluate(_MUSIC)
+    assert (m["on"], m["playing"], m["src"], m["remembered"]) == (False, False, "", None), m
+    icon = app.locator(_MUSIC_ICON)
+    assert icon.get_attribute("data-state") == "off"
+    icon.click()
+    assert _music_playing(app)["remembered"] == "on"
+    # Paused from outside (a media key, a headset): the icon says so, the setting is not rewritten.
+    app.evaluate("() => window.__SA3.musicElement().pause()")
+    app.wait_for_function("() => !window.__SA3.music().on")
+    assert icon.get_attribute("data-state") == "off" and app.evaluate(_MUSIC)["remembered"] == "on"
+    app.evaluate("() => window.__SA3.musicElement().play()")
+    app.wait_for_function("() => window.__SA3.music().on")
+    assert icon.get_attribute("data-state") == "on"
+
+
+def test_app_the_audio_icon_stays_on_a_phones_bar(page, app_url):
+    errors = _phone(page, app_url + "?intro=0", 360, 740)
+    r = page.evaluate("""() => { const q = (s) => document.querySelector(s).getBoundingClientRect();
+        const more = q('#sa3-bar button[aria-label="More controls"]'), m = q('#sa3-music');
+        return { parent: document.querySelector('#sa3-music').parentElement.id,
+                 gap: m.left - more.right, level: Math.abs(m.top - more.top), right: m.right }; }""")
+    # On the bar, right of ⋯ (where the search is on a phone): one touch from silence.
+    assert r["parent"] == "sa3-bar" and 0 < r["gap"] < 12 and r["level"] < 2 and r["right"] <= 360, r
+    page.get_by_role("button", name="Music track").click()
+    box = page.locator("#sa3-music [role=menu]").bounding_box()
+    assert box["x"] >= 0 and box["x"] + box["width"] <= 360, box
+    page.locator("#sa3-music [data-track=apoapsis-extra-piano]").click()
+    assert _music_playing(page)["track"] == "apoapsis-extra-piano"
+    assert not errors, errors
+
+
+def test_three_a_file_page_has_no_music(three):
+    assert three.evaluate("() => [window.SA3_MUSIC, window.__SA3.music()]") == [None, None]
+    assert not three.locator("#sa3-music").is_visible()
+
+
+def test_static_site_plays_the_music_from_its_own_files(page, static_site_url):
+    errors = _arrived_and_settled(page, static_site_url)
+    m = _music_playing(page)
+    assert m["src"] == f"{static_site_url}music/{m['track']}.mp3"
+    assert not errors, errors
+
+
+def test_about_credits_the_music_to_its_composer(app):
+    dialog = _about(app)
+    text = dialog.inner_text()
+    assert "Music: Apoapsis, by Jake Summers" in text
+    assert dialog.get_by_role("link", name="Apoapsis, by Jake Summers").count() == 0     # no page to link to
+    assert "whether the music plays and which track" in text
 
 
 # ── Nearest Pulsars and Magnetars, under the Other System Type ───────────────
@@ -3223,7 +3553,7 @@ def catalog_viewer_url(tmp_path_factory):
 @pytest.fixture(scope="session")
 def catalog_three_url(tmp_path_factory):
     from hybrasil.viz import three_viewer
-    return _catalog_page(tmp_path_factory, three_viewer, [])
+    return _catalog_page(tmp_path_factory, three_viewer, []) + "?intro=0"     # paused, as `three_url`
 
 
 @pytest.fixture

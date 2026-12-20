@@ -25,7 +25,9 @@ original.
   ([`LICENSE-DATA`](LICENSE-DATA)). Credit it as [`NOTICE`](NOTICE) shows, and
   release adaptations under the same licence.
 - **Third-party material** keeps its own terms
-  ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).
+  ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). That includes the web
+  app's music (`hybrasil/web/music/`): it is its composer's, under neither
+  licence above.
 - Every source file carries an SPDX header; keep it on code you copy.
 
 ## Citing

@@ -317,8 +317,9 @@ both, from [`CITATION.cff`](CITATION.cff).
   [`NOTICE`](NOTICE) shows. The scripts in `data/` are code, under AGPL; every
   source file says which licence it is under in its SPDX header.
 - **Third-party material** keeps its own terms: the Milky Way background from
-  NASA's Deep Star Maps, Gaia data under CC BY-SA 3.0 IGO, and the catalogues,
-  archives and libraries listed in
+  NASA's Deep Star Maps, Gaia data under CC BY-SA 3.0 IGO, the web app's music
+  ("Apoapsis", by Jake Summers: his, and under neither licence above), and the
+  catalogues, archives and libraries listed in
   [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 Copyright (c) 2026 Cade Summers.
