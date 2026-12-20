@@ -239,7 +239,7 @@ not assumed, and never exceeds 60% of the window.
   address bar is always a link to what is shown. Not on a file page, which has
   one address, nor in a panel.
 - **`&embed=1`** is the embedded layout, the one the MCP panel uses
-  (`docs/architecture/mcp.md`, "The panel").
+  (`docs/architecture/mcp.md`, "The panel"). It has no music.
 
 ## Intro
 
@@ -372,7 +372,8 @@ the slides are served (`/opening/<name>/<slide>.webp`) and copied to the static 
 The web app plays "Apoapsis", by Jake Summers: one of two tracks of it, looping,
 from the moment the intro's map has gone. This happens in both `--serve` and the
 static site. The file-based page and the Plotly viewer have no music and no
-control for it (`window.SA3_MUSIC` is null there).
+control for it (`window.SA3_MUSIC` is null there). Nor has an embedded page
+(`?embed=1`, the MCP panel): the tracks may be there, and `MUSIC` is null all the same.
 
 **When it starts.** `music.start()`, in the `// ── Music ──` block of
 `three_viewer.js`.

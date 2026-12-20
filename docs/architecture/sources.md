@@ -74,6 +74,8 @@ python data/references_2026_12/build_marks.py     # after every snapshot export
   then lists each: the columns, the cell's own hover note cut to a few lines, and a link to the first address the note
   names (else the dataset). All of them are shown once Sources is open. In the data such a row is a source with a third
   item, `object_sources.ESTIMATE`; `found()` and `estimated()` split a list. Code that reads sources must not assume pairs.
+  A facts file (`web/facts.py`, what the MCP server answers from) has no footnote to draw, so it gives the two apart:
+  `sources` holds pairs only, and `estimates` each value that was worked out, with its method.
 - A hover note that says INFERRED counts everywhere. An orange border counts too, except on Planetless 4+ Stars, where a
   sort displaced the borders and the notes are right.
 - Not covered: the hardcoded featured systems (their numbers are not workbook cells) and the purple cloud of Known

@@ -148,7 +148,8 @@ def llms_txt(a: Optional[dict] = None) -> str:
         f"- [Index]({a['site']}/api/systems.json): every system as JSON, each with its `slug`, "
         "its `facts_url` and the `url` of its scene.",
         f"- Facts: `{a['site']}/api/facts/<slug>.json`, one system's stars, planets, moons, "
-        "orbits and solvent bands with their sources; small enough to read whole.",
+        "orbits and solvent bands with their sources. A body's `estimates` are values worked out "
+        "rather than looked up, with the method: not sources.",
         f"- Link: `{a['site']}/?system=<slug>` opens the map on that system; add "
         "`&body=<name>` to frame one body.",
         "",

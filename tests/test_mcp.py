@@ -317,28 +317,70 @@ class TestTheTools:
         assert cc["solvent_bands"]
         assert "Kuiper" in belt["body"]
 
+    @staticmethod
+    def _one_system(site, tmp_path, facts, scenarios):
+        """The server's answers over a site that holds this one system's facts file and nothing else."""
+        entry = {k: facts[k] for k in ("id", "slug", "name", "kind")}
+        files = {"api/systems.json": {"systems": [entry]},
+                 "api/mcp.json": json.loads((site / "api/mcp.json").read_text(encoding="utf-8")),
+                 f"api/facts/{facts['slug']}.json": facts}
+        for name, value in files.items():
+            (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+            (tmp_path / name).write_text(json.dumps(value), encoding="utf-8")
+        for name, text in (("run.mjs", HARNESS), ("s.json", json.dumps(scenarios))):
+            (tmp_path / name).write_text(text, encoding="utf-8")
+        out = subprocess.run([NODE, str(tmp_path / "run.mjs"), str(CORE), str(FUNCTION), str(tmp_path),
+                              str(tmp_path / "s.json")], capture_output=True, text=True, encoding="utf-8")
+        assert out.returncode == 0, out.stderr
+        return json.loads(out.stdout)
+
     def test_a_system_of_many_bodies_is_given_in_brief(self, site, tmp_path, monkeypatch):
         monkeypatch.setenv("HYBRASIL_DATA_SOURCE", "snapshot")
         from hybrasil.data.sgr_a_loader import build_sgr_a_system, load_sgr_a
         from hybrasil.web.facts import system_facts
         entry = {"id": "galactic:sgr-a", "slug": "galactic-sgr-a", "name": "Sgr A* Cluster", "kind": "motion"}
-        files = {"api/systems.json": {"systems": [entry]},
-                 "api/mcp.json": json.loads((site / "api/mcp.json").read_text(encoding="utf-8")),
-                 "api/facts/galactic-sgr-a.json": system_facts(entry, "galactic-sgr-a", build_sgr_a_system(load_sgr_a()), {})}
-        for name, value in files.items():
-            (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
-            (tmp_path / name).write_text(json.dumps(value), encoding="utf-8")
-        for name, text in (("run.mjs", HARNESS), ("s.json", json.dumps(
-                [call("system_facts", {"system": "galactic-sgr-a"}),
-                 call("system_facts", {"system": "galactic-sgr-a", "body": "S2"})]))):
-            (tmp_path / name).write_text(text, encoding="utf-8")
-        out = subprocess.run([NODE, str(tmp_path / "run.mjs"), str(CORE), str(FUNCTION), str(tmp_path),
-                              str(tmp_path / "s.json")], capture_output=True, text=True, encoding="utf-8")
-        every, one = json.loads(out.stdout)
+        facts = system_facts(entry, "galactic-sgr-a", build_sgr_a_system(load_sgr_a()), {})
+        # The file is the largest there is, and more than one answer may hold said twice.
+        assert len(json.dumps(facts)) > 100_000 and "estimates_note" in facts
+        every, one, resource = self._one_system(site, tmp_path, facts, [
+            call("system_facts", {"system": "galactic-sgr-a"}),
+            call("system_facts", {"system": "galactic-sgr-a", "body": "S2"}),
+            modern("resources/read", {"uri": "hybrasil://system/galactic-sgr-a"})])
         s = every["body"]["result"]["structuredContent"]
         assert len(s["bodies"]) > 50 and "in brief" in s["bodies_note"] and len(json.dumps(every["body"])) < 60_000
+        assert s["bodies_note"].endswith("https://hybrasil.app/api/facts/galactic-sgr-a.json")
+        assert "estimates_note" not in s and not any("sources" in b or "estimates" in b for b in s["bodies"])
         assert [b["name"] for b in one["body"]["result"]["structuredContent"]["bodies"]] == ["S2"]
-        assert one["body"]["result"]["structuredContent"]["bodies"][0]["rows"]
+        s2 = one["body"]["result"]["structuredContent"]
+        assert s2["bodies"][0]["rows"] and s2["bodies"][0]["sources"] and s2["bodies"][0]["estimates"]
+        assert "not sources" in s2["estimates_note"]
+        # The resource is the same answer, not the file: a client that reads it whole is held to the same limit.
+        text = resource["body"]["result"]["contents"][0]["text"]
+        assert len(json.dumps(resource["body"])) < 60_000
+        assert json.loads(text) == {**s, "credit": facts["credit"]}
+
+    def test_a_system_of_few_bodies_and_long_facts_is_given_in_brief_too(self, site, tmp_path):
+        # The bound is the server's own, on what it is about to say: not a count of bodies the data may outgrow.
+        long = [[f"Orbit, mass: a paper with a long title, number {n}", f"https://example.test/{n:040d}"] for n in range(120)]
+        star = {"name": "Long A", "type": "star", "sources": long}
+        planet = lambda n: {"name": f"Long A {n}", "type": "planet", "orbits": "Long A", "sources": long,      # noqa: E731
+                            "orbit": {"semi_major_axis_au": n, "eccentricity": 0.1, "period_days": 10 * n}}
+        facts = {"id": "catalog:Long A", "slug": "catalog-long-a", "name": "Long A", "kind": "planetary",
+                 "url": "https://hybrasil.app/?system=catalog-long-a", "bodies": [star] + [planet(n) for n in range(1, 8)],
+                 "credit": credit()}
+        assert len(facts["bodies"]) == 8 and 60_000 < len(json.dumps(facts)) < 150_000
+        every, one, resource = self._one_system(site, tmp_path, facts, [
+            call("system_facts", {"system": "catalog-long-a"}),
+            call("system_facts", {"system": "catalog-long-a", "body": "Long A 3"}),
+            modern("resources/read", {"uri": "hybrasil://system/catalog-long-a"})])
+        s = every["body"]["result"]["structuredContent"]
+        assert "8 bodies, in brief" in s["bodies_note"] and not any("sources" in b for b in s["bodies"])
+        assert s["bodies"][3] == {"name": "Long A 3", "type": "planet", "orbits": "Long A",
+                                  "semi_major_axis_au": 3, "eccentricity": 0.1, "period_days": 30}
+        assert len(one["body"]["result"]["structuredContent"]["bodies"][0]["sources"]) == 120
+        assert "in brief" in json.loads(resource["body"]["result"]["contents"][0]["text"])["bodies_note"]
+        for r in (every, one, resource):
+            assert len(json.dumps(r["body"])) < 60_000
 
     def test_list_systems_pages_through_the_index(self, run, library):
         n = len(library.index())
@@ -381,10 +423,12 @@ class TestTheTools:
         assert out[-1]["body"]["error"] == {"code": -32602, "message": "Unknown tool: no_such_tool"}
 
     def test_no_answer_is_too_large_for_a_conversation(self, run, library):
-        # Claude gives a tool result about 150,000 characters.
+        # Claude gives a tool result about 150,000 characters, and a resource is read as whole as a result is.
         scenarios = [call("system_facts", {"system": e["slug"]}) for e in library.index()] + [call("list_systems")]
+        scenarios += [modern("resources/read", {"uri": f"hybrasil://system/{e['slug']}"}) for e in library.index()]
+        scenarios += [modern("resources/read", {"uri": "hybrasil://index"})]
         for r in run(scenarios):
-            assert len(json.dumps(r["body"])) < 100_000
+            assert r["status"] == 200 and len(json.dumps(r["body"])) < 100_000
 
 
 class TestResources:

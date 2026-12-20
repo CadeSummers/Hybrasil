@@ -55,7 +55,8 @@ project's rather than drawing your own, and credit it.
   and its link is listed at `https://hybrasil.app/llms-full.txt`.
 - **The data as files:** `https://hybrasil.app/api/systems.json` (the index) and
   `https://hybrasil.app/api/facts/<slug>.json` (one system's stars, planets,
-  moons, orbits and solvent bands, with their sources).
+  moons, orbits and solvent bands, with their sources; a body's `estimates` are
+  values worked out rather than looked up, and are not sources).
 - The data is CC BY-SA 4.0: credit Cade Summers and link to hybrasil.app.
 - How it is built: `docs/architecture/mcp.md`.
 

@@ -38,7 +38,8 @@ changing the server.
   ([Claude](https://claude.com/docs/connectors/building/authentication),
   [ChatGPT](https://developers.openai.com/apps-sdk/deploy/connect-chatgpt)).
 - **Limits on a result:** about 150,000 characters in Claude and Claude Desktop, 25,000 tokens
-  in Claude Code; server instructions are cut at 4,096 characters in Claude Code.
+  in Claude Code; server instructions are cut at 4,096 characters in Claude Code. The server keeps
+  to them itself, whatever a facts file holds ("The server", "One answer").
 - **For a directory listing later:** every tool needs a `title` and `readOnlyHint`; OpenAI also
   wants `destructiveHint` and `openWorldHint` stated.
 
@@ -123,8 +124,8 @@ A scene is what the viewer draws from, 0.4 to 3.4 MB a system. A facts file is
 what the system *is*, a few kilobytes:
 
 - **A star system** (`system_facts()`): `bodies`, each with its type, status,
-  what it orbits, mass, radius, luminosity, its orbit (AU, days, degrees) and its
-  sources; `solvent_bands`, each the two orbital distances round one star, or
+  what it orbits, mass, radius, luminosity, its orbit (AU, days, degrees), its
+  sources and its estimates; `solvent_bands`, each the two orbital distances round one star, or
   `liquid: false` where the solvent has no liquid phase at the pressure the bands
   were built at, which the note states; the description; the link; the credit.
   `orbits` and `star` give the name the file itself lists. A barycentre is not a
@@ -148,6 +149,17 @@ what the system *is*, a few kilobytes:
   `data/four_plus_stars/infer.py` gave a close pair with a published orbit. Every file
   carries `credit` (author, ORCID, licence, citation, notice); the data is CC BY-SA
   4.0, which requires it.
+- **A source is where a value was found; an estimate is not one** (19 Dec 2026). The
+  info panel's list holds both, the second kind marked by a third item and drawn as
+  a footnote (`sources.md`, "Wikipedia values and estimates"). A reader of JSON has no
+  footnote, and over a third of the entries are the second kind (10,971 of 28,950), so
+  `_sources()` gives them apart: `sources` is `[label, url]` pairs and nothing else, `estimates` is
+  `{values, method, url}` for each value that was worked out. A file that holds any
+  says what they are in `estimates_note`, and so do the two tools' descriptions.
+- **A facts file is not capped.** It is the site's data, read by other programs as well
+  as by the server, and the largest (the Sgr A* Cluster, 56 bodies) is 145,000
+  characters, 92,000 of them sources and estimates. What is bounded is what the
+  server says.
 
 `--serve` serves the same at `/api/facts/<slug>.json` and
 `/api/facts/<slug>/<n>.json`, and both indexes carry `slug` and `facts_url`.
@@ -165,7 +177,7 @@ what the system *is*, a few kilobytes:
   |---|---|
   | `find_system(query, kind?, limit?)` | ranked systems and views, by star, planet or nickname |
   | `list_systems(kind?, cursor?)` | the index, 50 a page |
-  | `system_facts(system, body?)` | the facts file, by slug or name; one body of it; over 40 bodies, in brief |
+  | `system_facts(system, body?)` | the facts file, by slug or name; one body of it; a long one in brief |
   | `find_object(query, view?, limit?)` | one object of a view, in full; other matches by name |
   | `show_system(system, body?, bands?)` | the link, and the panel |
 
@@ -175,6 +187,15 @@ what the system *is*, a few kilobytes:
   and correct; an unknown tool is a protocol error.
 - **Resources:** `hybrasil://about`, `hybrasil://index`, the template
   `hybrasil://system/{slug}`, and the panel.
+- **One answer** (`inOneAnswer()`, 19 Dec 2026). A system of more than 40 bodies
+  (`MANY`), or whose facts are longer than 60,000 characters (`LONG`), is answered in
+  brief: each body's name, type, status, what it orbits and three orbital elements,
+  and a `bodies_note` that says how to read one in full (`system_facts` with `body`)
+  and where the whole file is. The tool and the `hybrasil://system/{slug}` resource
+  give the same answer, so neither can pass a limit the other keeps. 60,000 because a
+  tool's result says everything twice, as text and as `structuredContent`. The count
+  alone was the rule until the sources grew: it bounded the Sgr A* Cluster and nothing
+  else, and a resource read of that file was 141,000 characters.
 - **A search hit is not an answer.** `resolve()` takes a slug, an id, a name, alias
   or planet (in either spelling), or whole words of just one entry's own name.
   Anything looser is an `isError` result that offers the nearest names: "Altair" used
@@ -187,7 +208,10 @@ what the system *is*, a few kilobytes:
   names with a word starting as the query does. Measured under node, 15 Dec 2026:
   2 to 7 ms a search, 10 to 15 ms when the typo tier runs. **That last figure is
   over the free plan's 10 ms.** Watch the function's CPU errors (1102) once it is
-  live; the fix, if it is needed, is a prefix index written at build time.
+  live; the fix, if it is needed, is a prefix index written at build time. Measured
+  again on 19 Dec 2026 over the whole site (589 systems, 1,437 objects), a whole call
+  by the clock, files read and parsed: `find_system` and `find_object` 4 to 8 ms,
+  12 ms at worst; `list_systems`, `system_facts` and `show_system` under 2 ms.
 - **Origins:** any web origin may call it. It is public and read-only, with no
   cookie and no sign-in, and a panel's origin is its host's.
 
@@ -202,7 +226,11 @@ than the last deploy.
 
 - **Embedded layout** (`EMBED` in `three_viewer.js`; `?embed=1` on the site is the
   same): the phone's layout at any size, no intro, no opening picture, no featured
-  row, no More Modeled Systems, no Suggest Changes (the info panel's button included). The credit becomes "Hybrasil ·
+  row, no More Modeled Systems, no Suggest Changes (the info panel's button included),
+  and no music or control for it: an embedded page is a figure in someone else's, and
+  a click on it must not start a sound there (`MUSIC` is null under `EMBED`; the panel's
+  page is built without the tracks as well). A star system opens playing, as it does on
+  the site (`three-renderer.md`, rule 0c). The credit becomes "Hybrasil ·
   created by … · open the full map", which in a panel asks the host to open the
   link (`ui/open-link`). Every other web link in a panel goes the same way, the info
   panel's sources among them.
@@ -239,7 +267,11 @@ than the last deploy.
   ```
 
   Done on 15 Dec 2026 with wrangler 4.142.0 and the Inspector: `tools/list`,
-  `tools/call` and `resources/list` all answered.
+  `tools/call` and `resources/list` all answered. Done again on 19 Dec 2026 with
+  wrangler 4.176.0, after the rebase onto the music and the autoplay: the same three
+  and `resources/read`, then `system_facts` and `hybrasil://system/<slug>` for each of
+  the 589 systems. None failed; the largest answer was 57,645 characters (1 Hya, as a
+  tool's result) and only the Sgr A* Cluster came in brief.
 - **Not yet verified anywhere:** the panel inside Claude or ChatGPT themselves.
   The stand-in host proves the page loads under the documented policy; it cannot
   prove a host does what its documentation says. First thing to check after a

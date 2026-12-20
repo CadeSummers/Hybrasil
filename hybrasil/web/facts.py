@@ -18,6 +18,10 @@ for, never a megabyte of them.
 Everything here is read from what the library has already built -- the
 `StarSystem`, the info panel's entries -- so a facts file cannot disagree with
 the picture.  docs/architecture/mcp.md.
+
+A body's `sources` are where its values were found.  How a value was worked out
+instead (an orange-bordered cell of the workbook) is not a source and is not
+listed as one: those are its `estimates` (docs/architecture/sources.md).
 """
 
 from __future__ import annotations
@@ -25,6 +29,7 @@ from __future__ import annotations
 import math
 from typing import Optional
 
+from ..data import object_sources
 from ..mechanics.orientation import reversed_orbit
 from ..mechanics.solvent_bands import DEFAULT_PRESSURE_BAR
 from ..models.system import StarSystem
@@ -97,6 +102,27 @@ _ORBIT_KEYS = {
 _ROWS_TOLD = {"Object type", "Semi-major axis", "Eccentricity", "Orbital period"}
 
 
+ESTIMATES_NOTE = ("`estimates` are values worked out from published ones rather than measured or looked up: "
+                  "which values, the method, and a link to what it rests on. They are not sources: never cite "
+                  "one as where a value was found.")
+
+
+def _sources(sources) -> dict:
+    """An info panel's sources as a facts file gives them: where values were found and, apart from
+    those, how others were worked out.
+
+    The panel draws the second kind as a footnote under its list.  A reader of JSON has no footnote,
+    so they are a field of their own (`object_sources.ESTIMATE`, docs/architecture/sources.md).
+    """
+    notes = object_sources.estimated(sources)
+    out = {"sources": [list(s[:2]) for s in sources or [] if s not in notes], "estimates": []}
+    for label, url, *_ in notes:
+        values, said, method = label.partition(": ")          # "Mass, Radius: how", as the panel splits it
+        out["estimates"].append(_drop_empty({"values": values if said else None,
+                                             "method": method if said else label, "url": url}))
+    return out
+
+
 def _orbit(el) -> Optional[dict]:
     """An orbit's elements, without those the drawing had to assume; `not_measured` names them."""
     if el is None:
@@ -140,7 +166,7 @@ def _body(b, info: dict, label) -> dict:
         "orbit_direction": b.orbit_direction,
         "orbit": orbit,
         "rows": rows,
-        "sources": [list(s) for s in (b.sources or [])],
+        **_sources(b.sources),
     })
 
 
@@ -186,6 +212,7 @@ def system_facts(entry: dict, slug: str, system: StarSystem, body_info: dict,
         "orbits_note": ("An orbit's `not_measured` names the elements no source gives: the map draws them at an "
                         "assumed value, which is not a fact about the body."
                         if any("not_measured" in (b.get("orbit") or {}) for b in bodies + barycentres) else None),
+        "estimates_note": ESTIMATES_NOTE if any("estimates" in b for b in bodies) else None,
         "barycentres": barycentres,
         "barycentres_note": ("Centres of mass, not objects: each is the point a pair's outer orbit is drawn from."
                              if barycentres else None),
@@ -220,7 +247,7 @@ def view_facts(entry: dict, slug: str, payload: dict, site: Optional[str] = None
         objects.append(_drop_empty({
             "view": slug, "name": name, "aliases": list(e.get("aka") or []),
             "rows": [list(r) for r in (e.get("rows") or [])],
-            "sources": [list(s) for s in (e.get("sources") or [])],
+            **_sources(e.get("sources")),
             "note": e.get("goto_note"),
             "system": goto,
             "system_url": system_url(site, goto) if goto else None,
@@ -234,6 +261,7 @@ def view_facts(entry: dict, slug: str, payload: dict, site: Optional[str] = None
         "units": scene.get("units"),
         "n_objects": len(names),
         "objects": names,
+        "estimates_note": ESTIMATES_NOTE if any("estimates" in o for o in objects) else None,
         "object_url": f"{FACTS_DIR}/{slug}/{{n}}.json",
     }))
     out["credit"] = cr

@@ -1970,7 +1970,9 @@ function recomputeBands(P, A, G, liveOnly) {
 // sky's switch is, and so is a track once one is picked; until then each visit draws one at random.
 // Most browsers hold a page's sound until the page has been clicked or a key pressed: there the
 // music starts at the first of either.  ?intro=0 (the browser tests) starts with it off.
-const MUSIC = window.SA3_MUSIC && window.SA3_MUSIC.tracks && window.SA3_MUSIC.tracks.length
+// An embedded page (?embed=1, a chat panel) has none and no control for it: it is a figure in
+// someone else's page, and a click on it must not start a sound there.
+const MUSIC = !EMBED && window.SA3_MUSIC && window.SA3_MUSIC.tracks && window.SA3_MUSIC.tracks.length
   ? window.SA3_MUSIC : null;
 const MUSIC_PREF = 'sa3.music', MUSIC_TRACK_PREF = 'sa3.music.track';
 const INTRO_OFF = /(^|[?&])intro=0(&|$)/.test(location.search);

@@ -158,8 +158,30 @@ class TestSystemFacts:
         assert s2["Stellar class"] and s2["Pericentre"] and s2["Orbit source"]
         assert any("GRAVITY does not see it" in r[2] for r in by["S62 (disputed)"]["rows"])
         assert not any(r[1] in ("", "Unknown") for b in facts["bodies"] for r in b.get("rows", []))
-        # The largest facts file there is.  Claude stops at about 150,000 characters of one answer.
-        assert len(json.dumps(facts, separators=(",", ":"))) < 75_000
+        # The largest facts file there is, and no longer one answer's worth: its sources alone are 90,000
+        # characters.  The file is not capped.  What the server answers from it is, in
+        # tests/test_mcp.py::TestTheTools::test_a_system_of_many_bodies_is_given_in_brief.
+
+    def test_an_estimate_is_not_listed_as_a_source(self, monkeypatch):
+        from hybrasil.data.object_sources import ESTIMATE
+        from hybrasil.web.facts import ESTIMATES_NOTE, _sources
+        got = _sources([["Orbit: a paper", "https://a.test"], ["Mass, Radius: 2 x 3, both published", "https://b.test", ESTIMATE],
+                        ["no method named", "https://c.test", ESTIMATE]])
+        assert got["sources"] == [["Orbit: a paper", "https://a.test"]]
+        assert got["estimates"] == [{"values": "Mass, Radius", "method": "2 x 3, both published", "url": "https://b.test"},
+                                    {"method": "no method named", "url": "https://c.test"}]
+        assert _sources(None) == {"sources": [], "estimates": []}
+        # The workbook's own: the S-stars' periods are worked out from each orbit, and say so apart from the papers.
+        monkeypatch.setenv("HYBRASIL_DATA_SOURCE", "snapshot")
+        from hybrasil.data.sgr_a_loader import build_sgr_a_system, load_sgr_a
+        system = build_sgr_a_system(load_sgr_a())
+        facts = system_facts({"id": "galactic:sgr-a", "name": "Sgr A* Cluster"}, "galactic-sgr-a", system, {})
+        assert facts["estimates_note"] == ESTIMATES_NOTE and "not sources" in ESTIMATES_NOTE
+        s2 = next(b for b in facts["bodies"] if b["name"] == "S2")
+        assert any(e["values"] == "Orbital period" and e["method"] and e["url"].startswith("http") for e in s2["estimates"])
+        marked = sum(1 for b in system.bodies for s in b.sources or [] if len(s) > 2)
+        assert marked == sum(len(b.get("estimates", [])) for b in facts["bodies"]) > 40
+        assert all(len(s) == 2 for b in facts["bodies"] for s in b.get("sources", []))
 
     def test_the_tabs_inferred_orbits_are_known_for_what_they_are(self, monkeypatch):
         monkeypatch.setenv("HYBRASIL_DATA_SOURCE", "snapshot")
@@ -229,7 +251,9 @@ class TestViewFacts:
         from hybrasil.web.facts import view_facts
         entry = {"id": "nearby-star-motion", "name": "Nearby Stellar Motion", "kind": "motion"}
         payload = {"scene": {"title": "t", "units": "ly", "info": {"Sun": {"rows": [["Position", "the origin", ""]]}}},
-                   "body_info": {"tau Cet": {"rows": [], "goto": "catalog:tau Cet", "aka": ["Durre Menthor"]},
+                   "body_info": {"tau Cet": {"rows": [], "goto": "catalog:tau Cet", "aka": ["Durre Menthor"],
+                                             "sources": [["Exists: SIMBAD", "https://s.test"],
+                                                         ["Galactic longitude l: RA and Dec, rotated", "https://d.test", "estimate"]]},
                                  "Kapteyn": {"rows": [], "goto_note": "Exoplanet system recently refuted"}}}
         summary, objects = view_facts(entry, "nearby-star-motion", payload, "https://hybrasil.app",
                                       slug_of={"catalog:tau Cet": "catalog-tau-cet"})
@@ -238,6 +262,12 @@ class TestViewFacts:
         assert tau["system"] == "catalog-tau-cet" and tau["aliases"] == ["Durre Menthor"]
         assert tau["system_url"] == "https://hybrasil.app/?system=catalog-tau-cet"
         assert objects[2]["note"] == "Exoplanet system recently refuted" and "system" not in objects[2]
+        # How a value was worked out is told apart from where one was found, and the summary says what that is.
+        assert tau["sources"] == [["Exists: SIMBAD", "https://s.test"]]
+        assert tau["estimates"] == [{"values": "Galactic longitude l", "method": "RA and Dec, rotated", "url": "https://d.test"}]
+        assert "not sources" in summary["estimates_note"] and "estimates" not in objects[2]
+        del payload["body_info"]["tau Cet"]["sources"]
+        assert "estimates_note" not in view_facts(entry, "nearby-star-motion", payload, "https://hybrasil.app")[0]
 
 
 class TestTheServerAndTheSite:

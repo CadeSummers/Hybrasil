@@ -2617,6 +2617,11 @@ def test_app_embedded_it_is_one_system_in_the_phones_layout(page, app_url):
     panel.wait_for(state="visible")
     assert "TRAPPIST-1e" in panel.inner_text()
     assert panel.get_by_role("button", name="Suggest Changes").count() == 0
+    # Nor is there music, or a control for it: the page is a figure in someone else's, and by now it has been
+    # clicked, which is when the site's own page starts to play.
+    page.mouse.click(700, 500)
+    assert page.evaluate("() => [window.__SA3.music(), window.__SA3.musicElement()]") == [None, None]
+    assert not page.locator("#sa3-music").is_visible()
     assert not errors, errors
 
 
