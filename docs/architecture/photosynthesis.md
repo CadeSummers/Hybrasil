@@ -105,6 +105,8 @@ zooming out.
   menu in Nearby Stellar Motion.
 - `tests/test_browser.py::test_three_bands_are_still_flat_with_the_rings_on`:
   the standing band rule with the rings on.
+- Every entry of the menu answers while Play runs (29 Dec 2026): `three-renderer.md`, rule 0d, and
+  its five tests. Until then no row took a click during Play.
 
 ## Reference orbits, the menu's other entries
 

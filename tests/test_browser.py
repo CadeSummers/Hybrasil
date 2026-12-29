@@ -2279,6 +2279,130 @@ def test_three_bands_are_still_flat_after_the_3d_heatmap(three):
     _three_band_clickthrough(three, "alpha-centauri", "solar")
 
 
+# ── Switches answer while Play runs ──────────────────────────────────────────────
+# The render loop calls the toolbar's sync() on every played frame.  It used to put every row of
+# a tick-box dropdown (Even more features, a view's Systems Modeled) back into its box each time,
+# and a row that leaves the document between a press and its release gets no click: for as long
+# as Play ran, no switch in those menus answered.  A star system opens playing, so that was the
+# first thing a visitor met.  Every click here is a real press, held, then released.
+
+_PLAYING = "() => { const S = window.__SA3; return {playing: S.anim().playing, frame: S.anim().frame}; }"
+_FEATURE_ROWS = "[role=menu] button[data-optional]:visible"
+_WANTED_ROWS = """() => window.SA3_SYSTEMS[window.__SA3.key].optionalSets
+  .filter(o => o.menu === 'features').map(o => o.key)"""
+_SHOWN_ROWS = """sel => [...document.querySelectorAll(sel)].filter(b => b.offsetParent)
+  .map(b => b.dataset.optional)"""
+
+
+def _press_play(page):
+    page.locator("#sa3-dock button").first.click()
+    before = page.evaluate(_PLAYING)
+    assert before["playing"]
+    page.wait_for_function("f => window.__SA3.anim().frame !== f", arg=before["frame"])
+
+
+def _held_click(page, target, held_ms=90):
+    box = target.bounding_box()
+    page.mouse.move(box["x"] + min(20, box["width"] / 2), box["y"] + box["height"] / 2)
+    page.mouse.down()
+    page.wait_for_timeout(held_ms)          # several frames pass under the finger
+    page.mouse.up()
+
+
+def test_three_every_feature_switches_on_and_off_while_play_runs(three):
+    three.evaluate("() => window.__SA3.switchTo('solar')")
+    _press_play(three)
+    three.get_by_role("button", name="Even more features").click()
+    rows = three.locator(_FEATURE_ROWS)
+    keys = three.evaluate(_WANTED_ROWS)
+    assert rows.count() == len(keys) >= 5, "the Solar System's features: rings, reference orbits, the heatmap…"
+    for key in keys:
+        row = three.locator(f"[role=menu] button[data-optional='{key}']")
+        for want in (True, False):
+            _held_click(three, row)
+            three.wait_for_function("([k, on]) => window.__SA3.optional(k) === on", arg=[key, want], timeout=5_000)
+            assert row.get_attribute("aria-checked") == str(want).lower()
+        assert three.evaluate(_PLAYING)["playing"], f"{key}: switching it stopped Play"
+    # Still running, and still moving.
+    at = three.evaluate(_PLAYING)["frame"]
+    three.wait_for_function("f => window.__SA3.anim().frame !== f", arg=at)
+
+
+def test_three_a_views_dropdown_answers_while_the_view_plays(three):
+    _open_view(three)
+    _press_play(three)
+    _systems_modeled(three)
+    rows = three.locator("[data-menu] " + _FEATURE_ROWS)
+    assert rows.count() >= 1
+    row = rows.first
+    was = row.get_attribute("data-mode")
+    _held_click(three, row)
+    three.wait_for_function("([el, was]) => el.dataset.mode !== was", arg=[row.element_handle(), was], timeout=5_000)
+    # The row that ticks them all, too.
+    every = three.locator("[data-menu] [role=menu] button[data-row=all]:visible")
+    if every.count():
+        was = every.get_attribute("aria-checked")
+        _held_click(three, every)
+        three.wait_for_function("([el, was]) => el.getAttribute('aria-checked') !== was",
+                                arg=[every.element_handle(), was], timeout=5_000)
+    assert three.evaluate(_PLAYING)["playing"]
+
+
+def test_three_a_played_frame_leaves_the_menus_rows_alone(three):
+    # The cause, pinned: nothing in an open menu is moved, removed or rewritten by a frame of Play.
+    # A quick enough click passed before the fix too; this cannot.
+    three.evaluate("() => window.__SA3.switchTo('solar')")
+    _press_play(three)
+    three.get_by_role("button", name="Even more features").click()
+    changes = three.evaluate("""async () => {
+      const box = document.querySelector('[role=menu] button[data-optional]').parentNode;
+      let n = 0;
+      const seen = new MutationObserver(list => { n += list.length; });
+      seen.observe(box, {childList: true, subtree: true, characterData: true});
+      const from = window.__SA3.anim().frame;
+      for (let i = 0; i < 20; i++) await new Promise(requestAnimationFrame);
+      seen.disconnect();
+      return {n, moved: window.__SA3.anim().frame !== from};
+    }""")
+    assert changes == {"n": 0, "moved": True}
+
+
+def test_three_the_feature_rows_follow_the_scene_across_a_switch(three):
+    # A row is moved only when the order is wrong, so the order has to be right after a switch:
+    # this scene's rows, in its order, and no other scene's showing.
+    seen = {}
+    for key in ("solar", "trappist-1", "alpha-centauri", "solar", "trappist-1"):
+        three.evaluate("k => window.__SA3.switchTo(k)", key)
+        feat = three.get_by_role("button", name="Even more features")
+        if feat.get_attribute("aria-expanded") != "true":
+            feat.click()
+        want = three.evaluate(_WANTED_ROWS)
+        assert three.evaluate(_SHOWN_ROWS, "[role=menu] button[data-optional]") == want, key
+        seen[key] = want
+    assert seen["solar"] != seen["trappist-1"], "two scenes with different rows, or this pins nothing"
+
+
+def test_three_the_heatmap_switched_on_and_off_mid_play_leaves_flat_discs(three):
+    # CLAUDE.md's standing rule, with the stars moving: Alpha Centauri's bands are re-solved as it
+    # plays, as shells while the heatmap is on, and are flat discs again once it is off.
+    three.evaluate("() => window.__SA3.switchTo('alpha-centauri')")
+    three.evaluate("() => window.__SA3.setBands(true)")
+    _press_play(three)
+    three.get_by_role("button", name="Even more features").click()
+    item = three.get_by_role("menuitemcheckbox", name="Enable 3D Heatmap")
+    _held_click(three, item)
+    three.wait_for_function("() => window.__SA3.optional('heatmap3d') === true", timeout=5_000)
+    three.wait_for_timeout(600)                 # Play goes on, and the shells are re-solved under it
+    assert all(b["dev"] > 0.01 for b in three.evaluate(_SHELLS))
+    _held_click(three, item)
+    three.wait_for_function("() => window.__SA3.optional('heatmap3d') === false", timeout=5_000)
+    three.wait_for_timeout(600)
+    assert three.evaluate(_PLAYING)["playing"]
+    back = three.evaluate(_SHELLS)
+    assert back and all(b["dev"] < 1e-6 and b["visible"] for b in back), back
+    assert all(b["opacity"] == pytest.approx(0.18) for b in back)
+
+
 def test_three_a_companions_light_bends_a_band_and_playback_keeps_it_current(three):
     # Castor Aa and Ab are 0.12 AU apart with bands AU across: each ring is bent by the other's light, and as
     # the pair turns the outline turns with it -- still flat, and still round the same star.

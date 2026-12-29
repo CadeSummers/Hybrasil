@@ -2132,7 +2132,12 @@ const ui = (() => {
   // fixed first row naming what is always drawn, and `menu.all` a last row that
   // ticks every box (or, with all ticked, clears them).  A set with modes steps
   // through them and then off (nextOptional).
+  // sync() runs on every played frame (the render loop), so it must leave a row where it is:
+  // a row taken out of its box and put back between a press and its release gets no click, and
+  // for as long as Play ran no switch in these menus answered.  Rows are moved only when the
+  // box's order is not the scene's, and a row's text only when it has changed.
   const setMenus = [];
+  const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };
   function setMenu(parent) {
     const wrap = document.createElement('span');
     wrap.style.cssText = 'position:relative;display:inline-block';
@@ -2195,10 +2200,8 @@ const ui = (() => {
         button.setAttribute('aria-expanded', String(open));
         for (const [k, b] of rows) b.style.display = sets.some((o) => o.key === k) ? '' : 'none';
         baseRow.style.display = menu.base ? '' : 'none';
-        if (menu.base) {
-          baseRow.textContent = `☑  ${menu.base}`;
-          if (baseRow.parentNode !== box) box.prepend(baseRow);
-        }
+        if (menu.base) setText(baseRow, `☑  ${menu.base}`);
+        const order = menu.base ? [baseRow] : [];
         for (const o of sets) {
           let b = rows.get(o.key);
           if (!b) {
@@ -2207,9 +2210,9 @@ const ui = (() => {
             b.addEventListener('click', () => setOptional(o.key, nextOptional(o.key)));
             rows.set(o.key, b);
           }
-          box.appendChild(b);          // in this scene's order
+          order.push(b);               // in this scene's order
           const on = optionalOn(o.key), mode = optionalMode(o.key);
-          b.textContent = `${on ? '☑' : '☐'}  ${o.label}${mode ? `: ${mode.label}` : ''}`;
+          setText(b, `${on ? '☑' : '☐'}  ${o.label}${mode ? `: ${mode.label}` : ''}`);
           b.dataset.mode = on ? (mode ? mode.key : 'on') : 'off';
           b.title = (o.title || '') + (o.count ? ` (${o.count.toLocaleString('en-US')})` : '');
           b.setAttribute('aria-checked', String(on));
@@ -2218,11 +2221,13 @@ const ui = (() => {
         allRow.style.display = menu.all ? '' : 'none';
         if (menu.all) {
           const every = sets.every((o) => optionalOn(o.key));
-          allRow.textContent = `${every ? '☑' : '☐'}  ${menu.all}`;
+          setText(allRow, `${every ? '☑' : '☐'}  ${menu.all}`);
           allRow.setAttribute('aria-checked', String(every));
           allRow.style.background = every ? '#2a2a70' : '#111130';
-          box.appendChild(allRow);
+          order.push(allRow);
         }
+        // This scene's rows first and in its order; another scene's (hidden) stay behind them.
+        if (order.some((b, i) => box.children[i] !== b)) box.prepend(...order);
       },
     };
     setMenus.push(self);
