@@ -137,6 +137,34 @@ reason it is one in Plotly: it is the same mesh.
      `test_three_a_coil_is_drawn_for_the_span_a_system_opens_on` and
      `test_the_arrival_holds_play_under_the_map_and_starts_it_as_the_map_lifts` pin the viewer.
 
+0d. **A played frame leaves every control where it is** (since 29 Dec 2026). The render loop calls the toolbar's
+   `sync()` on every frame while Play runs, so `sync()` is a per-frame function: it may repaint a control, never
+   move, remove or recreate one.
+   - **The bug this rule exists for.** `setMenu().sync()` appended every row of a tick-box dropdown to its box on
+     each call, which takes the row out of the document and puts it back. A row that leaves the document between
+     a press and its release gets no click, so for as long as Play ran no switch in **Even more features** or in a
+     view's own dropdown (Systems Modeled) answered: 0 clicks of 6 on every row, 6 of 6 paused. Since rule 0c a
+     star system opens playing, so the menu looked dead from the first moment. Nothing withheld the features on
+     purpose, and nothing in a feature needs Play to stop.
+   - **The fix.** The rows are put in order only when the box's order is not the scene's (`box.prepend(...order)`,
+     after a system switch), and a row's text is written only when it has changed (`setText`).
+   - **What a new control must do.** Build its rows when its list changes, as the time-range menu does
+     (`rangeFor !== ranges`), or compare before it writes. Plain buttons whose text `sync()` rewrites each frame
+     (Bands, Sky, Play) take clicks: replacing a button's text does not move the button.
+   - **Switching a feature on mid-play is safe as measured.** `setFrame()` places every body each frame, hidden or
+     not, so a set of special objects appears where it should; the rings and reference orbits are static lines.
+     The 3D heatmap is the one with a cost: in headless Chromium's software WebGL, Alpha Centauri with every band
+     on took a median 46 ms a frame playing with flat bands, 76 ms playing with the heatmap and 62 ms paused with
+     it. Most of that is drawing the shells, not re-solving them, so the ration in `liveBands()` was left alone.
+     Not measured on real graphics hardware.
+   - `test_three_every_feature_switches_on_and_off_while_play_runs`,
+     `test_three_a_views_dropdown_answers_while_the_view_plays`,
+     `test_three_a_played_frame_leaves_the_menus_rows_alone` (the cause: no DOM change in an open menu across twenty
+     played frames; a fast enough click passed before the fix, this could not),
+     `test_three_the_feature_rows_follow_the_scene_across_a_switch` and
+     `test_three_the_heatmap_switched_on_and_off_mid_play_leaves_flat_discs` pin it. Each click is a real press, held
+     90 ms, then released.
+
 1. **Near and far stay within 1e14 of each other.** OrbitControls'
    zoom-to-cursor unprojects a point on the far plane. At 1e-11 / 1e10 AU (a
    1e21 ratio, the first try) that point is infinite and the camera went to NaN
