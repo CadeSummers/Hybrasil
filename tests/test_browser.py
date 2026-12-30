@@ -2279,6 +2279,127 @@ def test_three_bands_are_still_flat_after_the_3d_heatmap(three):
     _three_band_clickthrough(three, "alpha-centauri", "solar")
 
 
+# ── A double tap frames a body ────────────────────────────────────────────────────
+# On a phone a double tap must do what a double-click does: frame the body, as a search for it
+# would.  The browser's dblclick is not enough: the first tap opens the info panel, which lies
+# along the bottom of a phone and can cover the body, so the second tap lands on the panel; and
+# not every phone browser sends dblclick to an element that takes its own touches.  These pages
+# have a touch screen, which the `page` fixture's does not.
+
+_TOUCH_STATE = """() => { const S = window.__SA3; const p = document.getElementById('_sa_info_panel');
+  return {history: S.viewHistory(), following: S.following(),
+          panel: !!p && p.style.display !== 'none' && p.style.opacity !== '0'}; }"""
+
+
+@pytest.fixture
+def touch(browser, three_url):
+    context = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(three_url)
+    page.wait_for_function("!!(window.__SA3 && window.__SA3.ready)", timeout=60_000)
+    page.evaluate(_THREE_HELPERS)
+    yield page
+    context.close()
+    assert not errors, f"page errors: {errors}"
+
+
+def _double_tap(page, x, y, gap_ms=120):
+    page.touchscreen.tap(x, y)
+    page.wait_for_timeout(gap_ms)
+    page.touchscreen.tap(x, y)
+
+
+def _flight_over(page):
+    page.wait_for_function("() => !window.__SA3.flying()", timeout=10_000)
+
+
+def test_three_a_double_tap_frames_the_body_as_a_search_does(touch):
+    x, y = touch.evaluate(_SCREEN_OF, "Eris")
+    _double_tap(touch, x, y)
+    touch.wait_for_function("() => window.__SA3.following() === 'Eris'", timeout=5_000)
+    _flight_over(touch)
+    tapped = touch.evaluate("""() => { const S = window.__SA3;
+      return {eye: S.camera.position.toArray(), at: S.controls.target.toArray()}; }""")
+    # Framed once: the browser's own dblclick, where it sends one, does not frame it again.
+    assert touch.evaluate(_TOUCH_STATE) == {"history": 1, "following": "Eris", "panel": True}
+    # The same view a search for it gives, from the same place.
+    touch.evaluate("() => { window.__SA3.orient(false, 'initial'); }")
+    assert touch.evaluate("() => window.__SA3.search('Eris')")
+    _flight_over(touch)
+    searched = touch.evaluate("""() => { const S = window.__SA3;
+      return {eye: S.camera.position.toArray(), at: S.controls.target.toArray()}; }""")
+    assert tapped["at"] == pytest.approx(searched["at"], rel=1e-6, abs=1e-9)
+    assert tapped["eye"] == pytest.approx(searched["eye"], rel=1e-6, abs=1e-9)
+
+
+def test_three_a_double_tap_frames_a_body_the_info_panel_has_covered(touch):
+    # Planet Nine is low on a phone's screen, where the panel the first tap opens covers it: the
+    # second tap lands on the panel.  This is the case that did nothing before.
+    name = "Planet Nine (hypothetical)"
+    x, y = touch.evaluate(_SCREEN_OF, name)
+    touch.touchscreen.tap(x, y)
+    touch.locator("#_sa_info_panel").wait_for(state="visible")
+    over = touch.evaluate("([x, y]) => !!document.elementFromPoint(x, y).closest('#_sa_info_panel')", [x, y])
+    assert over, "the panel does not cover the body here: this test pins nothing"
+    assert touch.evaluate(_TOUCH_STATE)["history"] == 0
+    touch.evaluate("() => window.SABandKit.hideInfoPanel()")
+    touch.wait_for_timeout(500)
+    _double_tap(touch, x, y)
+    touch.wait_for_function("n => window.__SA3.following() === n", arg=name, timeout=5_000)
+    assert touch.evaluate(_TOUCH_STATE)["history"] == 1
+
+
+def test_three_a_double_tap_needs_no_dblclick_from_the_browser(touch):
+    # A phone browser that sends no dblclick: the two taps are counted from the pointer events.
+    touch.evaluate("() => window.addEventListener('dblclick', e => e.stopImmediatePropagation(), true)")
+    x, y = touch.evaluate(_SCREEN_OF, "Eris")
+    _double_tap(touch, x, y)
+    touch.wait_for_function("() => window.__SA3.following() === 'Eris'", timeout=5_000)
+    assert touch.evaluate(_TOUCH_STATE)["history"] == 1
+
+
+def test_three_only_two_quick_taps_in_one_place_are_a_double_tap(touch):
+    x, y = touch.evaluate(_SCREEN_OF, "Eris")
+    nothing = {"history": 0, "following": None}
+
+    def state():
+        s = touch.evaluate(_TOUCH_STATE)
+        return {"history": s["history"], "following": s["following"]}
+
+    # The browser's own dblclick is out of the way: this is about what the viewer counts.
+    touch.evaluate("() => window.addEventListener('dblclick', e => e.stopImmediatePropagation(), true)")
+    # One tap opens the panel and moves nothing.
+    touch.touchscreen.tap(x, y)
+    touch.wait_for_timeout(600)
+    assert state() == nothing and touch.evaluate(_TOUCH_STATE)["panel"]
+    # Two taps too far apart in time.
+    _double_tap(touch, x, y, gap_ms=700)
+    touch.wait_for_timeout(300)
+    assert state() == nothing
+    touch.wait_for_timeout(600)
+    # Two taps in two places: the body, then empty space.
+    touch.touchscreen.tap(x, y)
+    touch.wait_for_timeout(100)
+    touch.touchscreen.tap(x + 120, y - 200)
+    touch.wait_for_timeout(300)
+    assert state() == nothing
+    touch.wait_for_timeout(600)
+    # Two taps on empty space frame nothing.
+    _double_tap(touch, x + 120, y - 200)
+    touch.wait_for_timeout(300)
+    assert state() == nothing
+    # A tap, then the panel's close button.
+    touch.wait_for_timeout(600)
+    touch.touchscreen.tap(x, y)
+    close = touch.locator("#_sa_info_panel button").first
+    close.wait_for(state="visible")
+    close.tap()
+    touch.wait_for_timeout(300)
+    assert state() == nothing
+
+
 # ── Switches answer while Play runs ──────────────────────────────────────────────
 # The render loop calls the toolbar's sync() on every played frame.  It used to put every row of
 # a tick-box dropdown (Even more features, a view's Systems Modeled) back into its box each time,
