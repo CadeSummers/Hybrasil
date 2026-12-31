@@ -1734,9 +1734,49 @@ function cloudInfo(b) {
 }
 
 renderer.domElement.addEventListener('dblclick', (e) => {
+  if (performance.now() - tappedTwice < DOUBLE_TAP_GUARD_MS) return;     // a double tap, framed already
   const b = pick(e.clientX, e.clientY);
   if (b) frameBody(b);
 });
+// A double tap on a body frames it, as a double-click does and as a search for it would
+// (frameBody).  The browser's own dblclick is not enough on a phone, for two reasons:
+//  - the first tap opens the info panel, which on a phone lies along the bottom and can cover
+//    the body, so the second tap lands on the panel and never reaches the scene;
+//  - not every phone browser sends dblclick for two taps on an element that takes its own
+//    touches (touch-action: none, which the camera controls need).
+// So two taps are counted here, from the pointer events: the first on the scene, the second
+// within DOUBLE_TAP_MS and DOUBLE_TAP_PX of it, on the scene or on the panel's own surface (not
+// on one of its buttons or links).  The body is the one the first tap picked.  A finger that
+// moved, stayed down, or had another beside it (a drag, a long press, a pinch) is not a tap.
+const DOUBLE_TAP_MS = 350, DOUBLE_TAP_PX = 30, TAP_MOVE_PX = 10, TAP_HELD_MS = 500;
+const DOUBLE_TAP_GUARD_MS = 700;
+let tapDown = null, lastTap = null, tappedTwice = -Infinity;
+function tapOnPanel(t) {
+  return !!(t && t.closest && t.closest('#_sa_info_panel') && !t.closest('button, a, summary, input, select'));
+}
+document.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'touch') return;
+  if (!e.isPrimary) { tapDown = null; lastTap = null; return; }      // a second finger: a pinch
+  tapDown = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
+}, true);
+document.addEventListener('pointercancel', () => { tapDown = null; lastTap = null; }, true);
+document.addEventListener('pointerup', (e) => {
+  if (e.pointerType !== 'touch') return;
+  const d = tapDown, now = performance.now();
+  tapDown = null;
+  if (!d || d.id !== e.pointerId || now - d.t > TAP_HELD_MS
+      || Math.hypot(e.clientX - d.x, e.clientY - d.y) > TAP_MOVE_PX) { lastTap = null; return; }
+  const onScene = e.target === renderer.domElement;
+  const first = lastTap;
+  lastTap = null;
+  if (first && now - first.t <= DOUBLE_TAP_MS && (onScene || tapOnPanel(e.target))
+      && Math.hypot(e.clientX - first.x, e.clientY - first.y) <= DOUBLE_TAP_PX) {
+    const b = first.b || (onScene ? pick(e.clientX, e.clientY) : null);
+    if (b && (b.cloud || b.obj.visible)) { tappedTwice = now; frameBody(b); }
+    return;
+  }
+  if (onScene) lastTap = { x: e.clientX, y: e.clientY, t: now, b: pick(e.clientX, e.clientY) };
+}, true);
 // A single click on a body opens its info panel where the camera is; a
 // double-click also flies to it.  A click that ends a drag is a drag.
 let pressedAt = null;

@@ -370,6 +370,33 @@ the panel's header. `test_three_a_phone_folds_featured_bands_and_legend` drives 
 this at iPhone size, and every other browser test runs at 1400 × 850, which is
 not compact.
 
+### A double tap frames a body
+
+Since 30 Dec 2026 two taps on a body do what a double-click does: `frameBody()`, the flight a search for it
+makes, with the info panel open and the body followed. The browser's own `dblclick` is not enough on a phone:
+
+- **The panel covers the body.** The first tap opens the info panel, which on a phone lies along the bottom. A
+  body in the lower part of the screen is then under it, and the second tap lands on the panel and never
+  reaches the scene. Before this, a double tap there did nothing.
+- **Not every phone browser sends `dblclick`** to an element that takes its own touches (`touch-action: none`,
+  which the camera controls need). Chromium's phone emulation does; Safari on a real phone was not tested.
+
+So the viewer counts the taps itself, from the pointer events, on the document in the capture phase: the first
+on the scene, the second within `DOUBLE_TAP_MS` (350) and `DOUBLE_TAP_PX` (30) of it, on the scene or on the
+panel's own surface. A tap on one of the panel's buttons or links is that button's. The body is the one the
+first tap picked. A finger that moved more than `TAP_MOVE_PX`, stayed down longer than `TAP_HELD_MS`, or had
+another beside it is a drag, a long press or a pinch, and is not counted. Where the browser sends `dblclick` as
+well, the handler stands down for `DOUBLE_TAP_GUARD_MS`, so the body is framed once and Back has one view to
+return to. A mouse is untouched: its double-click is still the browser's.
+
+The pick radius is the mouse's (`PICK_PX`, 14 px), for a single tap and a double tap alike.
+
+`test_three_a_double_tap_frames_the_body_as_a_search_does`,
+`test_three_a_double_tap_frames_a_body_the_info_panel_has_covered`,
+`test_three_a_double_tap_needs_no_dblclick_from_the_browser` and
+`test_three_only_two_quick_taps_in_one_place_are_a_double_tap` pin it, on a page with a touch screen (the
+`touch` fixture).
+
 ## Following a body
 
 A body the view was framed on (`frameBody()`: a double-click, a search, the info
